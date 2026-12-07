@@ -24,8 +24,8 @@ class Modes(unittest.TestCase):
         result = classify(["desktop/app/src/main.rs"], "push")
         self.assertIn("macos_release", ran(result))
         self.assertNotIn("fast_profile", ran(result))
-        self.assertEqual(len(result["core_os"]), 4)
-        self.assertEqual(result["linux_arch"], ["x64", "arm64"])
+        self.assertEqual(len(result["core_os"]), 2)
+        self.assertEqual(result["linux_arch"], ["x64"])
 
     def test_docs_only_builds_nothing(self):
         for mode in ("push", "pull-request"):
@@ -34,10 +34,10 @@ class Modes(unittest.TestCase):
             self.assertEqual(result["core_os"], [])
 
     def test_a_manual_run_builds_everything(self):
-        self.assertEqual(len(classify([], "all")["core_os"]), 4)
+        self.assertEqual(len(classify([], "all")["core_os"]), 2)
 
     def test_an_empty_diff_builds_everything(self):
-        self.assertEqual(len(pr()["core_os"]), 4)
+        self.assertEqual(len(pr()["core_os"]), 2)
 
 
 class PullRequests(unittest.TestCase):
@@ -74,7 +74,7 @@ class PullRequests(unittest.TestCase):
 
     def test_cli_builds_the_arm64_tarball(self):
         result = pr("core/nectarlink-cli/src/main.rs")
-        self.assertIn("ubuntu-24.04-arm", result["core_os"])
+        self.assertNotIn("ubuntu-24.04-arm", result["core_os"])
         self.assertNotIn("desktop", ran(result))
 
     def test_mac_code_runs_the_macos_release_build(self):
@@ -85,7 +85,7 @@ class PullRequests(unittest.TestCase):
     def test_linux_code_runs_arm64_and_the_linux_release_build(self):
         result = pr("desktop/app/src/linux/tray.rs")
         self.assertIn("linux_release", ran(result))
-        self.assertEqual(result["linux_arch"], ["x64", "arm64"])
+        self.assertEqual(result["linux_arch"], ["x64"])
         self.assertEqual(pr("desktop/app/src/win/tray.rs")["linux_arch"], ["x64"])
 
     def test_linux_packaging(self):
@@ -111,7 +111,7 @@ class PullRequests(unittest.TestCase):
         # linux/tray.rs embeds it with include_str!.
         result = pr("desktop/packaging/linux/nectarlink-symbolic.svg")
         self.assertTrue({"desktop", "linux_pkg", "linux_release"} <= ran(result))
-        self.assertEqual(result["linux_arch"], ["x64", "arm64"])
+        self.assertEqual(result["linux_arch"], ["x64"])
 
     def test_offered_languages_run_the_linux_packages(self):
         # build-translations.sh reads LANGUAGES from i18n.rs and rejects unfinished catalogues.
@@ -139,13 +139,13 @@ class PullRequests(unittest.TestCase):
         for path in ("Cargo.lock", "Cargo.toml", "rust-toolchain.toml", ".cargo/config.toml", "third_party/x/lib.rs",
                      ".github/workflows/ci.yml", ".github/actions/install-qt/action.yml", ".github/scripts/ci_surfaces.py"):
             result = pr(path)
-            self.assertEqual(len(result["core_os"]), 4, path)
+            self.assertEqual(len(result["core_os"]), 2, path)
             self.assertIn("macos_release", ran(result), path)
             self.assertIn("fast_profile", ran(result), path)
 
     def test_unknown_paths_build_everything(self):
         for path in ("proto/schema.capnp", "tools/new-tool/main.rs", "desktop/packaging/windows/x.nsi"):
-            self.assertEqual(len(pr(path)["core_os"]), 4, path)
+            self.assertEqual(len(pr(path)["core_os"]), 2, path)
 
     def test_docs_in_a_code_change_are_ignored(self):
         self.assertEqual(ran(pr("README.md", "android/build.gradle.kts")), {"code", "android", "fast_profile"})
@@ -163,15 +163,15 @@ class PlatformCode(unittest.TestCase):
 
     def test_apple_code_in_core_runs_core_on_macos(self):
         path = self.write("core/nectarlink-core/src/identity.rs", '#[cfg(target_os = "macos")]\nfn a() {}\n')
-        self.assertIn("macos-latest", pr(path, root=self.root)["core_os"])
+        self.assertNotIn("macos-latest", pr(path, root=self.root)["core_os"])
 
     def test_code_for_neither_windows_nor_linux_runs_core_on_macos(self):
         path = self.write("core/nectarlink-cli/src/main.rs", '#[cfg(not(any(windows, target_os = "linux")))]\nfn a() {}\n')
-        self.assertIn("macos-latest", pr(path, root=self.root)["core_os"])
+        self.assertNotIn("macos-latest", pr(path, root=self.root)["core_os"])
 
     def test_arm64_code_in_core_runs_core_on_arm64(self):
         path = self.write("core/nectarlink-core/src/simd.rs", '#[cfg(target_arch = "aarch64")]\nfn a() {}\n')
-        self.assertIn("ubuntu-24.04-arm", pr(path, root=self.root)["core_os"])
+        self.assertNotIn("ubuntu-24.04-arm", pr(path, root=self.root)["core_os"])
 
     def test_portable_core_code_stays_on_linux_and_windows(self):
         path = self.write("core/nectarlink-core/src/files.rs", "fn a() {}\n")

@@ -266,7 +266,7 @@ jobs:
   desktop-macos:
     name: macOS app
     needs: changes
-    if: needs.changes.outputs.desktop == 'true'
+    if: false && needs.changes.outputs.desktop == 'true'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -293,7 +293,7 @@ jobs:
     needs: changes
     # Not required, and the slowest job: on a pull request, only for Mac code
     # or packaging. main always builds it.
-    if: needs.changes.outputs.macos_release == 'true'
+    if: false && needs.changes.outputs.macos_release == 'true'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -332,7 +332,7 @@ jobs:
   desktop-linux:
     name: Linux app (${{ matrix.arch }})
     needs: changes
-    if: needs.changes.outputs.linux_arch != '[]'
+    if: false && needs.changes.outputs.linux_arch != '[]'
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
@@ -419,7 +419,7 @@ jobs:
   linux-skipped:
     name: Linux app (${{ matrix.arch }})
     needs: changes
-    if: needs.changes.outputs.linux_stub_arch != '[]'
+    if: false && needs.changes.outputs.linux_stub_arch != '[]'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -431,7 +431,7 @@ jobs:
     name: Linux app (x64, release build)
     needs: changes
     # Not required: on a pull request, only for Linux code. main always builds it.
-    if: needs.changes.outputs.linux_release == 'true'
+    if: false && needs.changes.outputs.linux_release == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -494,7 +494,7 @@ jobs:
   linux-install:
     name: Linux packages and install.sh
     needs: changes
-    if: needs.changes.outputs.linux_pkg == 'true'
+    if: false && needs.changes.outputs.linux_pkg == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

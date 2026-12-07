@@ -80,8 +80,15 @@ APPLE_CFG = re.compile(
 )
 ARM64_CFG = re.compile(r'target_arch\s*=\s*"aarch64"')
 
-CORE_OS = ["ubuntu-latest", "ubuntu-24.04-arm", "windows-latest", "macos-latest"]
-LINUX_ARCH = ["x64", "arm64"]
+# Fork note (NectarlinkAi): this fork develops Windows and Android only. Linux
+# stays as the cheap runner that holds the whole-repository checks (format,
+# log lines, generated files) and builds Android; macOS and the ARM64 Linux
+# runners are out, since macOS bills at 10x and the two together were over
+# half of every run's minutes. Put them back in CORE_OS to re-enable.
+CORE_OS = ["ubuntu-latest", "windows-latest"]
+# Fork note: the Linux app jobs are off (see CORE_OS above), so nothing asks
+# for a Linux arch. Kept as the list the jobs would use if turned back on.
+LINUX_ARCH = ["x64"]
 # The matrix checks main's ruleset requires. A matrix job that doesn't run
 # reports nothing under these names and would hold a pull request forever, so
 # the workflow reports each one that doesn't run as passed. A job that isn't
