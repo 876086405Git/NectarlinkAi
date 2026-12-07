@@ -221,7 +221,7 @@ fn run(wake: &mpsc::Receiver<()>) {
                     }
                 }
                 if let Some(session) = link.as_mut() {
-                    let small_text = tr!("DiscordPresence", "via NectarLink");
+                    let small_text = tr!("DiscordPresence", "via NectarlinkAi");
                     match session.set_activity(target, std::process::id(), &small_text) {
                         Ok(()) => {
                             shown = target.cloned();

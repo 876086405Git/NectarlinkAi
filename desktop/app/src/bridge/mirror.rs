@@ -813,7 +813,7 @@ fn app_failed(action: &str, label: &str, error: &AppManageError) -> String {
     let why = match error {
         AppManageError::SwitchOff => tr!("Apps", "Turn on Manage apps from this PC on the phone first."),
         AppManageError::Protected => {
-            tr!("Apps", "The phone needs %1, so NectarLink leaves it as it is.", label)
+            tr!("Apps", "The phone needs %1, so NectarlinkAi leaves it as it is.", label)
         }
         AppManageError::Other(e @ (Error::Offline | Error::Timeout | Error::PhoneAway)) => {
             crate::bridge::app::describe(e)

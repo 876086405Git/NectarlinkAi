@@ -553,7 +553,7 @@ fn notify_user(client: &str, title: &str) {
         device: String::new(),
         key: "agent-confirm".into(),
         title: crate::i18n::tr!("Agents", "%1 is asking", client),
-        body: crate::i18n::tr!("Agents", "%1. Open NectarLink to allow or deny it.", title),
+        body: crate::i18n::tr!("Agents", "%1. Open NectarlinkAi to allow or deny it.", title),
         attribution: "NectarLink".into(),
         icon: None,
         image: None,

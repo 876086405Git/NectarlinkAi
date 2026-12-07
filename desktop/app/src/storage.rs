@@ -1030,11 +1030,11 @@ mod imp {
         let name =
             core_host::host().hub.read(|s| s.name_of(&device)).unwrap_or_else(|| tr!("App", "your phone"));
         let body = if no_all_files_access {
-            tr!("Storage", "On the phone, allow All files access for NectarLink.")
+            tr!("Storage", "On the phone, allow All files access for NectarlinkAi.")
         } else {
             tr!(
                 "Storage",
-                "On the phone, turn on Browse this phone's storage in File Explorer in NectarLink."
+                "On the phone, turn on Browse this phone's storage in File Explorer in NectarlinkAi."
             )
         };
         crate::win::toast::show(crate::win::toast::Toast {

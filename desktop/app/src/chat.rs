@@ -100,7 +100,7 @@ pub fn delete(peer: DeviceId, id: String) {
 /// A failed chat command in a sentence.
 fn explain(error: &Error) -> String {
     match error {
-        Error::Unsupported => tr!("Chat", "Update NectarLink on the device to chat."),
+        Error::Unsupported => tr!("Chat", "Update NectarlinkAi on the device to chat."),
         Error::Protocol(_) => tr!("Chat", "A note can have up to 8192 characters."),
         other => describe(other),
     }

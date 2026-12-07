@@ -168,7 +168,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="8"/>
-        <source>%1. Open NectarLink to allow or deny it.</source>
+        <source>%1. Open NectarlinkAi to allow or deny it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -344,7 +344,7 @@
     <message>
         <location filename="../../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../../qml/components/AgentsSection.qml" line="110"/>
-        <source>Let AI agents use NectarLink</source>
+        <source>Let AI agents use NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -354,7 +354,7 @@
     </message>
     <message>
         <location filename="../../qml/components/AgentsSection.qml" line="108"/>
-        <source>AI assistants on this PC can read and act through NectarLink, with your approval.</source>
+        <source>AI assistants on this PC can read and act through NectarlinkAi, with your approval.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -616,27 +616,27 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="30"/>
-        <source>NectarLink · %1</source>
+        <source>NectarlinkAi · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="31"/>
-        <source>NectarLink · %1 devices connected</source>
+        <source>NectarlinkAi · %1 devices connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="32"/>
-        <source>NectarLink · 1 device connected</source>
+        <source>NectarlinkAi · 1 device connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="33"/>
-        <source>NectarLink · no devices paired</source>
+        <source>NectarlinkAi · no devices paired</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="34"/>
-        <source>NectarLink · not connected</source>
+        <source>NectarlinkAi · not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -646,7 +646,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="38"/>
-        <source>Open NectarLink</source>
+        <source>Open NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -661,7 +661,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="41"/>
-        <source>Quit NectarLink</source>
+        <source>Quit NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -761,7 +761,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="26"/>
-        <source>Installing. NectarLink reopens by itself.</source>
+        <source>Installing. NectarlinkAi reopens by itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -894,7 +894,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="80"/>
-        <source>The phone needs %1, so NectarLink leaves it as it is.</source>
+        <source>The phone needs %1, so NectarlinkAi leaves it as it is.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -962,7 +962,7 @@
     </message>
     <message>
         <location filename="../../qml/pages/AppsPage.qml" line="80"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
+        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1345,7 +1345,7 @@
     </message>
     <message>
         <location filename="../../qml/components/CallAudioTestCard.qml" line="179"/>
-        <source>This PC only: the phone&apos;s NectarLink doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
+        <source>This PC only: the phone&apos;s NectarlinkAi doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1679,7 +1679,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="112"/>
-        <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
+        <source>This phone doesn&apos;t let NectarlinkAi reach its calls&apos; sound.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1689,12 +1689,12 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="115"/>
-        <source>Windows keeps NectarLink off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
+        <source>Windows keeps NectarlinkAi off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="116"/>
-        <source>macOS keeps NectarLink off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarLink, then try again.</source>
+        <source>macOS keeps NectarlinkAi off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarlinkAi, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1769,7 +1769,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="110"/>
-        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarLink app on the phone.</source>
+        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarlinkAi app on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2081,7 +2081,7 @@
     </message>
     <message>
         <location filename="../../qml/CameraWindow.qml" line="32"/>
-        <source>Phone camera · NectarLink</source>
+        <source>Phone camera · NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2182,7 +2182,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="123"/>
-        <source>Update NectarLink on the device to chat.</source>
+        <source>Update NectarlinkAi on the device to chat.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2266,7 +2266,7 @@
     </message>
     <message>
         <location filename="../../qml/pages/ChatPage.qml" line="22"/>
-        <source>Update NectarLink on %1 to chat</source>
+        <source>Update NectarlinkAi on %1 to chat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2421,7 +2421,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="135"/>
-        <source>Update NectarLink on %1 to send it images.</source>
+        <source>Update NectarlinkAi on %1 to send it images.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2444,17 +2444,17 @@
     </message>
     <message>
         <location filename="../../qml/components/CloseChoiceRow.qml" line="21"/>
-        <source>Your desktop has no system tray, so closing the window quits NectarLink.</source>
+        <source>Your desktop has no system tray, so closing the window quits NectarlinkAi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/CloseChoiceRow.qml" line="22"/>
-        <source>Keep NectarLink running in the menu bar, or quit it.</source>
+        <source>Keep NectarlinkAi running in the menu bar, or quit it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/CloseChoiceRow.qml" line="23"/>
-        <source>Keep NectarLink running in the tray, or quit it.</source>
+        <source>Keep NectarlinkAi running in the tray, or quit it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2732,7 +2732,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="222"/>
-        <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
+        <source>Opened Recordings folder. Start a voice note in NectarlinkAi on %1 to send it here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2907,7 +2907,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="272"/>
-        <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
+        <source>Stream %1&apos;s camera into the NectarlinkAi virtual webcam</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3317,7 +3317,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="231"/>
-        <source>Quit NectarLink</source>
+        <source>Quit NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3453,12 +3453,12 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="321"/>
-        <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="322"/>
-        <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3479,12 +3479,12 @@
     </message>
     <message>
         <location filename="../../qml/components/CrashCard.qml" line="53"/>
-        <source>NectarLink closed unexpectedly</source>
+        <source>NectarlinkAi closed unexpectedly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/CrashCard.qml" line="62"/>
-        <source>This crash is fixed in NectarLink %1. Update to get the fix.</source>
+        <source>This crash is fixed in NectarlinkAi %1. Update to get the fix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3494,7 +3494,7 @@
     </message>
     <message>
         <location filename="../../qml/components/CrashCard.qml" line="65"/>
-        <source>A crash report helps fix it. It says where in NectarLink it happened and which versions you run, nothing personal.</source>
+        <source>A crash report helps fix it. It says where in NectarlinkAi it happened and which versions you run, nothing personal.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4360,7 +4360,7 @@
     <name>DiscordPresence</name>
     <message>
         <location filename="../rust_strings.h" line="363"/>
-        <source>via NectarLink</source>
+        <source>via NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4404,12 +4404,12 @@
     <name>Doctor</name>
     <message>
         <location filename="../rust_strings.h" line="365"/>
-        <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
+        <source>%1 Open NectarlinkAi on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="366"/>
-        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
+        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarlinkAi connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4479,7 +4479,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="381"/>
-        <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
+        <source>A firewall rule blocks incoming NectarlinkAi connections. Allow it, and your phone can connect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4559,22 +4559,22 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="398"/>
-        <source>NectarLink can&apos;t show its icon in the top bar</source>
+        <source>NectarlinkAi can&apos;t show its icon in the top bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="399"/>
-        <source>NectarLink is in the top bar</source>
+        <source>NectarlinkAi is in the top bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="400"/>
-        <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
+        <source>NectarlinkAi isn&apos;t allowed through Windows Firewall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="401"/>
-        <source>NectarLink isn&apos;t allowed through the firewall</source>
+        <source>NectarlinkAi isn&apos;t allowed through the firewall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4599,27 +4599,27 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="406"/>
-        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
+        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarlinkAi, and keep Auto-launch, Secondary launch, and Run in background on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="407"/>
-        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="408"/>
-        <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <source>On Oppo / Realme: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="409"/>
-        <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
+        <source>On Pixel: open Settings → Apps → See all apps → NectarlinkAi → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="410"/>
-        <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
+        <source>On Samsung: open Settings → Apps → NectarlinkAi → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarlinkAi is never put to sleep.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4629,12 +4629,12 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="412"/>
-        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
+        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarlinkAi and choose Unrestricted, and allow Autostart.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="413"/>
-        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
+        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarlinkAi, turn on Autostart, and set Battery saver to No restrictions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4679,7 +4679,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="424"/>
-        <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
+        <source>Phones on a USB cable connect through adb. NectarlinkAi starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4719,12 +4719,12 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="432"/>
-        <source>Testing the speed needs a newer NectarLink on %1</source>
+        <source>Testing the speed needs a newer NectarlinkAi on %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="433"/>
-        <source>The firewall blocks NectarLink</source>
+        <source>The firewall blocks NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4764,7 +4764,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="441"/>
-        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarLink and tap Reconnect for this PC.</source>
+        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarlinkAi and tap Reconnect for this PC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4779,7 +4779,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="444"/>
-        <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
+        <source>To connect over a cable, NectarlinkAi can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4794,7 +4794,7 @@
     </message>
     <message>
         <location filename="../rust_strings.h" line="447"/>
-        <source>Windows Firewall blocks NectarLink</source>
+        <source>Windows Firewall blocks NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4975,7 +4975,7 @@
     <name>EdgeDropWindow</name>
     <message>
         <location filename="../../qml/EdgeDropWindow.qml" line="13"/>
-        <source>NectarLink Drop</source>
+        <source>NectarlinkAi Drop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5066,7 +5066,7 @@
     </message>
     <message>
         <location filename="../../qml/components/FeatureDeviceCards.qml" line="133"/>
-        <source>Open NectarLink on %1 to allow it.</source>
+        <source>Open NectarlinkAi on %1 to allow it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5232,7 +5232,7 @@
     </message>
     <message>
         <location filename="../../qml/pages/FeaturesGuidePage.qml" line="598"/>
-        <source>Every feature in NectarLink, what it needs, and where to find it.</source>
+        <source>Every feature in NectarlinkAi, what it needs, and where to find it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5527,7 +5527,7 @@
     </message>
     <message>
         <location filename="../../qml/pages/FeaturesGuidePage.qml" line="262"/>
-        <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
+        <source>Use your phone camera as the NectarlinkAi Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5876,7 +5876,7 @@
     <name>FirstCloseSheet</name>
     <message>
         <location filename="../../qml/components/FirstCloseSheet.qml" line="38"/>
-        <source>Keep NectarLink running in the tray?</source>
+        <source>Keep NectarlinkAi running in the tray?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5942,10 +5942,10 @@
     <name>Guide</name>
     <message>
         <location filename="../rust_strings.h" line="474"/>
-        <source>1. Install NectarLink on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
+        <source>1. Install NectarlinkAi on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
 2. Connect both devices to the same Wi-Fi network, or plug your phone into your PC with a USB cable.
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
-4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
+4. Scan the QR code from the NectarlinkAi Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6019,9 +6019,9 @@
         <source>If your phone and PC do not see each other:
 
 1. Open Connection Doctor from Settings › Connection &amp; About or the Command Palette.
-2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarLink through Windows Firewall.
+2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarlinkAi through Windows Firewall.
 3. Verify that both devices are on the same subnet and that guest Wi-Fi client isolation is turned off on your router.
-4. You can also connect over a USB cable with USB debugging enabled; NectarLink automatically sets up a local tunnel.</source>
+4. You can also connect over a USB cable with USB debugging enabled; NectarlinkAi automatically sets up a local tunnel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6058,7 +6058,7 @@ Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC sc
     </message>
     <message>
         <location filename="../rust_strings.h" line="494"/>
-        <source>Most NectarLink features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
+        <source>Most NectarlinkAi features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
 
 Elevated mode (Wireless debugging or root)
 - Captures the phone screen without showing the Android cast confirmation prompt every time.
@@ -6067,7 +6067,7 @@ Elevated mode (Wireless debugging or root)
 
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
-- NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
+- NectarlinkAi never reads screen text or logs keystrokes through the Accessibility service.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6077,7 +6077,7 @@ Assist mode (Android Accessibility Service)
     </message>
     <message>
         <location filename="../rust_strings.h" line="496"/>
-        <source>NectarLink links your Android phone and your PC directly on your local network or over a USB cable.
+        <source>NectarlinkAi links your Android phone and your PC directly on your local network or over a USB cable.
 
 How it works
 - Devices discover each other over local Wi-Fi (mDNS) or USB (ADB reverse tunnel) and connect over QUIC (TLS 1.3).
@@ -6092,7 +6092,7 @@ Capability tiers on Android
     </message>
     <message>
         <location filename="../rust_strings.h" line="497"/>
-        <source>NectarLink never asks for every permission up front. Each feature works independently:
+        <source>NectarlinkAi never asks for every permission up front. Each feature works independently:
 
 - Notification Access: Required only if you want phone notifications, inline replies, and notification-backed chat threads on your PC.
 - SMS and Contacts: Required only if you want to read and send SMS/MMS messages or look up contact names on your PC.
@@ -6103,7 +6103,7 @@ Capability tiers on Android
     </message>
     <message>
         <location filename="../rust_strings.h" line="498"/>
-        <source>NectarLink overview</source>
+        <source>NectarlinkAi overview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6245,7 +6245,7 @@ What it needs
     <message>
         <location filename="../rust_strings.h" line="520"/>
         <source>What it does
-Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarLink actions.
+Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarlinkAi actions.
 
 Where to find it
 - Settings › Connection &amp; About › Local automation API.
@@ -6264,7 +6264,7 @@ Where to find it
 - Command Palette › Type on phone with PC keyboard.
 
 What it needs
-- Assist mode (Accessibility service), the NectarLink input method, or Elevated mode on your phone.</source>
+- Assist mode (Accessibility service), the NectarlinkAi input method, or Elevated mode on your phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6344,7 +6344,7 @@ Where to find it
 - Settings › General › Copy one-time codes.
 
 What it needs
-- Notification Access permission enabled for NectarLink on your Android phone.
+- Notification Access permission enabled for NectarlinkAi on your Android phone.
 - The per-device Notifications toggle enabled on your PC.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6354,7 +6354,7 @@ What it needs
 Opens a keyboard-first search bar over actions, contacts, message threads, mirrorable apps, phone quick toggles, clipboard history, and navigation pages.
 
 Where to find it
-- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarLink window).
+- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarlinkAi window).
 - Commands in the top bar.
 
 What it needs
@@ -6416,7 +6416,7 @@ What it needs
     <message>
         <location filename="../rust_strings.h" line="533"/>
         <source>What it does
-Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarLink places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
+Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarlinkAi places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
 
 Where to find it
 - Home › Send files button, drag-and-drop anywhere on the window, Waiting to send card, and Transfers list.
@@ -6449,7 +6449,7 @@ Where to find it
 
 What it needs
 - Automatic PC-to-phone clipboard send works whenever your phone is connected.
-- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarLink quick tile, or Elevated mode.</source>
+- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarlinkAi quick tile, or Elevated mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6485,7 +6485,7 @@ What it needs
 Streams your PC&apos;s screen to your phone so you can view your desktop from across the room and use your phone as a trackpad or laser pointer.
 
 Where to find it
-- Started from the NectarLink app on your phone.
+- Started from the NectarlinkAi app on your phone.
 - Settings › Devices › Share PC screen to phone.
 
 What it needs
@@ -6495,7 +6495,7 @@ What it needs
     <message>
         <location filename="../rust_strings.h" line="539"/>
         <source>What it does
-Streams your phone camera into the NectarLink Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
+Streams your phone camera into the NectarlinkAi Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
 
 Where to find it
 - Home › Phone as webcam.
@@ -8488,7 +8488,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/IslandWindow.qml" line="969"/>
-        <source>Click to view in NectarLink</source>
+        <source>Click to view in NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8551,7 +8551,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="552"/>
-        <source>Open the chronological activity feed in NectarLink</source>
+        <source>Open the chronological activity feed in NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8784,7 +8784,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="598"/>
-        <source>This isn&apos;t a key mapping NectarLink can read.</source>
+        <source>This isn&apos;t a key mapping NectarlinkAi can read.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8970,7 +8970,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="612"/>
-        <source>Update NectarLink on %1.</source>
+        <source>Update NectarlinkAi on %1.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9043,42 +9043,42 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="58"/>
-        <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
+        <source>On your phone, open NectarlinkAi › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="60"/>
-        <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <source>Needs Elevated: set it up in NectarlinkAi › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="62"/>
-        <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
+        <source>On your phone, set NectarlinkAi as the default SMS/Caller ID app when prompted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="65"/>
-        <source>On your phone, open NectarLink and allow Notification access.</source>
+        <source>On your phone, open NectarlinkAi and allow Notification access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="67"/>
-        <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
+        <source>On your phone, open NectarlinkAi and allow Do Not Disturb access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="69"/>
-        <source>On your phone, open NectarLink and allow Modify system settings.</source>
+        <source>On your phone, open NectarlinkAi and allow Modify system settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="70"/>
-        <source>Open NectarLink on your phone and grant this permission in Settings.</source>
+        <source>Open NectarlinkAi on your phone and grant this permission in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/LockChip.qml" line="72"/>
-        <source>Open Settings › Camera to set up the NectarLink virtual camera add-on.</source>
+        <source>Open Settings › Camera to set up the NectarlinkAi virtual camera add-on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9373,7 +9373,7 @@ What it needs
     <name>MediaFlyoutWindow</name>
     <message>
         <location filename="../../qml/MediaFlyoutWindow.qml" line="15"/>
-        <source>NectarLink Now playing</source>
+        <source>NectarlinkAi Now playing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9394,7 +9394,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/MediaFlyoutWindow.qml" line="285"/>
-        <source>Open NectarLink</source>
+        <source>Open NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9638,7 +9638,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="640"/>
-        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarLink app on the phone.</source>
+        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarlinkAi app on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9648,12 +9648,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="645"/>
-        <source>To reply to a group, update NectarLink on the phone.</source>
+        <source>To reply to a group, update NectarlinkAi on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="646"/>
-        <source>To text a group, update NectarLink on the phone.</source>
+        <source>To text a group, update NectarlinkAi on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9846,7 +9846,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/MessagesPage.qml" line="1265"/>
-        <source>Update NectarLink on the phone to text a group</source>
+        <source>Update NectarlinkAi on the phone to text a group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10113,7 +10113,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/MessagesPage.qml" line="1675"/>
-        <source>Update NectarLink on the phone to reply to a group</source>
+        <source>Update NectarlinkAi on the phone to reply to a group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10290,7 +10290,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="675"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
+        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10300,7 +10300,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="678"/>
-        <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
+        <source>The app didn&apos;t open on the phone. Try again, or open NectarlinkAi on the phone to check Wireless debugging.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10340,7 +10340,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="687"/>
-        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
+        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarlinkAi on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10390,7 +10390,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="658"/>
-        <source>On your phone, tap Allow / turn on Control from your PC in NectarLink</source>
+        <source>On your phone, tap Allow / turn on Control from your PC in NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10458,7 +10458,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="695"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarLink on the phone.</source>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarlinkAi on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10536,7 +10536,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/MirrorDragTray.qml" line="557"/>
-        <source>Share a file with NectarLink from any app on the phone. It shows up here, ready to drag onto your PC.</source>
+        <source>Share a file with NectarlinkAi from any app on the phone. It shows up here, ready to drag onto your PC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10551,12 +10551,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/MirrorDragTray.qml" line="559"/>
-        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarLink on the phone.</source>
+        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarlinkAi on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/MirrorDragTray.qml" line="560"/>
-        <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
+        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10594,12 +10594,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="109"/>
-        <source>%1 · NectarLink</source>
+        <source>%1 · NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="109"/>
-        <source>Phone screen · NectarLink</source>
+        <source>Phone screen · NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10870,17 +10870,17 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="1991"/>
-        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
+        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="1992"/>
-        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
+        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/MirrorWindow.qml" line="1993"/>
-        <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
+        <source>To control the phone, turn on Control from your PC in NectarlinkAi&apos;s settings on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11415,7 +11415,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/NotificationsPage.qml" line="531"/>
-        <source>Turn on Notification access in NectarLink on your phone to see alerts here.</source>
+        <source>Turn on Notification access in NectarlinkAi on your phone to see alerts here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11759,7 +11759,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/PairingPanel.qml" line="118"/>
-        <source>Install NectarLink</source>
+        <source>Install NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11792,7 +11792,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/PairingPanel.qml" line="200"/>
-        <source>Open NectarLink on your phone</source>
+        <source>Open NectarlinkAi on your phone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11802,7 +11802,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/PairingPanel.qml" line="248"/>
-        <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
+        <source>On your phone, open NectarlinkAi and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11913,7 +11913,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PermissionsSection.qml" line="53"/>
-        <source>Open NectarLink on %1 to allow it.</source>
+        <source>Open NectarlinkAi on %1 to allow it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12018,7 +12018,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PermissionsSection.qml" line="285"/>
-        <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12757,7 +12757,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="754"/>
-        <source>Another build of NectarLink is on this phone</source>
+        <source>Another build of NectarlinkAi is on this phone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12797,7 +12797,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="762"/>
-        <source>NectarLink needs Android 8.0 or newer.</source>
+        <source>NectarlinkAi needs Android 8.0 or newer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12842,7 +12842,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="771"/>
-        <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
+        <source>There&apos;s nothing to install. Open NectarlinkAi on the phone to pair it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12855,12 +12855,12 @@ What it needs
     <name>PhoneInstallPane</name>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="146"/>
-        <source>Put NectarLink on a phone over USB</source>
+        <source>Put NectarlinkAi on a phone over USB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="154"/>
-        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
+        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarlinkAi checks what&apos;s needed and walks you through the rest.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12870,7 +12870,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="182"/>
-        <source>USB is turned off for this copy of NectarLink.</source>
+        <source>USB is turned off for this copy of NectarlinkAi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12885,17 +12885,17 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="194"/>
-        <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
+        <source>Ready. NectarlinkAi uses the copy it downloaded from Google.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="195"/>
-        <source>Ready. NectarLink uses the ones already on this PC.</source>
+        <source>Ready. NectarlinkAi uses the ones already on this PC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="206"/>
-        <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
+        <source>This PC doesn&apos;t have them yet. NectarlinkAi can get them from Google: about 8 MB, kept in NectarlinkAi&apos;s own folder, and also used to connect phones over a cable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13001,17 +13001,17 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="334"/>
-        <source>Install NectarLink</source>
+        <source>Install NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="344"/>
-        <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <source>NectarlinkAi %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="345"/>
-        <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <source>NectarlinkAi comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13026,17 +13026,17 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="620"/>
-        <source>NectarLink isn&apos;t on it yet</source>
+        <source>NectarlinkAi isn&apos;t on it yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="622"/>
-        <source>has NectarLink %1, %2 is newer</source>
+        <source>has NectarlinkAi %1, %2 is newer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="624"/>
-        <source>has NectarLink %1</source>
+        <source>has NectarlinkAi %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13057,12 +13057,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="660"/>
-        <source>Downloading NectarLink… %1%</source>
+        <source>Downloading NectarlinkAi… %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="661"/>
-        <source>Getting NectarLink…</source>
+        <source>Getting NectarlinkAi…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13082,7 +13082,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="708"/>
-        <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
+        <source>NectarlinkAi %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13102,7 +13102,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhoneInstallPane.qml" line="770"/>
-        <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
+        <source>Remove the NectarlinkAi on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13130,7 +13130,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="775"/>
-        <source>Update NectarLink on %1 to use its microphone.</source>
+        <source>Update NectarlinkAi on %1 to use its microphone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13158,7 +13158,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="780"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarLink app on the phone.</source>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarlinkAi app on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13297,12 +13297,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/PhonePickerSheet.qml" line="425"/>
-        <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
+        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/PhonePickerSheet.qml" line="426"/>
-        <source>Grant access to files in the NectarLink app on %1.</source>
+        <source>Grant access to files in the NectarlinkAi app on %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13340,7 +13340,7 @@ What it needs
     <name>PhonePictureRow</name>
     <message>
         <location filename="../../qml/components/PhonePictureRow.qml" line="44"/>
-        <source>Needs NectarLink 0.1.7 on the phone.</source>
+        <source>Needs NectarlinkAi 0.1.7 on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13468,7 +13468,7 @@ What it needs
     <name>PhoneSound</name>
     <message>
         <location filename="../rust_strings.h" line="782"/>
-        <source>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</source>
+        <source>%1 couldn&apos;t ask to share its sound. Check that NectarlinkAi can show notifications on the phone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13483,7 +13483,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="785"/>
-        <source>Update NectarLink on %1 to play its sound here.</source>
+        <source>Update NectarlinkAi on %1 to play its sound here.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13536,7 +13536,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="795"/>
-        <source>Update NectarLink on %1 to back up its photos.</source>
+        <source>Update NectarlinkAi on %1 to back up its photos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13629,7 +13629,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="829"/>
-        <source>Update NectarLink on the phone to move originals. You can still save a copy.</source>
+        <source>Update NectarlinkAi on the phone to move originals. You can still save a copy.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14257,7 +14257,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="835"/>
-        <source>Update NectarLink on %1 to play on it.</source>
+        <source>Update NectarlinkAi on %1 to play on it.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14349,7 +14349,7 @@ What it needs
     <message>
         <location filename="../../qml/components/QuitRow.qml" line="31"/>
         <location filename="../../qml/components/QuitRow.qml" line="59"/>
-        <source>Quit NectarLink</source>
+        <source>Quit NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14362,7 +14362,7 @@ What it needs
     <name>QuitSheet</name>
     <message>
         <location filename="../../qml/components/QuitSheet.qml" line="23"/>
-        <source>Quit NectarLink?</source>
+        <source>Quit NectarlinkAi?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14821,7 +14821,7 @@ What it needs
     <message>
         <location filename="../../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../../qml/components/ReportSheet.qml" line="120"/>
-        <source>What part of NectarLink?</source>
+        <source>What part of NectarlinkAi?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14853,7 +14853,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/ReportSheet.qml" line="216"/>
-        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarLink, only what you wrote above.</source>
+        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarlinkAi, only what you wrote above.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14913,7 +14913,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/ReportSheet.qml" line="315"/>
-        <source>NectarLink couldn&apos;t reach the report service. It will send the report later by itself.</source>
+        <source>NectarlinkAi couldn&apos;t reach the report service. It will send the report later by itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14999,12 +14999,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="878"/>
-        <source>Send to %1 with NectarLink</source>
+        <source>Send to %1 with NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="879"/>
-        <source>Send with NectarLink</source>
+        <source>Send with NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15049,7 +15049,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="874"/>
-        <source>Files are turned off for this device. Turn them on in NectarLink.</source>
+        <source>Files are turned off for this device. Turn them on in NectarlinkAi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15079,7 +15079,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="876"/>
-        <source>Pair your phone in NectarLink to share with it.</source>
+        <source>Pair your phone in NectarlinkAi to share with it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15248,7 +15248,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/SettingsLogic.qml" line="144"/>
-        <source>Needs a newer NectarLink on %1</source>
+        <source>Needs a newer NectarlinkAi on %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15373,7 +15373,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="4815"/>
-        <source>Keep NectarLink windows, mirrored screens, and popups out of screen shares and screenshots.</source>
+        <source>Keep NectarlinkAi windows, mirrored screens, and popups out of screen shares and screenshots.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15767,12 +15767,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3880"/>
-        <source>NectarLink follows the system unless you pick one.</source>
+        <source>NectarlinkAi follows the system unless you pick one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3879"/>
-        <source>NectarLink follows Windows unless you pick one.</source>
+        <source>NectarlinkAi follows Windows unless you pick one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15981,7 +15981,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5629"/>
-        <source>Support NectarLink</source>
+        <source>Support NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -16599,7 +16599,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="1595"/>
-        <source>Pause pop-ups on Home stays on until you resume them, even when NectarLink or the PC restarts.</source>
+        <source>Pause pop-ups on Home stays on until you resume them, even when NectarlinkAi or the PC restarts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -17188,7 +17188,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="163"/>
-        <source>Use it as this PC&apos;s camera, as NectarLink Webcam.</source>
+        <source>Use it as this PC&apos;s camera, as NectarlinkAi Webcam.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -17513,7 +17513,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="3317"/>
-        <source>Makes everything bigger, text included. Applies when you restart NectarLink.</source>
+        <source>Makes everything bigger, text included. Applies when you restart NectarlinkAi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -17971,7 +17971,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5209"/>
-        <source>Applies when NectarLink restarts.</source>
+        <source>Applies when NectarlinkAi restarts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -17981,7 +17981,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5212"/>
-        <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
+        <source>Off: NectarlinkAi never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18133,7 +18133,7 @@ What it needs
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5379"/>
         <location filename="../../qml/pages/SettingsPage.qml" line="5565"/>
-        <source>NectarLink %1</source>
+        <source>NectarlinkAi %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18175,7 +18175,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5463"/>
-        <source>It&apos;s the same for everyone who uses NectarLink on this PC.</source>
+        <source>It&apos;s the same for everyone who uses NectarlinkAi on this PC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18241,7 +18241,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5603"/>
-        <source>Follow me. I post what&apos;s coming to NectarLink and other things I make.</source>
+        <source>Follow me. I post what&apos;s coming to NectarlinkAi and other things I make.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18256,7 +18256,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5630"/>
-        <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
+        <source>NectarlinkAi is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18301,7 +18301,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="5874"/>
-        <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
+        <source>The phone asks once to let this PC in. NectarlinkAi there also needs All files access, or this folder under Selected folders only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18414,7 +18414,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="6117"/>
-        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
+        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarlinkAi never sees them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18424,7 +18424,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="6120"/>
-        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
+        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarlinkAi never sees them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18831,12 +18831,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/UnlockExtra.qml" line="70"/>
-        <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/components/UnlockExtra.qml" line="143"/>
-        <source>Windows only loads this from NectarLink in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
+        <source>Windows only loads this from NectarlinkAi in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18847,7 +18847,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="2811"/>
-        <source>Pressing Play in NectarLink pauses whatever else is playing on this PC and your phones.</source>
+        <source>Pressing Play in NectarlinkAi pauses whatever else is playing on this PC and your phones.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18926,7 +18926,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="245"/>
-        <source>Quit NectarLink</source>
+        <source>Quit NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -18982,7 +18982,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/SettingsPage.qml" line="1575"/>
-        <source>Change this in NectarLink on %1</source>
+        <source>Change this in NectarlinkAi on %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19025,7 +19025,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="895"/>
-        <source>Couldn&apos;t uninstall NectarLink: %1</source>
+        <source>Couldn&apos;t uninstall NectarlinkAi: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19055,7 +19055,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="906"/>
-        <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
+        <source>The uninstaller is missing. Reinstall NectarlinkAi, then uninstall it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19090,7 +19090,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="892"/>
-        <source>Closing NectarLink</source>
+        <source>Closing NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19138,17 +19138,17 @@ What it needs
     <name>SetupWindow</name>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="54"/>
-        <source>Uninstall NectarLink</source>
+        <source>Uninstall NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="54"/>
-        <source>NectarLink Setup</source>
+        <source>NectarlinkAi Setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="70"/>
-        <source>Install NectarLink in</source>
+        <source>Install NectarlinkAi in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19161,12 +19161,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="191"/>
-        <source>NectarLink</source>
+        <source>NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="220"/>
-        <source>Couldn&apos;t uninstall NectarLink</source>
+        <source>Couldn&apos;t uninstall NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19176,27 +19176,27 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="222"/>
-        <source>Uninstalling NectarLink</source>
+        <source>Uninstalling NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="223"/>
-        <source>Updating NectarLink</source>
+        <source>Updating NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="224"/>
-        <source>Installing NectarLink</source>
+        <source>Installing NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="225"/>
-        <source>Uninstall NectarLink?</source>
+        <source>Uninstall NectarlinkAi?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="240"/>
-        <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
+        <source>Sorry to see you go. This uninstalls NectarlinkAi and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19246,7 +19246,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="302"/>
-        <source>Keep NectarLink</source>
+        <source>Keep NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19277,12 +19277,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarLink is uninstalled</source>
+        <source>NectarlinkAi is uninstalled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarLink is ready</source>
+        <source>NectarlinkAi is ready</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19307,12 +19307,12 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="535"/>
-        <source>Open NectarLink</source>
+        <source>Open NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/setup/SetupWindow.qml" line="595"/>
-        <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
+        <source>NectarlinkAi goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19350,7 +19350,7 @@ What it needs
     <name>ShelfWindow</name>
     <message>
         <location filename="../../qml/ShelfWindow.qml" line="16"/>
-        <source>NectarLink Shelf</source>
+        <source>NectarlinkAi Shelf</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19584,7 +19584,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/StarPrompt.qml" line="311"/>
-        <source>Enjoying NectarLink?</source>
+        <source>Enjoying NectarlinkAi?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19612,12 +19612,12 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="918"/>
-        <source>On the phone, allow All files access for NectarLink.</source>
+        <source>On the phone, allow All files access for NectarlinkAi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="919"/>
-        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
+        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarlinkAi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20106,7 +20106,7 @@ What it needs
     <name>Transfers</name>
     <message>
         <location filename="../rust_strings.h" line="955"/>
-        <source>Accept in NectarLink to save to %1</source>
+        <source>Accept in NectarlinkAi to save to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20192,7 +20192,7 @@ What it needs
     <name>TrayClickRows</name>
     <message>
         <location filename="../../qml/components/TrayClickRows.qml" line="32"/>
-        <source>Open NectarLink</source>
+        <source>Open NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20374,27 +20374,27 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="969"/>
-        <source>NectarLink %1 is available</source>
+        <source>NectarlinkAi %1 is available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="970"/>
-        <source>NectarLink %1 is available.</source>
+        <source>NectarlinkAi %1 is available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="971"/>
-        <source>NectarLink is still on the version you had. Try again from Settings.</source>
+        <source>NectarlinkAi is still on the version you had. Try again from Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="972"/>
-        <source>NectarLink is up to date.</source>
+        <source>NectarlinkAi is up to date.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../rust_strings.h" line="973"/>
-        <source>NectarLink is updated to %1</source>
+        <source>NectarlinkAi is updated to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20434,7 +20434,7 @@ What it needs
     </message>
     <message>
         <location filename="../rust_strings.h" line="981"/>
-        <source>The update is installed. Restart NectarLink to use it.</source>
+        <source>The update is installed. Restart NectarlinkAi to use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20644,7 +20644,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1558"/>
-        <source>Keep NectarLink ready in the system tray when you sign in.</source>
+        <source>Keep NectarlinkAi ready in the system tray when you sign in.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20689,7 +20689,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="97"/>
-        <source>Welcome to NectarLink</source>
+        <source>Welcome to NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20699,7 +20699,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="99"/>
-        <source>Install NectarLink on your phone</source>
+        <source>Install NectarlinkAi on your phone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20739,7 +20739,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="110"/>
-        <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
+        <source>Scan the QR code from the NectarlinkAi Android app, or pick your phone from nearby devices.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20899,7 +20899,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1474"/>
-        <source>macOS asks the first time NectarLink shows one. Change it any time in System Settings › Notifications.</source>
+        <source>macOS asks the first time NectarlinkAi shows one. Change it any time in System Settings › Notifications.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20919,7 +20919,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1481"/>
-        <source>Notifications are off for NectarLink in Windows Settings.</source>
+        <source>Notifications are off for NectarlinkAi in Windows Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20934,7 +20934,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1557"/>
-        <source>Keep NectarLink ready in the menu bar when you log in.</source>
+        <source>Keep NectarlinkAi ready in the menu bar when you log in.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20964,7 +20964,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1659"/>
-        <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
+        <source>Open the NectarlinkAi Android app whenever you are ready to scan the QR code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20974,7 +20974,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/pages/WalkthroughPage.qml" line="1669"/>
-        <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
+        <source>Browse every feature in NectarlinkAi, see what permissions it needs, and jump straight to it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21035,12 +21035,12 @@ What it needs
     <name>WelcomePage</name>
     <message>
         <location filename="../../qml/pages/WelcomePage.qml" line="36"/>
-        <source>Welcome to NectarLink</source>
+        <source>Welcome to NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/pages/WelcomePage.qml" line="46"/>
-        <source>NectarLink couldn&apos;t start.</source>
+        <source>NectarlinkAi couldn&apos;t start.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21107,7 +21107,7 @@ What it needs
     <name>YourReportsSheet</name>
     <message>
         <location filename="../../qml/components/YourReportsSheet.qml" line="27"/>
-        <source>NectarLink</source>
+        <source>NectarlinkAi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21132,7 +21132,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/YourReportsSheet.qml" line="77"/>
-        <source>Reports sent from NectarLink stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
+        <source>Reports sent from NectarlinkAi stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21177,7 +21177,7 @@ What it needs
     </message>
     <message>
         <location filename="../../qml/components/YourReportsSheet.qml" line="201"/>
-        <source>This report was sent before replies from NectarLink, so answer it on GitHub.</source>
+        <source>This report was sent before replies from NectarlinkAi, so answer it on GitHub.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

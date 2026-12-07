@@ -168,8 +168,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="8"/>
-        <source>%1. Open NectarLink to allow or deny it.</source>
-        <translation>%1. Buka NectarLink untuk mengizinkan atau menolaknya.</translation>
+        <source>%1. Open NectarlinkAi to allow or deny it.</source>
+        <translation>%1. Buka NectarlinkAi untuk mengizinkan atau menolaknya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="9"/>
@@ -344,8 +344,8 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../qml/components/AgentsSection.qml" line="110"/>
-        <source>Let AI agents use NectarLink</source>
-        <translation>Izinkan agen AI memakai NectarLink</translation>
+        <source>Let AI agents use NectarlinkAi</source>
+        <translation>Izinkan agen AI memakai NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="107"/>
@@ -354,8 +354,8 @@
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="108"/>
-        <source>AI assistants on this PC can read and act through NectarLink, with your approval.</source>
-        <translation>Asisten AI di PC ini dapat membaca dan bertindak melalui NectarLink, dengan persetujuan Anda.</translation>
+        <source>AI assistants on this PC can read and act through NectarlinkAi, with your approval.</source>
+        <translation>Asisten AI di PC ini dapat membaca dan bertindak melalui NectarlinkAi, dengan persetujuan Anda.</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="196"/>
@@ -616,28 +616,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="30"/>
-        <source>NectarLink · %1</source>
-        <translation>NectarLink · %1</translation>
+        <source>NectarlinkAi · %1</source>
+        <translation>NectarlinkAi · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="31"/>
-        <source>NectarLink · %1 devices connected</source>
-        <translation>NectarLink · %1 perangkat terhubung</translation>
+        <source>NectarlinkAi · %1 devices connected</source>
+        <translation>NectarlinkAi · %1 perangkat terhubung</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="32"/>
-        <source>NectarLink · 1 device connected</source>
-        <translation>NectarLink · 1 perangkat terhubung</translation>
+        <source>NectarlinkAi · 1 device connected</source>
+        <translation>NectarlinkAi · 1 perangkat terhubung</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="33"/>
-        <source>NectarLink · no devices paired</source>
-        <translation>NectarLink · tidak ada perangkat terpasang</translation>
+        <source>NectarlinkAi · no devices paired</source>
+        <translation>NectarlinkAi · tidak ada perangkat terpasang</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="34"/>
-        <source>NectarLink · not connected</source>
-        <translation>NectarLink · tidak terhubung</translation>
+        <source>NectarlinkAi · not connected</source>
+        <translation>NectarlinkAi · tidak terhubung</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="36"/>
@@ -646,8 +646,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="38"/>
-        <source>Open NectarLink</source>
-        <translation>Buka NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Buka NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="39"/>
@@ -661,8 +661,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="41"/>
-        <source>Quit NectarLink</source>
-        <translation>Keluar dari NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Keluar dari NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="42"/>
@@ -761,8 +761,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="26"/>
-        <source>Installing. NectarLink reopens by itself.</source>
-        <translation>Menginstal. NectarLink akan terbuka kembali dengan sendirinya.</translation>
+        <source>Installing. NectarlinkAi reopens by itself.</source>
+        <translation>Menginstal. NectarlinkAi akan terbuka kembali dengan sendirinya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="35"/>
@@ -894,8 +894,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="80"/>
-        <source>The phone needs %1, so NectarLink leaves it as it is.</source>
-        <translation>Ponsel memerlukan %1, jadi NectarLink membiarkannya.</translation>
+        <source>The phone needs %1, so NectarlinkAi leaves it as it is.</source>
+        <translation>Ponsel memerlukan %1, jadi NectarlinkAi membiarkannya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="81"/>
@@ -962,8 +962,8 @@
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Siapkan Wireless debugging di NectarLink pada ponsel untuk membuka aplikasinya di sini.</translation>
+        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
+        <translation>Siapkan Wireless debugging di NectarlinkAi pada ponsel untuk membuka aplikasinya di sini.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="256"/>
@@ -1352,8 +1352,8 @@
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="179"/>
-        <source>This PC only: the phone&apos;s NectarLink doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
-        <translation>Hanya PC ini: NectarLink di ponsel tidak menyediakan uji ini (perbarui, atau pastikan panggilan lewat PC ini aktif untuk ponsel itu). Merekam 5 detik, lalu memutarnya kembali.</translation>
+        <source>This PC only: the phone&apos;s NectarlinkAi doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
+        <translation>Hanya PC ini: NectarlinkAi di ponsel tidak menyediakan uji ini (perbarui, atau pastikan panggilan lewat PC ini aktif untuk ponsel itu). Merekam 5 detik, lalu memutarnya kembali.</translation>
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="188"/>
@@ -1686,8 +1686,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="112"/>
-        <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
-        <translation>Ponsel ini tidak mengizinkan NectarLink mengakses suara panggilannya.</translation>
+        <source>This phone doesn&apos;t let NectarlinkAi reach its calls&apos; sound.</source>
+        <translation>Ponsel ini tidak mengizinkan NectarlinkAi mengakses suara panggilannya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="113"/>
@@ -1696,13 +1696,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="115"/>
-        <source>Windows keeps NectarLink off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
-        <translation>Windows membatasi akses NectarLink ke mikrofon. Aktifkan Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, lalu coba lagi.</translation>
+        <source>Windows keeps NectarlinkAi off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
+        <translation>Windows membatasi akses NectarlinkAi ke mikrofon. Aktifkan Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="116"/>
-        <source>macOS keeps NectarLink off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarLink, then try again.</source>
-        <translation>macOS membatasi akses NectarLink ke mikrofon. Aktifkan System Settings › Privacy &amp; Security › Microphone › NectarLink, lalu coba lagi.</translation>
+        <source>macOS keeps NectarlinkAi off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarlinkAi, then try again.</source>
+        <translation>macOS membatasi akses NectarlinkAi ke mikrofon. Aktifkan System Settings › Privacy &amp; Security › Microphone › NectarlinkAi, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="107"/>
@@ -1776,8 +1776,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="110"/>
-        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Ponsel tidak melakukan panggilan untuk PC ini. Izinkan di aplikasi NectarLink di ponsel.</translation>
+        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarlinkAi app on the phone.</source>
+        <translation>Ponsel tidak melakukan panggilan untuk PC ini. Izinkan di aplikasi NectarlinkAi di ponsel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="111"/>
@@ -2088,8 +2088,8 @@
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="32"/>
-        <source>Phone camera · NectarLink</source>
-        <translation>Kamera ponsel · NectarLink</translation>
+        <source>Phone camera · NectarlinkAi</source>
+        <translation>Kamera ponsel · NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="286"/>
@@ -2189,8 +2189,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="123"/>
-        <source>Update NectarLink on the device to chat.</source>
-        <translation>Perbarui NectarLink di perangkat untuk mengobrol.</translation>
+        <source>Update NectarlinkAi on the device to chat.</source>
+        <translation>Perbarui NectarlinkAi di perangkat untuk mengobrol.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="119"/>
@@ -2273,8 +2273,8 @@
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="22"/>
-        <source>Update NectarLink on %1 to chat</source>
-        <translation>Perbarui NectarLink di %1 untuk mengobrol</translation>
+        <source>Update NectarlinkAi on %1 to chat</source>
+        <translation>Perbarui NectarlinkAi di %1 untuk mengobrol</translation>
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="90"/>
@@ -2428,8 +2428,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="135"/>
-        <source>Update NectarLink on %1 to send it images.</source>
-        <translation>Perbarui NectarLink di %1 untuk mengirim gambar ke sana.</translation>
+        <source>Update NectarlinkAi on %1 to send it images.</source>
+        <translation>Perbarui NectarlinkAi di %1 untuk mengirim gambar ke sana.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="136"/>
@@ -2451,18 +2451,18 @@
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="21"/>
-        <source>Your desktop has no system tray, so closing the window quits NectarLink.</source>
-        <translation>Desktop Anda tidak punya baki sistem, jadi menutup jendela berarti keluar dari NectarLink.</translation>
+        <source>Your desktop has no system tray, so closing the window quits NectarlinkAi.</source>
+        <translation>Desktop Anda tidak punya baki sistem, jadi menutup jendela berarti keluar dari NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="22"/>
-        <source>Keep NectarLink running in the menu bar, or quit it.</source>
-        <translation>Biarkan NectarLink tetap berjalan di bilah menu, atau keluar.</translation>
+        <source>Keep NectarlinkAi running in the menu bar, or quit it.</source>
+        <translation>Biarkan NectarlinkAi tetap berjalan di bilah menu, atau keluar.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="23"/>
-        <source>Keep NectarLink running in the tray, or quit it.</source>
-        <translation>Biarkan NectarLink tetap berjalan di baki sistem, atau keluar.</translation>
+        <source>Keep NectarlinkAi running in the tray, or quit it.</source>
+        <translation>Biarkan NectarlinkAi tetap berjalan di baki sistem, atau keluar.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="37"/>
@@ -2739,8 +2739,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="222"/>
-        <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
-        <translation>Folder Rekaman dibuka. Mulai catatan suara di NectarLink pada %1 untuk mengirimnya ke sini.</translation>
+        <source>Opened Recordings folder. Start a voice note in NectarlinkAi on %1 to send it here.</source>
+        <translation>Folder Rekaman dibuka. Mulai catatan suara di NectarlinkAi pada %1 untuk mengirimnya ke sini.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="224"/>
@@ -2914,8 +2914,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="272"/>
-        <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
-        <translation>Siarkan kamera %1 ke webcam virtual NectarLink</translation>
+        <source>Stream %1&apos;s camera into the NectarlinkAi virtual webcam</source>
+        <translation>Siarkan kamera %1 ke webcam virtual NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="273"/>
@@ -3324,8 +3324,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
-        <source>Quit NectarLink</source>
-        <translation>Keluar dari NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Keluar dari NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="269"/>
@@ -3460,13 +3460,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="321"/>
-        <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>“%1” sudah tidak terbuka, jadi NectarLink tidak menempel secara otomatis. Beralihlah ke jendela tempat Anda ingin menaruh foto dari %2 lalu klik Tempel ke jendela aktif, atau tekan Ctrl+V di mana saja.</translation>
+        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>“%1” sudah tidak terbuka, jadi NectarlinkAi tidak menempel secara otomatis. Beralihlah ke jendela tempat Anda ingin menaruh foto dari %2 lalu klik Tempel ke jendela aktif, atau tekan Ctrl+V di mana saja.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="322"/>
-        <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>“%1” sudah tidak terbuka, jadi NectarLink tidak menempel secara otomatis. Beralihlah ke jendela tempat Anda ingin menaruh dokumen hasil pindai dari %2 lalu klik Tempel ke jendela aktif, atau tekan Ctrl+V di mana saja.</translation>
+        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>“%1” sudah tidak terbuka, jadi NectarlinkAi tidak menempel secara otomatis. Beralihlah ke jendela tempat Anda ingin menaruh dokumen hasil pindai dari %2 lalu klik Tempel ke jendela aktif, atau tekan Ctrl+V di mana saja.</translation>
     </message>
 </context>
 <context>
@@ -3486,13 +3486,13 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="53"/>
-        <source>NectarLink closed unexpectedly</source>
-        <translation>NectarLink tertutup secara tak terduga</translation>
+        <source>NectarlinkAi closed unexpectedly</source>
+        <translation>NectarlinkAi tertutup secara tak terduga</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="62"/>
-        <source>This crash is fixed in NectarLink %1. Update to get the fix.</source>
-        <translation>Crash ini diperbaiki di NectarLink %1. Perbarui untuk mendapatkan perbaikannya.</translation>
+        <source>This crash is fixed in NectarlinkAi %1. Update to get the fix.</source>
+        <translation>Crash ini diperbaiki di NectarlinkAi %1. Perbarui untuk mendapatkan perbaikannya.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="64"/>
@@ -3501,8 +3501,8 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="65"/>
-        <source>A crash report helps fix it. It says where in NectarLink it happened and which versions you run, nothing personal.</source>
-        <translation>Laporan crash membantu memperbaikinya. Isinya menyebut di bagian mana NectarLink terjadi masalah dan versi yang Anda pakai, tanpa data pribadi.</translation>
+        <source>A crash report helps fix it. It says where in NectarlinkAi it happened and which versions you run, nothing personal.</source>
+        <translation>Laporan crash membantu memperbaikinya. Isinya menyebut di bagian mana NectarlinkAi terjadi masalah dan versi yang Anda pakai, tanpa data pribadi.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="73"/>
@@ -4377,8 +4377,8 @@
     <name>DiscordPresence</name>
     <message>
         <location filename="rust_strings.h" line="363"/>
-        <source>via NectarLink</source>
-        <translation>melalui NectarLink</translation>
+        <source>via NectarlinkAi</source>
+        <translation>melalui NectarlinkAi</translation>
     </message>
 </context>
 <context>
@@ -4421,13 +4421,13 @@
     <name>Doctor</name>
     <message>
         <location filename="rust_strings.h" line="365"/>
-        <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 Buka NectarLink di ponsel dan pastikan keduanya berada di jaringan yang sama. Jika ponsel meminta izin berjalan di latar belakang, izinkan.</translation>
+        <source>%1 Open NectarlinkAi on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
+        <translation>%1 Buka NectarlinkAi di ponsel dan pastikan keduanya berada di jaringan yang sama. Jika ponsel meminta izin berjalan di latar belakang, izinkan.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="366"/>
-        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 mengumumkan dirinya di %2, yang tidak berada dalam rentang privat seperti 192.168.x.x. NectarLink terhubung di jaringan seperti itu setelah kedua aplikasi diperbarui. Sebelum itu, aktifkan Hubungkan lewat data seluler di keduanya, atau hubungkan dengan kabel USB.</translation>
+        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarlinkAi connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
+        <translation>%1 mengumumkan dirinya di %2, yang tidak berada dalam rentang privat seperti 192.168.x.x. NectarlinkAi terhubung di jaringan seperti itu setelah kedua aplikasi diperbarui. Sebelum itu, aktifkan Hubungkan lewat data seluler di keduanya, atau hubungkan dengan kabel USB.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="367"/>
@@ -4496,8 +4496,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="381"/>
-        <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
-        <translation>Aturan firewall memblokir koneksi masuk NectarLink. Izinkan agar ponsel Anda dapat terhubung.</translation>
+        <source>A firewall rule blocks incoming NectarlinkAi connections. Allow it, and your phone can connect.</source>
+        <translation>Aturan firewall memblokir koneksi masuk NectarlinkAi. Izinkan agar ponsel Anda dapat terhubung.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="382"/>
@@ -4576,23 +4576,23 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="398"/>
-        <source>NectarLink can&apos;t show its icon in the top bar</source>
-        <translation>NectarLink tidak dapat menampilkan ikonnya di bilah atas</translation>
+        <source>NectarlinkAi can&apos;t show its icon in the top bar</source>
+        <translation>NectarlinkAi tidak dapat menampilkan ikonnya di bilah atas</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="399"/>
-        <source>NectarLink is in the top bar</source>
-        <translation>NectarLink ada di bilah atas</translation>
+        <source>NectarlinkAi is in the top bar</source>
+        <translation>NectarlinkAi ada di bilah atas</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="400"/>
-        <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
-        <translation>NectarLink belum diizinkan melalui Windows Firewall</translation>
+        <source>NectarlinkAi isn&apos;t allowed through Windows Firewall</source>
+        <translation>NectarlinkAi belum diizinkan melalui Windows Firewall</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="401"/>
-        <source>NectarLink isn&apos;t allowed through the firewall</source>
-        <translation>NectarLink belum diizinkan melalui firewall</translation>
+        <source>NectarlinkAi isn&apos;t allowed through the firewall</source>
+        <translation>NectarlinkAi belum diizinkan melalui firewall</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="402"/>
@@ -4616,28 +4616,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="406"/>
-        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>Di Huawei / Honor: buka Pengaturan → Baterai → Peluncuran aplikasi, nonaktifkan Manage automatically untuk NectarLink, dan biarkan Auto-launch, Secondary launch, serta Run in background tetap aktif.</translation>
+        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarlinkAi, and keep Auto-launch, Secondary launch, and Run in background on.</source>
+        <translation>Di Huawei / Honor: buka Pengaturan → Baterai → Peluncuran aplikasi, nonaktifkan Manage automatically untuk NectarlinkAi, dan biarkan Auto-launch, Secondary launch, serta Run in background tetap aktif.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="407"/>
-        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>Di OnePlus / OxygenOS: buka Pengaturan → Aplikasi → Manajemen aplikasi → NectarLink → Penggunaan baterai dan aktifkan Allow background activity serta Allow auto-launch.</translation>
+        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>Di OnePlus / OxygenOS: buka Pengaturan → Aplikasi → Manajemen aplikasi → NectarlinkAi → Penggunaan baterai dan aktifkan Allow background activity serta Allow auto-launch.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="408"/>
-        <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>Di Oppo / Realme: buka Pengaturan → Aplikasi → Manajemen aplikasi → NectarLink → Penggunaan baterai dan aktifkan Allow background activity serta Allow auto-launch.</translation>
+        <source>On Oppo / Realme: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>Di Oppo / Realme: buka Pengaturan → Aplikasi → Manajemen aplikasi → NectarlinkAi → Penggunaan baterai dan aktifkan Allow background activity serta Allow auto-launch.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
-        <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>Di Pixel: buka Pengaturan → Aplikasi → Lihat semua aplikasi → NectarLink → Penggunaan baterai aplikasi, ketuk Allow background usage, lalu pilih Unrestricted.</translation>
+        <source>On Pixel: open Settings → Apps → See all apps → NectarlinkAi → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
+        <translation>Di Pixel: buka Pengaturan → Aplikasi → Lihat semua aplikasi → NectarlinkAi → Penggunaan baterai aplikasi, ketuk Allow background usage, lalu pilih Unrestricted.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
-        <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
-        <translation>Di Samsung: buka Pengaturan → Aplikasi → NectarLink → Baterai dan pilih Unrestricted, lalu di Perawatan perangkat → Baterai → Batas penggunaan latar belakang pastikan NectarLink tidak pernah ditidurkan.</translation>
+        <source>On Samsung: open Settings → Apps → NectarlinkAi → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarlinkAi is never put to sleep.</source>
+        <translation>Di Samsung: buka Pengaturan → Aplikasi → NectarlinkAi → Baterai dan pilih Unrestricted, lalu di Perawatan perangkat → Baterai → Batas penggunaan latar belakang pastikan NectarlinkAi tidak pernah ditidurkan.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="411"/>
@@ -4646,13 +4646,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="412"/>
-        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
-        <translation>Di Vivo / OriginOS / Funtouch: buka Pengaturan → Baterai → Pengelolaan konsumsi daya latar belakang → NectarLink lalu pilih Unrestricted, dan izinkan Autostart.</translation>
+        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarlinkAi and choose Unrestricted, and allow Autostart.</source>
+        <translation>Di Vivo / OriginOS / Funtouch: buka Pengaturan → Baterai → Pengelolaan konsumsi daya latar belakang → NectarlinkAi lalu pilih Unrestricted, dan izinkan Autostart.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="413"/>
-        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>Di Xiaomi / HyperOS / MIUI: buka Pengaturan → Aplikasi → Kelola aplikasi → NectarLink, aktifkan Autostart, dan atur Penghemat baterai ke No restrictions.</translation>
+        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarlinkAi, turn on Autostart, and set Battery saver to No restrictions.</source>
+        <translation>Di Xiaomi / HyperOS / MIUI: buka Pengaturan → Aplikasi → Kelola aplikasi → NectarlinkAi, aktifkan Autostart, dan atur Penghemat baterai ke No restrictions.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="414"/>
@@ -4696,8 +4696,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="424"/>
-        <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>Ponsel dengan kabel USB terhubung melalui adb. NectarLink menjalankannya setiap sekitar satu menit; jalankan sekarang jika ponsel di kabel belum muncul.</translation>
+        <source>Phones on a USB cable connect through adb. NectarlinkAi starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
+        <translation>Ponsel dengan kabel USB terhubung melalui adb. NectarlinkAi menjalankannya setiap sekitar satu menit; jalankan sekarang jika ponsel di kabel belum muncul.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="425"/>
@@ -4736,13 +4736,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="432"/>
-        <source>Testing the speed needs a newer NectarLink on %1</source>
-        <translation>Untuk menguji kecepatan, %1 memerlukan NectarLink versi lebih baru</translation>
+        <source>Testing the speed needs a newer NectarlinkAi on %1</source>
+        <translation>Untuk menguji kecepatan, %1 memerlukan NectarlinkAi versi lebih baru</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="433"/>
-        <source>The firewall blocks NectarLink</source>
-        <translation>Firewall memblokir NectarLink</translation>
+        <source>The firewall blocks NectarlinkAi</source>
+        <translation>Firewall memblokir NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
@@ -4781,8 +4781,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="441"/>
-        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarLink and tap Reconnect for this PC.</source>
-        <translation>PC ini bisa menjangkau %1, tetapi menyambung ulang ke PC ini dimatikan di sana. Di ponsel, buka NectarLink lalu ketuk Sambungkan ulang untuk PC ini.</translation>
+        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarlinkAi and tap Reconnect for this PC.</source>
+        <translation>PC ini bisa menjangkau %1, tetapi menyambung ulang ke PC ini dimatikan di sana. Di ponsel, buka NectarlinkAi lalu ketuk Sambungkan ulang untuk PC ini.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="442"/>
@@ -4796,8 +4796,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="444"/>
-        <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
-        <translation>Untuk terhubung lewat kabel, NectarLink dapat mengambil alat USB Android dari Google untuk Anda, dan ponsel perlu mengaktifkan USB debugging. Wi-Fi berfungsi tanpa keduanya.</translation>
+        <source>To connect over a cable, NectarlinkAi can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
+        <translation>Untuk terhubung lewat kabel, NectarlinkAi dapat mengambil alat USB Android dari Google untuk Anda, dan ponsel perlu mengaktifkan USB debugging. Wi-Fi berfungsi tanpa keduanya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="445"/>
@@ -4811,8 +4811,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="447"/>
-        <source>Windows Firewall blocks NectarLink</source>
-        <translation>Windows Firewall memblokir NectarLink</translation>
+        <source>Windows Firewall blocks NectarlinkAi</source>
+        <translation>Windows Firewall memblokir NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="448"/>
@@ -4992,8 +4992,8 @@
     <name>EdgeDropWindow</name>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="13"/>
-        <source>NectarLink Drop</source>
-        <translation>NectarLink Drop</translation>
+        <source>NectarlinkAi Drop</source>
+        <translation>NectarlinkAi Drop</translation>
     </message>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="49"/>
@@ -5083,8 +5083,8 @@
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="133"/>
-        <source>Open NectarLink on %1 to allow it.</source>
-        <translation>Buka NectarLink di %1 untuk mengizinkannya.</translation>
+        <source>Open NectarlinkAi on %1 to allow it.</source>
+        <translation>Buka NectarlinkAi di %1 untuk mengizinkannya.</translation>
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="169"/>
@@ -5249,8 +5249,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="598"/>
-        <source>Every feature in NectarLink, what it needs, and where to find it.</source>
-        <translation>Setiap fitur di NectarLink, kebutuhannya, dan tempat menemukannya.</translation>
+        <source>Every feature in NectarlinkAi, what it needs, and where to find it.</source>
+        <translation>Setiap fitur di NectarlinkAi, kebutuhannya, dan tempat menemukannya.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="636"/>
@@ -5543,8 +5543,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="262"/>
-        <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>Gunakan kamera ponsel Anda sebagai Virtual Camera NectarLink di Zoom, Teams, Meet, dan OBS.</translation>
+        <source>Use your phone camera as the NectarlinkAi Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
+        <translation>Gunakan kamera ponsel Anda sebagai Virtual Camera NectarlinkAi di Zoom, Teams, Meet, dan OBS.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="263"/>
@@ -5897,13 +5897,13 @@
     <name>FirstCloseSheet</name>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="38"/>
-        <source>Keep NectarLink running in the tray?</source>
-        <translation>Biarkan NectarLink tetap berjalan di baki sistem?</translation>
+        <source>Keep NectarlinkAi running in the tray?</source>
+        <translation>Biarkan NectarlinkAi tetap berjalan di baki sistem?</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="46"/>
         <source>It keeps bringing your phone&apos;s calls, messages and notifications to this PC. You can change this in Settings › General.</source>
-        <translation>NectarLink akan terus membawa panggilan, pesan, dan notifikasi ponsel Anda ke PC ini. Anda bisa mengubahnya di Pengaturan › Umum.</translation>
+        <translation>NectarlinkAi akan terus membawa panggilan, pesan, dan notifikasi ponsel Anda ke PC ini. Anda bisa mengubahnya di Pengaturan › Umum.</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="53"/>
@@ -5963,15 +5963,15 @@
     <name>Guide</name>
     <message>
         <location filename="rust_strings.h" line="474"/>
-        <source>1. Install NectarLink on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
+        <source>1. Install NectarlinkAi on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
 2. Connect both devices to the same Wi-Fi network, or plug your phone into your PC with a USB cable.
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
-4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
+4. Scan the QR code from the NectarlinkAi Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. Instal NectarLink di PC Anda (Windows, Mac, atau Linux) dan ponsel Android Anda (Android 8.0 atau lebih baru).
+        <translation>1. Instal NectarlinkAi di PC Anda (Windows, Mac, atau Linux) dan ponsel Android Anda (Android 8.0 atau lebih baru).
 2. Hubungkan kedua perangkat ke jaringan Wi-Fi yang sama, atau colokkan ponsel ke PC dengan kabel USB.
 3. Buka langkah Pasangkan di panduan penyiapan, atau klik + (Pasangkan perangkat baru) di bagian bawah bilah kiri.
-4. Pindai kode QR dari aplikasi Android NectarLink, atau pilih ponsel Anda dari daftar perangkat sekitar dan pastikan kode 6 digit cocok di kedua layar.
+4. Pindai kode QR dari aplikasi Android NectarlinkAi, atau pilih ponsel Anda dari daftar perangkat sekitar dan pastikan kode 6 digit cocok di kedua layar.
 5. Pilih fitur mana yang ingin dibagikan untuk ponsel tersebut dan berikan hanya izin Android yang ingin Anda gunakan.</translation>
     </message>
     <message>
@@ -6044,15 +6044,15 @@
         <source>If your phone and PC do not see each other:
 
 1. Open Connection Doctor from Settings › Connection &amp; About or the Command Palette.
-2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarLink through Windows Firewall.
+2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarlinkAi through Windows Firewall.
 3. Verify that both devices are on the same subnet and that guest Wi-Fi client isolation is turned off on your router.
-4. You can also connect over a USB cable with USB debugging enabled; NectarLink automatically sets up a local tunnel.</source>
+4. You can also connect over a USB cable with USB debugging enabled; NectarlinkAi automatically sets up a local tunnel.</source>
         <translation>Jika ponsel dan PC Anda tidak saling melihat:
 
 1. Buka Connection Doctor dari Pengaturan › Koneksi &amp; Tentang atau Palet Perintah.
-2. Periksa bahwa profil jaringan Wi-Fi Anda di Windows diatur ke Private bukan Public, atau klik Perbaiki di Connection Doctor untuk mengizinkan NectarLink lewat Windows Firewall.
+2. Periksa bahwa profil jaringan Wi-Fi Anda di Windows diatur ke Private bukan Public, atau klik Perbaiki di Connection Doctor untuk mengizinkan NectarlinkAi lewat Windows Firewall.
 3. Pastikan kedua perangkat berada di subnet yang sama dan isolasi klien Wi-Fi tamu dimatikan di router Anda.
-4. Anda juga dapat terhubung lewat kabel USB dengan USB debugging aktif; NectarLink otomatis menyiapkan terowongan lokal.</translation>
+4. Anda juga dapat terhubung lewat kabel USB dengan USB debugging aktif; NectarlinkAi otomatis menyiapkan terowongan lokal.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="489"/>
@@ -6095,7 +6095,7 @@ Kemampuan sensitif seperti Bagikan folder PC, Input jarak jauh, dan Screen mirro
     </message>
     <message>
         <location filename="rust_strings.h" line="494"/>
-        <source>Most NectarLink features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
+        <source>Most NectarlinkAi features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
 
 Elevated mode (Wireless debugging or root)
 - Captures the phone screen without showing the Android cast confirmation prompt every time.
@@ -6104,8 +6104,8 @@ Elevated mode (Wireless debugging or root)
 
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
-- NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>Sebagian besar fitur NectarLink berjalan di mode Standar dengan izin Android biasa. Dua mode opsional membuka integrasi sistem yang lebih dalam:
+- NectarlinkAi never reads screen text or logs keystrokes through the Accessibility service.</source>
+        <translation>Sebagian besar fitur NectarlinkAi berjalan di mode Standar dengan izin Android biasa. Dua mode opsional membuka integrasi sistem yang lebih dalam:
 
 Mode Elevated (Wireless debugging atau root)
 - Menangkap layar ponsel tanpa menampilkan prompt konfirmasi siaran layar Android setiap kali.
@@ -6114,7 +6114,7 @@ Mode Elevated (Wireless debugging atau root)
 
 Mode Assist (Layanan Aksesibilitas Android)
 - Menyuntikkan klik mouse, guliran, dan gestur sentuh saat Anda mengendalikan ponsel dari PC.
-- NectarLink tidak pernah membaca teks layar atau mencatat ketikan tombol melalui layanan Aksesibilitas.</translation>
+- NectarlinkAi tidak pernah membaca teks layar atau mencatat ketikan tombol melalui layanan Aksesibilitas.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="495"/>
@@ -6123,7 +6123,7 @@ Mode Assist (Layanan Aksesibilitas Android)
     </message>
     <message>
         <location filename="rust_strings.h" line="496"/>
-        <source>NectarLink links your Android phone and your PC directly on your local network or over a USB cable.
+        <source>NectarlinkAi links your Android phone and your PC directly on your local network or over a USB cable.
 
 How it works
 - Devices discover each other over local Wi-Fi (mDNS) or USB (ADB reverse tunnel) and connect over QUIC (TLS 1.3).
@@ -6134,7 +6134,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarLink menautkan ponsel Android dan PC Anda secara langsung di jaringan lokal atau melalui kabel USB.
+        <translation>NectarlinkAi menautkan ponsel Android dan PC Anda secara langsung di jaringan lokal atau melalui kabel USB.
 
 Cara kerjanya
 - Perangkat saling menemukan lewat Wi-Fi lokal (mDNS) atau USB (terowongan balik ADB) dan terhubung lewat QUIC (TLS 1.3).
@@ -6148,14 +6148,14 @@ Tingkat kemampuan di Android
     </message>
     <message>
         <location filename="rust_strings.h" line="497"/>
-        <source>NectarLink never asks for every permission up front. Each feature works independently:
+        <source>NectarlinkAi never asks for every permission up front. Each feature works independently:
 
 - Notification Access: Required only if you want phone notifications, inline replies, and notification-backed chat threads on your PC.
 - SMS and Contacts: Required only if you want to read and send SMS/MMS messages or look up contact names on your PC.
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarLink tidak pernah meminta semua izin di awal. Setiap fitur berjalan terpisah:
+        <translation>NectarlinkAi tidak pernah meminta semua izin di awal. Setiap fitur berjalan terpisah:
 
 - Akses Notifikasi: Diperlukan hanya jika Anda menginginkan notifikasi ponsel, balasan langsung, dan utas chat berbasis notifikasi di PC.
 - SMS dan Kontak: Diperlukan hanya jika Anda ingin membaca dan mengirim pesan SMS/MMS atau mencari nama kontak di PC.
@@ -6165,8 +6165,8 @@ Tingkat kemampuan di Android
     </message>
     <message>
         <location filename="rust_strings.h" line="498"/>
-        <source>NectarLink overview</source>
-        <translation>Ringkasan NectarLink</translation>
+        <source>NectarlinkAi overview</source>
+        <translation>Ringkasan NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="499"/>
@@ -6338,7 +6338,7 @@ Kebutuhannya
     <message>
         <location filename="rust_strings.h" line="520"/>
         <source>What it does
-Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarLink actions.
+Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarlinkAi actions.
 
 Where to find it
 - Settings › Connection &amp; About › Local automation API.
@@ -6346,7 +6346,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>Fungsinya
-Membuka API localhost HTTP/JSON dan Server-Sent Events opsional di 127.0.0.1 (port default 53320) yang dilindungi token bearer agar skrip, alat CLI, dan plugin Stream Deck dapat memicu tindakan NectarLink.
+Membuka API localhost HTTP/JSON dan Server-Sent Events opsional di 127.0.0.1 (port default 53320) yang dilindungi token bearer agar skrip, alat CLI, dan plugin Stream Deck dapat memicu tindakan NectarlinkAi.
 
 Tempat menemukannya
 - Pengaturan › Koneksi &amp; Tentang › API otomasi lokal.
@@ -6364,7 +6364,7 @@ Where to find it
 - Command Palette › Type on phone with PC keyboard.
 
 What it needs
-- Assist mode (Accessibility service), the NectarLink input method, or Elevated mode on your phone.</source>
+- Assist mode (Accessibility service), the NectarlinkAi input method, or Elevated mode on your phone.</source>
         <translation>Fungsinya
 Meneruskan ketikan dan teks tempelan dari keyboard PC langsung ke ponsel Anda tanpa perlu me-mirror layar ponsel.
 
@@ -6373,7 +6373,7 @@ Tempat menemukannya
 - Palet Perintah › Mengetik di ponsel dengan keyboard PC.
 
 Kebutuhannya
-- Mode Assist (layanan Aksesibilitas), metode input NectarLink, atau mode Elevated di ponsel Anda.</translation>
+- Mode Assist (layanan Aksesibilitas), metode input NectarlinkAi, atau mode Elevated di ponsel Anda.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="522"/>
@@ -6493,7 +6493,7 @@ Where to find it
 - Settings › General › Copy one-time codes.
 
 What it needs
-- Notification Access permission enabled for NectarLink on your Android phone.
+- Notification Access permission enabled for NectarlinkAi on your Android phone.
 - The per-device Notifications toggle enabled on your PC.</source>
         <translation>Fungsinya
 Me-mirror notifikasi ponsel ke umpan Beranda dan pop-up notifikasi Windows. Anda dapat membalas langsung pesan, mengeklik tombol tindakan, menutup notifikasi tunggal maupun grup, dan mengurungkan penutupan baru-baru ini.
@@ -6504,7 +6504,7 @@ Tempat menemukannya
 - Pengaturan › Umum › Salin kode sekali pakai.
 
 Kebutuhannya
-- Izin Akses Notifikasi diaktifkan untuk NectarLink di ponsel Android Anda.
+- Izin Akses Notifikasi diaktifkan untuk NectarlinkAi di ponsel Android Anda.
 - Sakelar Notifikasi per perangkat diaktifkan di PC.</translation>
     </message>
     <message>
@@ -6513,7 +6513,7 @@ Kebutuhannya
 Opens a keyboard-first search bar over actions, contacts, message threads, mirrorable apps, phone quick toggles, clipboard history, and navigation pages.
 
 Where to find it
-- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarLink window).
+- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarlinkAi window).
 - Commands in the top bar.
 
 What it needs
@@ -6522,7 +6522,7 @@ What it needs
 Membuka bilah pencarian berbasis keyboard untuk tindakan, kontak, utas pesan, aplikasi yang dapat di-mirror, sakelar cepat ponsel, riwayat papan klip, dan halaman navigasi.
 
 Tempat menemukannya
-- Tombol pintas global Ctrl+Alt+Space (atau Ctrl+K di dalam jendela NectarLink).
+- Tombol pintas global Ctrl+Alt+Space (atau Ctrl+K di dalam jendela NectarlinkAi).
 - Perintah di bilah atas.
 
 Kebutuhannya
@@ -6615,7 +6615,7 @@ Kebutuhannya
     <message>
         <location filename="rust_strings.h" line="533"/>
         <source>What it does
-Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarLink places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
+Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarlinkAi places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
 
 Where to find it
 - Home › Send files button, drag-and-drop anywhere on the window, Waiting to send card, and Transfers list.
@@ -6624,7 +6624,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>Fungsinya
-Mengirim berkas, folder, tautan, dan teks antara ponsel dan PC dengan kecepatan jaringan lokal. Jika ponsel sedang offline saat mengirim, NectarLink menaruh item di antrean Menunggu dikirim dan mengirimkannya otomatis segera setelah ponsel terhubung kembali.
+Mengirim berkas, folder, tautan, dan teks antara ponsel dan PC dengan kecepatan jaringan lokal. Jika ponsel sedang offline saat mengirim, NectarlinkAi menaruh item di antrean Menunggu dikirim dan mengirimkannya otomatis segera setelah ponsel terhubung kembali.
 
 Tempat menemukannya
 - Beranda › Tombol Kirim berkas, seret dan lepas di mana saja pada jendela, kartu Menunggu dikirim, dan daftar Transfer.
@@ -6663,7 +6663,7 @@ Where to find it
 
 What it needs
 - Automatic PC-to-phone clipboard send works whenever your phone is connected.
-- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarLink quick tile, or Elevated mode.</source>
+- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarlinkAi quick tile, or Elevated mode.</source>
         <translation>Fungsinya
 Berbagi teks yang disalin, teks HTML/RTF kaya, gambar, dan kumpulan berkas salinan kecil antara PC dan ponsel. Menyimpan riwayat lokal terenkripsi hingga 50 item dengan penyematan dan chip konteks pintar untuk tautan, nomor telepon, alamat, serta kode pelacakan.
 
@@ -6673,7 +6673,7 @@ Tempat menemukannya
 
 Kebutuhannya
 - Pengiriman papan klip otomatis PC-ke-ponsel berjalan kapan saja ponsel terhubung.
-- Sinkronisasi papan klip latar belakang ponsel-ke-PC di Android 10+ memakai notifikasi, ubin cepat NectarLink, atau mode Elevated.</translation>
+- Sinkronisasi papan klip latar belakang ponsel-ke-PC di Android 10+ memakai notifikasi, ubin cepat NectarlinkAi, atau mode Elevated.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="536"/>
@@ -6725,7 +6725,7 @@ Kebutuhannya
 Streams your PC&apos;s screen to your phone so you can view your desktop from across the room and use your phone as a trackpad or laser pointer.
 
 Where to find it
-- Started from the NectarLink app on your phone.
+- Started from the NectarlinkAi app on your phone.
 - Settings › Devices › Share PC screen to phone.
 
 What it needs
@@ -6734,7 +6734,7 @@ What it needs
 Menyiarkan layar PC Anda ke ponsel agar Anda dapat melihat desktop dari seberang ruangan dan memakai ponsel sebagai trackpad atau penunjuk laser.
 
 Tempat menemukannya
-- Dimulai dari aplikasi NectarLink di ponsel Anda.
+- Dimulai dari aplikasi NectarlinkAi di ponsel Anda.
 - Pengaturan › Perangkat › Bagikan layar PC ke ponsel.
 
 Kebutuhannya
@@ -6743,7 +6743,7 @@ Kebutuhannya
     <message>
         <location filename="rust_strings.h" line="539"/>
         <source>What it does
-Streams your phone camera into the NectarLink Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
+Streams your phone camera into the NectarlinkAi Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
 
 Where to find it
 - Home › Phone as webcam.
@@ -6753,7 +6753,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>Fungsinya
-Menyiarkan kamera ponsel Anda ke Virtual Camera NectarLink di Windows sehingga Zoom, Teams, Meet, Discord, dan OBS dapat memakai kamera belakang atau depan ponsel hingga 4K.
+Menyiarkan kamera ponsel Anda ke Virtual Camera NectarlinkAi di Windows sehingga Zoom, Teams, Meet, Discord, dan OBS dapat memakai kamera belakang atau depan ponsel hingga 4K.
 
 Tempat menemukannya
 - Beranda › Ponsel sebagai webcam.
@@ -8914,8 +8914,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="969"/>
-        <source>Click to view in NectarLink</source>
-        <translation>Klik untuk melihat di NectarLink</translation>
+        <source>Click to view in NectarlinkAi</source>
+        <translation>Klik untuk melihat di NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="976"/>
@@ -8977,8 +8977,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="552"/>
-        <source>Open the chronological activity feed in NectarLink</source>
-        <translation>Buka umpan aktivitas berurutan di NectarLink</translation>
+        <source>Open the chronological activity feed in NectarlinkAi</source>
+        <translation>Buka umpan aktivitas berurutan di NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="553"/>
@@ -9210,8 +9210,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="598"/>
-        <source>This isn&apos;t a key mapping NectarLink can read.</source>
-        <translation>Ini bukan pemetaan tombol yang dapat dibaca NectarLink.</translation>
+        <source>This isn&apos;t a key mapping NectarlinkAi can read.</source>
+        <translation>Ini bukan pemetaan tombol yang dapat dibaca NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="599"/>
@@ -9396,8 +9396,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="612"/>
-        <source>Update NectarLink on %1.</source>
-        <translation>Perbarui NectarLink di %1.</translation>
+        <source>Update NectarlinkAi on %1.</source>
+        <translation>Perbarui NectarlinkAi di %1.</translation>
     </message>
 </context>
 <context>
@@ -9469,43 +9469,43 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
-        <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation>Di ponsel Anda, buka NectarLink › Pengaturan › Izin › Kendali dari PC Anda lalu aktifkan layanan Aksesibilitas.</translation>
+        <source>On your phone, open NectarlinkAi › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
+        <translation>Di ponsel Anda, buka NectarlinkAi › Pengaturan › Izin › Kendali dari PC Anda lalu aktifkan layanan Aksesibilitas.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
-        <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>Memerlukan Elevated: siapkan di NectarLink › Pengaturan › Izin › Kendali dari PC Anda, atau hubungkan ponsel lewat USB dengan USB debugging diizinkan.</translation>
+        <source>Needs Elevated: set it up in NectarlinkAi › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <translation>Memerlukan Elevated: siapkan di NectarlinkAi › Pengaturan › Izin › Kendali dari PC Anda, atau hubungkan ponsel lewat USB dengan USB debugging diizinkan.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
-        <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
-        <translation>Di ponsel Anda, atur NectarLink sebagai aplikasi SMS/Caller ID default saat diminta.</translation>
+        <source>On your phone, set NectarlinkAi as the default SMS/Caller ID app when prompted.</source>
+        <translation>Di ponsel Anda, atur NectarlinkAi sebagai aplikasi SMS/Caller ID default saat diminta.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="65"/>
-        <source>On your phone, open NectarLink and allow Notification access.</source>
-        <translation>Di ponsel Anda, buka NectarLink dan izinkan akses Notifikasi.</translation>
+        <source>On your phone, open NectarlinkAi and allow Notification access.</source>
+        <translation>Di ponsel Anda, buka NectarlinkAi dan izinkan akses Notifikasi.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="67"/>
-        <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
-        <translation>Di ponsel Anda, buka NectarLink dan izinkan akses Jangan Ganggu.</translation>
+        <source>On your phone, open NectarlinkAi and allow Do Not Disturb access.</source>
+        <translation>Di ponsel Anda, buka NectarlinkAi dan izinkan akses Jangan Ganggu.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="69"/>
-        <source>On your phone, open NectarLink and allow Modify system settings.</source>
-        <translation>Di ponsel Anda, buka NectarLink dan izinkan Ubah pengaturan sistem.</translation>
+        <source>On your phone, open NectarlinkAi and allow Modify system settings.</source>
+        <translation>Di ponsel Anda, buka NectarlinkAi dan izinkan Ubah pengaturan sistem.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="70"/>
-        <source>Open NectarLink on your phone and grant this permission in Settings.</source>
-        <translation>Buka NectarLink di ponsel Anda dan berikan izin ini di Pengaturan.</translation>
+        <source>Open NectarlinkAi on your phone and grant this permission in Settings.</source>
+        <translation>Buka NectarlinkAi di ponsel Anda dan berikan izin ini di Pengaturan.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
-        <source>Open Settings › Camera to set up the NectarLink virtual camera add-on.</source>
-        <translation>Buka Pengaturan › Kamera untuk menyiapkan add-on kamera virtual NectarLink.</translation>
+        <source>Open Settings › Camera to set up the NectarlinkAi virtual camera add-on.</source>
+        <translation>Buka Pengaturan › Kamera untuk menyiapkan add-on kamera virtual NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
@@ -9523,8 +9523,8 @@ Kebutuhannya
         <translation>Ponsel belum mengizinkan ini untuk PC ini. Pengaturan › Izin dapat memintanya.</translation>
     </message>
     <message>
-        <source>Open Settings › Camera &amp; Audio to set up the NectarLink virtual camera add-on.</source>
-        <translation type="vanished">Buka Pengaturan › Kamera &amp; Audio untuk menyiapkan pengaya kamera virtual NectarLink.</translation>
+        <source>Open Settings › Camera &amp; Audio to set up the NectarlinkAi virtual camera add-on.</source>
+        <translation type="vanished">Buka Pengaturan › Kamera &amp; Audio untuk menyiapkan pengaya kamera virtual NectarlinkAi.</translation>
     </message>
     <message>
         <source>Open Settings › Connection &amp; About and turn on Connect over mobile data.</source>
@@ -9811,8 +9811,8 @@ Kebutuhannya
     <name>MediaFlyoutWindow</name>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="15"/>
-        <source>NectarLink Now playing</source>
-        <translation>NectarLink Sedang diputar</translation>
+        <source>NectarlinkAi Now playing</source>
+        <translation>NectarlinkAi Sedang diputar</translation>
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="151"/>
@@ -9832,8 +9832,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="285"/>
-        <source>Open NectarLink</source>
-        <translation>Buka NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Buka NectarlinkAi</translation>
     </message>
 </context>
 <context>
@@ -10092,8 +10092,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="640"/>
-        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Ponsel tidak mengirim SMS untuk PC ini. Izinkan di aplikasi NectarLink di ponsel.</translation>
+        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarlinkAi app on the phone.</source>
+        <translation>Ponsel tidak mengirim SMS untuk PC ini. Izinkan di aplikasi NectarlinkAi di ponsel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="641"/>
@@ -10102,13 +10102,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="645"/>
-        <source>To reply to a group, update NectarLink on the phone.</source>
-        <translation>Untuk membalas grup, perbarui NectarLink di ponsel.</translation>
+        <source>To reply to a group, update NectarlinkAi on the phone.</source>
+        <translation>Untuk membalas grup, perbarui NectarlinkAi di ponsel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="646"/>
-        <source>To text a group, update NectarLink on the phone.</source>
-        <translation>Untuk mengirim pesan ke grup, perbarui NectarLink di ponsel.</translation>
+        <source>To text a group, update NectarlinkAi on the phone.</source>
+        <translation>Untuk mengirim pesan ke grup, perbarui NectarlinkAi di ponsel.</translation>
     </message>
 </context>
 <context>
@@ -10574,13 +10574,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1265"/>
-        <source>Update NectarLink on the phone to text a group</source>
-        <translation>Perbarui NectarLink di ponsel untuk mengirim pesan ke grup</translation>
+        <source>Update NectarlinkAi on the phone to text a group</source>
+        <translation>Perbarui NectarlinkAi di ponsel untuk mengirim pesan ke grup</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1675"/>
-        <source>Update NectarLink on the phone to reply to a group</source>
-        <translation>Perbarui NectarLink di ponsel untuk membalas grup</translation>
+        <source>Update NectarlinkAi on the phone to reply to a group</source>
+        <translation>Perbarui NectarlinkAi di ponsel untuk membalas grup</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1679"/>
@@ -10756,8 +10756,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="675"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Siapkan Wireless debugging di NectarLink pada ponsel untuk membuka aplikasinya di sini.</translation>
+        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
+        <translation>Siapkan Wireless debugging di NectarlinkAi pada ponsel untuk membuka aplikasinya di sini.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="676"/>
@@ -10766,8 +10766,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="678"/>
-        <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
-        <translation>Aplikasi tidak terbuka di ponsel. Coba lagi, atau buka NectarLink di ponsel untuk memeriksa Wireless debugging.</translation>
+        <source>The app didn&apos;t open on the phone. Try again, or open NectarlinkAi on the phone to check Wireless debugging.</source>
+        <translation>Aplikasi tidak terbuka di ponsel. Coba lagi, atau buka NectarlinkAi di ponsel untuk memeriksa Wireless debugging.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="680"/>
@@ -10806,8 +10806,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="687"/>
-        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
-        <translation>Aplikasi di ponsel ini belum membagikan layarnya. Perbarui NectarLink di ponsel.</translation>
+        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarlinkAi on the phone.</source>
+        <translation>Aplikasi di ponsel ini belum membagikan layarnya. Perbarui NectarlinkAi di ponsel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="688"/>
@@ -10856,8 +10856,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="658"/>
-        <source>On your phone, tap Allow / turn on Control from your PC in NectarLink</source>
-        <translation>Di ponsel, ketuk Izinkan atau nyalakan Kontrol dari PC di NectarLink</translation>
+        <source>On your phone, tap Allow / turn on Control from your PC in NectarlinkAi</source>
+        <translation>Di ponsel, ketuk Izinkan atau nyalakan Kontrol dari PC di NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="660"/>
@@ -10924,8 +10924,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="695"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarLink on the phone.</source>
-        <translation>Ponsel tidak membagikan itu dengan PC ini. Izinkan di NectarLink pada ponsel.</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarlinkAi on the phone.</source>
+        <translation>Ponsel tidak membagikan itu dengan PC ini. Izinkan di NectarlinkAi pada ponsel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="696"/>
@@ -11002,8 +11002,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="557"/>
-        <source>Share a file with NectarLink from any app on the phone. It shows up here, ready to drag onto your PC.</source>
-        <translation>Bagikan berkas ke NectarLink dari aplikasi apa pun di ponsel. Berkas akan muncul di sini, siap diseret ke PC Anda.</translation>
+        <source>Share a file with NectarlinkAi from any app on the phone. It shows up here, ready to drag onto your PC.</source>
+        <translation>Bagikan berkas ke NectarlinkAi dari aplikasi apa pun di ponsel. Berkas akan muncul di sini, siap diseret ke PC Anda.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="558"/>
@@ -11017,13 +11017,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="559"/>
-        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarLink on the phone.</source>
-        <translation>Foto tidak dibagikan dengan PC ini. Aktifkan untuk ponsel ini di Pengaturan, dan izinkan di NectarLink pada ponsel.</translation>
+        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarlinkAi on the phone.</source>
+        <translation>Foto tidak dibagikan dengan PC ini. Aktifkan untuk ponsel ini di Pengaturan, dan izinkan di NectarlinkAi pada ponsel.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="560"/>
-        <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>Izinkan PC ini menelusuri berkas di aplikasi NectarLink pada ponsel, lalu coba lagi.</translation>
+        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
+        <translation>Izinkan PC ini menelusuri berkas di aplikasi NectarlinkAi pada ponsel, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="561"/>
@@ -11060,13 +11060,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>%1 · NectarLink</source>
-        <translation>%1 · NectarLink</translation>
+        <source>%1 · NectarlinkAi</source>
+        <translation>%1 · NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>Phone screen · NectarLink</source>
-        <translation>Layar ponsel · NectarLink</translation>
+        <source>Phone screen · NectarlinkAi</source>
+        <translation>Layar ponsel · NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1245"/>
@@ -11336,18 +11336,18 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1991"/>
-        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>%1 menggunakan HarmonyOS, yang tidak mengizinkan NectarLink mengendalikan layarnya. Anda tetap bisa melihatnya.</translation>
+        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
+        <translation>%1 menggunakan HarmonyOS, yang tidak mengizinkan NectarlinkAi mengendalikan layarnya. Anda tetap bisa melihatnya.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1992"/>
-        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>Ponsel ini menggunakan HarmonyOS, yang tidak mengizinkan NectarLink mengendalikan layarnya. Anda tetap bisa melihatnya.</translation>
+        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
+        <translation>Ponsel ini menggunakan HarmonyOS, yang tidak mengizinkan NectarlinkAi mengendalikan layarnya. Anda tetap bisa melihatnya.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1993"/>
-        <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
-        <translation>Untuk mengendalikan ponsel, aktifkan Kendali dari PC Anda di pengaturan NectarLink pada ponsel.</translation>
+        <source>To control the phone, turn on Control from your PC in NectarlinkAi&apos;s settings on the phone.</source>
+        <translation>Untuk mengendalikan ponsel, aktifkan Kendali dari PC Anda di pengaturan NectarlinkAi pada ponsel.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2005"/>
@@ -11881,8 +11881,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="531"/>
-        <source>Turn on Notification access in NectarLink on your phone to see alerts here.</source>
-        <translation>Aktifkan Akses notifikasi di NectarLink pada ponsel Anda untuk melihat notifikasinya di sini.</translation>
+        <source>Turn on Notification access in NectarlinkAi on your phone to see alerts here.</source>
+        <translation>Aktifkan Akses notifikasi di NectarlinkAi pada ponsel Anda untuk melihat notifikasinya di sini.</translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="533"/>
@@ -12225,8 +12225,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
-        <source>Install NectarLink</source>
-        <translation>Instal NectarLink</translation>
+        <source>Install NectarlinkAi</source>
+        <translation>Instal NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
@@ -12258,8 +12258,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
-        <source>Open NectarLink on your phone</source>
-        <translation>Buka NectarLink di ponsel Anda</translation>
+        <source>Open NectarlinkAi on your phone</source>
+        <translation>Buka NectarlinkAi di ponsel Anda</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
@@ -12268,8 +12268,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="248"/>
-        <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
-        <translation>Di ponsel Anda, buka NectarLink lalu pilih “Pasangkan terdekat”. Perangkat akan muncul di sini. Untuk memasangkan PC lain, buka halaman ini di PC itu juga.</translation>
+        <source>On your phone, open NectarlinkAi and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
+        <translation>Di ponsel Anda, buka NectarlinkAi lalu pilih “Pasangkan terdekat”. Perangkat akan muncul di sini. Untuk memasangkan PC lain, buka halaman ini di PC itu juga.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="278"/>
@@ -12379,8 +12379,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="53"/>
-        <source>Open NectarLink on %1 to allow it.</source>
-        <translation>Buka NectarLink di %1 untuk mengizinkannya.</translation>
+        <source>Open NectarlinkAi on %1 to allow it.</source>
+        <translation>Buka NectarlinkAi di %1 untuk mengizinkannya.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="82"/>
@@ -12484,8 +12484,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="285"/>
-        <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Memerlukan NectarLink di folder bawaannya, Program Files. Instal ulang di sana untuk memakai ini; pengaturan dan pasangan Anda tetap ada.</translation>
+        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>Memerlukan NectarlinkAi di folder bawaannya, Program Files. Instal ulang di sana untuk memakai ini; pengaturan dan pasangan Anda tetap ada.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="295"/>
@@ -13223,8 +13223,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="754"/>
-        <source>Another build of NectarLink is on this phone</source>
-        <translation>Build NectarLink lain sudah ada di ponsel ini</translation>
+        <source>Another build of NectarlinkAi is on this phone</source>
+        <translation>Build NectarlinkAi lain sudah ada di ponsel ini</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="755"/>
@@ -13263,8 +13263,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="762"/>
-        <source>NectarLink needs Android 8.0 or newer.</source>
-        <translation>NectarLink memerlukan Android 8.0 atau yang lebih baru.</translation>
+        <source>NectarlinkAi needs Android 8.0 or newer.</source>
+        <translation>NectarlinkAi memerlukan Android 8.0 atau yang lebih baru.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="763"/>
@@ -13308,8 +13308,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="771"/>
-        <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
-        <translation>Tidak ada yang perlu diinstal. Buka NectarLink di ponsel untuk memasangkannya.</translation>
+        <source>There&apos;s nothing to install. Open NectarlinkAi on the phone to pair it.</source>
+        <translation>Tidak ada yang perlu diinstal. Buka NectarlinkAi di ponsel untuk memasangkannya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="772"/>
@@ -13321,13 +13321,13 @@ Kebutuhannya
     <name>PhoneInstallPane</name>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="146"/>
-        <source>Put NectarLink on a phone over USB</source>
-        <translation>Pasang NectarLink di ponsel lewat USB</translation>
+        <source>Put NectarlinkAi on a phone over USB</source>
+        <translation>Pasang NectarlinkAi di ponsel lewat USB</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="154"/>
-        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
-        <translation>Untuk ponsel yang memblokir instalasi dari browser, atau saat kabel lebih praktis. NectarLink memeriksa yang diperlukan dan memandu Anda di sisa langkahnya.</translation>
+        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarlinkAi checks what&apos;s needed and walks you through the rest.</source>
+        <translation>Untuk ponsel yang memblokir instalasi dari browser, atau saat kabel lebih praktis. NectarlinkAi memeriksa yang diperlukan dan memandu Anda di sisa langkahnya.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="172"/>
@@ -13336,8 +13336,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="182"/>
-        <source>USB is turned off for this copy of NectarLink.</source>
-        <translation>USB dinonaktifkan untuk salinan NectarLink ini.</translation>
+        <source>USB is turned off for this copy of NectarlinkAi.</source>
+        <translation>USB dinonaktifkan untuk salinan NectarlinkAi ini.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="183"/>
@@ -13351,18 +13351,18 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="194"/>
-        <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
-        <translation>Siap. NectarLink memakai salinan yang diunduh dari Google.</translation>
+        <source>Ready. NectarlinkAi uses the copy it downloaded from Google.</source>
+        <translation>Siap. NectarlinkAi memakai salinan yang diunduh dari Google.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="195"/>
-        <source>Ready. NectarLink uses the ones already on this PC.</source>
-        <translation>Siap. NectarLink memakai yang sudah ada di PC ini.</translation>
+        <source>Ready. NectarlinkAi uses the ones already on this PC.</source>
+        <translation>Siap. NectarlinkAi memakai yang sudah ada di PC ini.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="206"/>
-        <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>PC ini belum memilikinya. NectarLink dapat mengambilnya dari Google: sekitar 8 MB, disimpan di folder NectarLink sendiri, dan juga dipakai untuk menghubungkan ponsel lewat kabel.</translation>
+        <source>This PC doesn&apos;t have them yet. NectarlinkAi can get them from Google: about 8 MB, kept in NectarlinkAi&apos;s own folder, and also used to connect phones over a cable.</source>
+        <translation>PC ini belum memilikinya. NectarlinkAi dapat mengambilnya dari Google: sekitar 8 MB, disimpan di folder NectarlinkAi sendiri, dan juga dipakai untuk menghubungkan ponsel lewat kabel.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="214"/>
@@ -13467,18 +13467,18 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="334"/>
-        <source>Install NectarLink</source>
-        <translation>Instal NectarLink</translation>
+        <source>Install NectarlinkAi</source>
+        <translation>Instal NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="344"/>
-        <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink %1 berasal dari rilis resminya di GitHub dan diperiksa sebelum dikirim ke ponsel.</translation>
+        <source>NectarlinkAi %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>NectarlinkAi %1 berasal dari rilis resminya di GitHub dan diperiksa sebelum dikirim ke ponsel.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="345"/>
-        <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink berasal dari rilis resminya di GitHub dan diperiksa sebelum dikirim ke ponsel.</translation>
+        <source>NectarlinkAi comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>NectarlinkAi berasal dari rilis resminya di GitHub dan diperiksa sebelum dikirim ke ponsel.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="615"/>
@@ -13492,18 +13492,18 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="620"/>
-        <source>NectarLink isn&apos;t on it yet</source>
-        <translation>NectarLink belum ada di dalamnya</translation>
+        <source>NectarlinkAi isn&apos;t on it yet</source>
+        <translation>NectarlinkAi belum ada di dalamnya</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="622"/>
-        <source>has NectarLink %1, %2 is newer</source>
-        <translation>memiliki NectarLink %1, %2 lebih baru</translation>
+        <source>has NectarlinkAi %1, %2 is newer</source>
+        <translation>memiliki NectarlinkAi %1, %2 lebih baru</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="624"/>
-        <source>has NectarLink %1</source>
-        <translation>memiliki NectarLink %1</translation>
+        <source>has NectarlinkAi %1</source>
+        <translation>memiliki NectarlinkAi %1</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="639"/>
@@ -13523,13 +13523,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="660"/>
-        <source>Downloading NectarLink… %1%</source>
-        <translation>Mengunduh NectarLink… %1%</translation>
+        <source>Downloading NectarlinkAi… %1%</source>
+        <translation>Mengunduh NectarlinkAi… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="661"/>
-        <source>Getting NectarLink…</source>
-        <translation>Mengambil NectarLink…</translation>
+        <source>Getting NectarlinkAi…</source>
+        <translation>Mengambil NectarlinkAi…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="663"/>
@@ -13548,8 +13548,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="708"/>
-        <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarLink %1 sudah terinstal dan terbuka di ponsel. Selesaikan penyiapannya di sana, lalu pasangkan dengan PC ini dari Beranda.</translation>
+        <source>NectarlinkAi %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
+        <translation>NectarlinkAi %1 sudah terinstal dan terbuka di ponsel. Selesaikan penyiapannya di sana, lalu pasangkan dengan PC ini dari Beranda.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="721"/>
@@ -13568,8 +13568,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="770"/>
-        <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>Hapus NectarLink di %1 beserta semua yang disimpannya, termasuk PC yang dipasangkan? Ini tidak dapat diurungkan.</translation>
+        <source>Remove the NectarlinkAi on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
+        <translation>Hapus NectarlinkAi di %1 beserta semua yang disimpannya, termasuk PC yang dipasangkan? Ini tidak dapat diurungkan.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="776"/>
@@ -13596,8 +13596,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="775"/>
-        <source>Update NectarLink on %1 to use its microphone.</source>
-        <translation>Perbarui NectarLink di %1 untuk memakai mikrofonnya.</translation>
+        <source>Update NectarlinkAi on %1 to use its microphone.</source>
+        <translation>Perbarui NectarlinkAi di %1 untuk memakai mikrofonnya.</translation>
     </message>
 </context>
 <context>
@@ -13624,8 +13624,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="780"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Ponsel tidak membagikan itu dengan PC ini. Izinkan di aplikasi NectarLink pada ponsel.</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarlinkAi app on the phone.</source>
+        <translation>Ponsel tidak membagikan itu dengan PC ini. Izinkan di aplikasi NectarlinkAi pada ponsel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="781"/>
@@ -13763,13 +13763,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="425"/>
-        <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>Izinkan PC ini menelusuri berkas di aplikasi NectarLink pada ponsel, lalu coba lagi.</translation>
+        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
+        <translation>Izinkan PC ini menelusuri berkas di aplikasi NectarlinkAi pada ponsel, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="426"/>
-        <source>Grant access to files in the NectarLink app on %1.</source>
-        <translation>Berikan akses ke berkas di aplikasi NectarLink pada %1.</translation>
+        <source>Grant access to files in the NectarlinkAi app on %1.</source>
+        <translation>Berikan akses ke berkas di aplikasi NectarlinkAi pada %1.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="427"/>
@@ -13806,8 +13806,8 @@ Kebutuhannya
     <name>PhonePictureRow</name>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="44"/>
-        <source>Needs NectarLink 0.1.7 on the phone.</source>
-        <translation>Memerlukan NectarLink 0.1.7 di ponsel.</translation>
+        <source>Needs NectarlinkAi 0.1.7 on the phone.</source>
+        <translation>Memerlukan NectarlinkAi 0.1.7 di ponsel.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="45"/>
@@ -13934,8 +13934,8 @@ Kebutuhannya
     <name>PhoneSound</name>
     <message>
         <location filename="rust_strings.h" line="782"/>
-        <source>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</source>
-        <translation>%1 tidak dapat meminta untuk membagikan suaranya. Periksa bahwa NectarLink dapat menampilkan notifikasi di ponsel.</translation>
+        <source>%1 couldn&apos;t ask to share its sound. Check that NectarlinkAi can show notifications on the phone.</source>
+        <translation>%1 tidak dapat meminta untuk membagikan suaranya. Periksa bahwa NectarlinkAi dapat menampilkan notifikasi di ponsel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="783"/>
@@ -13949,8 +13949,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="785"/>
-        <source>Update NectarLink on %1 to play its sound here.</source>
-        <translation>Perbarui NectarLink di %1 untuk memutar suaranya di sini.</translation>
+        <source>Update NectarlinkAi on %1 to play its sound here.</source>
+        <translation>Perbarui NectarlinkAi di %1 untuk memutar suaranya di sini.</translation>
     </message>
 </context>
 <context>
@@ -14002,8 +14002,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="795"/>
-        <source>Update NectarLink on %1 to back up its photos.</source>
-        <translation>Perbarui NectarLink di %1 untuk mencadangkan fotonya.</translation>
+        <source>Update NectarlinkAi on %1 to back up its photos.</source>
+        <translation>Perbarui NectarlinkAi di %1 untuk mencadangkan fotonya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="796"/>
@@ -14106,8 +14106,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="829"/>
-        <source>Update NectarLink on the phone to move originals. You can still save a copy.</source>
-        <translation>Perbarui NectarLink di ponsel untuk memindahkan file asli. Anda masih dapat menyimpan salinan.</translation>
+        <source>Update NectarlinkAi on the phone to move originals. You can still save a copy.</source>
+        <translation>Perbarui NectarlinkAi di ponsel untuk memindahkan file asli. Anda masih dapat menyimpan salinan.</translation>
     </message>
     <message>
         <source>Saved %1 to %2.</source>
@@ -14740,8 +14740,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="835"/>
-        <source>Update NectarLink on %1 to play on it.</source>
-        <translation>Perbarui NectarLink di %1 untuk memutar di sana.</translation>
+        <source>Update NectarlinkAi on %1 to play on it.</source>
+        <translation>Perbarui NectarlinkAi di %1 untuk memutar di sana.</translation>
     </message>
 </context>
 <context>
@@ -14832,8 +14832,8 @@ Kebutuhannya
     <message>
         <location filename="../qml/components/QuitRow.qml" line="31"/>
         <location filename="../qml/components/QuitRow.qml" line="59"/>
-        <source>Quit NectarLink</source>
-        <translation>Keluar dari NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Keluar dari NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitRow.qml" line="32"/>
@@ -14845,8 +14845,8 @@ Kebutuhannya
     <name>QuitSheet</name>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="23"/>
-        <source>Quit NectarLink?</source>
-        <translation>Keluar dari NectarLink?</translation>
+        <source>Quit NectarlinkAi?</source>
+        <translation>Keluar dari NectarlinkAi?</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="48"/>
@@ -15308,8 +15308,8 @@ Kebutuhannya
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../qml/components/ReportSheet.qml" line="120"/>
-        <source>What part of NectarLink?</source>
-        <translation>Bagian NectarLink yang mana?</translation>
+        <source>What part of NectarlinkAi?</source>
+        <translation>Bagian NectarlinkAi yang mana?</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="124"/>
@@ -15340,8 +15340,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="216"/>
-        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarLink, only what you wrote above.</source>
-        <translation>Ini adalah seluruh isi laporan. Laporan akan bersifat publik di GitHub. Isinya tidak memuat nama, pesan, berkas, nomor, atau alamat dari NectarLink, hanya apa yang Anda tulis di atas.</translation>
+        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarlinkAi, only what you wrote above.</source>
+        <translation>Ini adalah seluruh isi laporan. Laporan akan bersifat publik di GitHub. Isinya tidak memuat nama, pesan, berkas, nomor, atau alamat dari NectarlinkAi, hanya apa yang Anda tulis di atas.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="224"/>
@@ -15400,8 +15400,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="315"/>
-        <source>NectarLink couldn&apos;t reach the report service. It will send the report later by itself.</source>
-        <translation>NectarLink tidak dapat menjangkau layanan laporan. Laporan akan dikirim nanti secara otomatis.</translation>
+        <source>NectarlinkAi couldn&apos;t reach the report service. It will send the report later by itself.</source>
+        <translation>NectarlinkAi tidak dapat menjangkau layanan laporan. Laporan akan dikirim nanti secara otomatis.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="316"/>
@@ -15486,13 +15486,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="878"/>
-        <source>Send to %1 with NectarLink</source>
-        <translation>Kirim ke %1 dengan NectarLink</translation>
+        <source>Send to %1 with NectarlinkAi</source>
+        <translation>Kirim ke %1 dengan NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="879"/>
-        <source>Send with NectarLink</source>
-        <translation>Kirim dengan NectarLink</translation>
+        <source>Send with NectarlinkAi</source>
+        <translation>Kirim dengan NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="880"/>
@@ -15536,8 +15536,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="874"/>
-        <source>Files are turned off for this device. Turn them on in NectarLink.</source>
-        <translation>Berkas dimatikan untuk perangkat ini. Nyalakan di NectarLink.</translation>
+        <source>Files are turned off for this device. Turn them on in NectarlinkAi.</source>
+        <translation>Berkas dimatikan untuk perangkat ini. Nyalakan di NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="877"/>
@@ -15566,8 +15566,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="876"/>
-        <source>Pair your phone in NectarLink to share with it.</source>
-        <translation>Sambungkan ponsel Anda di NectarLink untuk berbagi dengannya.</translation>
+        <source>Pair your phone in NectarlinkAi to share with it.</source>
+        <translation>Sambungkan ponsel Anda di NectarlinkAi untuk berbagi dengannya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="882"/>
@@ -15735,8 +15735,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="144"/>
-        <source>Needs a newer NectarLink on %1</source>
-        <translation>Memerlukan NectarLink yang lebih baru di %1</translation>
+        <source>Needs a newer NectarlinkAi on %1</source>
+        <translation>Memerlukan NectarlinkAi yang lebih baru di %1</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="146"/>
@@ -15860,8 +15860,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4815"/>
-        <source>Keep NectarLink windows, mirrored screens, and popups out of screen shares and screenshots.</source>
-        <translation>Jauhkan jendela NectarLink, layar mirror, dan pop-up dari berbagi layar serta tangkapan layar.</translation>
+        <source>Keep NectarlinkAi windows, mirrored screens, and popups out of screen shares and screenshots.</source>
+        <translation>Jauhkan jendela NectarlinkAi, layar mirror, dan pop-up dari berbagi layar serta tangkapan layar.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5132"/>
@@ -16330,13 +16330,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3880"/>
-        <source>NectarLink follows the system unless you pick one.</source>
-        <translation>NectarLink mengikuti sistem kecuali Anda memilih bahasa.</translation>
+        <source>NectarlinkAi follows the system unless you pick one.</source>
+        <translation>NectarlinkAi mengikuti sistem kecuali Anda memilih bahasa.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3879"/>
-        <source>NectarLink follows Windows unless you pick one.</source>
-        <translation>NectarLink mengikuti Windows kecuali Anda memilih bahasa.</translation>
+        <source>NectarlinkAi follows Windows unless you pick one.</source>
+        <translation>NectarlinkAi mengikuti Windows kecuali Anda memilih bahasa.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3369"/>
@@ -16580,8 +16580,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5629"/>
-        <source>Support NectarLink</source>
-        <translation>Dukung NectarLink</translation>
+        <source>Support NectarlinkAi</source>
+        <translation>Dukung NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="119"/>
@@ -16613,8 +16613,8 @@ Kebutuhannya
         <translation>Ukuran aplikasi</translation>
     </message>
     <message>
-        <source>Makes text and everything else bigger. Applies when you restart NectarLink.</source>
-        <translation type="vanished">Memperbesar teks dan elemen lainnya. Berlaku saat Anda memulai ulang NectarLink.</translation>
+        <source>Makes text and everything else bigger. Applies when you restart NectarlinkAi.</source>
+        <translation type="vanished">Memperbesar teks dan elemen lainnya. Berlaku saat Anda memulai ulang NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2386"/>
@@ -17218,8 +17218,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1595"/>
-        <source>Pause pop-ups on Home stays on until you resume them, even when NectarLink or the PC restarts.</source>
-        <translation>Jeda pop-up di Beranda tetap aktif sampai Anda melanjutkannya, meski NectarLink atau PC dimulai ulang.</translation>
+        <source>Pause pop-ups on Home stays on until you resume them, even when NectarlinkAi or the PC restarts.</source>
+        <translation>Jeda pop-up di Beranda tetap aktif sampai Anda melanjutkannya, meski NectarlinkAi atau PC dimulai ulang.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1606"/>
@@ -17823,8 +17823,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
-        <source>Use it as this PC&apos;s camera, as NectarLink Webcam.</source>
-        <translation>Gunakan sebagai kamera PC ini, sebagai NectarLink Webcam.</translation>
+        <source>Use it as this PC&apos;s camera, as NectarlinkAi Webcam.</source>
+        <translation>Gunakan sebagai kamera PC ini, sebagai NectarlinkAi Webcam.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -18148,8 +18148,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3317"/>
-        <source>Makes everything bigger, text included. Applies when you restart NectarLink.</source>
-        <translation>Memperbesar semuanya, termasuk teks. Berlaku setelah NectarLink dimulai ulang.</translation>
+        <source>Makes everything bigger, text included. Applies when you restart NectarlinkAi.</source>
+        <translation>Memperbesar semuanya, termasuk teks. Berlaku setelah NectarlinkAi dimulai ulang.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3335"/>
@@ -18606,8 +18606,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5209"/>
-        <source>Applies when NectarLink restarts.</source>
-        <translation>Berlaku saat NectarLink dimulai ulang.</translation>
+        <source>Applies when NectarlinkAi restarts.</source>
+        <translation>Berlaku saat NectarlinkAi dimulai ulang.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5211"/>
@@ -18616,8 +18616,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5212"/>
-        <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
-        <translation>Nonaktif: NectarLink tidak pernah meminta USB debugging pada ponsel di kabel. Wi-Fi tetap berfungsi seperti biasa.</translation>
+        <source>Off: NectarlinkAi never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
+        <translation>Nonaktif: NectarlinkAi tidak pernah meminta USB debugging pada ponsel di kabel. Wi-Fi tetap berfungsi seperti biasa.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5239"/>
@@ -18772,8 +18772,8 @@ Kebutuhannya
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5379"/>
         <location filename="../qml/pages/SettingsPage.qml" line="5565"/>
-        <source>NectarLink %1</source>
-        <translation>NectarLink %1</translation>
+        <source>NectarlinkAi %1</source>
+        <translation>NectarlinkAi %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5566"/>
@@ -18814,8 +18814,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5463"/>
-        <source>It&apos;s the same for everyone who uses NectarLink on this PC.</source>
-        <translation>Berlaku sama untuk semua yang memakai NectarLink di PC ini.</translation>
+        <source>It&apos;s the same for everyone who uses NectarlinkAi on this PC.</source>
+        <translation>Berlaku sama untuk semua yang memakai NectarlinkAi di PC ini.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5480"/>
@@ -18884,8 +18884,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5603"/>
-        <source>Follow me. I post what&apos;s coming to NectarLink and other things I make.</source>
-        <translation>Ikuti saya. Saya mengunggah apa yang akan hadir di NectarLink dan hal-hal lain yang saya buat.</translation>
+        <source>Follow me. I post what&apos;s coming to NectarlinkAi and other things I make.</source>
+        <translation>Ikuti saya. Saya mengunggah apa yang akan hadir di NectarlinkAi dan hal-hal lain yang saya buat.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5616"/>
@@ -18899,8 +18899,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5630"/>
-        <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarLink gratis dan bersumber terbuka. Jika aplikasi ini membantu hari-hari Anda, Anda dapat ikut mendukung pengembangannya. Terima kasih!</translation>
+        <source>NectarlinkAi is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
+        <translation>NectarlinkAi gratis dan bersumber terbuka. Jika aplikasi ini membantu hari-hari Anda, Anda dapat ikut mendukung pengembangannya. Terima kasih!</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5635"/>
@@ -18944,8 +18944,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5874"/>
-        <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>Ponsel meminta izin satu kali untuk mengizinkan PC ini masuk. NectarLink di sana juga memerlukan akses Semua berkas, atau folder ini di bawah Hanya folder terpilih.</translation>
+        <source>The phone asks once to let this PC in. NectarlinkAi there also needs All files access, or this folder under Selected folders only.</source>
+        <translation>Ponsel meminta izin satu kali untuk mengizinkan PC ini masuk. NectarlinkAi di sana juga memerlukan akses Semua berkas, atau folder ini di bawah Hanya folder terpilih.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5877"/>
@@ -19057,8 +19057,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6117"/>
-        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
-        <translation>Jaringan Wi-Fi yang pernah diikuti PC ini sebelumnya. Sistem Anda menyimpan kata sandinya; NectarLink tidak pernah melihatnya.</translation>
+        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarlinkAi never sees them.</source>
+        <translation>Jaringan Wi-Fi yang pernah diikuti PC ini sebelumnya. Sistem Anda menyimpan kata sandinya; NectarlinkAi tidak pernah melihatnya.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6118"/>
@@ -19067,8 +19067,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6120"/>
-        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
-        <translation>Jaringan Wi-Fi yang pernah diikuti PC ini sebelumnya. Windows menyimpan kata sandinya; NectarLink tidak pernah melihatnya.</translation>
+        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarlinkAi never sees them.</source>
+        <translation>Jaringan Wi-Fi yang pernah diikuti PC ini sebelumnya. Windows menyimpan kata sandinya; NectarlinkAi tidak pernah melihatnya.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6121"/>
@@ -19373,8 +19373,8 @@ Kebutuhannya
         <translation type="vanished">Klik kanan tetap membuka menu, yang juga berisi Sedang diputar.</translation>
     </message>
     <message>
-        <source>Open NectarLink</source>
-        <translation type="vanished">Buka NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation type="vanished">Buka NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4005"/>
@@ -19506,13 +19506,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="70"/>
-        <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Memerlukan NectarLink di folder bawaannya, Program Files. Instal ulang di sana untuk memakai ini; pengaturan dan pasangan Anda tetap ada.</translation>
+        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>Memerlukan NectarlinkAi di folder bawaannya, Program Files. Instal ulang di sana untuk memakai ini; pengaturan dan pasangan Anda tetap ada.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="143"/>
-        <source>Windows only loads this from NectarLink in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
-        <translation>Windows hanya memuat ini dari NectarLink di Program Files. Instal ulang di folder bawaannya, lalu matikan dan nyalakan lagi.</translation>
+        <source>Windows only loads this from NectarlinkAi in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
+        <translation>Windows hanya memuat ini dari NectarlinkAi di Program Files. Instal ulang di folder bawaannya, lalu matikan dan nyalakan lagi.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2809"/>
@@ -19522,8 +19522,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2811"/>
-        <source>Pressing Play in NectarLink pauses whatever else is playing on this PC and your phones.</source>
-        <translation>Menekan Putar di NectarLink menjeda apa pun yang sedang diputar di PC ini dan ponsel Anda.</translation>
+        <source>Pressing Play in NectarlinkAi pauses whatever else is playing on this PC and your phones.</source>
+        <translation>Menekan Putar di NectarlinkAi menjeda apa pun yang sedang diputar di PC ini dan ponsel Anda.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2823"/>
@@ -19605,8 +19605,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="245"/>
-        <source>Quit NectarLink</source>
-        <translation>Keluar dari NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Keluar dari NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="246"/>
@@ -19661,8 +19661,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1575"/>
-        <source>Change this in NectarLink on %1</source>
-        <translation>Ubah ini di NectarLink pada %1</translation>
+        <source>Change this in NectarlinkAi on %1</source>
+        <translation>Ubah ini di NectarlinkAi pada %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1576"/>
@@ -19704,8 +19704,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="895"/>
-        <source>Couldn&apos;t uninstall NectarLink: %1</source>
-        <translation>Tidak dapat mencopot NectarLink: %1</translation>
+        <source>Couldn&apos;t uninstall NectarlinkAi: %1</source>
+        <translation>Tidak dapat mencopot NectarlinkAi: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="900"/>
@@ -19734,8 +19734,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="906"/>
-        <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
-        <translation>Pencopot tidak ditemukan. Instal ulang NectarLink, lalu copot.</translation>
+        <source>The uninstaller is missing. Reinstall NectarlinkAi, then uninstall it.</source>
+        <translation>Pencopot tidak ditemukan. Instal ulang NectarlinkAi, lalu copot.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="907"/>
@@ -19769,8 +19769,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="892"/>
-        <source>Closing NectarLink</source>
-        <translation>Menutup NectarLink</translation>
+        <source>Closing NectarlinkAi</source>
+        <translation>Menutup NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="893"/>
@@ -19817,18 +19817,18 @@ Kebutuhannya
     <name>SetupWindow</name>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>Uninstall NectarLink</source>
-        <translation>Copot NectarLink</translation>
+        <source>Uninstall NectarlinkAi</source>
+        <translation>Copot NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>NectarLink Setup</source>
-        <translation>Penyiapan NectarLink</translation>
+        <source>NectarlinkAi Setup</source>
+        <translation>Penyiapan NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="70"/>
-        <source>Install NectarLink in</source>
-        <translation>Instal NectarLink di</translation>
+        <source>Install NectarlinkAi in</source>
+        <translation>Instal NectarlinkAi di</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="123"/>
@@ -19840,13 +19840,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="191"/>
-        <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <source>NectarlinkAi</source>
+        <translation>NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
-        <source>Couldn&apos;t uninstall NectarLink</source>
-        <translation>Tidak dapat mencopot NectarLink</translation>
+        <source>Couldn&apos;t uninstall NectarlinkAi</source>
+        <translation>Tidak dapat mencopot NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
@@ -19855,28 +19855,28 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="222"/>
-        <source>Uninstalling NectarLink</source>
-        <translation>Mencopot NectarLink</translation>
+        <source>Uninstalling NectarlinkAi</source>
+        <translation>Mencopot NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
-        <source>Updating NectarLink</source>
-        <translation>Memperbarui NectarLink</translation>
+        <source>Updating NectarlinkAi</source>
+        <translation>Memperbarui NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="224"/>
-        <source>Installing NectarLink</source>
-        <translation>Menginstal NectarLink</translation>
+        <source>Installing NectarlinkAi</source>
+        <translation>Menginstal NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="225"/>
-        <source>Uninstall NectarLink?</source>
-        <translation>Copot NectarLink?</translation>
+        <source>Uninstall NectarlinkAi?</source>
+        <translation>Copot NectarlinkAi?</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="240"/>
-        <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>Sayang sekali Anda pergi. Ini mencopot NectarLink serta menghapus pengaturan dan pemasangannya di PC ini. Berkas yang Anda terima tetap ada di %1.</translation>
+        <source>Sorry to see you go. This uninstalls NectarlinkAi and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
+        <translation>Sayang sekali Anda pergi. Ini mencopot NectarlinkAi serta menghapus pengaturan dan pemasangannya di PC ini. Berkas yang Anda terima tetap ada di %1.</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="242"/>
@@ -19925,8 +19925,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="302"/>
-        <source>Keep NectarLink</source>
-        <translation>Pertahankan NectarLink</translation>
+        <source>Keep NectarlinkAi</source>
+        <translation>Pertahankan NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="360"/>
@@ -19956,13 +19956,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarLink is uninstalled</source>
-        <translation>NectarLink dicopot</translation>
+        <source>NectarlinkAi is uninstalled</source>
+        <translation>NectarlinkAi dicopot</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarLink is ready</source>
-        <translation>NectarLink siap</translation>
+        <source>NectarlinkAi is ready</source>
+        <translation>NectarlinkAi siap</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="485"/>
@@ -19986,13 +19986,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="535"/>
-        <source>Open NectarLink</source>
-        <translation>Buka NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Buka NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="595"/>
-        <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarLink masuk ke Program Files, atau folder yang Anda pilih, untuk semua pengguna di PC ini. Penyiapan juga:</translation>
+        <source>NectarlinkAi goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
+        <translation>NectarlinkAi masuk ke Program Files, atau folder yang Anda pilih, untuk semua pengguna di PC ini. Penyiapan juga:</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="597"/>
@@ -20029,8 +20029,8 @@ Kebutuhannya
     <name>ShelfWindow</name>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="16"/>
-        <source>NectarLink Shelf</source>
-        <translation>Shelf NectarLink</translation>
+        <source>NectarlinkAi Shelf</source>
+        <translation>Shelf NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="53"/>
@@ -20263,8 +20263,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="311"/>
-        <source>Enjoying NectarLink?</source>
-        <translation>Suka dengan NectarLink?</translation>
+        <source>Enjoying NectarlinkAi?</source>
+        <translation>Suka dengan NectarlinkAi?</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="321"/>
@@ -20291,13 +20291,13 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="918"/>
-        <source>On the phone, allow All files access for NectarLink.</source>
-        <translation>Di ponsel, izinkan akses Semua berkas untuk NectarLink.</translation>
+        <source>On the phone, allow All files access for NectarlinkAi.</source>
+        <translation>Di ponsel, izinkan akses Semua berkas untuk NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="919"/>
-        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
-        <translation>Di ponsel, aktifkan Telusuri penyimpanan ponsel ini di File Explorer pada NectarLink.</translation>
+        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarlinkAi.</source>
+        <translation>Di ponsel, aktifkan Telusuri penyimpanan ponsel ini di File Explorer pada NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="920"/>
@@ -20785,8 +20785,8 @@ Kebutuhannya
     <name>Transfers</name>
     <message>
         <location filename="rust_strings.h" line="955"/>
-        <source>Accept in NectarLink to save to %1</source>
-        <translation>Terima di NectarLink untuk menyimpan ke %1</translation>
+        <source>Accept in NectarlinkAi to save to %1</source>
+        <translation>Terima di NectarlinkAi untuk menyimpan ke %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="957"/>
@@ -20834,8 +20834,8 @@ Kebutuhannya
         <translation>Folder yang dipilih untuk berkas masuk tidak tersedia, sehingga disimpan di %1. Periksa Pengaturan › Berkas &amp; Sinkronisasi.</translation>
     </message>
     <message>
-        <source>Accept in NectarLink to save to Downloads\Nectarlink</source>
-        <translation type="vanished">Terima di NectarLink untuk menyimpan ke Downloads\Nectarlink</translation>
+        <source>Accept in NectarlinkAi to save to Downloads\Nectarlink</source>
+        <translation type="vanished">Terima di NectarlinkAi untuk menyimpan ke Downloads\Nectarlink</translation>
     </message>
     <message>
         <source>From %1, opened from Downloads\Nectarlink</source>
@@ -20883,8 +20883,8 @@ Kebutuhannya
     <name>TrayClickRows</name>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="32"/>
-        <source>Open NectarLink</source>
-        <translation>Buka NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Buka NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="33"/>
@@ -21065,28 +21065,28 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="969"/>
-        <source>NectarLink %1 is available</source>
-        <translation>NectarLink %1 tersedia</translation>
+        <source>NectarlinkAi %1 is available</source>
+        <translation>NectarlinkAi %1 tersedia</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="970"/>
-        <source>NectarLink %1 is available.</source>
-        <translation>NectarLink %1 tersedia.</translation>
+        <source>NectarlinkAi %1 is available.</source>
+        <translation>NectarlinkAi %1 tersedia.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="971"/>
-        <source>NectarLink is still on the version you had. Try again from Settings.</source>
-        <translation>NectarLink masih berada di versi sebelumnya. Coba lagi dari Pengaturan.</translation>
+        <source>NectarlinkAi is still on the version you had. Try again from Settings.</source>
+        <translation>NectarlinkAi masih berada di versi sebelumnya. Coba lagi dari Pengaturan.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="972"/>
-        <source>NectarLink is up to date.</source>
-        <translation>NectarLink sudah yang terbaru.</translation>
+        <source>NectarlinkAi is up to date.</source>
+        <translation>NectarlinkAi sudah yang terbaru.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="973"/>
-        <source>NectarLink is updated to %1</source>
-        <translation>NectarLink diperbarui ke %1</translation>
+        <source>NectarlinkAi is updated to %1</source>
+        <translation>NectarlinkAi diperbarui ke %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="974"/>
@@ -21125,8 +21125,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="rust_strings.h" line="981"/>
-        <source>The update is installed. Restart NectarLink to use it.</source>
-        <translation>Pembaruan sudah diinstal. Mulai ulang NectarLink untuk memakainya.</translation>
+        <source>The update is installed. Restart NectarlinkAi to use it.</source>
+        <translation>Pembaruan sudah diinstal. Mulai ulang NectarlinkAi untuk memakainya.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="984"/>
@@ -21335,8 +21335,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1558"/>
-        <source>Keep NectarLink ready in the system tray when you sign in.</source>
-        <translation>Jaga NectarLink tetap siap di baki sistem saat Anda masuk.</translation>
+        <source>Keep NectarlinkAi ready in the system tray when you sign in.</source>
+        <translation>Jaga NectarlinkAi tetap siap di baki sistem saat Anda masuk.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1617"/>
@@ -21380,8 +21380,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
-        <source>Welcome to NectarLink</source>
-        <translation>Selamat datang di NectarLink</translation>
+        <source>Welcome to NectarlinkAi</source>
+        <translation>Selamat datang di NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -21390,8 +21390,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
-        <source>Install NectarLink on your phone</source>
-        <translation>Instal NectarLink di ponsel Anda</translation>
+        <source>Install NectarlinkAi on your phone</source>
+        <translation>Instal NectarlinkAi di ponsel Anda</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -21430,8 +21430,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
-        <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
-        <translation>Pindai kode QR dari aplikasi Android NectarLink, atau pilih ponsel Anda dari perangkat sekitar.</translation>
+        <source>Scan the QR code from the NectarlinkAi Android app, or pick your phone from nearby devices.</source>
+        <translation>Pindai kode QR dari aplikasi Android NectarlinkAi, atau pilih ponsel Anda dari perangkat sekitar.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -21590,8 +21590,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1474"/>
-        <source>macOS asks the first time NectarLink shows one. Change it any time in System Settings › Notifications.</source>
-        <translation>macOS bertanya saat pertama kali NectarLink menampilkannya. Ubah kapan saja di System Settings › Notifications.</translation>
+        <source>macOS asks the first time NectarlinkAi shows one. Change it any time in System Settings › Notifications.</source>
+        <translation>macOS bertanya saat pertama kali NectarlinkAi menampilkannya. Ubah kapan saja di System Settings › Notifications.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1477"/>
@@ -21610,8 +21610,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1481"/>
-        <source>Notifications are off for NectarLink in Windows Settings.</source>
-        <translation>Notifikasi nonaktif untuk NectarLink di Pengaturan Windows.</translation>
+        <source>Notifications are off for NectarlinkAi in Windows Settings.</source>
+        <translation>Notifikasi nonaktif untuk NectarlinkAi di Pengaturan Windows.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1496"/>
@@ -21625,8 +21625,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1557"/>
-        <source>Keep NectarLink ready in the menu bar when you log in.</source>
-        <translation>Jaga NectarLink tetap siap di bilah menu saat Anda masuk.</translation>
+        <source>Keep NectarlinkAi ready in the menu bar when you log in.</source>
+        <translation>Jaga NectarlinkAi tetap siap di bilah menu saat Anda masuk.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1616"/>
@@ -21655,8 +21655,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1659"/>
-        <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
-        <translation>Buka aplikasi Android NectarLink kapan pun Anda siap memindai kode QR.</translation>
+        <source>Open the NectarlinkAi Android app whenever you are ready to scan the QR code.</source>
+        <translation>Buka aplikasi Android NectarlinkAi kapan pun Anda siap memindai kode QR.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1664"/>
@@ -21665,8 +21665,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1669"/>
-        <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
-        <translation>Telusuri setiap fitur di NectarLink, lihat izin yang diperlukan, dan langsung lompat ke sana.</translation>
+        <source>Browse every feature in NectarlinkAi, see what permissions it needs, and jump straight to it.</source>
+        <translation>Telusuri setiap fitur di NectarlinkAi, lihat izin yang diperlukan, dan langsung lompat ke sana.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1745"/>
@@ -21726,13 +21726,13 @@ Kebutuhannya
     <name>WelcomePage</name>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
-        <source>Welcome to NectarLink</source>
-        <translation>Selamat datang di NectarLink</translation>
+        <source>Welcome to NectarlinkAi</source>
+        <translation>Selamat datang di NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
-        <source>NectarLink couldn&apos;t start.</source>
-        <translation>NectarLink tidak dapat dimulai.</translation>
+        <source>NectarlinkAi couldn&apos;t start.</source>
+        <translation>NectarlinkAi tidak dapat dimulai.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>
@@ -21798,8 +21798,8 @@ Kebutuhannya
     <name>YourReportsSheet</name>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="27"/>
-        <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <source>NectarlinkAi</source>
+        <translation>NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="28"/>
@@ -21823,8 +21823,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="77"/>
-        <source>Reports sent from NectarLink stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
-        <translation>Laporan yang dikirim dari NectarLink tersimpan di sini selama 30 hari, beserta jawabannya. Anda dapat membalas dari sini tanpa akun GitHub. Balasan bersifat publik di GitHub, seperti laporannya.</translation>
+        <source>Reports sent from NectarlinkAi stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
+        <translation>Laporan yang dikirim dari NectarlinkAi tersimpan di sini selama 30 hari, beserta jawabannya. Anda dapat membalas dari sini tanpa akun GitHub. Balasan bersifat publik di GitHub, seperti laporannya.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="84"/>
@@ -21868,8 +21868,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="201"/>
-        <source>This report was sent before replies from NectarLink, so answer it on GitHub.</source>
-        <translation>Laporan ini dikirim sebelum ada balasan dari NectarLink, jadi jawablah di GitHub.</translation>
+        <source>This report was sent before replies from NectarlinkAi, so answer it on GitHub.</source>
+        <translation>Laporan ini dikirim sebelum ada balasan dari NectarlinkAi, jadi jawablah di GitHub.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="226"/>

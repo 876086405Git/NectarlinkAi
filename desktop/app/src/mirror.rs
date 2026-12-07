@@ -1511,12 +1511,12 @@ fn request(window: Window, mut options: MirrorStart) {
                 ),
                 Error::Unsupported if app => tr!(
                     "Mirror",
-                    "Set up Wireless debugging in NectarLink on the phone to open its apps here."
+                    "Set up Wireless debugging in NectarlinkAi on the phone to open its apps here."
                 ),
                 Error::Unsupported => {
                     tr!(
                         "Mirror",
-                        "This phone's app doesn't share its screen yet. Update NectarLink on the phone."
+                        "This phone's app doesn't share its screen yet. Update NectarlinkAi on the phone."
                     )
                 }
                 Error::Offline | Error::NotPaired => tr!("Mirror", "The phone isn't connected."),
@@ -1538,7 +1538,7 @@ fn request(window: Window, mut options: MirrorStart) {
                     window,
                     Phase::Ended(Some(tr!(
                         "Mirror",
-                        "The app didn't open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging."
+                        "The app didn't open on the phone. Try again, or open NectarlinkAi on the phone to check Wireless debugging."
                     ))),
                 );
             }
@@ -1924,7 +1924,7 @@ pub fn load_apps(device: DeviceId) {
             }
             Err(Error::Unsupported) => Apps::Failed(tr!(
                 "Mirror",
-                "Set up Wireless debugging in NectarLink on the phone to open its apps here."
+                "Set up Wireless debugging in NectarlinkAi on the phone to open its apps here."
             )),
             Err(e) => Apps::Failed(describe(&e)),
         };
@@ -2203,7 +2203,7 @@ pub fn request_control(key: &str) {
     }
     set_notice(
         window,
-        tr!("Mirror", "On your phone, tap Allow / turn on Control from your PC in NectarLink"),
+        tr!("Mirror", "On your phone, tap Allow / turn on Control from your PC in NectarlinkAi"),
     );
     input(
         window,

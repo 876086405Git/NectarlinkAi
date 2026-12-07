@@ -40,7 +40,7 @@ pub fn tasks() -> [(&'static str, String, String); 5] {
         (
             "open-timeline",
             tr!("JumpList", "Open Timeline"),
-            tr!("JumpList", "Open the chronological activity feed in NectarLink"),
+            tr!("JumpList", "Open the chronological activity feed in NectarlinkAi"),
         ),
     ]
 }

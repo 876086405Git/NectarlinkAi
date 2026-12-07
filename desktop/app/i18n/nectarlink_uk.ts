@@ -168,8 +168,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="8"/>
-        <source>%1. Open NectarLink to allow or deny it.</source>
-        <translation>%1. Відкрийте NectarLink, щоб дозволити чи заборонити.</translation>
+        <source>%1. Open NectarlinkAi to allow or deny it.</source>
+        <translation>%1. Відкрийте NectarlinkAi, щоб дозволити чи заборонити.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="9"/>
@@ -344,8 +344,8 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../qml/components/AgentsSection.qml" line="110"/>
-        <source>Let AI agents use NectarLink</source>
-        <translation>Дозволити ШІ-агентам користуватися NectarLink</translation>
+        <source>Let AI agents use NectarlinkAi</source>
+        <translation>Дозволити ШІ-агентам користуватися NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="107"/>
@@ -354,8 +354,8 @@
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="108"/>
-        <source>AI assistants on this PC can read and act through NectarLink, with your approval.</source>
-        <translation>ШІ-асистенти на цьому ПК можуть читати й діяти через NectarLink за вашим дозволом.</translation>
+        <source>AI assistants on this PC can read and act through NectarlinkAi, with your approval.</source>
+        <translation>ШІ-асистенти на цьому ПК можуть читати й діяти через NectarlinkAi за вашим дозволом.</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="196"/>
@@ -616,28 +616,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="30"/>
-        <source>NectarLink · %1</source>
-        <translation>NectarLink · %1</translation>
+        <source>NectarlinkAi · %1</source>
+        <translation>NectarlinkAi · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="31"/>
-        <source>NectarLink · %1 devices connected</source>
-        <translation>NectarLink · підключено пристроїв: %1</translation>
+        <source>NectarlinkAi · %1 devices connected</source>
+        <translation>NectarlinkAi · підключено пристроїв: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="32"/>
-        <source>NectarLink · 1 device connected</source>
-        <translation>NectarLink · підключено 1 пристрій</translation>
+        <source>NectarlinkAi · 1 device connected</source>
+        <translation>NectarlinkAi · підключено 1 пристрій</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="33"/>
-        <source>NectarLink · no devices paired</source>
-        <translation>NectarLink · немає спарених пристроїв</translation>
+        <source>NectarlinkAi · no devices paired</source>
+        <translation>NectarlinkAi · немає спарених пристроїв</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="34"/>
-        <source>NectarLink · not connected</source>
-        <translation>NectarLink · не підключено</translation>
+        <source>NectarlinkAi · not connected</source>
+        <translation>NectarlinkAi · не підключено</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="36"/>
@@ -646,8 +646,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="38"/>
-        <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Відкрити NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="39"/>
@@ -661,8 +661,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="41"/>
-        <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Вийти з NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="42"/>
@@ -761,8 +761,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="26"/>
-        <source>Installing. NectarLink reopens by itself.</source>
-        <translation>Встановлення. NectarLink відкриється знову сам.</translation>
+        <source>Installing. NectarlinkAi reopens by itself.</source>
+        <translation>Встановлення. NectarlinkAi відкриється знову сам.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="35"/>
@@ -894,8 +894,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="80"/>
-        <source>The phone needs %1, so NectarLink leaves it as it is.</source>
-        <translation>%1 потрібен телефону, тому NectarLink його не чіпає.</translation>
+        <source>The phone needs %1, so NectarlinkAi leaves it as it is.</source>
+        <translation>%1 потрібен телефону, тому NectarlinkAi його не чіпає.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="81"/>
@@ -962,8 +962,8 @@
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Налаштуйте бездротове налагодження в NectarLink на телефоні, щоб відкривати тут його застосунки.</translation>
+        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
+        <translation>Налаштуйте бездротове налагодження в NectarlinkAi на телефоні, щоб відкривати тут його застосунки.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="256"/>
@@ -1352,8 +1352,8 @@
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="179"/>
-        <source>This PC only: the phone&apos;s NectarLink doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
-        <translation>Лише цей ПК: NectarLink на телефоні не підтримує цієї перевірки (оновіть його або переконайтеся, що дзвінки через цей ПК для нього ввімкнено). Записується 5 секунд, потім вони відтворюються.</translation>
+        <source>This PC only: the phone&apos;s NectarlinkAi doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
+        <translation>Лише цей ПК: NectarlinkAi на телефоні не підтримує цієї перевірки (оновіть його або переконайтеся, що дзвінки через цей ПК для нього ввімкнено). Записується 5 секунд, потім вони відтворюються.</translation>
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="188"/>
@@ -1686,8 +1686,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="112"/>
-        <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
-        <translation>Цей телефон не дає NectarLink доступу до звуку дзвінків.</translation>
+        <source>This phone doesn&apos;t let NectarlinkAi reach its calls&apos; sound.</source>
+        <translation>Цей телефон не дає NectarlinkAi доступу до звуку дзвінків.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="113"/>
@@ -1696,13 +1696,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="115"/>
-        <source>Windows keeps NectarLink off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
-        <translation>Windows не дає NectarLink доступу до мікрофона. Увімкніть Параметри › Конфіденційність і захист › Мікрофон › Дозволити класичним програмам доступ до мікрофона й спробуйте ще раз.</translation>
+        <source>Windows keeps NectarlinkAi off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
+        <translation>Windows не дає NectarlinkAi доступу до мікрофона. Увімкніть Параметри › Конфіденційність і захист › Мікрофон › Дозволити класичним програмам доступ до мікрофона й спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="116"/>
-        <source>macOS keeps NectarLink off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarLink, then try again.</source>
-        <translation>macOS не дає NectarLink доступу до мікрофона. Увімкніть Системні параметри › Приватність і безпека › Мікрофон › NectarLink і спробуйте ще раз.</translation>
+        <source>macOS keeps NectarlinkAi off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarlinkAi, then try again.</source>
+        <translation>macOS не дає NectarlinkAi доступу до мікрофона. Увімкніть Системні параметри › Приватність і безпека › Мікрофон › NectarlinkAi і спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="107"/>
@@ -1776,8 +1776,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="110"/>
-        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Телефон не здійснює дзвінки для цього ПК. Дозвольте це в застосунку NectarLink на телефоні.</translation>
+        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarlinkAi app on the phone.</source>
+        <translation>Телефон не здійснює дзвінки для цього ПК. Дозвольте це в застосунку NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="111"/>
@@ -2088,8 +2088,8 @@
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="32"/>
-        <source>Phone camera · NectarLink</source>
-        <translation>Камера телефона · NectarLink</translation>
+        <source>Phone camera · NectarlinkAi</source>
+        <translation>Камера телефона · NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="286"/>
@@ -2189,8 +2189,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="123"/>
-        <source>Update NectarLink on the device to chat.</source>
-        <translation>Оновіть NectarLink на пристрої, щоб листуватися.</translation>
+        <source>Update NectarlinkAi on the device to chat.</source>
+        <translation>Оновіть NectarlinkAi на пристрої, щоб листуватися.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="119"/>
@@ -2273,8 +2273,8 @@
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="22"/>
-        <source>Update NectarLink on %1 to chat</source>
-        <translation>Оновіть NectarLink на %1, щоб листуватися</translation>
+        <source>Update NectarlinkAi on %1 to chat</source>
+        <translation>Оновіть NectarlinkAi на %1, щоб листуватися</translation>
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="90"/>
@@ -2428,8 +2428,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="135"/>
-        <source>Update NectarLink on %1 to send it images.</source>
-        <translation>Оновіть NectarLink на %1, щоб надсилати туди зображення.</translation>
+        <source>Update NectarlinkAi on %1 to send it images.</source>
+        <translation>Оновіть NectarlinkAi на %1, щоб надсилати туди зображення.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="136"/>
@@ -2451,18 +2451,18 @@
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="21"/>
-        <source>Your desktop has no system tray, so closing the window quits NectarLink.</source>
-        <translation>У вашому робочому середовищі немає трею, тож закриття вікна завершує NectarLink.</translation>
+        <source>Your desktop has no system tray, so closing the window quits NectarlinkAi.</source>
+        <translation>У вашому робочому середовищі немає трею, тож закриття вікна завершує NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="22"/>
-        <source>Keep NectarLink running in the menu bar, or quit it.</source>
-        <translation>Залишити NectarLink працювати в рядку меню або вийти з нього.</translation>
+        <source>Keep NectarlinkAi running in the menu bar, or quit it.</source>
+        <translation>Залишити NectarlinkAi працювати в рядку меню або вийти з нього.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="23"/>
-        <source>Keep NectarLink running in the tray, or quit it.</source>
-        <translation>Залишити NectarLink працювати в треї або вийти з нього.</translation>
+        <source>Keep NectarlinkAi running in the tray, or quit it.</source>
+        <translation>Залишити NectarlinkAi працювати в треї або вийти з нього.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="37"/>
@@ -2739,8 +2739,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="222"/>
-        <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
-        <translation>Папку «Записи» відкрито. Почніть голосову нотатку в NectarLink на %1, щоб надіслати її сюди.</translation>
+        <source>Opened Recordings folder. Start a voice note in NectarlinkAi on %1 to send it here.</source>
+        <translation>Папку «Записи» відкрито. Почніть голосову нотатку в NectarlinkAi на %1, щоб надіслати її сюди.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="224"/>
@@ -2914,8 +2914,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="272"/>
-        <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
-        <translation>Транслювати камеру %1 у віртуальну вебкамеру NectarLink</translation>
+        <source>Stream %1&apos;s camera into the NectarlinkAi virtual webcam</source>
+        <translation>Транслювати камеру %1 у віртуальну вебкамеру NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="273"/>
@@ -3324,8 +3324,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
-        <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Вийти з NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="269"/>
@@ -3460,13 +3460,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="321"/>
-        <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>«%1» більше не відкрито, тому NectarLink не вставив автоматично. Перейдіть у вікно, куди треба вставити фото з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
+        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>«%1» більше не відкрито, тому NectarlinkAi не вставив автоматично. Перейдіть у вікно, куди треба вставити фото з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="322"/>
-        <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>«%1» більше не відкрито, тому NectarLink не вставив автоматично. Перейдіть у вікно, куди треба вставити відсканований документ з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
+        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>«%1» більше не відкрито, тому NectarlinkAi не вставив автоматично. Перейдіть у вікно, куди треба вставити відсканований документ з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
     </message>
 </context>
 <context>
@@ -3486,13 +3486,13 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="53"/>
-        <source>NectarLink closed unexpectedly</source>
-        <translation>NectarLink несподівано закрився</translation>
+        <source>NectarlinkAi closed unexpectedly</source>
+        <translation>NectarlinkAi несподівано закрився</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="62"/>
-        <source>This crash is fixed in NectarLink %1. Update to get the fix.</source>
-        <translation>Цей збій виправлено в NectarLink %1. Оновіться, щоб отримати виправлення.</translation>
+        <source>This crash is fixed in NectarlinkAi %1. Update to get the fix.</source>
+        <translation>Цей збій виправлено в NectarlinkAi %1. Оновіться, щоб отримати виправлення.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="64"/>
@@ -3501,8 +3501,8 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="65"/>
-        <source>A crash report helps fix it. It says where in NectarLink it happened and which versions you run, nothing personal.</source>
-        <translation>Звіт про збій допоможе його виправити. У ньому лише місце в NectarLink, де стався збій, і версії, якими ви користуєтеся, нічого особистого.</translation>
+        <source>A crash report helps fix it. It says where in NectarlinkAi it happened and which versions you run, nothing personal.</source>
+        <translation>Звіт про збій допоможе його виправити. У ньому лише місце в NectarlinkAi, де стався збій, і версії, якими ви користуєтеся, нічого особистого.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="73"/>
@@ -4383,8 +4383,8 @@
     <name>DiscordPresence</name>
     <message>
         <location filename="rust_strings.h" line="363"/>
-        <source>via NectarLink</source>
-        <translation>через NectarLink</translation>
+        <source>via NectarlinkAi</source>
+        <translation>через NectarlinkAi</translation>
     </message>
 </context>
 <context>
@@ -4427,13 +4427,13 @@
     <name>Doctor</name>
     <message>
         <location filename="rust_strings.h" line="365"/>
-        <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 Відкрийте NectarLink на телефоні й тримайте обидва пристрої в одній мережі. Якщо телефон попросить дозвіл на роботу у фоні, дозвольте.</translation>
+        <source>%1 Open NectarlinkAi on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
+        <translation>%1 Відкрийте NectarlinkAi на телефоні й тримайте обидва пристрої в одній мережі. Якщо телефон попросить дозвіл на роботу у фоні, дозвольте.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="366"/>
-        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 повідомляє адресу %2, яка не належить до приватних діапазонів на кшталт 192.168.x.x. NectarLink під&apos;єднається в такій мережі, щойно обидва застосунки оновляться. А доти увімкніть на обох «Підключатися через мобільний інтернет» або під&apos;єднайтеся USB-кабелем.</translation>
+        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarlinkAi connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
+        <translation>%1 повідомляє адресу %2, яка не належить до приватних діапазонів на кшталт 192.168.x.x. NectarlinkAi під&apos;єднається в такій мережі, щойно обидва застосунки оновляться. А доти увімкніть на обох «Підключатися через мобільний інтернет» або під&apos;єднайтеся USB-кабелем.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="367"/>
@@ -4502,8 +4502,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="381"/>
-        <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
-        <translation>Правило брандмауера блокує вхідні з&apos;єднання NectarLink. Дозвольте їх, і телефон зможе під&apos;єднатися.</translation>
+        <source>A firewall rule blocks incoming NectarlinkAi connections. Allow it, and your phone can connect.</source>
+        <translation>Правило брандмауера блокує вхідні з&apos;єднання NectarlinkAi. Дозвольте їх, і телефон зможе під&apos;єднатися.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="382"/>
@@ -4582,23 +4582,23 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="398"/>
-        <source>NectarLink can&apos;t show its icon in the top bar</source>
-        <translation>NectarLink не може показати свій значок на верхній панелі</translation>
+        <source>NectarlinkAi can&apos;t show its icon in the top bar</source>
+        <translation>NectarlinkAi не може показати свій значок на верхній панелі</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="399"/>
-        <source>NectarLink is in the top bar</source>
-        <translation>NectarLink на верхній панелі</translation>
+        <source>NectarlinkAi is in the top bar</source>
+        <translation>NectarlinkAi на верхній панелі</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="400"/>
-        <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
-        <translation>Брандмауер Windows не пропускає NectarLink</translation>
+        <source>NectarlinkAi isn&apos;t allowed through Windows Firewall</source>
+        <translation>Брандмауер Windows не пропускає NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="401"/>
-        <source>NectarLink isn&apos;t allowed through the firewall</source>
-        <translation>Брандмауер не пропускає NectarLink</translation>
+        <source>NectarlinkAi isn&apos;t allowed through the firewall</source>
+        <translation>Брандмауер не пропускає NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="402"/>
@@ -4622,28 +4622,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="406"/>
-        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>На Huawei / Honor: відкрийте Налаштування → Батарея → Запуск застосунків, вимкніть «Керувати автоматично» для NectarLink і залиште ввімкненими «Автозапуск», «Вторинний запуск» і «Робота у фоні».</translation>
+        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarlinkAi, and keep Auto-launch, Secondary launch, and Run in background on.</source>
+        <translation>На Huawei / Honor: відкрийте Налаштування → Батарея → Запуск застосунків, вимкніть «Керувати автоматично» для NectarlinkAi і залиште ввімкненими «Автозапуск», «Вторинний запуск» і «Робота у фоні».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="407"/>
-        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>На OnePlus / OxygenOS: відкрийте Налаштування → Застосунки → Керування застосунками → NectarLink → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
+        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>На OnePlus / OxygenOS: відкрийте Налаштування → Застосунки → Керування застосунками → NectarlinkAi → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="408"/>
-        <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>На Oppo / Realme: відкрийте Налаштування → Застосунки → Керування застосунками → NectarLink → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
+        <source>On Oppo / Realme: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>На Oppo / Realme: відкрийте Налаштування → Застосунки → Керування застосунками → NectarlinkAi → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
-        <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>На Pixel: відкрийте Налаштування → Застосунки → Усі застосунки → NectarLink → Використання батареї застосунком, натисніть «Дозволити використання у фоні» й оберіть «Без обмежень».</translation>
+        <source>On Pixel: open Settings → Apps → See all apps → NectarlinkAi → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
+        <translation>На Pixel: відкрийте Налаштування → Застосунки → Усі застосунки → NectarlinkAi → Використання батареї застосунком, натисніть «Дозволити використання у фоні» й оберіть «Без обмежень».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
-        <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
-        <translation>На Samsung: відкрийте Налаштування → Застосунки → NectarLink → Батарея й оберіть «Без обмежень», а потім у Обслуговування пристрою → Батарея → Обмеження використання у фоні переконайтеся, що NectarLink ніколи не переводиться в сон.</translation>
+        <source>On Samsung: open Settings → Apps → NectarlinkAi → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarlinkAi is never put to sleep.</source>
+        <translation>На Samsung: відкрийте Налаштування → Застосунки → NectarlinkAi → Батарея й оберіть «Без обмежень», а потім у Обслуговування пристрою → Батарея → Обмеження використання у фоні переконайтеся, що NectarlinkAi ніколи не переводиться в сон.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="411"/>
@@ -4652,13 +4652,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="412"/>
-        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
-        <translation>На Vivo / OriginOS / Funtouch: відкрийте Налаштування → Батарея → Керування фоновим енергоспоживанням → NectarLink, оберіть «Без обмежень» і дозвольте автозапуск.</translation>
+        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarlinkAi and choose Unrestricted, and allow Autostart.</source>
+        <translation>На Vivo / OriginOS / Funtouch: відкрийте Налаштування → Батарея → Керування фоновим енергоспоживанням → NectarlinkAi, оберіть «Без обмежень» і дозвольте автозапуск.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="413"/>
-        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>На Xiaomi / HyperOS / MIUI: відкрийте Налаштування → Застосунки → Керування застосунками → NectarLink, увімкніть «Автозапуск» і встановіть для економії заряду «Без обмежень».</translation>
+        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarlinkAi, turn on Autostart, and set Battery saver to No restrictions.</source>
+        <translation>На Xiaomi / HyperOS / MIUI: відкрийте Налаштування → Застосунки → Керування застосунками → NectarlinkAi, увімкніть «Автозапуск» і встановіть для економії заряду «Без обмежень».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="414"/>
@@ -4702,8 +4702,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="424"/>
-        <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>Телефони на USB-кабелі під&apos;єднуються через adb. NectarLink запускає його приблизно щохвилини; запустіть його зараз, якщо телефон на кабелі не з&apos;являється.</translation>
+        <source>Phones on a USB cable connect through adb. NectarlinkAi starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
+        <translation>Телефони на USB-кабелі під&apos;єднуються через adb. NectarlinkAi запускає його приблизно щохвилини; запустіть його зараз, якщо телефон на кабелі не з&apos;являється.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="425"/>
@@ -4742,13 +4742,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="432"/>
-        <source>Testing the speed needs a newer NectarLink on %1</source>
-        <translation>Для перевірки швидкості на %1 потрібна новіша версія NectarLink</translation>
+        <source>Testing the speed needs a newer NectarlinkAi on %1</source>
+        <translation>Для перевірки швидкості на %1 потрібна новіша версія NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="433"/>
-        <source>The firewall blocks NectarLink</source>
-        <translation>Брандмауер блокує NectarLink</translation>
+        <source>The firewall blocks NectarlinkAi</source>
+        <translation>Брандмауер блокує NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
@@ -4787,8 +4787,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="441"/>
-        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarLink and tap Reconnect for this PC.</source>
-        <translation>Цей ПК досягає %1, але там перепідключення до цього ПК вимкнено. На телефоні відкрийте NectarLink і торкніться «Перепідключити» для цього ПК.</translation>
+        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarlinkAi and tap Reconnect for this PC.</source>
+        <translation>Цей ПК досягає %1, але там перепідключення до цього ПК вимкнено. На телефоні відкрийте NectarlinkAi і торкніться «Перепідключити» для цього ПК.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="442"/>
@@ -4802,8 +4802,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="444"/>
-        <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
-        <translation>Щоб під&apos;єднатися кабелем, NectarLink може завантажити для вас USB-інструменти Android від Google, а на телефоні має бути ввімкнено налагодження через USB. Wi-Fi працює і без них.</translation>
+        <source>To connect over a cable, NectarlinkAi can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
+        <translation>Щоб під&apos;єднатися кабелем, NectarlinkAi може завантажити для вас USB-інструменти Android від Google, а на телефоні має бути ввімкнено налагодження через USB. Wi-Fi працює і без них.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="445"/>
@@ -4817,8 +4817,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="447"/>
-        <source>Windows Firewall blocks NectarLink</source>
-        <translation>Брандмауер Windows блокує NectarLink</translation>
+        <source>Windows Firewall blocks NectarlinkAi</source>
+        <translation>Брандмауер Windows блокує NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="448"/>
@@ -4998,8 +4998,8 @@
     <name>EdgeDropWindow</name>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="13"/>
-        <source>NectarLink Drop</source>
-        <translation>NectarLink Drop</translation>
+        <source>NectarlinkAi Drop</source>
+        <translation>NectarlinkAi Drop</translation>
     </message>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="49"/>
@@ -5089,8 +5089,8 @@
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="133"/>
-        <source>Open NectarLink on %1 to allow it.</source>
-        <translation>Відкрийте NectarLink на %1, щоб дозволити.</translation>
+        <source>Open NectarlinkAi on %1 to allow it.</source>
+        <translation>Відкрийте NectarlinkAi на %1, щоб дозволити.</translation>
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="169"/>
@@ -5255,8 +5255,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="598"/>
-        <source>Every feature in NectarLink, what it needs, and where to find it.</source>
-        <translation>Усі функції NectarLink: що їм потрібно й де їх знайти.</translation>
+        <source>Every feature in NectarlinkAi, what it needs, and where to find it.</source>
+        <translation>Усі функції NectarlinkAi: що їм потрібно й де їх знайти.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="636"/>
@@ -5550,8 +5550,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="262"/>
-        <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>Використовуйте камеру телефона як віртуальну камеру NectarLink у Zoom, Teams, Meet і OBS.</translation>
+        <source>Use your phone camera as the NectarlinkAi Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
+        <translation>Використовуйте камеру телефона як віртуальну камеру NectarlinkAi у Zoom, Teams, Meet і OBS.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="263"/>
@@ -5903,8 +5903,8 @@
     <name>FirstCloseSheet</name>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="38"/>
-        <source>Keep NectarLink running in the tray?</source>
-        <translation>Залишити NectarLink працювати в треї?</translation>
+        <source>Keep NectarlinkAi running in the tray?</source>
+        <translation>Залишити NectarlinkAi працювати в треї?</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="46"/>
@@ -5969,15 +5969,15 @@
     <name>Guide</name>
     <message>
         <location filename="rust_strings.h" line="474"/>
-        <source>1. Install NectarLink on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
+        <source>1. Install NectarlinkAi on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
 2. Connect both devices to the same Wi-Fi network, or plug your phone into your PC with a USB cable.
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
-4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
+4. Scan the QR code from the NectarlinkAi Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. Встановіть NectarLink на ПК (Windows, macOS або Linux) і на телефон Android (Android 8.0 або новіший).
+        <translation>1. Встановіть NectarlinkAi на ПК (Windows, macOS або Linux) і на телефон Android (Android 8.0 або новіший).
 2. Під&apos;єднайте обидва пристрої до однієї мережі Wi-Fi або підключіть телефон до ПК USB-кабелем.
 3. Відкрийте крок «Спарювання» в покроковому налаштуванні або натисніть + (Спарити новий пристрій) унизу бічної панелі.
-4. Відскануйте QR-код у застосунку NectarLink на Android або виберіть телефон зі списку пристроїв поблизу й переконайтеся, що 6-значний код однаковий на обох екранах.
+4. Відскануйте QR-код у застосунку NectarlinkAi на Android або виберіть телефон зі списку пристроїв поблизу й переконайтеся, що 6-значний код однаковий на обох екранах.
 5. Оберіть, якими функціями ділитися з цим телефоном, і надайте лише ті дозволи Android, якими хочете користуватися.</translation>
     </message>
     <message>
@@ -6050,15 +6050,15 @@
         <source>If your phone and PC do not see each other:
 
 1. Open Connection Doctor from Settings › Connection &amp; About or the Command Palette.
-2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarLink through Windows Firewall.
+2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarlinkAi through Windows Firewall.
 3. Verify that both devices are on the same subnet and that guest Wi-Fi client isolation is turned off on your router.
-4. You can also connect over a USB cable with USB debugging enabled; NectarLink automatically sets up a local tunnel.</source>
+4. You can also connect over a USB cable with USB debugging enabled; NectarlinkAi automatically sets up a local tunnel.</source>
         <translation>Якщо телефон і ПК не бачать одне одного:
 
 1. Відкрийте «Діагностику з&apos;єднання» в Налаштування › З&apos;єднання й відомості або в палітрі команд.
-2. Переконайтеся, що профіль мережі Wi-Fi у Windows — «Приватна», а не «Загальнодоступна», або натисніть «Виправити» в «Діагностиці з&apos;єднання», щоб пропустити NectarLink через брандмауер Windows.
+2. Переконайтеся, що профіль мережі Wi-Fi у Windows — «Приватна», а не «Загальнодоступна», або натисніть «Виправити» в «Діагностиці з&apos;єднання», щоб пропустити NectarlinkAi через брандмауер Windows.
 3. Переконайтеся, що обидва пристрої в одній підмережі, а ізоляцію клієнтів гостьової мережі Wi-Fi на роутері вимкнено.
-4. Також можна під&apos;єднатися USB-кабелем з увімкненим налагодженням через USB; NectarLink сам налаштує локальний тунель.</translation>
+4. Також можна під&apos;єднатися USB-кабелем з увімкненим налагодженням через USB; NectarlinkAi сам налаштує локальний тунель.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="489"/>
@@ -6101,7 +6101,7 @@ Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC sc
     </message>
     <message>
         <location filename="rust_strings.h" line="494"/>
-        <source>Most NectarLink features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
+        <source>Most NectarlinkAi features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
 
 Elevated mode (Wireless debugging or root)
 - Captures the phone screen without showing the Android cast confirmation prompt every time.
@@ -6110,8 +6110,8 @@ Elevated mode (Wireless debugging or root)
 
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
-- NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>Більшість функцій NectarLink працюють у режимі Standard зі звичайними дозволами Android. Два необов&apos;язкові режими дають глибшу інтеграцію з системою:
+- NectarlinkAi never reads screen text or logs keystrokes through the Accessibility service.</source>
+        <translation>Більшість функцій NectarlinkAi працюють у режимі Standard зі звичайними дозволами Android. Два необов&apos;язкові режими дають глибшу інтеграцію з системою:
 
 Режим Elevated (бездротове налагодження або root)
 - Захоплює екран телефона без запиту Android на трансляцію щоразу.
@@ -6120,7 +6120,7 @@ Assist mode (Android Accessibility Service)
 
 Режим Assist (служба спеціальних можливостей Android)
 - Передає клацання миші, прокручування й жести, коли ви керуєте телефоном з ПК.
-- NectarLink ніколи не читає текст з екрана й не записує натискання клавіш через службу спеціальних можливостей.</translation>
+- NectarlinkAi ніколи не читає текст з екрана й не записує натискання клавіш через службу спеціальних можливостей.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="495"/>
@@ -6129,7 +6129,7 @@ Assist mode (Android Accessibility Service)
     </message>
     <message>
         <location filename="rust_strings.h" line="496"/>
-        <source>NectarLink links your Android phone and your PC directly on your local network or over a USB cable.
+        <source>NectarlinkAi links your Android phone and your PC directly on your local network or over a USB cable.
 
 How it works
 - Devices discover each other over local Wi-Fi (mDNS) or USB (ADB reverse tunnel) and connect over QUIC (TLS 1.3).
@@ -6140,7 +6140,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarLink з&apos;єднує телефон Android і ПК напряму через локальну мережу або USB-кабель.
+        <translation>NectarlinkAi з&apos;єднує телефон Android і ПК напряму через локальну мережу або USB-кабель.
 
 Як це працює
 - Пристрої знаходять одне одного через локальну мережу Wi-Fi (mDNS) або USB (зворотний тунель ADB) і з&apos;єднуються через QUIC (TLS 1.3).
@@ -6154,14 +6154,14 @@ Capability tiers on Android
     </message>
     <message>
         <location filename="rust_strings.h" line="497"/>
-        <source>NectarLink never asks for every permission up front. Each feature works independently:
+        <source>NectarlinkAi never asks for every permission up front. Each feature works independently:
 
 - Notification Access: Required only if you want phone notifications, inline replies, and notification-backed chat threads on your PC.
 - SMS and Contacts: Required only if you want to read and send SMS/MMS messages or look up contact names on your PC.
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarLink ніколи не просить усіх дозволів одразу. Кожна функція працює окремо:
+        <translation>NectarlinkAi ніколи не просить усіх дозволів одразу. Кожна функція працює окремо:
 
 - Доступ до сповіщень: потрібен, лише якщо ви хочете бачити на ПК сповіщення телефона, відповідати на місці й читати чати зі сповіщень.
 - SMS і контакти: потрібні, лише якщо ви хочете читати й надсилати SMS/MMS або бачити імена контактів на ПК.
@@ -6171,8 +6171,8 @@ Capability tiers on Android
     </message>
     <message>
         <location filename="rust_strings.h" line="498"/>
-        <source>NectarLink overview</source>
-        <translation>Огляд NectarLink</translation>
+        <source>NectarlinkAi overview</source>
+        <translation>Огляд NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="499"/>
@@ -6344,7 +6344,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="520"/>
         <source>What it does
-Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarLink actions.
+Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarlinkAi actions.
 
 Where to find it
 - Settings › Connection &amp; About › Local automation API.
@@ -6352,7 +6352,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>Що робить
-Відкриває, якщо ввімкнути, локальний HTTP/JSON і Server-Sent Events API на 127.0.0.1 (типовий порт 53320), захищений токеном, щоб скрипти, утиліти командного рядка й плагіни Stream Deck могли запускати дії NectarLink.
+Відкриває, якщо ввімкнути, локальний HTTP/JSON і Server-Sent Events API на 127.0.0.1 (типовий порт 53320), захищений токеном, щоб скрипти, утиліти командного рядка й плагіни Stream Deck могли запускати дії NectarlinkAi.
 
 Де знайти
 - Налаштування › З&apos;єднання й відомості › Локальний API автоматизації.
@@ -6370,7 +6370,7 @@ Where to find it
 - Command Palette › Type on phone with PC keyboard.
 
 What it needs
-- Assist mode (Accessibility service), the NectarLink input method, or Elevated mode on your phone.</source>
+- Assist mode (Accessibility service), the NectarlinkAi input method, or Elevated mode on your phone.</source>
         <translation>Що робить
 Передає натискання клавіш і вставлений текст з клавіатури ПК просто на телефон без дублювання екрана телефона.
 
@@ -6379,7 +6379,7 @@ What it needs
 - Палітра команд › Друкувати на телефоні з клавіатури ПК.
 
 Що потрібно
-- Режим Assist (служба спеціальних можливостей), метод введення NectarLink або режим Elevated на телефоні.</translation>
+- Режим Assist (служба спеціальних можливостей), метод введення NectarlinkAi або режим Elevated на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="522"/>
@@ -6499,7 +6499,7 @@ Where to find it
 - Settings › General › Copy one-time codes.
 
 What it needs
-- Notification Access permission enabled for NectarLink on your Android phone.
+- Notification Access permission enabled for NectarlinkAi on your Android phone.
 - The per-device Notifications toggle enabled on your PC.</source>
         <translation>Що робить
 Дублює сповіщення телефона в стрічку на головній і спливні сповіщення Windows. Можна відповідати на повідомлення на місці, натискати кнопки дій, закривати окремі сповіщення чи групи й скасовувати нещодавнє закриття.
@@ -6510,7 +6510,7 @@ What it needs
 - Налаштування › Загальні › Копіювати одноразові коди.
 
 Що потрібно
-- Дозвіл на доступ до сповіщень для NectarLink на телефоні Android.
+- Дозвіл на доступ до сповіщень для NectarlinkAi на телефоні Android.
 - Увімкнений перемикач «Сповіщення» для пристрою на ПК.</translation>
     </message>
     <message>
@@ -6519,7 +6519,7 @@ What it needs
 Opens a keyboard-first search bar over actions, contacts, message threads, mirrorable apps, phone quick toggles, clipboard history, and navigation pages.
 
 Where to find it
-- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarLink window).
+- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarlinkAi window).
 - Commands in the top bar.
 
 What it needs
@@ -6528,7 +6528,7 @@ What it needs
 Відкриває рядок пошуку з клавіатури серед дій, контактів, розмов, застосунків для дублювання, швидких перемикачів телефона, історії буфера обміну й сторінок.
 
 Де знайти
-- Глобальна комбінація Ctrl+Alt+Space (або Ctrl+K у вікні NectarLink).
+- Глобальна комбінація Ctrl+Alt+Space (або Ctrl+K у вікні NectarlinkAi).
 - «Команди» на верхній панелі.
 
 Що потрібно
@@ -6621,7 +6621,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="533"/>
         <source>What it does
-Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarLink places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
+Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarlinkAi places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
 
 Where to find it
 - Home › Send files button, drag-and-drop anywhere on the window, Waiting to send card, and Transfers list.
@@ -6630,7 +6630,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>Що робить
-Надсилає файли, папки, посилання й текст між телефоном і ПК зі швидкістю локальної мережі. Якщо телефон не в мережі, NectarLink ставить елемент у чергу «Очікує надсилання» й доставляє його, щойно телефон знову під&apos;єднається.
+Надсилає файли, папки, посилання й текст між телефоном і ПК зі швидкістю локальної мережі. Якщо телефон не в мережі, NectarlinkAi ставить елемент у чергу «Очікує надсилання» й доставляє його, щойно телефон знову під&apos;єднається.
 
 Де знайти
 - Головна › кнопка «Надіслати файли», перетягування будь-куди у вікно, картка «Очікує надсилання» й список передач.
@@ -6669,7 +6669,7 @@ Where to find it
 
 What it needs
 - Automatic PC-to-phone clipboard send works whenever your phone is connected.
-- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarLink quick tile, or Elevated mode.</source>
+- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarlinkAi quick tile, or Elevated mode.</source>
         <translation>Що робить
 Передає між ПК і телефоном скопійований текст, форматований HTML/RTF, зображення й невеликі набори файлів. Зберігає зашифровану локальну історію до 50 записів із закріпленням і розумними підказками для посилань, номерів телефонів, адрес і трек-номерів.
 
@@ -6679,7 +6679,7 @@ What it needs
 
 Що потрібно
 - Автоматичне надсилання буфера обміну з ПК на телефон працює, щойно телефон підключено.
-- Фонова синхронізація буфера обміну з телефона на ПК на Android 10+ використовує сповіщення, швидку плитку NectarLink або режим Elevated.</translation>
+- Фонова синхронізація буфера обміну з телефона на ПК на Android 10+ використовує сповіщення, швидку плитку NectarlinkAi або режим Elevated.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="536"/>
@@ -6731,7 +6731,7 @@ What it needs
 Streams your PC&apos;s screen to your phone so you can view your desktop from across the room and use your phone as a trackpad or laser pointer.
 
 Where to find it
-- Started from the NectarLink app on your phone.
+- Started from the NectarlinkAi app on your phone.
 - Settings › Devices › Share PC screen to phone.
 
 What it needs
@@ -6740,7 +6740,7 @@ What it needs
 Транслює екран ПК на телефон, щоб бачити робочий стіл з іншого кінця кімнати й використовувати телефон як тачпад чи лазерну указку.
 
 Де знайти
-- Запускається із застосунку NectarLink на телефоні.
+- Запускається із застосунку NectarlinkAi на телефоні.
 - Налаштування › Пристрої › Показувати екран ПК на телефоні.
 
 Що потрібно
@@ -6749,7 +6749,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="539"/>
         <source>What it does
-Streams your phone camera into the NectarLink Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
+Streams your phone camera into the NectarlinkAi Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
 
 Where to find it
 - Home › Phone as webcam.
@@ -6759,7 +6759,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>Що робить
-Транслює камеру телефона у віртуальну камеру NectarLink у Windows, щоб Zoom, Teams, Meet, Discord і OBS могли використовувати задню чи фронтальну камеру телефона з роздільністю до 4K.
+Транслює камеру телефона у віртуальну камеру NectarlinkAi у Windows, щоб Zoom, Teams, Meet, Discord і OBS могли використовувати задню чи фронтальну камеру телефона з роздільністю до 4K.
 
 Де знайти
 - Головна › Телефон як вебкамера.
@@ -8932,8 +8932,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="969"/>
-        <source>Click to view in NectarLink</source>
-        <translation>Клацніть, щоб переглянути в NectarLink</translation>
+        <source>Click to view in NectarlinkAi</source>
+        <translation>Клацніть, щоб переглянути в NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="976"/>
@@ -8995,8 +8995,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="552"/>
-        <source>Open the chronological activity feed in NectarLink</source>
-        <translation>Відкрити хронологію дій у NectarLink</translation>
+        <source>Open the chronological activity feed in NectarlinkAi</source>
+        <translation>Відкрити хронологію дій у NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="553"/>
@@ -9228,8 +9228,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="598"/>
-        <source>This isn&apos;t a key mapping NectarLink can read.</source>
-        <translation>NectarLink не може прочитати це призначення клавіш.</translation>
+        <source>This isn&apos;t a key mapping NectarlinkAi can read.</source>
+        <translation>NectarlinkAi не може прочитати це призначення клавіш.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="599"/>
@@ -9414,8 +9414,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="612"/>
-        <source>Update NectarLink on %1.</source>
-        <translation>Оновіть NectarLink на %1.</translation>
+        <source>Update NectarlinkAi on %1.</source>
+        <translation>Оновіть NectarlinkAi на %1.</translation>
     </message>
 </context>
 <context>
@@ -9487,43 +9487,43 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
-        <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation>На телефоні відкрийте NectarLink › Налаштування › Дозволи › Керування з ПК і ввімкніть службу спеціальних можливостей.</translation>
+        <source>On your phone, open NectarlinkAi › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
+        <translation>На телефоні відкрийте NectarlinkAi › Налаштування › Дозволи › Керування з ПК і ввімкніть службу спеціальних можливостей.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
-        <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>Потрібен Elevated: налаштуйте його в NectarLink › Налаштування › Дозволи › Керування з ПК або під&apos;єднайте телефон через USB з дозволеним налагодженням через USB.</translation>
+        <source>Needs Elevated: set it up in NectarlinkAi › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <translation>Потрібен Elevated: налаштуйте його в NectarlinkAi › Налаштування › Дозволи › Керування з ПК або під&apos;єднайте телефон через USB з дозволеним налагодженням через USB.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
-        <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
-        <translation>Коли телефон запитає, зробіть NectarLink типовим застосунком для SMS / визначення номера.</translation>
+        <source>On your phone, set NectarlinkAi as the default SMS/Caller ID app when prompted.</source>
+        <translation>Коли телефон запитає, зробіть NectarlinkAi типовим застосунком для SMS / визначення номера.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="65"/>
-        <source>On your phone, open NectarLink and allow Notification access.</source>
-        <translation>На телефоні відкрийте NectarLink і дозвольте доступ до сповіщень.</translation>
+        <source>On your phone, open NectarlinkAi and allow Notification access.</source>
+        <translation>На телефоні відкрийте NectarlinkAi і дозвольте доступ до сповіщень.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="67"/>
-        <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
-        <translation>На телефоні відкрийте NectarLink і дозвольте доступ до «Не турбувати».</translation>
+        <source>On your phone, open NectarlinkAi and allow Do Not Disturb access.</source>
+        <translation>На телефоні відкрийте NectarlinkAi і дозвольте доступ до «Не турбувати».</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="69"/>
-        <source>On your phone, open NectarLink and allow Modify system settings.</source>
-        <translation>На телефоні відкрийте NectarLink і дозвольте змінювати системні налаштування.</translation>
+        <source>On your phone, open NectarlinkAi and allow Modify system settings.</source>
+        <translation>На телефоні відкрийте NectarlinkAi і дозвольте змінювати системні налаштування.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="70"/>
-        <source>Open NectarLink on your phone and grant this permission in Settings.</source>
-        <translation>Відкрийте NectarLink на телефоні й надайте цей дозвіл у налаштуваннях.</translation>
+        <source>Open NectarlinkAi on your phone and grant this permission in Settings.</source>
+        <translation>Відкрийте NectarlinkAi на телефоні й надайте цей дозвіл у налаштуваннях.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
-        <source>Open Settings › Camera to set up the NectarLink virtual camera add-on.</source>
-        <translation>Відкрийте Налаштування › Камера, щоб налаштувати доповнення віртуальної камери NectarLink.</translation>
+        <source>Open Settings › Camera to set up the NectarlinkAi virtual camera add-on.</source>
+        <translation>Відкрийте Налаштування › Камера, щоб налаштувати доповнення віртуальної камери NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
@@ -9541,8 +9541,8 @@ What it needs
         <translation>Телефон ще не дозволив це для цього ПК. У Налаштування › Дозволи можна попросити.</translation>
     </message>
     <message>
-        <source>Open Settings › Camera &amp; Audio to set up the NectarLink virtual camera add-on.</source>
-        <translation type="vanished">Відкрийте Налаштування › Камера й звук, щоб налаштувати доповнення віртуальної камери NectarLink.</translation>
+        <source>Open Settings › Camera &amp; Audio to set up the NectarlinkAi virtual camera add-on.</source>
+        <translation type="vanished">Відкрийте Налаштування › Камера й звук, щоб налаштувати доповнення віртуальної камери NectarlinkAi.</translation>
     </message>
     <message>
         <source>Open Settings › Connection &amp; About and turn on Connect over mobile data.</source>
@@ -9831,8 +9831,8 @@ What it needs
     <name>MediaFlyoutWindow</name>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="15"/>
-        <source>NectarLink Now playing</source>
-        <translation>NectarLink Зараз грає</translation>
+        <source>NectarlinkAi Now playing</source>
+        <translation>NectarlinkAi Зараз грає</translation>
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="151"/>
@@ -9852,8 +9852,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="285"/>
-        <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Відкрити NectarlinkAi</translation>
     </message>
 </context>
 <context>
@@ -10112,8 +10112,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="640"/>
-        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Телефон не надсилає SMS для цього ПК. Дозвольте це в застосунку NectarLink на телефоні.</translation>
+        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarlinkAi app on the phone.</source>
+        <translation>Телефон не надсилає SMS для цього ПК. Дозвольте це в застосунку NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="641"/>
@@ -10122,13 +10122,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="645"/>
-        <source>To reply to a group, update NectarLink on the phone.</source>
-        <translation>Щоб відповісти групі, оновіть NectarLink на телефоні.</translation>
+        <source>To reply to a group, update NectarlinkAi on the phone.</source>
+        <translation>Щоб відповісти групі, оновіть NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="646"/>
-        <source>To text a group, update NectarLink on the phone.</source>
-        <translation>Щоб написати групі, оновіть NectarLink на телефоні.</translation>
+        <source>To text a group, update NectarlinkAi on the phone.</source>
+        <translation>Щоб написати групі, оновіть NectarlinkAi на телефоні.</translation>
     </message>
 </context>
 <context>
@@ -10608,13 +10608,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1265"/>
-        <source>Update NectarLink on the phone to text a group</source>
-        <translation>Оновіть NectarLink на телефоні, щоб писати групі</translation>
+        <source>Update NectarlinkAi on the phone to text a group</source>
+        <translation>Оновіть NectarlinkAi на телефоні, щоб писати групі</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1675"/>
-        <source>Update NectarLink on the phone to reply to a group</source>
-        <translation>Оновіть NectarLink на телефоні, щоб відповісти групі</translation>
+        <source>Update NectarlinkAi on the phone to reply to a group</source>
+        <translation>Оновіть NectarlinkAi на телефоні, щоб відповісти групі</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1679"/>
@@ -10794,8 +10794,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="675"/>
-        <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Налаштуйте бездротове налагодження в NectarLink на телефоні, щоб відкривати тут його застосунки.</translation>
+        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
+        <translation>Налаштуйте бездротове налагодження в NectarlinkAi на телефоні, щоб відкривати тут його застосунки.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="676"/>
@@ -10804,8 +10804,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="678"/>
-        <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
-        <translation>Застосунок не відкрився на телефоні. Спробуйте ще раз або відкрийте NectarLink на телефоні й перевірте бездротове налагодження.</translation>
+        <source>The app didn&apos;t open on the phone. Try again, or open NectarlinkAi on the phone to check Wireless debugging.</source>
+        <translation>Застосунок не відкрився на телефоні. Спробуйте ще раз або відкрийте NectarlinkAi на телефоні й перевірте бездротове налагодження.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="680"/>
@@ -10844,8 +10844,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="687"/>
-        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
-        <translation>Застосунок на цьому телефоні поки не ділиться екраном. Оновіть NectarLink на телефоні.</translation>
+        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarlinkAi on the phone.</source>
+        <translation>Застосунок на цьому телефоні поки не ділиться екраном. Оновіть NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="688"/>
@@ -10894,8 +10894,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="658"/>
-        <source>On your phone, tap Allow / turn on Control from your PC in NectarLink</source>
-        <translation>На телефоні натисніть «Дозволити» або увімкніть «Керування з ПК» у NectarLink</translation>
+        <source>On your phone, tap Allow / turn on Control from your PC in NectarlinkAi</source>
+        <translation>На телефоні натисніть «Дозволити» або увімкніть «Керування з ПК» у NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="660"/>
@@ -10962,8 +10962,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="695"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarLink on the phone.</source>
-        <translation>Телефон не надає цього доступу цьому ПК. Дозвольте його в NectarLink на телефоні.</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarlinkAi on the phone.</source>
+        <translation>Телефон не надає цього доступу цьому ПК. Дозвольте його в NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="696"/>
@@ -11040,8 +11040,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="557"/>
-        <source>Share a file with NectarLink from any app on the phone. It shows up here, ready to drag onto your PC.</source>
-        <translation>Поділіться файлом із NectarLink з будь-якого застосунку на телефоні. Він з&apos;явиться тут, і його можна буде перетягнути на ПК.</translation>
+        <source>Share a file with NectarlinkAi from any app on the phone. It shows up here, ready to drag onto your PC.</source>
+        <translation>Поділіться файлом із NectarlinkAi з будь-якого застосунку на телефоні. Він з&apos;явиться тут, і його можна буде перетягнути на ПК.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="558"/>
@@ -11055,13 +11055,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="559"/>
-        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarLink on the phone.</source>
-        <translation>Фото не надано цьому ПК. Увімкніть їх для цього телефона в налаштуваннях і дозвольте в NectarLink на телефоні.</translation>
+        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarlinkAi on the phone.</source>
+        <translation>Фото не надано цьому ПК. Увімкніть їх для цього телефона в налаштуваннях і дозвольте в NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="560"/>
-        <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>Дозвольте цьому ПК переглядати файли в застосунку NectarLink на телефоні й спробуйте ще раз.</translation>
+        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
+        <translation>Дозвольте цьому ПК переглядати файли в застосунку NectarlinkAi на телефоні й спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="561"/>
@@ -11098,13 +11098,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>%1 · NectarLink</source>
-        <translation>%1 · NectarLink</translation>
+        <source>%1 · NectarlinkAi</source>
+        <translation>%1 · NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>Phone screen · NectarLink</source>
-        <translation>Екран телефона · NectarLink</translation>
+        <source>Phone screen · NectarlinkAi</source>
+        <translation>Екран телефона · NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1245"/>
@@ -11374,18 +11374,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1991"/>
-        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>%1 працює на HarmonyOS, яка не дозволяє NectarLink керувати екраном. Переглядати його все одно можна.</translation>
+        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
+        <translation>%1 працює на HarmonyOS, яка не дозволяє NectarlinkAi керувати екраном. Переглядати його все одно можна.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1992"/>
-        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>Цей телефон працює на HarmonyOS, яка не дозволяє NectarLink керувати екраном. Переглядати його все одно можна.</translation>
+        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
+        <translation>Цей телефон працює на HarmonyOS, яка не дозволяє NectarlinkAi керувати екраном. Переглядати його все одно можна.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1993"/>
-        <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
-        <translation>Щоб керувати телефоном, увімкніть «Керування з ПК» в налаштуваннях NectarLink на телефоні.</translation>
+        <source>To control the phone, turn on Control from your PC in NectarlinkAi&apos;s settings on the phone.</source>
+        <translation>Щоб керувати телефоном, увімкніть «Керування з ПК» в налаштуваннях NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2005"/>
@@ -11923,8 +11923,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="531"/>
-        <source>Turn on Notification access in NectarLink on your phone to see alerts here.</source>
-        <translation>Увімкніть Доступ до сповіщень у NectarLink на телефоні, щоб бачити сповіщення тут.</translation>
+        <source>Turn on Notification access in NectarlinkAi on your phone to see alerts here.</source>
+        <translation>Увімкніть Доступ до сповіщень у NectarlinkAi на телефоні, щоб бачити сповіщення тут.</translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="533"/>
@@ -12267,8 +12267,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
-        <source>Install NectarLink</source>
-        <translation>Встановіть NectarLink</translation>
+        <source>Install NectarlinkAi</source>
+        <translation>Встановіть NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
@@ -12300,8 +12300,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
-        <source>Open NectarLink on your phone</source>
-        <translation>Відкрийте NectarLink на телефоні</translation>
+        <source>Open NectarlinkAi on your phone</source>
+        <translation>Відкрийте NectarlinkAi на телефоні</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
@@ -12310,8 +12310,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="248"/>
-        <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
-        <translation>На телефоні відкрийте NectarLink і виберіть «Спарити поблизу». Він з&apos;явиться тут. Щоб спарити інший ПК, відкрийте це й на тому ПК.</translation>
+        <source>On your phone, open NectarlinkAi and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
+        <translation>На телефоні відкрийте NectarlinkAi і виберіть «Спарити поблизу». Він з&apos;явиться тут. Щоб спарити інший ПК, відкрийте це й на тому ПК.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="278"/>
@@ -12421,8 +12421,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="53"/>
-        <source>Open NectarLink on %1 to allow it.</source>
-        <translation>Відкрийте NectarLink на %1, щоб дозволити.</translation>
+        <source>Open NectarlinkAi on %1 to allow it.</source>
+        <translation>Відкрийте NectarlinkAi на %1, щоб дозволити.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="82"/>
@@ -12526,8 +12526,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="285"/>
-        <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Потрібно, щоб NectarLink був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
+        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>Потрібно, щоб NectarlinkAi був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="295"/>
@@ -13265,8 +13265,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="754"/>
-        <source>Another build of NectarLink is on this phone</source>
-        <translation>На цьому телефоні інша збірка NectarLink</translation>
+        <source>Another build of NectarlinkAi is on this phone</source>
+        <translation>На цьому телефоні інша збірка NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="755"/>
@@ -13305,8 +13305,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="762"/>
-        <source>NectarLink needs Android 8.0 or newer.</source>
-        <translation>NectarLink потребує Android 8.0 або новішого.</translation>
+        <source>NectarlinkAi needs Android 8.0 or newer.</source>
+        <translation>NectarlinkAi потребує Android 8.0 або новішого.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="763"/>
@@ -13350,8 +13350,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="771"/>
-        <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
-        <translation>Немає чого встановлювати. Відкрийте NectarLink на телефоні, щоб спарити його.</translation>
+        <source>There&apos;s nothing to install. Open NectarlinkAi on the phone to pair it.</source>
+        <translation>Немає чого встановлювати. Відкрийте NectarlinkAi на телефоні, щоб спарити його.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="772"/>
@@ -13363,13 +13363,13 @@ What it needs
     <name>PhoneInstallPane</name>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="146"/>
-        <source>Put NectarLink on a phone over USB</source>
-        <translation>Встановити NectarLink на телефон через USB</translation>
+        <source>Put NectarlinkAi on a phone over USB</source>
+        <translation>Встановити NectarlinkAi на телефон через USB</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="154"/>
-        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
-        <translation>Для телефонів, що блокують встановлення з браузера, або коли кабелем просто зручніше. NectarLink перевірить, що потрібно, і проведе вас через решту.</translation>
+        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarlinkAi checks what&apos;s needed and walks you through the rest.</source>
+        <translation>Для телефонів, що блокують встановлення з браузера, або коли кабелем просто зручніше. NectarlinkAi перевірить, що потрібно, і проведе вас через решту.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="172"/>
@@ -13378,8 +13378,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="182"/>
-        <source>USB is turned off for this copy of NectarLink.</source>
-        <translation>USB вимкнено для цієї копії NectarLink.</translation>
+        <source>USB is turned off for this copy of NectarlinkAi.</source>
+        <translation>USB вимкнено для цієї копії NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="183"/>
@@ -13393,18 +13393,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="194"/>
-        <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
-        <translation>Готово. NectarLink використовує копію, завантажену з Google.</translation>
+        <source>Ready. NectarlinkAi uses the copy it downloaded from Google.</source>
+        <translation>Готово. NectarlinkAi використовує копію, завантажену з Google.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="195"/>
-        <source>Ready. NectarLink uses the ones already on this PC.</source>
-        <translation>Готово. NectarLink використовує ті, що вже є на цьому ПК.</translation>
+        <source>Ready. NectarlinkAi uses the ones already on this PC.</source>
+        <translation>Готово. NectarlinkAi використовує ті, що вже є на цьому ПК.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="206"/>
-        <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>На цьому ПК їх ще немає. NectarLink може завантажити їх з Google: близько 8 МБ, зберігаються у власній папці NectarLink і також потрібні для підключення телефонів кабелем.</translation>
+        <source>This PC doesn&apos;t have them yet. NectarlinkAi can get them from Google: about 8 MB, kept in NectarlinkAi&apos;s own folder, and also used to connect phones over a cable.</source>
+        <translation>На цьому ПК їх ще немає. NectarlinkAi може завантажити їх з Google: близько 8 МБ, зберігаються у власній папці NectarlinkAi і також потрібні для підключення телефонів кабелем.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="214"/>
@@ -13509,18 +13509,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="334"/>
-        <source>Install NectarLink</source>
-        <translation>Встановіть NectarLink</translation>
+        <source>Install NectarlinkAi</source>
+        <translation>Встановіть NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="344"/>
-        <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink %1 береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
+        <source>NectarlinkAi %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>NectarlinkAi %1 береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="345"/>
-        <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
+        <source>NectarlinkAi comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>NectarlinkAi береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="615"/>
@@ -13534,18 +13534,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="620"/>
-        <source>NectarLink isn&apos;t on it yet</source>
-        <translation>NectarLink ще не встановлено</translation>
+        <source>NectarlinkAi isn&apos;t on it yet</source>
+        <translation>NectarlinkAi ще не встановлено</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="622"/>
-        <source>has NectarLink %1, %2 is newer</source>
-        <translation>має NectarLink %1, %2 новіша</translation>
+        <source>has NectarlinkAi %1, %2 is newer</source>
+        <translation>має NectarlinkAi %1, %2 новіша</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="624"/>
-        <source>has NectarLink %1</source>
-        <translation>має NectarLink %1</translation>
+        <source>has NectarlinkAi %1</source>
+        <translation>має NectarlinkAi %1</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="639"/>
@@ -13565,13 +13565,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="660"/>
-        <source>Downloading NectarLink… %1%</source>
-        <translation>Завантаження NectarLink… %1%</translation>
+        <source>Downloading NectarlinkAi… %1%</source>
+        <translation>Завантаження NectarlinkAi… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="661"/>
-        <source>Getting NectarLink…</source>
-        <translation>Отримуємо NectarLink…</translation>
+        <source>Getting NectarlinkAi…</source>
+        <translation>Отримуємо NectarlinkAi…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="663"/>
@@ -13590,8 +13590,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="708"/>
-        <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarLink %1 встановлено, він відкривається на телефоні. Завершіть там налаштування, а потім спарте його з цим ПК на головній.</translation>
+        <source>NectarlinkAi %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
+        <translation>NectarlinkAi %1 встановлено, він відкривається на телефоні. Завершіть там налаштування, а потім спарте його з цим ПК на головній.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="721"/>
@@ -13610,8 +13610,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="770"/>
-        <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>Видалити NectarLink на %1 з усіма даними, зокрема спареними ПК? Це не можна скасувати.</translation>
+        <source>Remove the NectarlinkAi on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
+        <translation>Видалити NectarlinkAi на %1 з усіма даними, зокрема спареними ПК? Це не можна скасувати.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="776"/>
@@ -13638,8 +13638,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="775"/>
-        <source>Update NectarLink on %1 to use its microphone.</source>
-        <translation>Оновіть NectarLink на %1, щоб використовувати його мікрофон.</translation>
+        <source>Update NectarlinkAi on %1 to use its microphone.</source>
+        <translation>Оновіть NectarlinkAi на %1, щоб використовувати його мікрофон.</translation>
     </message>
 </context>
 <context>
@@ -13666,8 +13666,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="780"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Телефон не відкриває до цього доступ для цього ПК. Дозвольте його в застосунку NectarLink на телефоні.</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarlinkAi app on the phone.</source>
+        <translation>Телефон не відкриває до цього доступ для цього ПК. Дозвольте його в застосунку NectarlinkAi на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="781"/>
@@ -13805,13 +13805,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="425"/>
-        <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>Дозвольте цьому ПК переглядати файли в застосунку NectarLink на телефоні й спробуйте ще раз.</translation>
+        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
+        <translation>Дозвольте цьому ПК переглядати файли в застосунку NectarlinkAi на телефоні й спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="426"/>
-        <source>Grant access to files in the NectarLink app on %1.</source>
-        <translation>Надайте доступ до файлів у застосунку NectarLink на пристрої %1.</translation>
+        <source>Grant access to files in the NectarlinkAi app on %1.</source>
+        <translation>Надайте доступ до файлів у застосунку NectarlinkAi на пристрої %1.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="427"/>
@@ -13848,8 +13848,8 @@ What it needs
     <name>PhonePictureRow</name>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="44"/>
-        <source>Needs NectarLink 0.1.7 on the phone.</source>
-        <translation>Потрібен NectarLink 0.1.7 на телефоні.</translation>
+        <source>Needs NectarlinkAi 0.1.7 on the phone.</source>
+        <translation>Потрібен NectarlinkAi 0.1.7 на телефоні.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="45"/>
@@ -13976,8 +13976,8 @@ What it needs
     <name>PhoneSound</name>
     <message>
         <location filename="rust_strings.h" line="782"/>
-        <source>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</source>
-        <translation>%1 не зміг запитати дозвіл на показ звуку. Перевірте, чи NectarLink може показувати сповіщення на телефоні.</translation>
+        <source>%1 couldn&apos;t ask to share its sound. Check that NectarlinkAi can show notifications on the phone.</source>
+        <translation>%1 не зміг запитати дозвіл на показ звуку. Перевірте, чи NectarlinkAi може показувати сповіщення на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="783"/>
@@ -13991,8 +13991,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="785"/>
-        <source>Update NectarLink on %1 to play its sound here.</source>
-        <translation>Оновіть NectarLink на %1, щоб відтворювати його звук тут.</translation>
+        <source>Update NectarlinkAi on %1 to play its sound here.</source>
+        <translation>Оновіть NectarlinkAi на %1, щоб відтворювати його звук тут.</translation>
     </message>
 </context>
 <context>
@@ -14044,8 +14044,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="795"/>
-        <source>Update NectarLink on %1 to back up its photos.</source>
-        <translation>Оновіть NectarLink на %1, щоб робити резервні копії його фото.</translation>
+        <source>Update NectarlinkAi on %1 to back up its photos.</source>
+        <translation>Оновіть NectarlinkAi на %1, щоб робити резервні копії його фото.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="796"/>
@@ -14148,8 +14148,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="829"/>
-        <source>Update NectarLink on the phone to move originals. You can still save a copy.</source>
-        <translation>Оновіть NectarLink на телефоні, щоб переміщувати оригінали. Ви й далі можете зберегти копію.</translation>
+        <source>Update NectarlinkAi on the phone to move originals. You can still save a copy.</source>
+        <translation>Оновіть NectarlinkAi на телефоні, щоб переміщувати оригінали. Ви й далі можете зберегти копію.</translation>
     </message>
     <message>
         <source>Saved %1 to %2.</source>
@@ -14782,8 +14782,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="835"/>
-        <source>Update NectarLink on %1 to play on it.</source>
-        <translation>Оновіть NectarLink на %1, щоб відтворювати на ньому.</translation>
+        <source>Update NectarlinkAi on %1 to play on it.</source>
+        <translation>Оновіть NectarlinkAi на %1, щоб відтворювати на ньому.</translation>
     </message>
 </context>
 <context>
@@ -14878,8 +14878,8 @@ What it needs
     <message>
         <location filename="../qml/components/QuitRow.qml" line="31"/>
         <location filename="../qml/components/QuitRow.qml" line="59"/>
-        <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Вийти з NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitRow.qml" line="32"/>
@@ -14891,8 +14891,8 @@ What it needs
     <name>QuitSheet</name>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="23"/>
-        <source>Quit NectarLink?</source>
-        <translation>Вийти з NectarLink?</translation>
+        <source>Quit NectarlinkAi?</source>
+        <translation>Вийти з NectarlinkAi?</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="48"/>
@@ -15356,8 +15356,8 @@ What it needs
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../qml/components/ReportSheet.qml" line="120"/>
-        <source>What part of NectarLink?</source>
-        <translation>Яка частина NectarLink?</translation>
+        <source>What part of NectarlinkAi?</source>
+        <translation>Яка частина NectarlinkAi?</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="124"/>
@@ -15388,8 +15388,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="216"/>
-        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarLink, only what you wrote above.</source>
-        <translation>Це все, що є у звіті. Він буде публічним на GitHub. У ньому немає імен, повідомлень, файлів, номерів чи адрес з NectarLink, лише те, що ви написали вище.</translation>
+        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarlinkAi, only what you wrote above.</source>
+        <translation>Це все, що є у звіті. Він буде публічним на GitHub. У ньому немає імен, повідомлень, файлів, номерів чи адрес з NectarlinkAi, лише те, що ви написали вище.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="224"/>
@@ -15448,8 +15448,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="315"/>
-        <source>NectarLink couldn&apos;t reach the report service. It will send the report later by itself.</source>
-        <translation>NectarLink не зміг зв&apos;язатися зі службою звітів. Він сам надішле звіт пізніше.</translation>
+        <source>NectarlinkAi couldn&apos;t reach the report service. It will send the report later by itself.</source>
+        <translation>NectarlinkAi не зміг зв&apos;язатися зі службою звітів. Він сам надішле звіт пізніше.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="316"/>
@@ -15534,13 +15534,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="878"/>
-        <source>Send to %1 with NectarLink</source>
-        <translation>Надіслати на %1 через NectarLink</translation>
+        <source>Send to %1 with NectarlinkAi</source>
+        <translation>Надіслати на %1 через NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="879"/>
-        <source>Send with NectarLink</source>
-        <translation>Надіслати через NectarLink</translation>
+        <source>Send with NectarlinkAi</source>
+        <translation>Надіслати через NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="880"/>
@@ -15584,8 +15584,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="874"/>
-        <source>Files are turned off for this device. Turn them on in NectarLink.</source>
-        <translation>Файли для цього пристрою вимкнено. Увімкніть їх у NectarLink.</translation>
+        <source>Files are turned off for this device. Turn them on in NectarlinkAi.</source>
+        <translation>Файли для цього пристрою вимкнено. Увімкніть їх у NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="877"/>
@@ -15614,8 +15614,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="876"/>
-        <source>Pair your phone in NectarLink to share with it.</source>
-        <translation>Спарте телефон у NectarLink, щоб ділитися з ним.</translation>
+        <source>Pair your phone in NectarlinkAi to share with it.</source>
+        <translation>Спарте телефон у NectarlinkAi, щоб ділитися з ним.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="882"/>
@@ -15783,8 +15783,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="144"/>
-        <source>Needs a newer NectarLink on %1</source>
-        <translation>Потрібна новіша версія NectarLink на %1</translation>
+        <source>Needs a newer NectarlinkAi on %1</source>
+        <translation>Потрібна новіша версія NectarlinkAi на %1</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="146"/>
@@ -15908,8 +15908,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4815"/>
-        <source>Keep NectarLink windows, mirrored screens, and popups out of screen shares and screenshots.</source>
-        <translation>Вікна NectarLink, віддзеркалені екрани та спливні вікна не потрапляють у показ екрана й на знімки екрана.</translation>
+        <source>Keep NectarlinkAi windows, mirrored screens, and popups out of screen shares and screenshots.</source>
+        <translation>Вікна NectarlinkAi, віддзеркалені екрани та спливні вікна не потрапляють у показ екрана й на знімки екрана.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5132"/>
@@ -16378,13 +16378,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3880"/>
-        <source>NectarLink follows the system unless you pick one.</source>
-        <translation>NectarLink використовує мову системи, якщо ви не виберете іншу.</translation>
+        <source>NectarlinkAi follows the system unless you pick one.</source>
+        <translation>NectarlinkAi використовує мову системи, якщо ви не виберете іншу.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3879"/>
-        <source>NectarLink follows Windows unless you pick one.</source>
-        <translation>NectarLink використовує мову Windows, якщо ви не виберете іншу.</translation>
+        <source>NectarlinkAi follows Windows unless you pick one.</source>
+        <translation>NectarlinkAi використовує мову Windows, якщо ви не виберете іншу.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3369"/>
@@ -16628,8 +16628,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5629"/>
-        <source>Support NectarLink</source>
-        <translation>Підтримати NectarLink</translation>
+        <source>Support NectarlinkAi</source>
+        <translation>Підтримати NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="119"/>
@@ -16661,8 +16661,8 @@ What it needs
         <translation>Розмір інтерфейсу</translation>
     </message>
     <message>
-        <source>Makes text and everything else bigger. Applies when you restart NectarLink.</source>
-        <translation type="vanished">Збільшує текст і все інше. Застосовується після перезапуску NectarLink.</translation>
+        <source>Makes text and everything else bigger. Applies when you restart NectarlinkAi.</source>
+        <translation type="vanished">Збільшує текст і все інше. Застосовується після перезапуску NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2386"/>
@@ -17285,8 +17285,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1595"/>
-        <source>Pause pop-ups on Home stays on until you resume them, even when NectarLink or the PC restarts.</source>
-        <translation>«Призупинити спливні вікна» на головній діє, доки ви їх не відновите, навіть після перезапуску NectarLink чи ПК.</translation>
+        <source>Pause pop-ups on Home stays on until you resume them, even when NectarlinkAi or the PC restarts.</source>
+        <translation>«Призупинити спливні вікна» на головній діє, доки ви їх не відновите, навіть після перезапуску NectarlinkAi чи ПК.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1606"/>
@@ -17890,8 +17890,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
-        <source>Use it as this PC&apos;s camera, as NectarLink Webcam.</source>
-        <translation>Використовуйте його як камеру цього ПК, як NectarLink Webcam.</translation>
+        <source>Use it as this PC&apos;s camera, as NectarlinkAi Webcam.</source>
+        <translation>Використовуйте його як камеру цього ПК, як NectarlinkAi Webcam.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -18217,8 +18217,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3317"/>
-        <source>Makes everything bigger, text included. Applies when you restart NectarLink.</source>
-        <translation>Збільшує все, зокрема текст. Застосовується після перезапуску NectarLink.</translation>
+        <source>Makes everything bigger, text included. Applies when you restart NectarlinkAi.</source>
+        <translation>Збільшує все, зокрема текст. Застосовується після перезапуску NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3335"/>
@@ -18675,8 +18675,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5209"/>
-        <source>Applies when NectarLink restarts.</source>
-        <translation>Застосовується після перезапуску NectarLink.</translation>
+        <source>Applies when NectarlinkAi restarts.</source>
+        <translation>Застосовується після перезапуску NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5211"/>
@@ -18685,8 +18685,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5212"/>
-        <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
-        <translation>Вимкнено: NectarLink ніколи не просить телефон на кабелі про налагодження через USB. Wi-Fi працює як завжди.</translation>
+        <source>Off: NectarlinkAi never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
+        <translation>Вимкнено: NectarlinkAi ніколи не просить телефон на кабелі про налагодження через USB. Wi-Fi працює як завжди.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5239"/>
@@ -18841,8 +18841,8 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5379"/>
         <location filename="../qml/pages/SettingsPage.qml" line="5565"/>
-        <source>NectarLink %1</source>
-        <translation>NectarLink %1</translation>
+        <source>NectarlinkAi %1</source>
+        <translation>NectarlinkAi %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5566"/>
@@ -18883,8 +18883,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5463"/>
-        <source>It&apos;s the same for everyone who uses NectarLink on this PC.</source>
-        <translation>Однаково для всіх, хто користується NectarLink на цьому ПК.</translation>
+        <source>It&apos;s the same for everyone who uses NectarlinkAi on this PC.</source>
+        <translation>Однаково для всіх, хто користується NectarlinkAi на цьому ПК.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5480"/>
@@ -18953,8 +18953,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5603"/>
-        <source>Follow me. I post what&apos;s coming to NectarLink and other things I make.</source>
-        <translation>Стежте за мною. Я пишу про те, що готується в NectarLink, і про інші свої проєкти.</translation>
+        <source>Follow me. I post what&apos;s coming to NectarlinkAi and other things I make.</source>
+        <translation>Стежте за мною. Я пишу про те, що готується в NectarlinkAi, і про інші свої проєкти.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5616"/>
@@ -18968,8 +18968,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5630"/>
-        <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarLink безкоштовний і з відкритим кодом. Якщо він хоч трохи полегшує вам життя, ви можете допомогти йому розвиватися. Дякуємо!</translation>
+        <source>NectarlinkAi is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
+        <translation>NectarlinkAi безкоштовний і з відкритим кодом. Якщо він хоч трохи полегшує вам життя, ви можете допомогти йому розвиватися. Дякуємо!</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5635"/>
@@ -19013,8 +19013,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5874"/>
-        <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>Телефон один раз попросить впустити цей ПК. NectarLink там також потребує доступу до всіх файлів або цієї папки в «Лише вибрані папки».</translation>
+        <source>The phone asks once to let this PC in. NectarlinkAi there also needs All files access, or this folder under Selected folders only.</source>
+        <translation>Телефон один раз попросить впустити цей ПК. NectarlinkAi там також потребує доступу до всіх файлів або цієї папки в «Лише вибрані папки».</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5877"/>
@@ -19126,8 +19126,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6117"/>
-        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
-        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає система; NectarLink їх ніколи не бачить.</translation>
+        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarlinkAi never sees them.</source>
+        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає система; NectarlinkAi їх ніколи не бачить.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6118"/>
@@ -19136,8 +19136,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6120"/>
-        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
-        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає Windows; NectarLink їх ніколи не бачить.</translation>
+        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarlinkAi never sees them.</source>
+        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає Windows; NectarlinkAi їх ніколи не бачить.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6121"/>
@@ -19376,8 +19376,8 @@ What it needs
         <translation type="vanished">Правий клік і далі відкриває меню, де також є «Зараз грає».</translation>
     </message>
     <message>
-        <source>Open NectarLink</source>
-        <translation type="vanished">Відкрити NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation type="vanished">Відкрити NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4005"/>
@@ -19556,13 +19556,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="70"/>
-        <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Потрібно, щоб NectarLink був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
+        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>Потрібно, щоб NectarlinkAi був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="143"/>
-        <source>Windows only loads this from NectarLink in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
-        <translation>Windows завантажує це лише з NectarLink у Program Files. Перевстановіть його в типову папку, потім вимкніть і ввімкніть це.</translation>
+        <source>Windows only loads this from NectarlinkAi in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
+        <translation>Windows завантажує це лише з NectarlinkAi у Program Files. Перевстановіть його в типову папку, потім вимкніть і ввімкніть це.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2809"/>
@@ -19572,8 +19572,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2811"/>
-        <source>Pressing Play in NectarLink pauses whatever else is playing on this PC and your phones.</source>
-        <translation>Натискання «Відтворити» в NectarLink призупиняє все інше, що грає на цьому ПК і ваших телефонах.</translation>
+        <source>Pressing Play in NectarlinkAi pauses whatever else is playing on this PC and your phones.</source>
+        <translation>Натискання «Відтворити» в NectarlinkAi призупиняє все інше, що грає на цьому ПК і ваших телефонах.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2823"/>
@@ -19655,8 +19655,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="245"/>
-        <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <source>Quit NectarlinkAi</source>
+        <translation>Вийти з NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="246"/>
@@ -19711,8 +19711,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1575"/>
-        <source>Change this in NectarLink on %1</source>
-        <translation>Змінити можна в NectarLink на %1</translation>
+        <source>Change this in NectarlinkAi on %1</source>
+        <translation>Змінити можна в NectarlinkAi на %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1576"/>
@@ -19754,8 +19754,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="895"/>
-        <source>Couldn&apos;t uninstall NectarLink: %1</source>
-        <translation>Не вдалося видалити NectarLink: %1</translation>
+        <source>Couldn&apos;t uninstall NectarlinkAi: %1</source>
+        <translation>Не вдалося видалити NectarlinkAi: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="900"/>
@@ -19784,8 +19784,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="906"/>
-        <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
-        <translation>Деінсталятора немає. Перевстановіть NectarLink, а потім видаліть його.</translation>
+        <source>The uninstaller is missing. Reinstall NectarlinkAi, then uninstall it.</source>
+        <translation>Деінсталятора немає. Перевстановіть NectarlinkAi, а потім видаліть його.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="907"/>
@@ -19819,8 +19819,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="892"/>
-        <source>Closing NectarLink</source>
-        <translation>Закриття NectarLink</translation>
+        <source>Closing NectarlinkAi</source>
+        <translation>Закриття NectarlinkAi</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="893"/>
@@ -19867,18 +19867,18 @@ What it needs
     <name>SetupWindow</name>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>Uninstall NectarLink</source>
-        <translation>Видалити NectarLink</translation>
+        <source>Uninstall NectarlinkAi</source>
+        <translation>Видалити NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>NectarLink Setup</source>
-        <translation>Встановлення NectarLink</translation>
+        <source>NectarlinkAi Setup</source>
+        <translation>Встановлення NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="70"/>
-        <source>Install NectarLink in</source>
-        <translation>Встановити NectarLink у</translation>
+        <source>Install NectarlinkAi in</source>
+        <translation>Встановити NectarlinkAi у</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="123"/>
@@ -19890,13 +19890,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="191"/>
-        <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <source>NectarlinkAi</source>
+        <translation>NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
-        <source>Couldn&apos;t uninstall NectarLink</source>
-        <translation>Не вдалося видалити NectarLink</translation>
+        <source>Couldn&apos;t uninstall NectarlinkAi</source>
+        <translation>Не вдалося видалити NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
@@ -19905,28 +19905,28 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="222"/>
-        <source>Uninstalling NectarLink</source>
-        <translation>Видалення NectarLink</translation>
+        <source>Uninstalling NectarlinkAi</source>
+        <translation>Видалення NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
-        <source>Updating NectarLink</source>
-        <translation>Оновлення NectarLink</translation>
+        <source>Updating NectarlinkAi</source>
+        <translation>Оновлення NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="224"/>
-        <source>Installing NectarLink</source>
-        <translation>Встановлення NectarLink</translation>
+        <source>Installing NectarlinkAi</source>
+        <translation>Встановлення NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="225"/>
-        <source>Uninstall NectarLink?</source>
-        <translation>Видалити NectarLink?</translation>
+        <source>Uninstall NectarlinkAi?</source>
+        <translation>Видалити NectarlinkAi?</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="240"/>
-        <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>Шкода, що ви йдете. Це видалить NectarLink, його налаштування й спарювання на цьому ПК. Отримані файли лишаться в %1.</translation>
+        <source>Sorry to see you go. This uninstalls NectarlinkAi and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
+        <translation>Шкода, що ви йдете. Це видалить NectarlinkAi, його налаштування й спарювання на цьому ПК. Отримані файли лишаться в %1.</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="242"/>
@@ -19975,8 +19975,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="302"/>
-        <source>Keep NectarLink</source>
-        <translation>Залишити NectarLink</translation>
+        <source>Keep NectarlinkAi</source>
+        <translation>Залишити NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="360"/>
@@ -20006,13 +20006,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarLink is uninstalled</source>
-        <translation>NectarLink видалено</translation>
+        <source>NectarlinkAi is uninstalled</source>
+        <translation>NectarlinkAi видалено</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarLink is ready</source>
-        <translation>NectarLink готовий</translation>
+        <source>NectarlinkAi is ready</source>
+        <translation>NectarlinkAi готовий</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="485"/>
@@ -20036,13 +20036,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="535"/>
-        <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Відкрити NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="595"/>
-        <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarLink встановлюється в Program Files або вибрану вами папку для всіх користувачів цього ПК. Інсталятор також:</translation>
+        <source>NectarlinkAi goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
+        <translation>NectarlinkAi встановлюється в Program Files або вибрану вами папку для всіх користувачів цього ПК. Інсталятор також:</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="597"/>
@@ -20079,8 +20079,8 @@ What it needs
     <name>ShelfWindow</name>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="16"/>
-        <source>NectarLink Shelf</source>
-        <translation>NectarLink Shelf</translation>
+        <source>NectarlinkAi Shelf</source>
+        <translation>NectarlinkAi Shelf</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="53"/>
@@ -20313,8 +20313,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="311"/>
-        <source>Enjoying NectarLink?</source>
-        <translation>Подобається NectarLink?</translation>
+        <source>Enjoying NectarlinkAi?</source>
+        <translation>Подобається NectarlinkAi?</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="321"/>
@@ -20341,13 +20341,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="918"/>
-        <source>On the phone, allow All files access for NectarLink.</source>
-        <translation>На телефоні дозвольте NectarLink доступ до всіх файлів.</translation>
+        <source>On the phone, allow All files access for NectarlinkAi.</source>
+        <translation>На телефоні дозвольте NectarlinkAi доступ до всіх файлів.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="919"/>
-        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
-        <translation>На телефоні в NectarLink увімкніть «Переглядати сховище цього телефона у Провіднику».</translation>
+        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarlinkAi.</source>
+        <translation>На телефоні в NectarlinkAi увімкніть «Переглядати сховище цього телефона у Провіднику».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="920"/>
@@ -20835,8 +20835,8 @@ What it needs
     <name>Transfers</name>
     <message>
         <location filename="rust_strings.h" line="955"/>
-        <source>Accept in NectarLink to save to %1</source>
-        <translation>Прийміть у NectarLink, щоб зберегти в %1</translation>
+        <source>Accept in NectarlinkAi to save to %1</source>
+        <translation>Прийміть у NectarlinkAi, щоб зберегти в %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="957"/>
@@ -20884,8 +20884,8 @@ What it needs
         <translation>Папка для отриманих файлів недоступна, тож вони зберігаються в %1. Перевірте Налаштування › Файли й синхронізація.</translation>
     </message>
     <message>
-        <source>Accept in NectarLink to save to Downloads\Nectarlink</source>
-        <translation type="vanished">Прийміть у NectarLink, щоб зберегти в Downloads\Nectarlink</translation>
+        <source>Accept in NectarlinkAi to save to Downloads\Nectarlink</source>
+        <translation type="vanished">Прийміть у NectarlinkAi, щоб зберегти в Downloads\Nectarlink</translation>
     </message>
     <message>
         <source>From %1, opened from Downloads\Nectarlink</source>
@@ -20933,8 +20933,8 @@ What it needs
     <name>TrayClickRows</name>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="32"/>
-        <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <source>Open NectarlinkAi</source>
+        <translation>Відкрити NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="33"/>
@@ -21115,28 +21115,28 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="969"/>
-        <source>NectarLink %1 is available</source>
-        <translation>Доступний NectarLink %1</translation>
+        <source>NectarlinkAi %1 is available</source>
+        <translation>Доступний NectarlinkAi %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="970"/>
-        <source>NectarLink %1 is available.</source>
-        <translation>Доступний NectarLink %1.</translation>
+        <source>NectarlinkAi %1 is available.</source>
+        <translation>Доступний NectarlinkAi %1.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="971"/>
-        <source>NectarLink is still on the version you had. Try again from Settings.</source>
-        <translation>NectarLink досі на попередній версії. Спробуйте ще раз з налаштувань.</translation>
+        <source>NectarlinkAi is still on the version you had. Try again from Settings.</source>
+        <translation>NectarlinkAi досі на попередній версії. Спробуйте ще раз з налаштувань.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="972"/>
-        <source>NectarLink is up to date.</source>
-        <translation>NectarLink оновлено до останньої версії.</translation>
+        <source>NectarlinkAi is up to date.</source>
+        <translation>NectarlinkAi оновлено до останньої версії.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="973"/>
-        <source>NectarLink is updated to %1</source>
-        <translation>NectarLink оновлено до %1</translation>
+        <source>NectarlinkAi is updated to %1</source>
+        <translation>NectarlinkAi оновлено до %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="974"/>
@@ -21175,8 +21175,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="981"/>
-        <source>The update is installed. Restart NectarLink to use it.</source>
-        <translation>Оновлення встановлено. Перезапустіть NectarLink, щоб ним користуватися.</translation>
+        <source>The update is installed. Restart NectarlinkAi to use it.</source>
+        <translation>Оновлення встановлено. Перезапустіть NectarlinkAi, щоб ним користуватися.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="984"/>
@@ -21385,8 +21385,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1558"/>
-        <source>Keep NectarLink ready in the system tray when you sign in.</source>
-        <translation>Тримати NectarLink напоготові в системному треї після входу в систему.</translation>
+        <source>Keep NectarlinkAi ready in the system tray when you sign in.</source>
+        <translation>Тримати NectarlinkAi напоготові в системному треї після входу в систему.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1617"/>
@@ -21430,8 +21430,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
-        <source>Welcome to NectarLink</source>
-        <translation>Вітаємо в NectarLink</translation>
+        <source>Welcome to NectarlinkAi</source>
+        <translation>Вітаємо в NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -21440,8 +21440,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
-        <source>Install NectarLink on your phone</source>
-        <translation>Встановіть NectarLink на телефон</translation>
+        <source>Install NectarlinkAi on your phone</source>
+        <translation>Встановіть NectarlinkAi на телефон</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -21480,8 +21480,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
-        <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
-        <translation>Відскануйте QR-код у застосунку NectarLink на Android або виберіть телефон серед пристроїв поблизу.</translation>
+        <source>Scan the QR code from the NectarlinkAi Android app, or pick your phone from nearby devices.</source>
+        <translation>Відскануйте QR-код у застосунку NectarlinkAi на Android або виберіть телефон серед пристроїв поблизу.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -21640,8 +21640,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1474"/>
-        <source>macOS asks the first time NectarLink shows one. Change it any time in System Settings › Notifications.</source>
-        <translation>macOS запитає, коли NectarLink уперше покаже сповіщення. Змінити це можна будь-коли в Системні параметри › Сповіщення.</translation>
+        <source>macOS asks the first time NectarlinkAi shows one. Change it any time in System Settings › Notifications.</source>
+        <translation>macOS запитає, коли NectarlinkAi уперше покаже сповіщення. Змінити це можна будь-коли в Системні параметри › Сповіщення.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1477"/>
@@ -21660,8 +21660,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1481"/>
-        <source>Notifications are off for NectarLink in Windows Settings.</source>
-        <translation>Сповіщення для NectarLink вимкнено в налаштуваннях Windows.</translation>
+        <source>Notifications are off for NectarlinkAi in Windows Settings.</source>
+        <translation>Сповіщення для NectarlinkAi вимкнено в налаштуваннях Windows.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1496"/>
@@ -21675,8 +21675,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1557"/>
-        <source>Keep NectarLink ready in the menu bar when you log in.</source>
-        <translation>Тримати NectarLink напоготові в рядку меню після входу в систему.</translation>
+        <source>Keep NectarlinkAi ready in the menu bar when you log in.</source>
+        <translation>Тримати NectarlinkAi напоготові в рядку меню після входу в систему.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1616"/>
@@ -21705,8 +21705,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1659"/>
-        <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
-        <translation>Відкрийте застосунок NectarLink на Android, коли будете готові відсканувати QR-код.</translation>
+        <source>Open the NectarlinkAi Android app whenever you are ready to scan the QR code.</source>
+        <translation>Відкрийте застосунок NectarlinkAi на Android, коли будете готові відсканувати QR-код.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1664"/>
@@ -21715,8 +21715,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1669"/>
-        <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
-        <translation>Перегляньте всі функції NectarLink, які дозволи їм потрібні, і переходьте просто до них.</translation>
+        <source>Browse every feature in NectarlinkAi, see what permissions it needs, and jump straight to it.</source>
+        <translation>Перегляньте всі функції NectarlinkAi, які дозволи їм потрібні, і переходьте просто до них.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1745"/>
@@ -21776,13 +21776,13 @@ What it needs
     <name>WelcomePage</name>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
-        <source>Welcome to NectarLink</source>
-        <translation>Вітаємо в NectarLink</translation>
+        <source>Welcome to NectarlinkAi</source>
+        <translation>Вітаємо в NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
-        <source>NectarLink couldn&apos;t start.</source>
-        <translation>Не вдалося запустити NectarLink.</translation>
+        <source>NectarlinkAi couldn&apos;t start.</source>
+        <translation>Не вдалося запустити NectarlinkAi.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>
@@ -21848,8 +21848,8 @@ What it needs
     <name>YourReportsSheet</name>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="27"/>
-        <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <source>NectarlinkAi</source>
+        <translation>NectarlinkAi</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="28"/>
@@ -21873,8 +21873,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="77"/>
-        <source>Reports sent from NectarLink stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
-        <translation>Звіти, надіслані з NectarLink, лишаються тут 30 днів разом із відповідями. Відповідати можна звідси без облікового запису GitHub. Відповіді публічні на GitHub, як і звіт.</translation>
+        <source>Reports sent from NectarlinkAi stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
+        <translation>Звіти, надіслані з NectarlinkAi, лишаються тут 30 днів разом із відповідями. Відповідати можна звідси без облікового запису GitHub. Відповіді публічні на GitHub, як і звіт.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="84"/>
@@ -21918,8 +21918,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="201"/>
-        <source>This report was sent before replies from NectarLink, so answer it on GitHub.</source>
-        <translation>Цей звіт надіслано до появи відповідей із NectarLink, тож відповідайте на GitHub.</translation>
+        <source>This report was sent before replies from NectarlinkAi, so answer it on GitHub.</source>
+        <translation>Цей звіт надіслано до появи відповідей із NectarlinkAi, тож відповідайте на GitHub.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="226"/>

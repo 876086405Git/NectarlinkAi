@@ -175,7 +175,7 @@ fn reconcile(dir: &Path, desired: &[(DeviceId, String)], exe: &Path) -> io::Resu
             Shortcut {
                 target: exe.to_owned(),
                 arguments: format!("{ARG} {id}"),
-                description: tr!("SendTo", "Send to %1 with NectarLink", name),
+                description: tr!("SendTo", "Send to %1 with NectarlinkAi", name),
             },
         ));
     }
@@ -283,7 +283,7 @@ fn share(files: Vec<PathBuf>, url: Option<String>, text: Option<String>) {
         let Some((device_id, device_name)) = target else {
             failed(
                 &tr!("SendTo", "No phone paired"),
-                &tr!("SendTo", "Pair your phone in NectarLink to share with it."),
+                &tr!("SendTo", "Pair your phone in NectarlinkAi to share with it."),
             );
             return;
         };
@@ -437,7 +437,7 @@ fn send(device: String, paths: Vec<PathBuf>) {
             }
             Err(Error::Denied) => failed(
                 &tr!("SendTo", "Couldn't send to %1", name),
-                &tr!("SendTo", "Files are turned off for this device. Turn them on in NectarLink."),
+                &tr!("SendTo", "Files are turned off for this device. Turn them on in NectarlinkAi."),
             ),
             Err(e) => failed(&tr!("SendTo", "Couldn't send to %1", name), &describe(&e)),
         }

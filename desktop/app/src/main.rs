@@ -1185,7 +1185,7 @@ fn main() -> ExitCode {
     bridge::native::ffi::keep_running_without_windows();
     bridge::native::ffi::watch_app_quit();
     // In the app's language: Quit in the macOS app menu asks like every Quit.
-    bridge::native::ffi::mac_install_app_menu(&i18n::tr!("App", "Quit NectarLink"));
+    bridge::native::ffi::mac_install_app_menu(&i18n::tr!("App", "Quit NectarlinkAi"));
     // Text falls back to system fonts if these are missing, so it's not fatal.
     let fonts = bridge::native::ffi::load_bundled_fonts();
     if fonts < BUNDLED_FONTS {
