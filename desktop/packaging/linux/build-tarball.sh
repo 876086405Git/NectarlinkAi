@@ -209,7 +209,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -q -t -f "${ICON_ROOT}" || true
 fi
-echo "Installed NectarLink to ${PREFIX} (${BIN_LINK})"
+echo "Installed NectarlinkAi to ${PREFIX} (${BIN_LINK})"
 EOF
 chmod 0755 "${BUNDLE_DIR}/install.sh"
 
@@ -238,7 +238,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -q -t -f "${ICON_ROOT}" >/dev/null 2>&1 || true
 fi
-echo "Uninstalled NectarLink."
+echo "Uninstalled NectarlinkAi."
 EOF
 chmod 0755 "${BUNDLE_DIR}/uninstall.sh"
 

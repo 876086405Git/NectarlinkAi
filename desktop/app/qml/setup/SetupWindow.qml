@@ -223,7 +223,7 @@ NativeWindow {
                        : window.action === "update" ? qsTr("Updating NectarlinkAi")
                        : qsTr("Installing NectarlinkAi"))
                     : window.removing ? qsTr("Uninstall NectarlinkAi?")
-                    : "NectarLink"
+                    : "NectarlinkAi"
             }
             Item { width: 1; height: 10 }
             Text {
