@@ -114,7 +114,7 @@ Item {
         function test_each_row_shows_what_its_click_does() {
             Preferences.trayDoubleClick = "toggle_window"
             Preferences.trayMiddleDoubleClick = "page:photos"
-            compare(buttonIn(rows.leftClickRow).text, "Open NectarLink")
+            compare(buttonIn(rows.leftClickRow).text, "Open NectarlinkAi")
             compare(buttonIn(rows.doubleClickRow).text, "Show or hide window")
             compare(buttonIn(rows.middleClickRow).text, "Nothing")
             compare(buttonIn(rows.middleDoubleClickRow).text, "Open Photos")
@@ -203,7 +203,7 @@ Item {
             compare(buttonIn(mediaRows.doubleClickRow).text, "Play or pause")
             compare(buttonIn(mediaRows.middleClickRow).text, "Next track")
             compare(buttonIn(mediaRows.middleDoubleClickRow).text, "Previous track")
-            compare(buttonIn(rows.leftClickRow).text, "Open NectarLink", "the main icon keeps its own")
+            compare(buttonIn(rows.leftClickRow).text, "Open NectarlinkAi", "the main icon keeps its own")
         }
 
         function test_choosing_for_the_media_icon_leaves_the_main_one_alone() {

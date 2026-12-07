@@ -214,7 +214,7 @@ Item {
                 Mirror.windows = JSON.stringify([info])
                 Mirror.controlRequests = []
                 wait(20)
-                compare(hint.text, "Pixel runs on HarmonyOS, which doesn't let NectarLink control its screen. You can still view it.")
+                compare(hint.text, "Pixel runs on HarmonyOS, which doesn't let NectarlinkAi control its screen. You can still view it.")
                 verify(!notify.visible, "nothing to notify")
                 verify(hint.parent.visible)
                 verify(!button("Lock phone").visible)

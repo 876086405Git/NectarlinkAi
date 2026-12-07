@@ -39,7 +39,7 @@ Item {
 
         function test_it_is_announced_as_a_button() {
             compare(row.Accessible.role, Accessible.Button)
-            compare(row.Accessible.name, "Quit NectarLink")
+            compare(row.Accessible.name, "Quit NectarlinkAi")
             compare(row.Accessible.description, "Stop running on this PC until you open it again")
         }
 

@@ -81,7 +81,7 @@ Item {
             waitForRendering(section)
             compare(findChild(section, "off:storage"), null)
             verify(!findChild(section, "ask:permission:contacts").visible)
-            compare(findChild(section, "missing:contacts").reason, "Open NectarLink on Pixel 9 to allow it.")
+            compare(findChild(section, "missing:contacts").reason, "Open NectarlinkAi on Pixel 9 to allow it.")
         }
 
         function test_the_header_counts_what_is_left_to_allow() {

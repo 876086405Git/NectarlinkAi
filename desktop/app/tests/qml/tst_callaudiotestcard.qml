@@ -84,14 +84,14 @@ Item {
 
         function test_words_the_hints_and_the_failure() {
             const bad = JSON.parse(JSON.stringify(root.loopback))
-            bad.stage = "failed"; bad.error = "macOS keeps NectarLink off the microphone."
+            bad.stage = "failed"; bad.error = "macOS keeps NectarlinkAi off the microphone."
             bad.hints = ["quiet", "clipping", "bluetooth", "dropped", "link"]
             PhoneCall.callAudioTest = JSON.stringify(bad)
             verify(root.find(card, "almost silent"))
             verify(root.find(card, "cut off"))
             verify(root.find(card, "Bluetooth headset"))
             verify(root.find(card, "connection couldn't keep up"))
-            verify(root.find(card, "macOS keeps NectarLink off"))
+            verify(root.find(card, "macOS keeps NectarlinkAi off"))
             verify(root.find(card, "Test again"))
         }
 

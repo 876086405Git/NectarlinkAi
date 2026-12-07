@@ -107,7 +107,7 @@ Item {
             tray.section = "files"
             wait(20)
             compare(find(tray, "dragTrayMessage").text,
-                    "Allow this PC to browse files in the NectarLink app on the phone, then try again.")
+                    "Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.")
         }
 
         function test_a_failed_listing_can_be_tried_again() {

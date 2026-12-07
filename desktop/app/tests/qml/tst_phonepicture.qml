@@ -216,7 +216,7 @@ Item {
             Preferences.phonePicture = "wallpaper"
             compare(row.notes.length, 2)
             compare(row.notes[0].name, "Old phone")
-            compare(row.notes[0].text, "Needs NectarLink 0.1.7 on the phone.")
+            compare(row.notes[0].text, "Needs NectarlinkAi 0.1.7 on the phone.")
             compare(row.notes[1].name, "Play phone")
             verify(row.notes[1].text.indexOf("Google Play") >= 0)
         }
