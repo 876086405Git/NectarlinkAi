@@ -185,6 +185,23 @@ jobs:
         run: cargo clippy --locked -p nectarlink-desktop -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu --all-targets -- -D warnings
       - name: Tests
         run: cargo test --locked -p nectarlink-desktop -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu
+
+  # The QML tests read only desktop/app/qml and Qt, never a Rust build, so
+  # they run on their own and finish alongside clippy instead of after it.
+  desktop-qml:
+    name: Windows app (x64) QML tests
+    needs: changes
+    if: needs.changes.outputs.desktop == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Qt
+        uses: ./.github/actions/install-qt
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          arch: win64_msvc2022_64
+          save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - name: QML tests
         shell: pwsh
         run: ./scripts/qml-tests.ps1
@@ -232,7 +249,11 @@ jobs:
   desktop-arm64:
     name: Windows app (ARM64 cross build)
     needs: changes
-    if: needs.changes.outputs.desktop == 'true'
+    # Fork note: an ARM64 package costs ~19 minutes of a Windows runner and
+    # nothing here is built or tested for ARM64 devices, so it is made on a
+    # release tag or by hand rather than on every push. Remove this line to
+    # build it on every change again.
+    if: needs.changes.outputs.desktop == 'true' && (startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
