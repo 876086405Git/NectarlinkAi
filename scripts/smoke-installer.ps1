@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
   Installs, starts, quits and uninstalls the packaged app silently, checking
@@ -23,8 +23,8 @@ if (-not $Setup -or -not (Test-Path $Setup)) { throw "no setup installer found t
 $dir = Join-Path $env:ProgramFiles 'Nectarlink'
 $exe = Join-Path $dir 'nectarlink-desktop.exe'
 $uninstallKey = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Nectarlink'
-$shortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Nectarlink.lnk'
-$desktopShortcut = Join-Path $env:PUBLIC 'Desktop\NectarLink.lnk'
+$shortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\NectarlinkAi.lnk'
+$desktopShortcut = Join-Path $env:PUBLIC 'Desktop\NectarlinkAi.lnk'
 $data = if ($env:RUNNER_TEMP) { Join-Path $env:RUNNER_TEMP 'nectarlink-smoke' } else { Join-Path $env:TEMP 'nectarlink-smoke' }
 
 function Check($what, [bool]$ok) {
@@ -35,7 +35,7 @@ function Check($what, [bool]$ok) {
 function FirewallRules([string]$name) {
     @(Get-NetFirewallRule -Direction Inbound -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -ceq $name })
 }
-function FirewallRule { (FirewallRules 'NectarLink phone connections').Count -eq 1 }
+function FirewallRule { (FirewallRules 'NectarlinkAi phone connections').Count -eq 1 }
 # Whether an allow entry for `$sid` grants every bit of `$rights`.
 function Test-TaskRights($sd, [string]$sid, [int]$rights) {
     [bool]($sd.DiscretionaryAcl | Where-Object {
@@ -110,9 +110,9 @@ Check "users can't replace the downloads folder in it" (-not (Test-OthersMayRepl
 
 # What Windows makes from its "allow access" prompt, named after the app (#782):
 # an update leaves it, and uninstalling removes it with the app.
-netsh advfirewall firewall add rule name=NectarLink dir=in action=allow program="$exe" enable=yes profile=private protocol=UDP | Out-Null
+netsh advfirewall firewall add rule name=NectarlinkAi dir=in action=allow program="$exe" enable=yes profile=private protocol=UDP | Out-Null
 Start-Process $Setup -ArgumentList '/S' -Wait
-Check "an update keeps the rules Windows made from its prompt" ((FirewallRules 'NectarLink').Count -eq 1)
+Check "an update keeps the rules Windows made from its prompt" ((FirewallRules 'NectarlinkAi').Count -eq 1)
 Check "an update keeps a single firewall rule of its own" ([bool](FirewallRule))
 
 # The desktop shortcut: an update (no /DESKTOP, as the updater runs it) leaves
@@ -145,8 +145,8 @@ Check "the app folder is gone" (-not (Test-Path $dir))
 Check "the uninstall entry is gone" (-not (Test-Path $uninstallKey))
 Check "the Start menu shortcut is gone" (-not (Test-Path $shortcut))
 Check "the desktop shortcut is gone" (-not (Test-Path $desktopShortcut))
-Check "the firewall rule is gone" ((FirewallRules 'NectarLink phone connections').Count -eq 0)
-Check "the prompt's firewall rules are gone" ((FirewallRules 'NectarLink').Count -eq 0)
+Check "the firewall rule is gone" ((FirewallRules 'NectarlinkAi phone connections').Count -eq 0)
+Check "the prompt's firewall rules are gone" ((FirewallRules 'NectarlinkAi').Count -eq 0)
 Check "the update task is gone" ($null -eq (UpdateTask))
 
 # A folder the user picked (#102), with a space in it, as the setup window

@@ -259,7 +259,7 @@ pub enum Outcome {
 /// asked to (#102).
 #[cfg(windows)]
 pub fn has_desktop_shortcut() -> bool {
-    crate::win::shortcut::public_desktop_dir().is_some_and(|dir| dir.join("NectarLink.lnk").is_file())
+    crate::win::shortcut::public_desktop_dir().is_some_and(|dir| dir.join("NectarlinkAi.lnk").is_file())
 }
 
 #[cfg(not(windows))]
