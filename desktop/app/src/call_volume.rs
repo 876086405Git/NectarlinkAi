@@ -2,7 +2,7 @@
 //! Lower the volume during calls (#1090): while a phone call rings or goes
 //! on, this PC's speakers go down to a quarter of where they were, and back
 //! to exactly that when the call ends, when the call's sound moves to this PC
-//! (it has to be heard), and when NectarLink quits. While they're down, a
+//! (it has to be heard), and when NectarlinkAi quits. While they're down, a
 //! note in the data folder says where they were; a crash leaves it there,
 //! and the next start puts them back, as `pc_mute` does for its mute.
 //!
@@ -34,7 +34,7 @@ pub fn lowered() -> bool {
     keeper().held.is_some()
 }
 
-/// NectarLink is quitting: the speakers go back, and nothing lowers them again.
+/// NectarlinkAi is quitting: the speakers go back, and nothing lowers them again.
 pub fn close() {
     keeper().close(&Live, &NoteFile);
 }

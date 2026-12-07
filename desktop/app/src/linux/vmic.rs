@@ -208,7 +208,7 @@ pub fn parse_stale_pipe_source_modules(pactl_short: &str) -> Vec<u32> {
     ids
 }
 
-/// Unloads any leftover NectarLink `module-pipe-source` modules in
+/// Unloads any leftover NectarlinkAi `module-pipe-source` modules in
 /// PulseAudio / PipeWire and removes any legacy `/tmp/nectarlink-vmic.pcm` FIFO.
 pub fn cleanup_stale_sources() {
     if let Some(output) = super::run_cmd_timeout("pactl", &["list", "modules", "short"], PACTL_TIMEOUT)

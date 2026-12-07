@@ -1656,7 +1656,7 @@ mod tests {
     #[test]
     fn files_a_phone_just_shared_are_told_apart_from_others() {
         let tmp = tempfile::tempdir().unwrap();
-        let received = tmp.path().join("Downloads").join("NectarlinkAi").join("b.zip");
+        let received = tmp.path().join("Downloads").join("Nectarlink").join("b.zip");
         let mut s = State::default();
         assert!(!s.is_shared(&received), "nothing shared yet");
         s.remember_shared(device(1), std::slice::from_ref(&received), Instant::now());
@@ -1665,13 +1665,16 @@ mod tests {
             !s.is_shared(&tmp.path().join("Downloads").join("b.zip")),
             "a file of the same name elsewhere"
         );
-        assert!(!s.is_shared(&tmp.path().join("Downloads").join("NectarlinkAi")), "its folder");
+        assert!(!s.is_shared(&tmp.path().join("Downloads").join("Nectarlink")), "its folder");
         assert!(!s.is_shared(Path::new("")));
         // Unpairing the phone forgets what it shared.
         assert!(s.forget(device(1)).is_empty(), "nothing was on its way");
         assert!(!s.is_shared(&received));
     }
 
+    // The spelling of the folder does not matter: these fixtures spell the same
+    // path four ways, so they share one name on purpose. "NectarLink" here is
+    // a path a user has on disk, not a label this build shows.
     #[cfg(windows)]
     #[test]
     fn shared_files_match_in_any_windows_spelling() {

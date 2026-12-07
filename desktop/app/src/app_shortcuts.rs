@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! A phone app on this PC's desktop (Windows) or app menu (Linux), #370: a
-//! shortcut that starts NectarLink with `--task open-app:<phone>:<package>`,
+//! shortcut that starts NectarlinkAi with `--task open-app:<phone>:<package>`,
 //! which the running copy (or this one) answers by opening the app in an app
-//! window. The shortcut carries the app's own icon, from the icons NectarLink
+//! window. The shortcut carries the app's own icon, from the icons NectarlinkAi
 //! keeps for the Apps page.
 
 use std::path::{Path, PathBuf};

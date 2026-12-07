@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The media tray icon on Linux (#911): a second Qt `QSystemTrayIcon` (a
-//! StatusNotifierItem where the desktop has one), beside NectarLink's own
+//! StatusNotifierItem where the desktop has one), beside NectarlinkAi's own
 //! (`tray`). It shows what `crate::media_tray::view` works out, with the
 //! Play and Pause signs as symbolic theme icons that panels which recolor
 //! icons (KDE Plasma) match to their own colors, as the main icon's one-color

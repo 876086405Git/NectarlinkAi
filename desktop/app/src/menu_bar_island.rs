@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Nectar Island in the macOS menu bar: what NectarLink's menu bar item shows
+//! Nectar Island in the macOS menu bar: what NectarlinkAi's menu bar item shows
 //! while something is live, and where the Island's card opens under it. Kept
 //! apart from AppKit so the rules are tested on every system; `mac/tray.rs`
 //! and `mac_status_item.mm` put the result on screen.
@@ -23,7 +23,7 @@ const MAX_NAME_CHARS: usize = 40;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(i32)]
 pub enum Glyph {
-    /// NectarLink's own icon: nothing is live.
+    /// NectarlinkAi's own icon: nothing is live.
     App = 0,
     Call = 1,
     Transfer = 2,

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The media tray icon on Windows (#911): a second notification-area icon,
-//! with its own hidden window, beside NectarLink's own (`tray`). It shows
+//! with its own hidden window, beside NectarlinkAi's own (`tray`). It shows
 //! what `crate::media_tray::view` works out; clicks and menu picks go to the
 //! handler as `crate::media_tray::Event`s. It shares the main icon's icon
 //! builder, dark menus, anchor maths and double-click time, and tells one

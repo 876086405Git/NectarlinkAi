@@ -4,7 +4,7 @@
 //! place, removal when the phone clears one, and Focus applied by macOS.
 //!
 //! What macOS allows decides how one shows. Allowed: through the centre.
-//! Turned off for NectarLink by the user: not at all (the feed still has it,
+//! Turned off for NectarlinkAi by the user: not at all (the feed still has it,
 //! and Home says notifications are off). Not asked yet: macOS is asked, and
 //! they wait for the answer. Not to be had (a build run from a terminal has
 //! no app bundle, or asking failed): as a plain AppleScript notification.
@@ -31,7 +31,7 @@ pub const CALL_END: &str = "end";
 
 /// What NectarlinkAi's own notifications say they're from; macOS shows the
 /// app's name already, so it isn't repeated under the title.
-const APP_NAME: &str = "NectarLink";
+const APP_NAME: &str = "NectarlinkAi";
 
 /// The most buttons a notification gets, besides a reply field.
 const MAX_ACTIONS: usize = 4;

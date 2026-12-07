@@ -2,7 +2,7 @@
 //! Reaching a paired phone over Bluetooth when nothing else does (#313).
 //!
 //! While the setting is on and a paired phone is offline, this opens an
-//! RFCOMM link to the phone's NectarLink service on a phone Windows is paired
+//! RFCOMM link to the phone's NectarlinkAi service on a phone Windows is paired
 //! with (Settings › Bluetooth & devices), and hands it to the core on a
 //! loopback port, like an adb forward. The core checks it's really that
 //! phone and runs the usual encrypted session over it (light messages only).

@@ -103,7 +103,7 @@ pub fn register_hklm() -> Result<(), String> {
     }
     let Some(_bundle) = extension_bundle_path() else {
         return Err(
-            "NectarLinkCamera.systemextension is not installed in Contents/Library/SystemExtensions/. \
+            "NectarlinkAiCamera.systemextension is not installed in Contents/Library/SystemExtensions/. \
              macOS Camera Extensions require an Apple Developer-signed .app bundle."
                 .into(),
         );
@@ -242,7 +242,7 @@ mod tests {
 5 extension(s)
 --- com.apple.system_extension.cmio (Go to 'System Settings > General > Login Items & Extensions > Camera Extensions')
 enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
-*\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tNectarLink Webcam\t[activated enabled]
+*\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tNectarlinkAi Webcam\t[activated enabled]
 ";
         assert!(parse_systemextensionsctl_list(sample));
     }
@@ -251,7 +251,7 @@ enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
     fn parse_systemextensionsctl_list_ignores_waiting_for_user_and_other_bundles() {
         let waiting = "\
 --- com.apple.system_extension.cmio
-\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tNectarLink Webcam\t[activated waiting for user]
+\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tNectarlinkAi Webcam\t[activated waiting for user]
 ";
         assert!(!parse_systemextensionsctl_list(waiting));
 

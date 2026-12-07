@@ -4,7 +4,7 @@
 //! It talks to the Discord app on this PC through Discord's local Rich
 //! Presence IPC: a named pipe on Windows (`\\.\pipe\discord-ipc-N`), a Unix
 //! socket elsewhere (`discord-ipc-N` in `$XDG_RUNTIME_DIR`, `$TMPDIR` or
-//! `/tmp`). NectarLink makes no network call of its own here; what's shown
+//! `/tmp`). NectarlinkAi makes no network call of its own here; what's shown
 //! leaves the PC only through Discord's own client.
 //!
 //! The protocol is small: every frame is a little-endian `u32` opcode, a
@@ -12,7 +12,7 @@
 //! (opcode 0) names the Discord application, Discord answers `READY`, and
 //! each `SET_ACTIVITY` command (opcode 1) sets or, without an activity,
 //! clears the status. Discord clears it too when the pipe closes, so it goes
-//! when NectarLink quits.
+//! when NectarlinkAi quits.
 //!
 //! One worker thread owns the pipe, so the UI thread never waits on Discord.
 //! The hub wakes it when what's playing changes; while nothing should show it

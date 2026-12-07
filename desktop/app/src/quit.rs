@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! What quitting NectarLink would cut off (#814).
+//! What quitting NectarlinkAi would cut off (#814).
 //!
 //! Every way to quit (the keyboard, Settings, the palette, the tray, the
 //! Island, the macOS app menu) asks the same question: with nothing live it
@@ -11,7 +11,7 @@ use serde::Serialize;
 
 use crate::core_host;
 
-/// One thing that stops when NectarLink quits.
+/// One thing that stops when NectarlinkAi quits.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum Live {

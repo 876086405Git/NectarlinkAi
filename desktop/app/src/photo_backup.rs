@@ -53,7 +53,7 @@ const GIVE_UP_AFTER: Duration = Duration::from_secs(30 * 60);
 #[serde(default, rename_all = "camelCase")]
 pub struct DeviceBackup {
     pub enabled: bool,
-    /// Where files go; `None` means the default (Pictures\NectarLink\<phone>).
+    /// Where files go; `None` means the default (Pictures\NectarlinkAi\<phone>).
     pub folder: Option<PathBuf>,
     pub videos: bool,
     /// Items backed up, by the phone's ID, with their size.

@@ -3,7 +3,7 @@
 //! sessions apps report to Windows (Global System Media Transport
 //! Controls), and commands from a phone sent to them.
 //!
-//! NectarLink's own session (a phone's media in the flyout) is left out, so
+//! NectarlinkAi's own session (a phone's media in the flyout) is left out, so
 //! a phone never gets its own music back.
 
 use std::{

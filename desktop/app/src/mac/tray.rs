@@ -38,7 +38,7 @@ pub enum TrayEvent {
     /// A left-click on the item while something is live: the Island's card
     /// opens under it, or closes.
     IslandPanel,
-    /// A click outside NectarLink while the Island's card is open.
+    /// A click outside NectarlinkAi while the Island's card is open.
     PanelDismiss,
 }
 

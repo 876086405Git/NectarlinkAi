@@ -3,7 +3,7 @@
 //! and writing what a phone sent (docs/protocol/clipboard.md).
 //!
 //! A hidden message-only window on its own thread listens for clipboard
-//! changes and owns what NectarLink writes, so text that came from a phone
+//! changes and owns what NectarlinkAi writes, so text that came from a phone
 //! is never sent back. Content that password managers mark as private is
 //! never read for sending. Images are read as PNG when the app offers it,
 //! or else as a bitmap (converted to PNG off the clipboard thread), and

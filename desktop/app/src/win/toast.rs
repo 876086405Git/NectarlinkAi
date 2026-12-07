@@ -2,7 +2,7 @@
 //! Phone notifications as Windows toasts, with the app's icon, its actions
 //! and an inline reply field.
 //!
-//! NectarLink isn't a packaged app, so it registers an AppUserModelID under
+//! NectarlinkAi isn't a packaged app, so it registers an AppUserModelID under
 //! HKCU (display name and icon) and gives the process that ID. Toasts are
 //! driven from one thread with COM initialized; clicks, replies and
 //! dismissals come back through per-toast handlers while the app runs.

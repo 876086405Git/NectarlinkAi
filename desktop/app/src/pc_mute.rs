@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! This PC's speakers go quiet while its sound plays on a phone (#1082), so
 //! it isn't heard twice, and come back as they were afterwards: when the
-//! sound stops, when the phone goes away, and when NectarLink quits. While
+//! sound stops, when the phone goes away, and when NectarlinkAi quits. While
 //! they're muted, a note in the data folder says so; a crash leaves it there,
 //! and the next start unmutes them.
 //!
