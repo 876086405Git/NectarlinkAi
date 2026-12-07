@@ -5597,61 +5597,21 @@ Item {
                     width: parent.width
                     Column {
                         width: parent.width
-                        Txt { text: qsTr("Community"); role: "label"; muted: true; bottomPadding: 4 }
-                        ListRow {
-                            width: parent.width
-                            iconPath: StrokeIcons.brandDiscord
-                            iconFilled: true
-                            title: qsTr("Discord")
-                            description: qsTr("Our server. Ask questions, share ideas and try new builds with others.")
-                            Button {
-                                objectName: "discordButton"
-                                variant: "tonal"
-                                size: "sm"
-                                text: qsTr("Open")
-                                onClicked: Links.open("discord")
-                            }
-                        }
-                        Divider { width: parent.width }
-                        ListRow {
-                            width: parent.width
-                            iconPath: StrokeIcons.brandX
-                            iconFilled: true
-                            title: "𝕏"
-                            description: qsTr("Follow me. I post what's coming to NectarlinkAi and other things I make.")
-                            Button {
-                                variant: "tonal"
-                                size: "sm"
-                                text: qsTr("Open")
-                                onClicked: Links.open("x")
-                            }
-                        }
-                        Divider { width: parent.width }
+                        // Only the source repository: the upstream project's
+                        // Discord, X and donation pages belong to its author,
+                        // not to this build, so they are not offered here.
+                        Txt { text: qsTr("Source"); role: "label"; muted: true; bottomPadding: 4 }
                         ListRow {
                             width: parent.width
                             iconPath: StrokeIcons.brandGitHub
                             iconFilled: true
                             title: qsTr("GitHub")
-                            description: qsTr("Source code, issues and releases.")
+                            description: qsTr("Source code and issues.")
                             Button {
                                 variant: "tonal"
                                 size: "sm"
                                 text: qsTr("Open")
                                 onClicked: Links.open("repo")
-                            }
-                        }
-                        Divider { width: parent.width }
-                        ListRow {
-                            width: parent.width
-                            iconPath: StrokeIcons.heart
-                            title: qsTr("Support NectarlinkAi")
-                            description: qsTr("NectarlinkAi is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!")
-                            Button {
-                                objectName: "supportButton"
-                                variant: "tonal"
-                                size: "sm"
-                                text: qsTr("Support")
-                                onClicked: Links.open("donate")
                             }
                         }
                     }

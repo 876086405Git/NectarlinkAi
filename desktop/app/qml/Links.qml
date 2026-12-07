@@ -6,28 +6,27 @@ import QtQuick
 // a translation, a setting or anything that arrives over the network, so
 // nothing can repoint one. Open them by key with open(); a test pins each
 // address (src/app_links.rs).
+//
+// NectarlinkAi points at its own fork. The upstream project's community
+// links (Discord, X, donations) are deliberately not here: this build is
+// not the upstream author's, so sending people to their pages would be
+// wrong. A fork that has its own community adds them back here.
 QtObject {
     id: links
 
-    readonly property string discord: "https://discord.gg/AA2Dp8PYqf"
-    readonly property string x: "https://x.com/thtbee_"
-    readonly property string donate: "https://buymeacoffee.com/thtbee_"
-    readonly property string repo: "https://github.com/thtbee/nectarlink"
-    readonly property string releases: "https://github.com/thtbee/nectarlink/releases"
-    readonly property string latestRelease: "https://github.com/thtbee/nectarlink/releases/latest"
-    readonly property string privacy: "https://github.com/thtbee/nectarlink/blob/main/docs/guide/privacy-and-security.md"
+    readonly property string repo: "https://github.com/876086405Git/NectarlinkAi"
+    readonly property string releases: "https://github.com/876086405Git/NectarlinkAi/releases"
+    readonly property string latestRelease: "https://github.com/876086405Git/NectarlinkAi/releases/latest"
+    readonly property string privacy: "https://github.com/876086405Git/NectarlinkAi/blob/main/docs/guide/privacy-and-security.md"
     readonly property string androidSdkTerms: "https://developer.android.com/studio/terms"
     readonly property string oemUsb: "https://developer.android.com/studio/run/oem-usb"
 
     // The hosts these may point at; anything else isn't opened.
-    readonly property var hosts: ["discord.gg", "x.com", "buymeacoffee.com", "github.com", "developer.android.com"]
+    readonly property var hosts: ["github.com", "developer.android.com"]
 
     // The address for `key`, or "" for a key that isn't one of the above.
     function url(key) {
         switch (key) {
-        case "discord": return discord
-        case "x": return x
-        case "donate": return donate
         case "repo": return repo
         case "releases": return releases
         case "latestRelease": return latestRelease

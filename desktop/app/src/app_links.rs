@@ -13,15 +13,24 @@ fn dir() -> &'static Path {
 
 #[test]
 fn the_links_are_pinned() {
+    // This fork's own repository: the upstream project's addresses (and its
+    // Discord, X and donation pages) must not come back here.
     for (key, url) in [
-        ("discord", "https://discord.gg/AA2Dp8PYqf"),
-        ("x", "https://x.com/thtbee_"),
-        ("donate", "https://buymeacoffee.com/thtbee_"),
-        ("repo", "https://github.com/thtbee/nectarlink"),
-        ("releases", "https://github.com/thtbee/nectarlink/releases"),
+        ("repo", "https://github.com/876086405Git/NectarlinkAi"),
+        ("releases", "https://github.com/876086405Git/NectarlinkAi/releases"),
+        ("latestRelease", "https://github.com/876086405Git/NectarlinkAi/releases/latest"),
+        ("privacy", "https://github.com/876086405Git/NectarlinkAi/blob/main/docs/guide/privacy-and-security.md"),
     ] {
         let line = format!("readonly property string {key}: \"{url}\"");
         assert!(LINKS.contains(&line), "{key} must be {url}");
+    }
+}
+
+/// The upstream author's own pages: no build of this fork opens them.
+#[test]
+fn the_upstream_authors_pages_are_gone() {
+    for gone in ["discord.gg", "x.com/thtbee_", "buymeacoffee.com", "thtbee/nectarlink"] {
+        assert!(!LINKS.contains(gone), "Links.qml still offers {gone}");
     }
 }
 

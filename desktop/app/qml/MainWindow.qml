@@ -1479,20 +1479,9 @@ NativeWindow {
         eligible: AppController.status === "ready" && !window.showWalkthrough && window.visible
     }
 
-    StarPrompt {
-        eligible: AppController.status === "ready" && !window.showWalkthrough && window.active
-        onStarred: Links.open("repo")
-        onSupported: Links.open("donate")
-    }
-
-    // Now and then after an update, an ask to come chat on Discord: never
-    // while the star prompt or What's new is open, one ask at a time.
-    DiscordPrompt {
-        eligible: AppController.status === "ready" && !window.showWalkthrough && window.active
-            && Preferences.starPromptDone
-            && !(whatsNewLoader.item && whatsNewLoader.item.opened)
-        onJoined: Links.open("discord")
-    }
+    // The upstream project asks for a GitHub star, a donation and a Discord
+    // visit here. This build is not the upstream author's, so it asks for
+    // none of them: a fork with its own community puts its own prompts back.
 
     // ---- First run ----
     Loader {
