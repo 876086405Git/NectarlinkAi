@@ -67,3 +67,7 @@ result-*
 # Python bytecode from running the repository's scripts.
 __pycache__/
 *.pyc
+
+# Local backups of edited files
+*.bak
+*.bak-*
