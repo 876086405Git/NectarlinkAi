@@ -7,7 +7,7 @@
 //! with every app and every phone, is offer the phone's files itself:
 //!
 //! - **Just shared**: files the mirrored phone sends to this PC (from any
-//!   app's share sheet, "NectarLink") while one of its windows is showing.
+//!   app's share sheet, "NectarlinkAi") while one of its windows is showing.
 //!   They're on this PC already: a chip in the window drags them at once.
 //! - **Photos**: the phone's latest photos and videos (`photos.get`), and
 //!   **Downloads**: the newest files in its Download folder
@@ -1656,7 +1656,7 @@ mod tests {
     #[test]
     fn files_a_phone_just_shared_are_told_apart_from_others() {
         let tmp = tempfile::tempdir().unwrap();
-        let received = tmp.path().join("Downloads").join("NectarLink").join("b.zip");
+        let received = tmp.path().join("Downloads").join("NectarlinkAi").join("b.zip");
         let mut s = State::default();
         assert!(!s.is_shared(&received), "nothing shared yet");
         s.remember_shared(device(1), std::slice::from_ref(&received), Instant::now());
@@ -1665,7 +1665,7 @@ mod tests {
             !s.is_shared(&tmp.path().join("Downloads").join("b.zip")),
             "a file of the same name elsewhere"
         );
-        assert!(!s.is_shared(&tmp.path().join("Downloads").join("NectarLink")), "its folder");
+        assert!(!s.is_shared(&tmp.path().join("Downloads").join("NectarlinkAi")), "its folder");
         assert!(!s.is_shared(Path::new("")));
         // Unpairing the phone forgets what it shared.
         assert!(s.forget(device(1)).is_empty(), "nothing was on its way");
@@ -1681,7 +1681,7 @@ mod tests {
         for path in [
             r"c:\users\me\downloads\nectarlink\B.ZIP",
             r"\\?\C:\Users\Me\Downloads\NectarLink\b.zip",
-            "C:/Users/Me/Downloads/NectarLink/b.zip",
+            "C:/Users/Me/Downloads/Nectarlink/b.zip",
         ] {
             assert!(s.is_shared(Path::new(path)), "{path}");
         }
@@ -1694,7 +1694,7 @@ mod tests {
         let inside = [
             r"c:\users\me\appdata\local\nectarlink\CACHE\Mirror-Drag\1\2\a.jpg",
             r"\\?\C:\Users\Me\AppData\Local\NectarLink\cache\mirror-drag\1\2\a.jpg",
-            "C:/Users/Me/AppData/Local/NectarLink/cache/mirror-drag/1/2/a.jpg",
+            "C:/Users/Me/AppData/Local/Nectarlink/cache/mirror-drag/1/2/a.jpg",
         ];
         for path in inside {
             assert!(is_staged_under(root, Path::new(path)), "{path}");

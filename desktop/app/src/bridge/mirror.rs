@@ -73,7 +73,7 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "addAppShortcut"]
         fn add_app_shortcut(self: &Mirror, device: &QString, pkg: &QString, label: &QString) -> bool;
-        /// Whether that app has a shortcut NectarLink made, still there.
+        /// Whether that app has a shortcut NectarlinkAi made, still there.
         #[qinvokable]
         #[cxx_name = "hasAppShortcut"]
         fn has_app_shortcut(self: &Mirror, device: &QString, pkg: &QString) -> bool;
@@ -846,7 +846,7 @@ mod tests {
         );
         assert_eq!(
             app_failed(app_manage::CLEAR_DATA, "Launcher", &AppManageError::Protected),
-            "Couldn't clear Launcher's storage. The phone needs Launcher, so NectarLink leaves it as it is."
+            "Couldn't clear Launcher's storage. The phone needs Launcher, so NectarlinkAi leaves it as it is."
         );
         assert_eq!(
             app_failed(app_manage::FORCE_STOP, "Chat", &AppManageError::Other(Error::Offline)),

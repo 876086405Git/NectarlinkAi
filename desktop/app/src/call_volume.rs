@@ -147,7 +147,7 @@ impl Keeper {
             return;
         }
         if let Some(held) = note.read() {
-            tracing::info!("putting back this PC's speakers, lowered for a call before NectarLink stopped");
+            tracing::info!("putting back this PC's speakers, lowered for a call before NectarlinkAi stopped");
             put_back(speakers, note, held);
         }
     }

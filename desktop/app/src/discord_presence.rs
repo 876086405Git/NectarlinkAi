@@ -41,7 +41,7 @@ use crate::{i18n::tr, state::PlayerView};
 // Set by the owner: the Discord application's id (developer portal).
 pub const DISCORD_APP_ID: &str = "";
 
-/// The Rich Presence art asset's key for NectarLink's icon, uploaded to the
+/// The Rich Presence art asset's key for NectarlinkAi's icon, uploaded to the
 /// Discord application (developer portal › Rich Presence › Art Assets).
 const SMALL_IMAGE: &str = "nectarlink";
 
@@ -622,13 +622,13 @@ mod tests {
         // Sampled at 1,000 s, 50 s in, 200 s long.
         assert_eq!(activity.start_ms, Some(950_000));
         assert_eq!(activity.end_ms, Some(1_150_000));
-        let json = activity.to_json("via NectarLink");
+        let json = activity.to_json("via NectarlinkAi");
         assert_eq!(json["type"], 2);
         assert_eq!(json["details"], "Song");
         assert_eq!(json["state"], "Artist");
         assert_eq!(json["timestamps"]["start"], 950);
         assert_eq!(json["timestamps"]["end"], 1_150);
-        assert_eq!(json["assets"]["small_text"], "via NectarLink");
+        assert_eq!(json["assets"]["small_text"], "via NectarlinkAi");
         assert_eq!(json["assets"]["small_image"], SMALL_IMAGE);
     }
 
@@ -792,8 +792,8 @@ mod tests {
         ]);
         let mut session = Session::open(discord, "123").unwrap();
         let activity = Activity::from_view(&view(PHONE, player("app", true))).unwrap();
-        session.set_activity(Some(&activity), 42, "via NectarLink").unwrap();
-        session.set_activity(None, 42, "via NectarLink").unwrap();
+        session.set_activity(Some(&activity), 42, "via NectarlinkAi").unwrap();
+        session.set_activity(None, 42, "via NectarlinkAi").unwrap();
         let told = session.stream.told();
         assert_eq!(told[0], (OP_HANDSHAKE, json!({ "v": 1, "client_id": "123" })));
         assert_eq!(told[1].0, OP_FRAME);

@@ -364,7 +364,7 @@ mod backend {
                     name: [0u8; 80],
                     ff_effects_max: 0,
                 };
-                let name = b"NectarLink Controller";
+                let name = b"NectarlinkAi Controller";
                 setup.name[..name.len()].copy_from_slice(name);
                 if libc::ioctl(fd, UI_DEV_SETUP, &setup) < 0 || libc::ioctl(fd, UI_DEV_CREATE) < 0 {
                     return Err("couldn't create the controller".into());
@@ -476,7 +476,7 @@ mod backend {
                 .filter(|e| e.file_name().to_string_lossy().starts_with("event"))
                 .find(|e| {
                     std::fs::read_to_string(e.path().join("device/name"))
-                        .is_ok_and(|n| n.trim() == "NectarLink Controller")
+                        .is_ok_and(|n| n.trim() == "NectarlinkAi Controller")
                 })
                 .expect("the controller is listed in /sys/class/input");
             let ids = node.path().join("device/id");

@@ -438,7 +438,7 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
                 None,
             ));
         }
-        // A network numbered outside the private ranges (#131): NectarLink
+        // A network numbered outside the private ranges (#131): NectarlinkAi
         // before 0.1.5 refused it without Connect over mobile data, which
         // looks the same from here as a router keeping devices apart.
         let direct = matches!(d.link, LinkState::Online { path, .. } if path == ConnectionPath::Lan || path.is_cable());
@@ -984,7 +984,7 @@ mod tests {
         let row = link_test_row("Pixel", &Ok(old));
         assert_eq!(
             row.detail,
-            "On this network · round trip 1.2 ms · Testing the speed needs a newer NectarLink on Pixel · \
+            "On this network · round trip 1.2 ms · Testing the speed needs a newer NectarlinkAi on Pixel · \
              2 of 50 pings lost"
         );
         assert!(!row.ok, "pings were lost");

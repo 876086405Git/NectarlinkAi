@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Explorer's "Send to" menu: a shortcut per paired phone, which starts
-//! NectarLink with `--send-to <device> <files…>`. On Windows the phones are
+//! NectarlinkAi with `--send-to <device> <files…>`. On Windows the phones are
 //! also in the menu's first level ([`crate::win::send_menu`]), which starts it
 //! the same way. The running app sends the
 //! files and follows the transfer in a Windows notification with a progress
@@ -110,7 +110,7 @@ fn sync() {
             }
             #[cfg(windows)]
             if let Err(e) = crate::win::send_menu::write(&desired) {
-                tracing::warn!(error = %e, "can't update Explorer's Send with NectarLink entry");
+                tracing::warn!(error = %e, "can't update Explorer's Send with NectarlinkAi entry");
             }
             match reconcile(&dir, &desired, &exe) {
                 Ok(()) => *lock(&APPLIED) = Some(desired),
@@ -131,7 +131,7 @@ fn sync() {
 pub fn remove_all() -> io::Result<()> {
     #[cfg(windows)]
     if let Err(e) = crate::win::send_menu::clear() {
-        tracing::warn!(error = %e, "can't remove Explorer's Send with NectarLink entry");
+        tracing::warn!(error = %e, "can't remove Explorer's Send with NectarlinkAi entry");
     }
     let res = match (shortcut::send_to_dir(), std::env::current_exe()) {
         (Some(dir), Ok(exe)) => reconcile(&dir, &[], &exe),
@@ -166,8 +166,8 @@ fn reconcile(dir: &Path, desired: &[(DeviceId, String)], exe: &Path) -> io::Resu
                     .any(|(p, _)| p.file_name().is_some_and(|n| n.to_string_lossy().to_lowercase() == lower))
         };
         let candidate = std::iter::once(base.clone())
-            .chain(std::iter::once(format!("{base} (NectarLink)")))
-            .chain((2..).map(|n| format!("{base} (NectarLink {n})")))
+            .chain(std::iter::once(format!("{base} (NectarlinkAi)")))
+            .chain((2..).map(|n| format!("{base} (NectarlinkAi {n})")))
             .find(|c| !taken(c))
             .unwrap_or(base);
         planned.push((
@@ -313,7 +313,7 @@ fn share(files: Vec<PathBuf>, url: Option<String>, text: Option<String>) {
                             } else {
                                 tr!("SendTo", "Copied to your phone's clipboard.")
                             },
-                            attribution: "NectarLink".into(),
+                            attribution: "NectarlinkAi".into(),
                             icon: None,
                             image: None,
                             actions: Vec::new(),
@@ -450,7 +450,7 @@ fn failed(title: &str, body: &str) {
         key: format!("failed-{title}"),
         title: title.into(),
         body: body.into(),
-        attribution: "NectarLink".into(),
+        attribution: "NectarlinkAi".into(),
         icon: None,
         image: None,
         actions: Vec::new(),
@@ -479,7 +479,7 @@ fn track(id: String, device_name: String) {
             key: id,
             title,
             body: tr!("SendTo", "%1 is offline. Will send when it's back.", device_name),
-            attribution: "NectarLink".into(),
+            attribution: "NectarlinkAi".into(),
             icon: None,
             image: None,
             actions: vec![(ACTION_CANCEL.into(), tr!("SendTo", "Cancel"))],
@@ -509,7 +509,7 @@ fn update(map: &mut HashMap<String, Tracked>, transfer: &Transfer) {
         key: transfer.id.clone(),
         title,
         body,
-        attribution: "NectarLink".into(),
+        attribution: "NectarlinkAi".into(),
         icon: None,
         image: None,
         actions: Vec::new(),
@@ -638,11 +638,11 @@ mod tests {
         reconcile(dir.path(), &[(a, "Pixel".into()), (b, "Tab".into()), (c, "Pixel".into())], &exe).unwrap();
         assert_eq!(
             names(dir.path()),
-            ["Pixel (NectarLink).lnk", "Pixel.lnk", "Tab (NectarLink).lnk", "Tab.lnk"]
+            ["Pixel (NectarlinkAi).lnk", "Pixel.lnk", "Tab (NectarlinkAi).lnk", "Tab.lnk"]
         );
         assert_eq!(shortcut::arguments(&dir.path().join("Pixel.lnk")).unwrap(), format!("{ARG} {a}"));
         assert_eq!(
-            shortcut::arguments(&dir.path().join("Pixel (NectarLink).lnk")).unwrap(),
+            shortcut::arguments(&dir.path().join("Pixel (NectarlinkAi).lnk")).unwrap(),
             format!("{ARG} {c}")
         );
 

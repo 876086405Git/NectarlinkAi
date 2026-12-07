@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! "Send with NectarLink" in the first level of File Explorer's right-click
+//! "Send with NectarlinkAi" in the first level of File Explorer's right-click
 //! menu (#451): `nectarlink_shellmenu.dll`, declared in the sparse package,
 //! shows the phones this writes to the registry. Kept with the "Send to"
 //! shortcuts, by the same preference.

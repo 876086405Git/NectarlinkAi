@@ -98,7 +98,7 @@ pub fn live_mirrors(
         .collect()
 }
 
-/// Whether a closed main window can keep NectarLink running in the tray (the
+/// Whether a closed main window can keep NectarlinkAi running in the tray (the
 /// menu bar on macOS). Windows and macOS always have one; on Linux it's up to
 /// the desktop, and without one closing the window quits.
 pub fn has_tray() -> bool {

@@ -1330,7 +1330,7 @@ fn clipboard_number_candidates(candidates: &[PaletteCandidate], clip: &str) -> V
     ]
 }
 
-/// Quit NectarLink (#814). Last on an empty search, so it never sits above
+/// Quit NectarlinkAi (#814). Last on an empty search, so it never sits above
 /// the everyday actions; "quit", "exit" and the like find it first.
 fn quit_candidate() -> PaletteCandidate {
     PaletteCandidate {
@@ -1757,7 +1757,7 @@ mod tests {
     fn quit_is_found_by_name_and_never_leads_the_empty_list() {
         let mut candidates = sample_candidates();
         candidates.push(quit_candidate());
-        for query in ["quit", "exit", "Quit NectarLink", "shut down"] {
+        for query in ["quit", "exit", "Quit NectarlinkAi", "shut down"] {
             assert_eq!(filter_and_rank(&candidates, query)[0].id, "action:quit", "{query}");
         }
         let first = filter_and_rank(&candidates, "");

@@ -138,7 +138,7 @@ pub fn look(live: &Live) -> Look {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Style {
     Off,
-    /// On NectarLink's menu bar item, with its card under it.
+    /// On NectarlinkAi's menu bar item, with its card under it.
     MenuBar,
     /// The floating pill below the menu bar.
     Floating,
@@ -158,7 +158,7 @@ impl Style {
 
 /// Whether the Island shows a call where it can be seen, so the call's
 /// notification is left out (one surface per call): the Island on with its
-/// Calls, and NectarLink's menu bar item in sight. Otherwise (a full-screen
+/// Calls, and NectarlinkAi's menu bar item in sight. Otherwise (a full-screen
 /// app, the menu bar set to hide, the item hidden or behind the camera
 /// housing) the card can't open under the item and the pill isn't over
 /// full-screen apps, so the notification rings.

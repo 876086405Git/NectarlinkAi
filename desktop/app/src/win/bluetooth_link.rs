@@ -147,7 +147,7 @@ fn paired_phones() -> windows::core::Result<Vec<(u64, String)>> {
     Ok(phones)
 }
 
-/// An RFCOMM link to a phone's NectarLink service.
+/// An RFCOMM link to a phone's NectarlinkAi service.
 struct Link(SOCKET);
 
 // The socket is only used from one thread at a time, or for one direction each.

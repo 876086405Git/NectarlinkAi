@@ -53,7 +53,7 @@ pub fn release() {
     keeper().release(&Live, &NoteFile);
 }
 
-/// NectarLink is quitting: the speakers come back, and nothing mutes them again.
+/// NectarlinkAi is quitting: the speakers come back, and nothing mutes them again.
 pub fn close() {
     keeper().close(&Live, &NoteFile);
 }
@@ -138,7 +138,7 @@ impl Keeper {
         if self.muted_by_us || !note.written() {
             return;
         }
-        tracing::info!("unmuting this PC's speakers, muted for a phone before NectarLink stopped");
+        tracing::info!("unmuting this PC's speakers, muted for a phone before NectarlinkAi stopped");
         unmute(speakers, note);
     }
 }

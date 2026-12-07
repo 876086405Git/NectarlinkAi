@@ -29,7 +29,7 @@ pub const CALL_ANSWER: &str = "answer";
 pub const CALL_DECLINE: &str = "decline";
 pub const CALL_END: &str = "end";
 
-/// What NectarLink's own notifications say they're from; macOS shows the
+/// What NectarlinkAi's own notifications say they're from; macOS shows the
 /// app's name already, so it isn't repeated under the title.
 const APP_NAME: &str = "NectarLink";
 
@@ -106,14 +106,14 @@ unsafe extern "C" {
     fn nl_mac_notify_remove_group(device: *const c_char);
 }
 
-/// What macOS allows NectarLink.
+/// What macOS allows NectarlinkAi.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Allowed {
     /// Not read yet: just started.
     Checking,
     NotAsked,
     Yes,
-    /// Turned off for NectarLink in System Settings.
+    /// Turned off for NectarlinkAi in System Settings.
     No,
     /// No app bundle, or asking failed.
     Unavailable,
@@ -141,7 +141,7 @@ enum Route {
     Wait,
     /// As a plain AppleScript notification.
     AppleScript,
-    /// Not at all: the user turned NectarLink's notifications off.
+    /// Not at all: the user turned NectarlinkAi's notifications off.
     Nowhere,
 }
 

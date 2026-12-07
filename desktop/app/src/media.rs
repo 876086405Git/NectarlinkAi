@@ -209,7 +209,7 @@ pub fn on_flyout(device: DeviceId, player: String, action: MediaAction, position
 /// Sentinel DeviceId representing this PC's own local media players in QML `MediaList`.
 pub const LOCAL_DEVICE: DeviceId = DeviceId([0; 32]);
 
-/// Play one at a time (#867): Play pressed in NectarLink pauses the others first.
+/// Play one at a time (#867): Play pressed in NectarlinkAi pauses the others first.
 static EXCLUSIVE_PLAYBACK: AtomicBool = AtomicBool::new(false);
 
 pub fn set_exclusive_playback(on: bool) {
@@ -236,7 +236,7 @@ fn players_to_pause(
         .collect()
 }
 
-/// The player last played, paused or skipped in NectarLink, or picked in Now
+/// The player last played, paused or skipped in NectarlinkAi, or picked in Now
 /// playing, or that last started playing on its own (#1083). With nothing
 /// playing, the tray acts on it, so Play resumes what the user paused and not
 /// another paused player.

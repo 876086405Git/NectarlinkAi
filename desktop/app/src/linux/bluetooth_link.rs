@@ -164,7 +164,7 @@ fn run(node: Node) {
 fn register(conn: &zbus::blocking::Connection) -> bool {
     let path = zbus::zvariant::ObjectPath::try_from(PROFILE_PATH).expect("a valid object path");
     let options: HashMap<&str, zbus::zvariant::Value<'_>> = HashMap::from([
-        ("Name", zbus::zvariant::Value::from("NectarLink")),
+        ("Name", zbus::zvariant::Value::from("NectarlinkAi")),
         ("Role", zbus::zvariant::Value::from("client")),
     ]);
     let result = conn.call_method(

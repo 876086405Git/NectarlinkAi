@@ -191,7 +191,7 @@ pub enum Mode {
 pub enum LocalReason {
     /// No paired phone is connected.
     Offline,
-    /// The connected phone doesn't offer the test (an older NectarLink, or its
+    /// The connected phone doesn't offer the test (an older NectarlinkAi, or its
     /// calls or call sound are off for this PC).
     NoTest,
     /// The phone offered it and then said no.
@@ -242,7 +242,7 @@ struct Source {
     native_rate: Option<u32>,
     native_channels: Option<u32>,
     bluetooth: bool,
-    /// The system's input volume, where the system has one NectarLink can read.
+    /// The system's input volume, where the system has one NectarlinkAi can read.
     system_volume: Option<u8>,
 }
 

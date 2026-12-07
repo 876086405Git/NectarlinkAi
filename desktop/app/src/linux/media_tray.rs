@@ -41,7 +41,7 @@ fn icon_path(data_dir: &Path, g: Glyph) -> PathBuf {
 }
 
 /// Puts the glyphs in the user's hicolor theme, where the panel finds them
-/// by name whatever way NectarLink was installed. Each one's path, or `None`
+/// by name whatever way NectarlinkAi was installed. Each one's path, or `None`
 /// where it couldn't be written.
 fn install_icons() -> Vec<(Glyph, Option<PathBuf>)> {
     let data = dirs::data_dir().filter(|p| p.is_absolute());

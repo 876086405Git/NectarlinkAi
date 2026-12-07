@@ -749,7 +749,7 @@ pub fn screenshot_file(window: Window) {
         key: path.to_string_lossy().into_owned(),
         title: file_name.clone(),
         body: toast_body,
-        attribution: "NectarLink".into(),
+        attribution: "NectarlinkAi".into(),
         icon: None,
         image: Some(path),
         actions: vec![
@@ -915,7 +915,7 @@ pub fn stop_recording(window: Window) {
                     key: path.to_string_lossy().into_owned(),
                     title: file_name.clone(),
                     body: toast_body,
-                    attribution: "NectarLink".into(),
+                    attribution: "NectarlinkAi".into(),
                     icon: None,
                     image: None,
                     actions: vec![

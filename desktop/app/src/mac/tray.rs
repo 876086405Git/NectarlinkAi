@@ -238,7 +238,7 @@ pub fn update_hotkeys(_photo_spec: &str, _scan_spec: &str, _palette_spec: &str, 
 pub fn record_foreground_window() {}
 
 /// Makes the window titled `title` an overlay: above other windows, on every
-/// Space, and still shown when NectarLink isn't the active app. Runs on the
+/// Space, and still shown when NectarlinkAi isn't the active app. Runs on the
 /// Qt thread, once the window is up.
 #[allow(unsafe_code)]
 pub fn apply_no_activate_style_by_title(title: &str) {
@@ -317,7 +317,7 @@ pub fn item_in_sight() -> bool {
 }
 
 /// The Island's card is open under the item, or closed: the item stays
-/// highlighted while it's open, and a click outside NectarLink closes it.
+/// highlighted while it's open, and a click outside NectarlinkAi closes it.
 #[allow(unsafe_code)]
 pub fn set_panel_shown(shown: bool) {
     // SAFETY: a plain value; the call hops to the main thread.

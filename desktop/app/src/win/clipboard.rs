@@ -125,7 +125,7 @@ static ON_COPY: OnceLock<OnCopy> = OnceLock::new();
 /// A fingerprint of the last content reported, so one copy reported several
 /// times (apps often write the clipboard in steps) is sent once.
 static LAST_REPORTED: Mutex<Option<u64>> = Mutex::new(None);
-/// The last rich-text clip written by NectarLink, so if a host-clipboard bridge
+/// The last rich-text clip written by NectarlinkAi, so if a host-clipboard bridge
 /// (such as the Android emulator's QEMU clipboard pipe) immediately echoes the
 /// same plain text without rich formats, we preserve the rich formats.
 static LAST_WRITTEN_RICH: Mutex<Option<WrittenRich>> = Mutex::new(None);
@@ -141,7 +141,7 @@ pub fn set_wanted(wanted: fn() -> bool) {
     let _ = WANTED.set(wanted);
 }
 
-/// A rich text NectarLink wrote in the last 2 s, which a bridge may echo back
+/// A rich text NectarlinkAi wrote in the last 2 s, which a bridge may echo back
 /// as plain text: then the copy is read to put the formats back.
 fn rich_echo_possible() -> bool {
     LAST_WRITTEN_RICH
@@ -162,7 +162,7 @@ fn fingerprint(clip: &Clip) -> Option<u64> {
 }
 
 /// Starts watching the clipboard; `on_copy` gets each newly copied text or
-/// image that isn't private and didn't come from NectarLink, on the watcher
+/// image that isn't private and didn't come from NectarlinkAi, on the watcher
 /// thread.
 pub fn start(on_copy: impl Fn(Clip) + Send + Sync + 'static) {
     if ON_COPY.set(Box::new(on_copy)).is_err() {
@@ -194,7 +194,7 @@ fn run() -> windows::core::Result<()> {
         CreateWindowExW(
             WINDOW_EX_STYLE(0),
             w!("Nectarlink.Clipboard"),
-            w!("NectarLink clipboard"),
+            w!("NectarlinkAi clipboard"),
             WINDOW_STYLE(0),
             0,
             0,
@@ -244,7 +244,7 @@ unsafe extern "system" fn window_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lpar
 }
 
 fn on_clipboard_changed(hwnd: HWND) {
-    // What NectarLink wrote (a phone's text) isn't sent back.
+    // What NectarlinkAi wrote (a phone's text) isn't sent back.
     // SAFETY: GetClipboardOwner has no preconditions.
     if unsafe { GetClipboardOwner() }.is_ok_and(|owner| owner == hwnd) {
         return;
@@ -600,7 +600,7 @@ fn format(name: &str) -> u32 {
 }
 
 fn photo_format() -> u32 {
-    format("NectarLink Photos Copy")
+    format("NectarlinkAi Photos Copy")
 }
 
 /// Discard a staged Photos copy before releasing the clipboard's OLE owner.
@@ -1030,7 +1030,7 @@ mod tests {
 
     #[test]
     fn cf_html_and_rtf_round_trip() {
-        let frag = "<p><b>Hello</b> <i>NectarLink</i> 🐝</p>";
+        let frag = "<p><b>Hello</b> <i>NectarlinkAi</i> 🐝</p>";
         let encoded = encode_cf_html(frag);
         assert_eq!(decode_cf_html(&encoded).as_deref(), Some(frag));
 

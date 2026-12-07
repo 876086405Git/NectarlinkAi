@@ -414,7 +414,7 @@ fn watch(
     Ok(())
 }
 
-/// Every session but NectarLink's own, the one Windows considers current
+/// Every session but NectarlinkAi's own, the one Windows considers current
 /// first.
 fn snapshot(
     live: &[(GlobalSystemMediaTransportControlsSession, String)],
@@ -452,7 +452,7 @@ fn snapshot(
     players.into_iter().map(|(_, p)| p).collect()
 }
 
-/// Whether a session's app ID is NectarLink's own: the process's ID, or the
+/// Whether a session's app ID is NectarlinkAi's own: the process's ID, or the
 /// sparse package's (`Nectarlink.Desktop_<publisher>!Nectarlink`) when the
 /// app runs with package identity.
 fn is_own_id(id: &str) -> bool {
@@ -955,7 +955,7 @@ pub fn command(player: &str, action: MediaAction, position: Option<u64>) -> Resu
 }
 
 /// Tracks which PC media sessions were actively playing when a phone call
-/// started and were paused by NectarLink, so only those sessions are resumed
+/// started and were paused by NectarlinkAi, so only those sessions are resumed
 /// when the call ends.
 #[derive(Debug, Default)]
 pub(crate) struct PausedForCall {
@@ -995,8 +995,8 @@ fn paused_for_call<T>(f: impl FnOnce(&mut PausedForCall) -> T) -> T {
 }
 
 /// Pauses any PC media sessions that are currently playing (excluding
-/// NectarLink's own SMTC session) and remembers them so [`resume_after_call`]
-/// can resume only what NectarLink paused.
+/// NectarlinkAi's own SMTC session) and remembers them so [`resume_after_call`]
+/// can resume only what NectarlinkAi paused.
 pub fn pause_for_call() {
     if MANAGER.get().is_none() {
         return;

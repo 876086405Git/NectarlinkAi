@@ -50,7 +50,7 @@ fn file_stem(label: &str, pkg: &str) -> String {
 
 /// How Windows starts an app window again from the taskbar (#465): the
 /// command, and the app's icon as a resource (`path,0`) when there is one.
-/// Without these, pinning an app window pinned NectarLink itself.
+/// Without these, pinning an app window pinned NectarlinkAi itself.
 #[cfg(windows)]
 pub fn relaunch(data_dir: &Path, device: DeviceId, pkg: &str) -> Option<(String, String)> {
     if !nectarlink_core::is_app_key(pkg) {
@@ -65,7 +65,7 @@ pub fn relaunch(data_dir: &Path, device: DeviceId, pkg: &str) -> Option<(String,
     Some((command, icon))
 }
 
-/// The shortcuts NectarLink made for `pkg` on `device` that are still there.
+/// The shortcuts NectarlinkAi made for `pkg` on `device` that are still there.
 pub fn existing(device: DeviceId, pkg: &str) -> Vec<PathBuf> {
     if !nectarlink_core::is_app_key(pkg) {
         return Vec::new();

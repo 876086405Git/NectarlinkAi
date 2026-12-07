@@ -243,7 +243,7 @@ pub fn default_folder(phone_name: &str) -> PathBuf {
     let pictures = dirs::picture_dir()
         .or_else(|| dirs::home_dir().map(|h| h.join("Pictures")))
         .unwrap_or_else(|| PathBuf::from("."));
-    pictures.join("NectarLink").join(folder_name(phone_name))
+    pictures.join("NectarlinkAi").join(folder_name(phone_name))
 }
 
 /// A phone's name as a folder name: nothing Windows refuses in one.

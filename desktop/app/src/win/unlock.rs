@@ -178,7 +178,7 @@ fn protected(path: &Path) -> bool {
 }
 
 /// Whether this copy of the app can register the provider: it sits next to
-/// it in Program Files ([`protected`]). Not when NectarLink was installed to
+/// it in Program Files ([`protected`]). Not when NectarlinkAi was installed to
 /// a folder of its own choosing (#783).
 pub fn installed_in_program_files() -> bool {
     dll_path().is_some_and(|dll| protected(&dll))
@@ -556,7 +556,7 @@ pub fn register_hklm() -> Result<(), SetupError> {
     crate::win::vcam::create_and_set(
         HKEY_LOCAL_MACHINE,
         &class,
-        &[(None, "NectarLink unlock with phone"), (Some(PUBLIC_KEY_VALUE), &public)],
+        &[(None, "NectarlinkAi unlock with phone"), (Some(PUBLIC_KEY_VALUE), &public)],
     )
     .map_err(registry)?;
     crate::win::vcam::create_and_set(
@@ -568,7 +568,7 @@ pub fn register_hklm() -> Result<(), SetupError> {
     crate::win::vcam::create_and_set(
         HKEY_LOCAL_MACHINE,
         &format!(r"{PROVIDERS}\{CLSID_TEXT}"),
-        &[(None, "NectarLink")],
+        &[(None, "NectarlinkAi")],
     )
     .map_err(registry)
 }
@@ -919,7 +919,7 @@ fn process_name(pid: u32) -> Option<String> {
 
 static SERVING: AtomicBool = AtomicBool::new(false);
 
-/// Whether this session has been unlocked, or was unlocked, since NectarLink started.
+/// Whether this session has been unlocked, or was unlocked, since NectarlinkAi started.
 /// Windows can sign in by itself after an update and lock the session ("use my
 /// sign-in info to finish setting up"); then nobody has typed the password since
 /// the restart, and the phone mustn't stand in for it (ADR 0009: a restart always
@@ -930,7 +930,7 @@ static UNLOCKED_SINCE_START: AtomicBool = AtomicBool::new(false);
 /// few seconds until it is. Only Windows saying "unlocked" counts: a session
 /// whose state can't be read is treated as locked.
 ///
-/// A NectarLink restart inside the same Windows logon (an update installed
+/// A NectarlinkAi restart inside the same Windows logon (an update installed
 /// while the PC was locked, a crash) isn't a Windows restart, so a logon that
 /// was already unlocked is noted in [`LOGON_MARKER`] and taken as unlocked again.
 fn watch_first_unlock(session: u32, user: &str) {
@@ -962,7 +962,7 @@ fn watch_first_unlock(session: u32, user: &str) {
 }
 
 /// Whether this locked session was unlocked earlier in the same logon, before
-/// NectarLink restarted; if so, it counts as unlocked now.
+/// NectarlinkAi restarted; if so, it counts as unlocked now.
 fn same_logon_as_before(session: u32, logon: i64, user: &str) -> bool {
     if !read_marker().is_some_and(|marker| marker_accepted(&marker, session, logon, user)) {
         return false;
@@ -1265,7 +1265,7 @@ fn forget_rejected(user: &str) {
                     "Unlock",
                     "Windows didn't accept the password saved for it, so it was probably changed. Set it up again under Unlock this PC with the phone."
                 ),
-                attribution: "NectarLink".into(),
+                attribution: "NectarlinkAi".into(),
                 icon: None,
                 image: None,
                 actions: Vec::new(),

@@ -383,7 +383,7 @@ pub fn can_update() -> bool {
 }
 
 /// Explanation shown in Settings when this Linux copy is owned by a package
-/// manager NectarLink doesn't update itself (such as AUR/pacman, Nix or Flatpak).
+/// manager NectarlinkAi doesn't update itself (such as AUR/pacman, Nix or Flatpak).
 pub fn external_update_note() -> Option<String> {
     #[cfg(target_os = "linux")]
     if detect_linux_install_kind() == LinuxInstallKind::ExternallyManaged {
@@ -519,7 +519,7 @@ fn announce(update: &Update) {
         key: update.version.clone(),
         title: tr!("Updater", "NectarlinkAi %1 is available", update.title()),
         body: tr!("Updater", "Update now, or later from Settings."),
-        attribution: "NectarLink".into(),
+        attribution: "NectarlinkAi".into(),
         icon: None,
         image: None,
         actions: vec![(ACTION_UPDATE.into(), tr!("Updater", "Update"))],
@@ -1118,7 +1118,7 @@ pub fn run_service() -> ExitCode {
 /// After the administrator prompt, when there's no update task (Windows):
 /// does what the task does, on the channel the user follows, and opens the
 /// new version once it's installed. The app only asks; this copy of
-/// NectarLink, installed where only administrators can write, finds the
+/// NectarlinkAi, installed where only administrators can write, finds the
 /// release, and checks and runs a copy that only administrators can change.
 pub fn run_elevated(channel: Option<&str>) -> ExitCode {
     if let Some(channel) = channel.and_then(Channel::parse) {
@@ -1850,7 +1850,7 @@ fn after_start(shown: bool, title: String, body: String) {
             key: "updated".into(),
             title,
             body,
-            attribution: "NectarLink".into(),
+            attribution: "NectarlinkAi".into(),
             icon: None,
             image: None,
             actions: Vec::new(),

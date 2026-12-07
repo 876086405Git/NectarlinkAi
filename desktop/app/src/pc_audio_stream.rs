@@ -50,11 +50,11 @@ mod mixer {
     /// Chooses process trees on non-default endpoints (`other_pids`) to subtract
     /// from Windows' system-wide process loopback so virtual audio routers
     /// (FxSound, Sonar, Voicemeeter, etc.) neither double desktop audio nor feed
-    /// NectarLink's phone audio back to the phone (#281).
+    /// NectarlinkAi's phone audio back to the phone (#281).
     ///
-    /// Skips NectarLink itself, its descendants (already excluded), and its
+    /// Skips NectarlinkAi itself, its descendants (already excluded), and its
     /// ancestors (subtracting a parent like `explorer.exe` or a shell/terminal
-    /// process tree would subtract NectarLink itself via process-tree loopback),
+    /// process tree would subtract NectarlinkAi itself via process-tree loopback),
     /// and deduplicates nested candidates so a subtree is never subtracted twice.
     /// Does not filter out PIDs that also appear in the default endpoint's
     /// session list: Windows Core Audio reports WASAPI loopback capture sessions
@@ -206,11 +206,11 @@ mod tests {
         use super::mixer::select_subtraction_pids;
         use std::collections::HashMap;
 
-        // explorer (100) launches both NectarLink (200 -> child 201) and FxSound (400 -> helper 401).
+        // explorer (100) launches both NectarlinkAi (200 -> child 201) and FxSound (400 -> helper 401).
         let parents = HashMap::from([(200, 100), (201, 200), (400, 100), (401, 400)]);
 
-        // NectarLink ancestor/parent (100), self (200), and child (201) are skipped
-        // so process-tree loopback never subtracts NectarLink itself;
+        // NectarlinkAi ancestor/parent (100), self (200), and child (201) are skipped
+        // so process-tree loopback never subtracts NectarlinkAi itself;
         // duplicate PIDs (400) and PID 0 are skipped;
         // nested FxSound helper (401) deduplicates under FxSound (400).
         let selected = select_subtraction_pids(200, &[100, 200, 201, 400, 401, 400, 0], &parents);
@@ -1085,7 +1085,7 @@ mod imp {
 
     /// The capture client, its rate, channels and bits per sample. Normally what
     /// the default output plays. With `without_own`, every program's sound but
-    /// NectarLink's (Windows version 2004 and later), for while it plays a phone's
+    /// NectarlinkAi's (Windows version 2004 and later), for while it plays a phone's
     /// sound here: that would go back to the phone and loop (#281). Any virtual
     /// mixer rendering on another endpoint is subtracted separately in float mode.
     #[cfg(windows)]
@@ -1445,7 +1445,7 @@ mod imp {
 
         let without_own = crate::win::audio_out::playing();
         // This PC goes quiet while the phone plays its sound (#1082), unless
-        // NectarLink plays a phone's sound or a call here just then. Muting the
+        // NectarlinkAi plays a phone's sound or a call here just then. Muting the
         // speakers can silence a capture of what they play: Windows taps it
         // before their volume and mute by default, but some drivers only after.
         // So it captures every program's sound instead (Windows 10 version 2004
@@ -1492,7 +1492,7 @@ mod imp {
             if target() != wanted && target().is_some_and(|t| peers.contains(&t)) {
                 break 'capture;
             }
-            // NectarLink started or stopped playing a phone's sound here: capture
+            // NectarlinkAi started or stopped playing a phone's sound here: capture
             // the other way from now on.
             if crate::win::audio_out::playing() != without_own {
                 break 'capture;
@@ -1643,7 +1643,7 @@ mod imp {
             };
 
             let stream = open_capture(true).expect("a capture");
-            assert!(stream.is_process_loopback, "the capture without NectarLink's own sound opened");
+            assert!(stream.is_process_loopback, "the capture without NectarlinkAi's own sound opened");
             // SAFETY: the whole output, as before this change.
             let (all, all_capture, all_bits) = unsafe {
                 let enumerator: IMMDeviceEnumerator =
@@ -1681,7 +1681,7 @@ mod imp {
                 let _ = stream.client.Stop();
                 let _ = all.Stop();
             }
-            eprintln!("whole output {everything}, without NectarLink {without_us}");
+            eprintln!("whole output {everything}, without NectarlinkAi {without_us}");
             assert!(everything > 0.001, "the whole output didn't pick the tone up: {everything}");
             assert!(without_us < everything / 10.0, "own sound got through: {without_us} vs {everything}");
         }

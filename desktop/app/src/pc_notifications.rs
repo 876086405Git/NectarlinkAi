@@ -46,7 +46,7 @@ pub fn build_pc_notification(
     .sanitized()
 }
 
-/// Returns `true` when the notification originated from NectarLink itself or a
+/// Returns `true` when the notification originated from NectarlinkAi itself or a
 /// blocked system self-source so we never create a forwarding loop.
 #[cfg(any(target_os = "linux", test))]
 pub fn is_blocked_self_source(app_name: &str) -> bool {
@@ -250,7 +250,7 @@ mod tests {
 
     #[test]
     fn blocks_self_source_notifications() {
-        assert!(is_blocked_self_source("NectarLink"));
+        assert!(is_blocked_self_source("NectarlinkAi"));
         assert!(is_blocked_self_source("nectarlink-desktop"));
         assert!(is_blocked_self_source("notify-send"));
         assert!(is_blocked_self_source(""));
@@ -260,7 +260,7 @@ mod tests {
 
     #[test]
     fn forward_pc_toast_ignores_self_and_empty() {
-        assert!(!forward_pc_toast("NectarLink", "Connected", "Pixel 9"));
+        assert!(!forward_pc_toast("NectarlinkAi", "Connected", "Pixel 9"));
         assert!(!forward_pc_toast("Firefox", "   ", ""));
     }
 

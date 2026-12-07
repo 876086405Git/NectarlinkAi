@@ -529,7 +529,7 @@ fn x11_focus_window(hwnd: isize) -> bool {
 }
 
 /// Queries the currently active external window via X11 `_NET_ACTIVE_WINDOW`
-/// (in-process), `kdotool` (KDE Wayland), or `xdotool`, ignoring NectarLink's own windows.
+/// (in-process), `kdotool` (KDE Wayland), or `xdotool`, ignoring NectarlinkAi's own windows.
 pub fn query_active_window() -> Option<(isize, String)> {
     if has_x11_display()
         && let Some((hwnd, title)) = x11_query_active_window()
@@ -556,7 +556,7 @@ pub fn query_active_window() -> Option<(isize, String)> {
 }
 
 /// Records the current foreground window if it belongs to an external
-/// user-facing application (not NectarLink itself).
+/// user-facing application (not NectarlinkAi itself).
 pub fn record_foreground_window() {
     if let Some((hwnd, title)) = query_active_window() {
         let mut guard = LAST_EXTERNAL_WINDOW.lock().unwrap_or_else(|e| e.into_inner());
@@ -1047,7 +1047,7 @@ pub(crate) fn parse_portal_shortcut_id(id: &str) -> Option<TrayEvent> {
     }
 }
 
-/// Converts a NectarLink hotkey spec (e.g. `"Ctrl+Alt+C"`) into an XDG GlobalShortcuts
+/// Converts a NectarlinkAi hotkey spec (e.g. `"Ctrl+Alt+C"`) into an XDG GlobalShortcuts
 /// `preferred_trigger` string (e.g. `"CTRL+ALT+c"`).
 pub(crate) fn hotkey_to_portal_trigger(spec: &str) -> Option<String> {
     let (mods, vk) = parse_hotkey(spec)?;
@@ -1097,7 +1097,7 @@ fn hotkey_specs() -> (String, String, String, String) {
     HOTKEY_SPECS.lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
 
-/// The portal shortcut IDs NectarLink binds for `specs` (those with a key).
+/// The portal shortcut IDs NectarlinkAi binds for `specs` (those with a key).
 fn portal_shortcut_ids(specs: &(String, String, String, String)) -> Vec<&'static str> {
     let (photo, scan, palette, shelf) = specs;
     [("take-photo", photo), ("scan-document", scan), ("command-palette", palette), ("shelf", shelf)]
@@ -1444,7 +1444,7 @@ pub fn set_one_colour(on: bool) {
 }
 
 /// Puts the icon in the user's hicolor theme, where the panel finds it by
-/// name, whatever way NectarLink was installed.
+/// name, whatever way NectarlinkAi was installed.
 fn install_one_colour_icon() -> Result<()> {
     let Some(data) = dirs::data_dir().filter(|p| p.is_absolute()) else {
         return Err(std::io::Error::other("no data folder"));
@@ -1919,8 +1919,8 @@ mod tests {
             resume_notifications: "Resume".into(),
             quit: "Quit".into(),
         };
-        let tray = Tray::create("NectarLink", labels, |_| {}).expect("create tray");
-        tray.set_tooltip("NectarLink · Pixel 9");
+        let tray = Tray::create("NectarlinkAi", labels, |_| {}).expect("create tray");
+        tray.set_tooltip("NectarlinkAi · Pixel 9");
         tray.set_find_phone_enabled(true);
         assert!(tray.icon_path.exists());
         drop(tray);

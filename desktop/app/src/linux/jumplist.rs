@@ -18,7 +18,7 @@ pub const ARG: &str = "--task";
 /// Jump-list tasks exposed on the launcher / dock right-click menu, in the
 /// app's language when the launcher file is written (at start).
 /// Kept in parity with the Windows Jump List (`win/jumplist.rs`) and
-/// `bridge::app::NectarLinkApp::dispatch_jump_task`.
+/// `bridge::app::NectarlinkAiApp::dispatch_jump_task`.
 pub fn tasks() -> [(&'static str, String, String); 5] {
     [
         (
@@ -189,9 +189,9 @@ mod tests {
 
     #[test]
     fn custom_profile_quotes_data_dir() {
-        let p = Path::new("/home/Alice Smith/.local/share/NectarLink Dev");
+        let p = Path::new("/home/Alice Smith/.local/share/NectarlinkAi Dev");
         let args = build_task_arguments("find-phone", Some(p));
-        assert_eq!(args, "--data-dir \"/home/Alice Smith/.local/share/NectarLink Dev\" --task find-phone");
+        assert_eq!(args, "--data-dir \"/home/Alice Smith/.local/share/NectarlinkAi Dev\" --task find-phone");
     }
 
     #[test]

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Continuity Camera coordinator for Windows: initiates "Take photo with phone"
 //! and "Scan document with phone" from the tray menu, global hotkeys, or the
-//! NectarLink UI, remembers the external foreground window (`HWND`) that was
+//! NectarlinkAi UI, remembers the external foreground window (`HWND`) that was
 //! active when the request started, places the captured image onto the Windows
 //! clipboard on arrival, and either restores focus + synthesizes `Ctrl+V` into
 //! the original target window or prompts the user if that window was closed.
@@ -66,7 +66,7 @@ enum DeliveryDecision {
     AutoPaste { hwnd: isize, toast: String },
     /// A target window was remembered when the request started, but is no longer
     /// alive/visible when the capture arrived. Do not blindly paste elsewhere;
-    /// ask the user in NectarLink.
+    /// ask the user in NectarlinkAi.
     PromptMissingTarget { title: String, body: String, target_name: String },
     /// No external target window was remembered when the request started.
     ClipboardOnly { toast: String },

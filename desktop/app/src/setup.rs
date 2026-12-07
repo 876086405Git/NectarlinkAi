@@ -255,7 +255,7 @@ pub enum Outcome {
     Failed(String),
 }
 
-/// Whether the desktop has NectarLink's shortcut, which setup only adds when
+/// Whether the desktop has NectarlinkAi's shortcut, which setup only adds when
 /// asked to (#102).
 #[cfg(windows)]
 pub fn has_desktop_shortcut() -> bool {
@@ -475,7 +475,7 @@ pub fn remove_user_data() {
     if let Err(e) = std::fs::remove_dir_all(&data)
         && e.kind() != std::io::ErrorKind::NotFound
     {
-        tracing::warn!(error = %e, "can't remove all of NectarLink's data");
+        tracing::warn!(error = %e, "can't remove all of NectarlinkAi's data");
     }
 }
 

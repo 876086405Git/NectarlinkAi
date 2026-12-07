@@ -395,7 +395,7 @@ pub fn on_event(event: &NodeEvent) {
         } else {
             tr!("Transfers", "From %1, saved in %2", device, folder)
         },
-        attribution: "NectarLink".into(),
+        attribution: "NectarlinkAi".into(),
         icon: None,
         image: None,
         actions: vec![

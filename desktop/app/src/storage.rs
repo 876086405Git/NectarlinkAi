@@ -88,7 +88,7 @@ mod imp {
     use crate::state::{Changes, CoreStatus};
     use crate::{core_host, win};
 
-    /// Provider prefix for sync root IDs (`NectarLink!<device_id>`).
+    /// Provider prefix for sync root IDs (`NectarlinkAi!<device_id>`).
     #[cfg(windows)]
     const PROVIDER_PREFIX: &str = "Nectarlink!";
 
@@ -369,7 +369,7 @@ mod imp {
         win::storage::shutdown();
     }
 
-    /// Unregisters all `NectarLink!*` sync roots from Windows (`--uninstall`).
+    /// Unregisters all `NectarlinkAi!*` sync roots from Windows (`--uninstall`).
     #[cfg(windows)]
     pub fn unregister_all() {
         shutdown();
@@ -1001,7 +1001,7 @@ mod imp {
 
     /// What Explorer is told when the phone couldn't list or read something.
     /// A refusal (storage access off, or no All files access) isn't a network
-    /// problem: it's "access denied", and NectarLink says what to turn on.
+    /// problem: it's "access denied", and NectarlinkAi says what to turn on.
     #[cfg(windows)]
     fn failure_status(device: DeviceId, error: &nectarlink_core::Error) -> NTSTATUS {
         match error {
@@ -1042,7 +1042,7 @@ mod imp {
             key: format!("storage-refused-{device}"),
             title: tr!("Storage", "%1's files aren't shared with this PC", name),
             body,
-            attribution: "NectarLink".into(),
+            attribution: "NectarlinkAi".into(),
             icon: None,
             image: None,
             actions: Vec::new(),
@@ -1344,7 +1344,7 @@ mod imp {
 
     /// Lets a file or folder move out of the phone's folder: it's deleted on
     /// the phone, and what leaves is made of plain files, so it opens and can
-    /// be restored without NectarLink. On success the item stays marked as
+    /// be restored without NectarlinkAi. On success the item stays marked as
     /// being removed until Windows has moved it ([`Leaving::end_once_moved`]).
     ///
     /// Explorer deletes for good what's only on the phone and sends the rest
@@ -1702,7 +1702,7 @@ mod imp {
     }
 
     /// Turns placeholders back into plain files and folders, contents first.
-    /// Out of the phone's folder a placeholder still needs NectarLink, and
+    /// Out of the phone's folder a placeholder still needs NectarlinkAi, and
     /// one put back would pass for a copy of the phone's and never be sent.
     /// Fails if any can't be turned. A file among those is marked as changed
     /// here, so the app sends it to the phone again rather than taking it

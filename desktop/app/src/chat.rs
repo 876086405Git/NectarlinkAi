@@ -123,7 +123,7 @@ fn received(device: DeviceId, text: &str) {
         key: device.to_string(),
         title: if name.is_empty() { tr!("Chat", "New note") } else { name },
         body: text.to_owned(),
-        attribution: "NectarLink".into(),
+        attribution: "NectarlinkAi".into(),
         icon: None,
         image: None,
         actions: Vec::new(),

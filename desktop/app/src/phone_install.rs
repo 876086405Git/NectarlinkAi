@@ -73,7 +73,7 @@ pub enum Tools {
     /// Not looked for yet.
     #[default]
     Unknown,
-    /// This PC has adb (`own`: the copy NectarLink downloaded).
+    /// This PC has adb (`own`: the copy NectarlinkAi downloaded).
     Ready {
         own: bool,
     },

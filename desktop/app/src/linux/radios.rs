@@ -131,7 +131,7 @@ fn read_on(conn: &zbus::blocking::Connection) -> Result<(Option<bool>, Option<bo
     Ok((wifi, bluetooth))
 }
 
-/// Whether this PC has a radio NectarLink can report.
+/// Whether this PC has a radio NectarlinkAi can report.
 pub fn available() -> bool {
     let (wifi, bluetooth) = read();
     wifi.is_some() || bluetooth.is_some()

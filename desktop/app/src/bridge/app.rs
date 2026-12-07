@@ -215,11 +215,11 @@ pub mod qobject {
         /// What quitting would stop, as a JSON array of `quit::Live`.
         #[qinvokable]
         fn live_work(self: &AppController) -> QString;
-        /// Whether this desktop shows NectarLink's tray (or menu bar) icon,
+        /// Whether this desktop shows NectarlinkAi's tray (or menu bar) icon,
         /// so a closed window can keep running there.
         #[qinvokable]
         fn has_tray(self: &AppController) -> bool;
-        /// Whether NectarLink is on its way out: asked to quit, or the system
+        /// Whether NectarlinkAi is on its way out: asked to quit, or the system
         /// is ending the session.
         #[qinvokable]
         fn is_quitting(self: &AppController) -> bool;
@@ -256,7 +256,7 @@ pub mod qobject {
         /// so its banner is left out (macOS: one surface per notification).
         #[qinvokable]
         fn set_island_takes_alerts(self: &AppController, on: bool);
-        /// What NectarLink's menu bar item shows while something is live
+        /// What NectarlinkAi's menu bar item shows while something is live
         /// (Nectar Island in the macOS menu bar): `kind` is `ringing`, `call`,
         /// `transfer`, `done`, `media` or `idle`; `seconds` is a call's time,
         /// below zero while it isn't known; `tooltip` says it in words.
@@ -276,7 +276,7 @@ pub mod qobject {
         /// place is unknown, and on other systems).
         #[qinvokable]
         fn menu_bar_panel_position(self: &AppController, width: i32, height: i32) -> QMap_QString_QVariant;
-        /// Whether NectarLink's menu bar item can be seen (macOS): shown, the
+        /// Whether NectarlinkAi's menu bar item can be seen (macOS): shown, the
         /// menu bar on screen and not behind the camera housing.
         #[qinvokable]
         fn menu_bar_item_shown(self: &AppController) -> bool;
@@ -452,7 +452,7 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "unlockSetUp"]
         fn unlock_set_up(self: &AppController, device: &QString) -> bool;
-        /// Unlock with phone can't be turned on: this copy of NectarLink isn't
+        /// Unlock with phone can't be turned on: this copy of NectarlinkAi isn't
         /// in Program Files, the only place Windows may load its sign-in part
         /// from (#783). Windows only.
         #[qinvokable]
@@ -681,11 +681,11 @@ pub mod qobject {
         /// something live would stop.
         #[qsignal]
         fn quit_asked(self: Pin<&mut AppController>);
-        /// NectarLink's menu bar item was clicked while something is live
+        /// NectarlinkAi's menu bar item was clicked while something is live
         /// (macOS): the Island's card opens under it, or closes.
         #[qsignal]
         fn island_panel_toggled(self: Pin<&mut AppController>);
-        /// A click outside NectarLink while the Island's card is open (macOS).
+        /// A click outside NectarlinkAi while the Island's card is open (macOS).
         #[qsignal]
         fn island_panel_dismissed(self: Pin<&mut AppController>);
         /// Show the Connection Doctor.
@@ -1378,7 +1378,7 @@ impl cxx_qt::Initialize for qobject::AppController {
         };
         #[cfg(any(windows, target_os = "linux"))]
         super::subscribe(qt.clone(), Changes::MEDIA | Changes::DEVICES, Self::refresh_media_tray);
-        match tray::Tray::create("NectarLink", labels, move |event| on_tray_event(&qt, event)) {
+        match tray::Tray::create("NectarlinkAi", labels, move |event| on_tray_event(&qt, event)) {
             Ok(tray) => {
                 tray.set_notifications_paused(crate::notifications::paused());
                 self.as_mut().rust_mut().tray = Some(tray);
@@ -2783,7 +2783,7 @@ impl qobject::AppController {
         if arg == unlock::REGISTER_ARG && !unlock::installed_in_program_files() {
             // An administrator couldn't help: Windows loads the sign-in part
             // only from Program Files (#783).
-            tracing::warn!("unlock with phone: NectarLink isn't installed in Program Files; not asking");
+            tracing::warn!("unlock with phone: NectarlinkAi isn't installed in Program Files; not asking");
             let _ =
                 qt.queue(move |object| object.unlock_result(device, QString::from("needs_program_files")));
             return;
@@ -4948,7 +4948,7 @@ fn refresh_home_if_needed(device: DeviceId, force_sms: bool, force_calls: bool, 
 /// The Shelf window's title as its QML shows it: windows are found by title,
 /// so in another language the English one isn't there.
 fn shelf_title() -> String {
-    crate::i18n::translate("ShelfWindow", "NectarLink Shelf")
+    crate::i18n::translate("ShelfWindow", "NectarlinkAi Shelf")
 }
 
 /// Space between the tray media flyout and the taskbar, in logical pixels.
@@ -4986,7 +4986,7 @@ fn native_flyout_position(
 }
 
 fn media_flyout_title() -> String {
-    crate::i18n::translate("MediaFlyoutWindow", "NectarLink Now playing")
+    crate::i18n::translate("MediaFlyoutWindow", "NectarlinkAi Now playing")
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -5113,7 +5113,7 @@ fn peer_permissions_json(p: &nectarlink_core::PeerPermissions) -> serde_json::Va
 }
 
 fn edge_drop_title() -> String {
-    crate::i18n::translate("EdgeDropWindow", "NectarLink Drop")
+    crate::i18n::translate("EdgeDropWindow", "NectarlinkAi Drop")
 }
 
 #[cfg(windows)]

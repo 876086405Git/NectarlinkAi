@@ -100,7 +100,7 @@ pub fn start(on_copy: impl Fn(Clip) + Send + Sync + 'static) {
         .ok();
 }
 
-/// Empties the clipboard if nothing has been copied since NectarLink wrote `text`.
+/// Empties the clipboard if nothing has been copied since NectarlinkAi wrote `text`.
 pub fn clear_private(text: &str) {
     let ours = LAST_TEXT.lock().unwrap_or_else(|e| e.into_inner()).as_deref() == Some(text);
     let unchanged =
