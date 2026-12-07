@@ -46,7 +46,7 @@ SetCompressor /SOLID zlib
 ; APP names the install folder and registry keys; DISPLAY is the name people
 ; see.
 !define APP "Nectarlink"
-!define DISPLAY "NectarLink"
+!define DISPLAY "NectarlinkAi"
 !define EXE "nectarlink-desktop.exe"
 !define SETUP_EXE "Nectarlink Setup.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
@@ -55,7 +55,7 @@ SetCompressor /SOLID zlib
 ; regardless of case, so replacing a rule by that name could take the
 ; person's own answers with it (#782).
 ; Setups before 0.1.6 named it Nectarlink.
-!define FIREWALL_RULE "NectarLink phone connections"
+!define FIREWALL_RULE "NectarlinkAi phone connections"
 !define CAPABILITIES_KEY "Software\${APP}\Capabilities"
 !define TEL_PROGID "NectarLink.Tel"
 

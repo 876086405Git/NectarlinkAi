@@ -2,7 +2,7 @@
 
 <img src="assets/brand/icon.svg" alt="" width="96" height="96">
 
-# NectarLink
+# NectarlinkAi
 
 **Your Android phone and your PC, working as one.**
 

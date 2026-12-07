@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>org.nectarlink.desktop</id>
-  <name>NectarLink</name>
+  <name>NectarlinkAi</name>
   <summary>Connect your Android phone and Linux PC over LAN</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
