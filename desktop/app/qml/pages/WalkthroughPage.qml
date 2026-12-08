@@ -434,6 +434,33 @@ FocusScope {
                             ctx.stroke()
                         }
 
+                        // The woven loop: two rings that touch in the middle, a soft
+                        // halo behind them so the link reads as the step's subject.
+                        function drawWovenLoop(ctx, cx, cy, r, band, haloColor, inkColor) {
+                            // Halo first, so the solid ring sits on top of it.
+                            ctx.strokeStyle = haloColor
+                            ctx.lineWidth = band + 7
+                            ctx.lineCap = "round"
+                            ctx.beginPath()
+                            ctx.arc(cx - r, cy, r, 0, Math.PI * 2)
+                            ctx.stroke()
+                            ctx.beginPath()
+                            ctx.arc(cx + r, cy, r, 0, Math.PI * 2)
+                            ctx.stroke()
+
+                            ctx.strokeStyle = inkColor
+                            ctx.lineWidth = band
+                            ctx.beginPath()
+                            ctx.arc(cx - r, cy, r, 0, Math.PI * 2)
+                            ctx.stroke()
+                            ctx.beginPath()
+                            ctx.arc(cx + r, cy, r, 0, Math.PI * 2)
+                            ctx.stroke()
+
+                            // Leave lineCap as the other steps expect it.
+                            ctx.lineCap = "butt"
+                        }
+
                         onPaint: {
                             let ctx = getContext("2d")
                             ctx.reset()
@@ -491,21 +518,11 @@ FocusScope {
                             ctx.stroke()
 
                             if (walkthrough.step === 0) {
-                                // Step 0: Phone hex + glowing honeycomb bridge + PC hex
-                                ctx.strokeStyle = primaryGlow
-                                ctx.lineWidth = 2.0
-                                ctx.beginPath()
-                                ctx.moveTo(cx - 64, cy)
-                                ctx.lineTo(cx + 64, cy)
-                                ctx.stroke()
+                                // Step 0: the app's own mark, a phone and a PC joined by
+                                // the woven loop (two rings that touch in the middle).
+                                drawWovenLoop(ctx, cx, cy, 19, 5.5, primaryGlow, primaryHex)
 
-                                drawStyledHex(ctx, cx - 88, cy, 32, primarySoft, primaryHex, 2.0)
                                 drawPhoneGlyph(ctx, cx - 88, cy, primaryHex)
-
-                                drawStyledHex(ctx, cx, cy, 18, surfaceCell, primaryHex, 1.8)
-                                drawStyledHex(ctx, cx, cy, 7, primaryHex, primaryHex, 1.0)
-
-                                drawStyledHex(ctx, cx + 88, cy, 32, primarySoft, primaryHex, 2.0)
                                 drawPcGlyph(ctx, cx + 88, cy, primaryHex)
                             } else if (walkthrough.step === 1) {
                                 // Step 1: 3 interlocking security honeycomb cells (QUIC, DPAPI+Keystore, Local LAN)
