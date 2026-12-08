@@ -59,7 +59,7 @@ const RING_R: f32 = 7.5;
 /// rather than a woven loop.
 const RING_OVERLAP: f32 = 0.0;
 /// How thick the loop is drawn.
-const LOOP_STROKE: f32 = 3.4;
+const LOOP_STROKE: f32 = 3.2;
 
 /// The one-colour glyph's loop: sized so the whole mark fits the 24-unit
 /// viewBox with a little margin, since a path that overflows is clipped.
@@ -351,8 +351,9 @@ struct GlyphGeometry {
 impl GlyphGeometry {
     fn for_size(size: usize) -> Self {
         if size < KNOCKOUT_FROM {
-            // Heavier, so the loop holds together at 16 px.
-            GlyphGeometry { stroke: LOOP_STROKE + 2.2 }
+            // A little heavier, so the loop holds together at 16 px, but not so
+            // much that the band closes the holes it is drawn around.
+            GlyphGeometry { stroke: LOOP_STROKE + 0.4 }
         } else {
             GlyphGeometry { stroke: LOOP_STROKE + 0.8 }
         }
@@ -414,7 +415,7 @@ pub fn glyph_outlines(large: bool) -> Vec<Vec<(f32, f32)>> {
     // 24-unit one: [`svg_path`] scales the grid down itself, so scaling here
     // as well would shrink the mark twice over.
     let span_x = RING_R * 4.0 + g.stroke;
-    let scale = GLYPH_SCALE * 83.0 / span_x;
+    let scale = GLYPH_SCALE * 90.0 / span_x;
     for (i, outline) in outlines.iter_mut().enumerate() {
         for p in outline.iter_mut() {
             *p = (50.0 + (p.0 - LOOP_CX) * scale, 50.0 + (p.1 - LOOP_CY) * scale);
