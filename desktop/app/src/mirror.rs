@@ -83,12 +83,20 @@ impl Quality {
 /// The whole screen's size and bitrate. The frame rate stays, as recording relies
 /// on it. Over the relay it's always Balanced, which may be the phone's mobile data.
 fn screen_options(quality: Quality, on_relay: bool) -> MirrorStart {
-    match (quality, on_relay) {
-        (Quality::Sharper, false) => MirrorStart { max_size: 4096, bitrate: 20_000_000, ..OPTIONS },
-        (Quality::Smoother | Quality::Adaptive(1), false) => {
+    // A relay carries every user on it through the same rate limit, so 8 Mbps
+    // there is what "it stutters when I'm away" looked like: the phone sends
+    // more than the relay will pass and the backlog grows. A relay gets its
+    // own, much smaller ask whatever quality is chosen, since a relay path is
+    // never the LAN's.
+    if on_relay {
+        return MirrorStart { max_size: RELAY_MAX_SIZE, bitrate: RELAY_MAX_BITRATE, ..OPTIONS };
+    }
+    match quality {
+        Quality::Sharper => MirrorStart { max_size: 4096, bitrate: 20_000_000, ..OPTIONS },
+        Quality::Smoother | Quality::Adaptive(1) => {
             MirrorStart { max_size: 1280, bitrate: 4_000_000, ..OPTIONS }
         }
-        (Quality::Adaptive(2..), false) => MirrorStart { max_size: 960, bitrate: 2_000_000, ..OPTIONS },
+        Quality::Adaptive(2..) => MirrorStart { max_size: 960, bitrate: 2_000_000, ..OPTIONS },
         _ => OPTIONS,
     }
 }
@@ -99,11 +107,25 @@ fn app_options(quality: Quality, on_relay: bool) -> MirrorStart {
     MirrorStart { max_size: options.max_size.min(OPTIONS.max_size), ..options }
 }
 
+/// The longer side, in pixels, a relay is asked for. Down from the LAN's
+/// 1920: at the bitrate below, 1280 still reads well and the phone spends
+/// far less of the relay's shared rate limit on it.
+const RELAY_MAX_SIZE: u32 = 1280;
+/// Bits per second a relay is asked for. The relay passes what the phone
+/// sends and queues the rest, and the public relays rate-limit every user on
+/// them together, so the LAN's 8 Mbps is what "it stutters when I'm away"
+/// looked like: the backlog grew until the picture lagged the input.
+const RELAY_MAX_BITRATE: u32 = 2_000_000;
+/// Frames per second a relay gets at most. 30 keeps a remote session
+/// responsive, and 30 fps of a 1280-wide screen at 2 Mbps is enough to read
+/// and click on.
+const RELAY_MAX_FPS: u32 = 30;
+
 /// The frame rate chosen in Settings (#442). Over the relay it stays at
-/// most 60: more frames there only queue up behind each other.
+/// RELAY_MAX_FPS: more frames there only queue up behind each other.
 fn with_frame_rate(options: MirrorStart, on_relay: bool) -> MirrorStart {
     let fps = crate::settings::mirror_fps();
-    MirrorStart { fps: if on_relay { fps.min(OPTIONS.fps) } else { fps }, ..options }
+    MirrorStart { fps: if on_relay { fps.min(RELAY_MAX_FPS) } else { fps }, ..options }
 }
 
 fn on_relay(device: &DeviceId) -> bool {
@@ -1572,7 +1594,11 @@ mod quality_tests {
         assert_eq!((smoother.max_size, smoother.bitrate, smoother.fps), (1280, 4_000_000, 60));
         let sharper = app_options(Quality::Sharper, false);
         assert_eq!((sharper.max_size, sharper.bitrate), (1920, 20_000_000));
-        assert_eq!(app_options(Quality::Smoother, true).max_size, OPTIONS.max_size);
+        // A relay gets the relay size whatever the quality: smaller than
+        // the LAN's, so the phone spends less of the relay's shared limit.
+        let relayed = app_options(Quality::Smoother, true);
+        assert_eq!((relayed.max_size, relayed.bitrate), (RELAY_MAX_SIZE, RELAY_MAX_BITRATE));
+        assert!(relayed.max_size < OPTIONS.max_size);
     }
 
     #[test]
@@ -1617,7 +1643,11 @@ mod quality_tests {
             (step(Quality::Adaptive(2)).max_size, step(Quality::Adaptive(2)).bitrate),
             (960, 2_000_000)
         );
-        assert_eq!(screen_options(Quality::Adaptive(2), true).max_size, 1920, "the relay stays Balanced");
+        // Whatever the quality, a relay gets the relay ask, not the LAN one.
+        assert_eq!(
+            (screen_options(Quality::Adaptive(2), true).max_size, screen_options(Quality::Adaptive(2), true).bitrate),
+            (RELAY_MAX_SIZE, RELAY_MAX_BITRATE)
+        );
     }
 
     #[test]
@@ -1629,11 +1659,15 @@ mod quality_tests {
         }
     }
 
+    /// A relay gets its own, smaller ask whatever quality was chosen: it
+    /// passes what the phone sends and queues the rest, so the LAN bitrate
+    /// there is what made a remote session stutter.
     #[test]
-    fn the_relay_always_gets_balanced_and_every_option_keeps_the_frame_rate() {
-        for quality in [Quality::Sharper, Quality::Smoother] {
+    fn every_quality_asks_a_relay_for_the_relay_options() {
+        for quality in [Quality::Sharper, Quality::Smoother, Quality::Balanced, Quality::Adaptive(0), Quality::Adaptive(2)] {
             let relayed = screen_options(quality, true);
-            assert_eq!((relayed.max_size, relayed.bitrate), (OPTIONS.max_size, OPTIONS.bitrate));
+            assert_eq!((relayed.max_size, relayed.bitrate), (RELAY_MAX_SIZE, RELAY_MAX_BITRATE));
+            assert!(relayed.bitrate < OPTIONS.bitrate, "less than the LAN asks for");
             assert_eq!(screen_options(quality, false).fps, OPTIONS.fps);
             assert!(screen_options(quality, false).is_valid());
         }
@@ -1642,14 +1676,16 @@ mod quality_tests {
     }
 
     #[test]
-    fn the_frame_rate_follows_settings_but_not_past_60_over_the_relay() {
+    fn the_frame_rate_follows_settings_but_not_past_relay_max_over_the_relay() {
         crate::settings::set_mirror_fps(120);
         assert_eq!(with_frame_rate(OPTIONS, false).fps, 120);
-        assert_eq!(with_frame_rate(OPTIONS, true).fps, 60);
+        assert_eq!(with_frame_rate(OPTIONS, true).fps, RELAY_MAX_FPS);
         crate::settings::set_mirror_fps(30);
         assert_eq!(with_frame_rate(OPTIONS, true).fps, 30);
         crate::settings::set_mirror_fps(45);
         assert_eq!(crate::settings::mirror_fps(), 60, "only 30, 60, 90 or 120");
+        // The setting alone is 60 here, so a relay still comes down to 30.
+        assert_eq!(with_frame_rate(OPTIONS, true).fps, RELAY_MAX_FPS);
         assert!(with_frame_rate(app_options(Quality::Smoother, false), false).is_valid());
     }
 

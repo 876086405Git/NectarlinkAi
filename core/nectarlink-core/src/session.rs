@@ -48,6 +48,14 @@ const EVIDENCE_WINDOW: Duration = Duration::from_secs(7);
 const _: () = assert!(EVIDENCE_WINDOW.as_millis() >= crate::node::KEEP_ALIVE_INTERVAL.as_millis() + 2000);
 const HEARTBEAT_TIMEOUT: Duration = Duration::from_millis(3000);
 const HEARTBEAT_RETRY_TIMEOUT: Duration = Duration::from_millis(1500);
+/// The same two, for a session whose path goes through a relay. A relay path
+/// measures 1 to 4 s round trip, so the local timings above would time out on
+/// a link that is merely slow: every quiet moment would look like a dead peer
+/// and the session would be closed and redialled, which is what "it keeps
+/// dropping" looked like. The cost is that a peer that really went away over
+/// a relay is noticed in about 19 to 26 s instead of 11.5 to 18.5 s.
+const HEARTBEAT_TIMEOUT_RELAY: Duration = Duration::from_millis(8000);
+const HEARTBEAT_RETRY_TIMEOUT_RELAY: Duration = Duration::from_millis(4000);
 const OUTBOX_CAPACITY: usize = 256;
 
 /// QUIC close code used when a duplicate connection is dropped.
@@ -1303,8 +1311,14 @@ async fn probe(session: &Arc<Session>, shared: &Weak<Shared>, started: Instant) 
     let received = received_bytes(session);
     let ts = sent_at.duration_since(started).as_millis() as u64;
     let Ok(ping) = Envelope::new(types::PING, &Ping { ts }) else { return true };
+    // A relay path is far slower than a LAN or cable one: give it the wider
+    // window so a slow link isn't mistaken for a dead peer.
+    let (timeout, retry_timeout) = match session.path() {
+        ConnectionPath::Relay => (HEARTBEAT_TIMEOUT_RELAY, HEARTBEAT_RETRY_TIMEOUT_RELAY),
+        _ => (HEARTBEAT_TIMEOUT, HEARTBEAT_RETRY_TIMEOUT),
+    };
     session.heartbeat_pings.fetch_add(1, Ordering::Relaxed);
-    match session.request(ping, HEARTBEAT_TIMEOUT).await {
+    match session.request(ping, timeout).await {
         Ok(reply) if reply.t == types::PONG => {
             let rtt = sent_at.elapsed().as_millis().min(u32::MAX as u128) as u32;
             set_rtt(session, shared, rtt);
@@ -1319,7 +1333,7 @@ async fn probe(session: &Arc<Session>, shared: &Weak<Shared>, started: Instant) 
             // Retry once; if still unreachable and no frames arrived, close.
             let retry_ts = started.elapsed().as_millis() as u64;
             let alive = if let Ok(retry_ping) = Envelope::new(types::PING, &Ping { ts: retry_ts }) {
-                matches!(session.request(retry_ping, HEARTBEAT_RETRY_TIMEOUT).await, Ok(r) if r.t == types::PONG)
+                matches!(session.request(retry_ping, retry_timeout).await, Ok(r) if r.t == types::PONG)
                     || session.rx_since(sent_at)
             } else {
                 session.rx_since(sent_at)

@@ -1682,7 +1682,7 @@ mod tests {
         let received = PathBuf::from(r"C:\Users\Me\Downloads\Weavela\b.zip");
         s.remember_shared(device(2), &[received], Instant::now());
         for path in [
-            r"c:\users\me\downloads\nectarlink\B.ZIP",
+            r"c:\users\me\downloads\weavela\B.ZIP",
             r"\\?\C:\Users\Me\Downloads\Weavela\b.zip",
             "C:/Users/Me/Downloads/Weavela/b.zip",
         ] {
@@ -1695,7 +1695,7 @@ mod tests {
     fn staged_files_match_in_any_windows_spelling() {
         let root = Path::new(r"C:\Users\Me\AppData\Local\Weavela\cache\mirror-drag");
         let inside = [
-            r"c:\users\me\appdata\local\nectarlink\CACHE\Mirror-Drag\1\2\a.jpg",
+            r"c:\users\me\appdata\local\weavela\CACHE\Mirror-Drag\1\2\a.jpg",
             r"\\?\C:\Users\Me\AppData\Local\Weavela\cache\mirror-drag\1\2\a.jpg",
             "C:/Users/Me/AppData/Local/Weavela/cache/mirror-drag/1/2/a.jpg",
         ];
