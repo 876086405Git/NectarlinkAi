@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Fork note (NectarlinkAi): this is a secondary-development fork. Upstream's
+# Fork note (Weavela): this is a secondary-development fork. Upstream's
 # cadence is tuned for the project's own release cycle; here every dependency
 # PR runs the full CI matrix, and the account's Actions quota is small. So:
 #   - monthly instead of weekly, so a burst cannot eat the month's minutes;

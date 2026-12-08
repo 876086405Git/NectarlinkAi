@@ -179,7 +179,7 @@ impl MprisRoot {
 
     #[zbus(property)]
     fn identity(&self) -> String {
-        "NectarlinkAi".to_owned()
+        "Weavela".to_owned()
     }
 
     #[zbus(property)]

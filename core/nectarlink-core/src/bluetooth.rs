@@ -12,8 +12,8 @@
 //! From there it's the USB tunnel's design: the same hello and the same
 //! UDP-over-stream bridge, so the QUIC session, its encryption and the
 //! device's identity are unchanged. Three things differ:
-//! - Only devices already paired in NectarLink: nothing pairs over it, and a
-//!   Bluetooth bond never stands in for NectarLink's own pairing.
+//! - Only devices already paired in Weavela: nothing pairs over it, and a
+//!   Bluetooth bond never stands in for Weavela's own pairing.
 //! - A cable always wins: a link isn't set up beside a USB tunnel, and a cable
 //!   that comes along replaces it. Any other path the connection finds (the
 //!   local network) is used instead of it as soon as it works.

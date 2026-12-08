@@ -3,7 +3,7 @@
 //! and LocalSend. Key exchange offers the hybrid post-quantum group
 //! (X25519MLKEM768) first, so what's recorded today can't be decrypted later
 //! with a quantum computer, and keeps the classical groups after it for peers
-//! and servers that don't have it yet: a NectarLink from before 0.1.7, other
+//! and servers that don't have it yet: a Weavela from before 0.1.7, other
 //! LocalSend apps, most relays.
 
 use std::sync::{Arc, LazyLock};

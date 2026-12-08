@@ -18,7 +18,7 @@ session lasts. It goes only to a paired PC over the encrypted connection.
 A phone offers it whether or not it can read its wallpaper right now:
 `wallpaper.image` says why when it can't. A PC sends `wallpaper.watch` only
 to a phone that offers it. An older phone offers nothing, and the PC keeps
-its own look and says the phone needs NectarLink 0.1.7.
+its own look and says the phone needs Weavela 0.1.7.
 
 ## 2. Messages
 

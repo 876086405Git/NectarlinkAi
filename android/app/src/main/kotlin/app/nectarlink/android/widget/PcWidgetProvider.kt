@@ -9,7 +9,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.Toast
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.core.CoreState
 import app.nectarlink.android.core.Device
@@ -110,7 +110,7 @@ class PcWidgetProvider : BloomWidget() {
     class ActionReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val action = intent.action ?: return
-            val app = context.applicationContext as? NectarlinkApplication ?: return
+            val app = context.applicationContext as? WeavelaApplication ?: return
             app.core.start()
             if (action == ACTION_COPY_CLIP) {
                 val clip = intent.getStringExtra(EXTRA_CLIP_ID) ?: return

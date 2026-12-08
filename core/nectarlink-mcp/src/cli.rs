@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! `mcp`, `do`, `actions` and `events`: an AI agent's
-//! way into the running NectarLink app. These never start a node of their
+//! way into the running Weavela app. These never start a node of their
 //! own; the app checks every call (docs/agents/README.md).
 
 use crate::{AppClient, Mode, client::app_dir};
@@ -25,7 +25,7 @@ fn exit_code(reply: &Value) -> i32 {
 }
 
 fn connect(agent: &str, channel: &str) -> Result<AppClient, Value> {
-    let dir = app_dir().ok_or_else(|| json!({ "ok": false, "error": { "code": "APP_NOT_RUNNING", "message": "No data folder for NectarLink on this PC." } }))?;
+    let dir = app_dir().ok_or_else(|| json!({ "ok": false, "error": { "code": "APP_NOT_RUNNING", "message": "No data folder for Weavela on this PC." } }))?;
     AppClient::connect(&dir, agent, channel).map_err(|e| e.to_json())
 }
 

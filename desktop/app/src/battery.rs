@@ -107,7 +107,7 @@ pub fn on_event(event: &NodeEvent) {
         key: device.to_string(),
         title,
         body,
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: None,
         image: None,
         actions: Vec::new(),

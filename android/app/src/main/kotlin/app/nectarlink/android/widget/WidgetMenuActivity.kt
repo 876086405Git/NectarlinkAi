@@ -46,7 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.core.Core
 import app.nectarlink.android.core.Device
@@ -54,7 +54,7 @@ import app.nectarlink.android.ui.icons.NectarIconSize
 import app.nectarlink.android.ui.icons.NectarIcons
 import app.nectarlink.android.ui.Preferences
 import app.nectarlink.android.ui.finishOverlay
-import app.nectarlink.android.ui.theme.NectarlinkTheme
+import app.nectarlink.android.ui.theme.WeavelaTheme
 
 /**
  * What a widget opens over the home screen, since widgets can't show menus
@@ -65,7 +65,7 @@ import app.nectarlink.android.ui.theme.NectarlinkTheme
 class WidgetMenuActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         core.start()
         val action = intent?.action
         val widgetId = intent?.getIntExtra(EXTRA_WIDGET_ID, -1) ?: -1
@@ -79,7 +79,7 @@ class WidgetMenuActivity : ComponentActivity() {
             val appearance by preferences.appearance.collectAsStateWithLifecycle()
             val state by core.state.collectAsStateWithLifecycle()
             val pcs = Widgets.pcs(state)
-            NectarlinkTheme(appearance = appearance) {
+            WeavelaTheme(appearance = appearance) {
                 Dialog(onDismissRequest = ::finishOverlay) {
                     Surface(
                         shape = RoundedCornerShape(28.dp),

@@ -32,7 +32,7 @@ import app.nectarlink.core.CallSim
  *
  * The PC sees these apps next to the SIMs in "Call with" (`call.sims`), with
  * an id of `app:<package>`; an older PC just shows them as one more choice.
- * The call starts by itself when Android lets NectarLink open the app: it's
+ * The call starts by itself when Android lets Weavela open the app: it's
  * on screen, may display over other apps, or is the PC's companion app.
  * Otherwise, and on a locked phone, a notification starts it with a tap.
  */
@@ -92,7 +92,7 @@ internal object AppDial {
         return notify(context, app, who, intent)
     }
 
-    /** Whether Android lets NectarLink open another app's screen while it isn't on screen. */
+    /** Whether Android lets Weavela open another app's screen while it isn't on screen. */
     private fun mayOpenFromBackground(context: Context): Boolean =
         Settings.canDrawOverlays(context) || app.nectarlink.android.companion.PcCompanion.isAssociated(context)
 

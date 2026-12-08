@@ -4,7 +4,7 @@ package app.nectarlink.android.service
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.core.CoreStatus
 import app.nectarlink.android.ui.Preferences
 import kotlinx.coroutines.CoroutineScope
@@ -31,7 +31,7 @@ class UsbWakeReceiver : BroadcastReceiver() {
         // Not started for a phone set to run only while it's open.
         val wake = Preferences.isUsbOnlyEnabled(context) || Preferences.isBackgroundServiceEnabled(context)
         if (!wake) return
-        val app = context.applicationContext as NectarlinkApplication
+        val app = context.applicationContext as WeavelaApplication
         val pending = goAsync()
         CoroutineScope(Dispatchers.Default).launch {
             try {

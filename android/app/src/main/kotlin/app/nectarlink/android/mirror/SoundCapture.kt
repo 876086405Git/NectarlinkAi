@@ -20,7 +20,7 @@ import app.nectarlink.core.MirrorSendResult
 import app.nectarlink.core.MirrorStream
 import app.nectarlink.core.VideoPacketKind
 import app.nectarlink.core.mirrorAudioConfig
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 
 /**
  * The phone's sound while its screen is shared: what apps play (media, games,
@@ -87,7 +87,7 @@ class SoundCapture(
             record?.runCatching { release() }
         }
 
-        if (Elevated.hasCapability(NectarlinkServiceContract.CAP_DEVICE_AUDIO)) {
+        if (Elevated.hasCapability(WeavelaServiceContract.CAP_DEVICE_AUDIO)) {
             running = true
             thread = Thread({ runElevated() }, "sound-capture-elevated").apply {
                 priority = Thread.MAX_PRIORITY
@@ -194,7 +194,7 @@ class SoundCapture(
 
         /** Whether this phone can share its sound (Elevated helper or Android 10+ with RECORD_AUDIO). */
         fun canCapture(context: Context): Boolean =
-            Elevated.hasCapability(NectarlinkServiceContract.CAP_DEVICE_AUDIO) ||
+            Elevated.hasCapability(WeavelaServiceContract.CAP_DEVICE_AUDIO) ||
                 (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
                     ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
     }

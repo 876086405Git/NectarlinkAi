@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Installs NectarLink on Linux, with everything it needs, and shows each step
+# Installs Weavela on Linux, with everything it needs, and shows each step
 # as it goes:
 #
 #   curl -fsSL https://github.com/thtbee/nectarlink/releases/latest/download/install.sh | sh
@@ -14,7 +14,7 @@
 # firewall, for your local network only.
 #
 # Options, after `sh -s --` when piped:
-#   --uninstall        Remove NectarlinkAi and the system settings this added
+#   --uninstall        Remove Weavela and the system settings this added
 #   --no-extras        Install the app only
 #   --version X.Y.Z    Install that release instead of the latest
 #   --package KIND     deb, rpm or tarball, instead of the one that fits
@@ -31,7 +31,7 @@ DATA_PORT=7718
 MDNS_PORT=5353
 LOCALSEND_PORT=53317
 MIN_GLIBC="2.39"
-WEBCAM_NAME="NectarlinkAi Webcam"
+WEBCAM_NAME="Weavela Webcam"
 VCAM_MODULES_CONF="/etc/modules-load.d/nectarlink-vcam.conf"
 VCAM_MODPROBE_CONF="/etc/modprobe.d/nectarlink-vcam.conf"
 UINPUT_RULE="/etc/udev/rules.d/70-nectarlink-uinput.rules"
@@ -64,7 +64,7 @@ good() { printf '      %s%s%s\n' "$GREEN" "$1" "$RESET"; }
 note() { printf '      %s%s%s\n' "$YELLOW" "$1" "$RESET"; }
 
 fail() {
-    printf '\n%sCould not install NectarlinkAi:%s %s\n' "$RED" "$RESET" "$1" >&2
+    printf '\n%sCould not install Weavela:%s %s\n' "$RED" "$RESET" "$1" >&2
     [ -n "${2:-}" ] && printf '%s\n' "$2" >&2
     exit 1
 }
@@ -103,13 +103,13 @@ admin() {
 
 usage() {
     cat <<EOF
-Installs NectarlinkAi on Linux, with everything it needs.
+Installs Weavela on Linux, with everything it needs.
 
   curl -fsSL https://github.com/$REPO/releases/latest/download/install.sh | sh
   curl -fsSL https://github.com/$REPO/releases/latest/download/install.sh | sh -s -- [options]
 
 Options:
-  --uninstall        Remove NectarlinkAi and the system settings this added
+  --uninstall        Remove Weavela and the system settings this added
   --no-extras        Install the app only (no webcam, keyboard or firewall setup)
   --version X.Y.Z    Install that release instead of the latest
   --package KIND     deb, rpm or tarball, instead of the one that fits
@@ -175,7 +175,7 @@ find_admin() {
     fi
 }
 
-# The user NectarlinkAi runs as: whoever ran this, also through sudo.
+# The user Weavela runs as: whoever ran this, also through sudo.
 find_user() {
     TARGET_USER="$(id -un)"
     TARGET_HOME="$HOME"
@@ -192,8 +192,8 @@ check_system() {
     ARCH="$(uname -m)"
     case "$ARCH" in
         x86_64|amd64) ARCH="x86_64"; DEB_ARCH="amd64" ;;
-        aarch64|arm64) fail "NectarlinkAi for Linux is built for 64-bit Intel and AMD PCs so far, not ARM." ;;
-        *) fail "NectarlinkAi for Linux needs a 64-bit Intel or AMD PC (this is $ARCH)." ;;
+        aarch64|arm64) fail "Weavela for Linux is built for 64-bit Intel and AMD PCs so far, not ARM." ;;
+        *) fail "Weavela for Linux needs a 64-bit Intel or AMD PC (this is $ARCH)." ;;
     esac
 
     OS_NAME="Linux"
@@ -203,8 +203,8 @@ check_system() {
     fi
 
     GLIBC="$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $2}')"
-    [ -n "$GLIBC" ] || fail "NectarlinkAi needs glibc, and this system uses another C library (such as musl on Alpine)."
-    version_at_least "$GLIBC" "$MIN_GLIBC" || fail "this system is too old for NectarlinkAi (glibc $GLIBC; it needs $MIN_GLIBC or newer)." \
+    [ -n "$GLIBC" ] || fail "Weavela needs glibc, and this system uses another C library (such as musl on Alpine)."
+    version_at_least "$GLIBC" "$MIN_GLIBC" || fail "this system is too old for Weavela (glibc $GLIBC; it needs $MIN_GLIBC or newer)." \
         "It runs on Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, and other distributions from 2024 on."
 
     good "$OS_NAME, $ARCH, glibc $GLIBC"
@@ -222,7 +222,7 @@ check_system() {
     find_user
     if [ "$HAVE_ADMIN" -eq 0 ]; then
         if [ "$PACKAGE" != "tarball" ]; then
-            note "Neither sudo nor doas is here, so NectarlinkAi goes into your home folder instead."
+            note "Neither sudo nor doas is here, so Weavela goes into your home folder instead."
             PACKAGE="tarball"
         fi
         if [ "$EXTRAS" -eq 1 ]; then
@@ -239,7 +239,7 @@ check_system() {
         say "Some steps need administrator rights; $SUDO may ask for your password."
         # Asked once, up front, rather than in the middle of a step. sudo
         # reads the password from the terminal, not from the piped script.
-        "$SUDO" true || fail "administrator rights are needed to install NectarlinkAi."
+        "$SUDO" true || fail "administrator rights are needed to install Weavela."
     fi
 }
 
@@ -252,7 +252,7 @@ fetch() {
     elif has wget; then
         wget -q -O "$2" "$1"
     else
-        fail "this needs curl or wget to download NectarlinkAi." "Install one of them and run this again."
+        fail "this needs curl or wget to download Weavela." "Install one of them and run this again."
     fi
 }
 
@@ -261,9 +261,9 @@ find_release() {
     if [ -n "$WANT_VERSION" ]; then
         VERSION="$WANT_VERSION"
     elif [ -n "${NECTARLINK_ASSETS_DIR:-}" ]; then
-        for f in "$NECTARLINK_ASSETS_DIR"/Nectarlink-*-linux-x86_64.tar.gz; do
+        for f in "$NECTARLINK_ASSETS_DIR"/Weavela-*-linux-x86_64.tar.gz; do
             [ -f "$f" ] || continue
-            VERSION="${f##*/Nectarlink-}"
+            VERSION="${f##*/Weavela-}"
             VERSION="${VERSION%-linux-x86_64.tar.gz}"
         done
     else
@@ -276,9 +276,9 @@ find_release() {
     case "$PACKAGE" in
         deb) ASSET="nectarlink_${VERSION}_${DEB_ARCH}.deb" ;;
         rpm) ASSET="nectarlink-${VERSION}-1.${ARCH}.rpm" ;;
-        tarball) ASSET="Nectarlink-${VERSION}-linux-${ARCH}.tar.gz" ;;
+        tarball) ASSET="Weavela-${VERSION}-linux-${ARCH}.tar.gz" ;;
     esac
-    good "NectarlinkAi $VERSION"
+    good "Weavela $VERSION"
 }
 
 download() {
@@ -304,14 +304,14 @@ install_tarball_dependencies() {
     if has pacman; then
         admin pacman -S --needed --noconfirm libglvnd libx11 libxcb libxkbcommon wayland fontconfig freetype2 dbus \
             fuse3 openh264 libpulse libxtst wl-clipboard xclip xdg-utils polkit curl \
-            || note "Some libraries didn't install; NectarlinkAi may not start until they do."
+            || note "Some libraries didn't install; Weavela may not start until they do."
     else
         say "Make sure OpenGL, X11 or Wayland, fontconfig, freetype and D-Bus libraries are installed."
     fi
 }
 
 install_app() {
-    step "Installing NectarlinkAi"
+    step "Installing Weavela"
     case "$PACKAGE" in
         deb)
             admin env DEBIAN_FRONTEND=noninteractive apt-get update || note "Couldn't refresh the package lists; trying with what's there."
@@ -330,9 +330,9 @@ install_app() {
             run tar -xzf "$WORK/$ASSET" -C "$WORK" || fail "couldn't unpack $ASSET."
             if [ "$HAVE_ADMIN" -eq 1 ]; then
                 install_tarball_dependencies
-                admin "$WORK/Nectarlink-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
+                admin "$WORK/Weavela-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
             else
-                run "$WORK/Nectarlink-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
+                run "$WORK/Weavela-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
                 case ":$PATH:" in
                     *":$HOME/.local/bin:"*) ;;
                     *) note "Add ~/.local/bin to your PATH to start it with nectarlink-desktop from a terminal." ;;
@@ -340,7 +340,7 @@ install_app() {
             fi
             ;;
     esac
-    good "NectarlinkAi $VERSION is installed, with its entry in your app menu"
+    good "Weavela $VERSION is installed, with its entry in your app menu"
 }
 
 # Whether the kernel can load modules here (not in most containers).
@@ -356,7 +356,7 @@ setup_webcam() {
         return 0
     fi
     if ! modinfo v4l2loopback >/dev/null 2>&1; then
-        say "Installing the v4l2loopback driver, which gives apps the NectarlinkAi Webcam"
+        say "Installing the v4l2loopback driver, which gives apps the Weavela Webcam"
         if has apt-get; then
             admin env DEBIAN_FRONTEND=noninteractive apt-get install -y "linux-headers-$(uname -r)" \
                 || note "No kernel headers for $(uname -r); the driver may not build."
@@ -385,7 +385,7 @@ setup_webcam() {
         return 0
     fi
     if admin modprobe v4l2loopback exclusive_caps=1 "card_label=$WEBCAM_NAME"; then
-        good "Ready: apps list the NectarlinkAi Webcam"
+        good "Ready: apps list the Weavela Webcam"
     elif has mokutil && mokutil --sb-state 2>/dev/null | grep -q enabled; then
         note "Secure Boot blocks the new driver until its key is enrolled. Run:"
         note "  sudo mokutil --import /var/lib/dkms/mok.pub"
@@ -455,7 +455,7 @@ firewall_kind() {
 # Tells the app the firewall was opened (it can't read the rules itself).
 remember_firewall() {
     [ -n "$TARGET_HOME" ] || return 0
-    dir="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}/Nectarlink"
+    dir="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}/Weavela"
     if [ "$(id -u)" -eq 0 ] && [ "$TARGET_USER" != "root" ]; then
         # The user's shell expands these, so a quote in the folder name stays a quote.
         # shellcheck disable=SC2016
@@ -471,20 +471,20 @@ setup_firewall() {
     if [ "$EXTRAS" -eq 0 ]; then say "Skipped."; return 0; fi
     case "$(firewall_kind)" in
         ufw)
-            say "Opening NectarlinkAi's ports to your local network only"
+            say "Opening Weavela's ports to your local network only"
             ufw_rules "" | while IFS= read -r rule; do
                 # IPv6 rules fail where ufw has IPv6 turned off; that's fine.
                 # shellcheck disable=SC2086
                 admin $rule || case "$rule" in *fe80::*) ;; *) exit 1 ;; esac
-            done || { note "Some rules didn't apply; NectarlinkAi's Settings can fix this later."; return 0; }
+            done || { note "Some rules didn't apply; Weavela's Settings can fix this later."; return 0; }
             remember_firewall
             good "Ready: phones on your network can reach this PC"
             ;;
         firewalld)
-            say "Opening NectarlinkAi's ports to your local network only"
+            say "Opening Weavela's ports to your local network only"
             firewalld_rules add > "$WORK/firewalld.sh"
             echo "firewall-cmd --reload" >> "$WORK/firewalld.sh"
-            admin sh -e "$WORK/firewalld.sh" || { note "Some rules didn't apply; NectarlinkAi's Settings can fix this later."; return 0; }
+            admin sh -e "$WORK/firewalld.sh" || { note "Some rules didn't apply; Weavela's Settings can fix this later."; return 0; }
             remember_firewall
             good "Ready: phones on your network can reach this PC"
             ;;
@@ -495,7 +495,7 @@ setup_firewall() {
 }
 
 finish() {
-    printf '\n%sNectarlinkAi %s is ready.%s\n' "$BOLD" "$VERSION" "$RESET"
+    printf '\n%sWeavela %s is ready.%s\n' "$BOLD" "$VERSION" "$RESET"
     echo "Open it from your app menu, or run nectarlink-desktop. Then install the"
     echo "Android app and pair: https://github.com/$REPO#get-started"
     echo "It checks for updates itself and asks before installing one. If it was"
@@ -506,7 +506,7 @@ uninstall() {
     STEPS=3
     find_admin
     find_user
-    step "Removing NectarlinkAi"
+    step "Removing Weavela"
     removed=0
     if has dpkg && dpkg -s nectarlink >/dev/null 2>&1; then
         admin env DEBIAN_FRONTEND=noninteractive apt-get remove -y nectarlink && removed=1
@@ -552,19 +552,19 @@ uninstall() {
                 # shellcheck disable=SC2086
                 admin $rule || true
             done
-            good "NectarlinkAi's ports are closed again"
+            good "Weavela's ports are closed again"
             ;;
         firewalld)
             firewalld_rules remove | sed 's/$/ || true/' > "$WORK/firewalld.sh"
             echo "firewall-cmd --reload" >> "$WORK/firewalld.sh"
             admin sh "$WORK/firewalld.sh" || true
-            good "NectarlinkAi's ports are closed again"
+            good "Weavela's ports are closed again"
             ;;
         *) say "No firewall is on." ;;
     esac
 
-    printf '\n%sNectarlinkAi is removed.%s\n' "$BOLD" "$RESET"
-    echo "Your settings and paired devices are still in ${user_share}/Nectarlink;"
+    printf '\n%sWeavela is removed.%s\n' "$BOLD" "$RESET"
+    echo "Your settings and paired devices are still in ${user_share}/Weavela;"
     echo "delete that folder to remove them too."
 }
 
@@ -578,12 +578,12 @@ main() {
     trap 'exit 130' INT TERM
 
     if [ "$UNINSTALL" -eq 1 ]; then
-        printf '%sNectarlinkAi uninstaller%s\n' "$BOLD" "$RESET"
+        printf '%sWeavela uninstaller%s\n' "$BOLD" "$RESET"
         uninstall
         return 0
     fi
 
-    printf '%sNectarlinkAi installer%s\n' "$BOLD" "$RESET"
+    printf '%sWeavela installer%s\n' "$BOLD" "$RESET"
     check_system
     find_release
     download

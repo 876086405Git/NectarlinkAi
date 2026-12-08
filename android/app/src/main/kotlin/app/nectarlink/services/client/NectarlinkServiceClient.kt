@@ -13,8 +13,8 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import java.security.MessageDigest
 import app.nectarlink.services.IDisplaySession
-import app.nectarlink.services.INectarlinkService
-import app.nectarlink.services.INectarlinkServiceCallback
+import app.nectarlink.services.IWeavelaService
+import app.nectarlink.services.IWeavelaServiceCallback
 import app.nectarlink.services.PointerScreenInfo
 import app.nectarlink.services.ServiceStatus
 import kotlinx.coroutines.CompletableDeferred
@@ -30,10 +30,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-class NectarlinkServiceClient(
+class WeavelaServiceClient(
     context: Context,
     private val requireSystemApp: Boolean = true,
-    private val trustedServiceCertSha256: Set<String> = NectarlinkServiceContract.TRUSTED_SERVICE_CERT_SHA256,
+    private val trustedServiceCertSha256: Set<String> = WeavelaServiceContract.TRUSTED_SERVICE_CERT_SHA256,
 ) {
     sealed interface ConnectionState {
         data object Unavailable : ConnectionState
@@ -68,7 +68,7 @@ class NectarlinkServiceClient(
     val inputBlockedEvents: SharedFlow<Unit> = _inputBlockedEvents.asSharedFlow()
 
     @Volatile
-    private var binder: INectarlinkService? = null
+    private var binder: IWeavelaService? = null
 
     @Volatile
     private var bound = false
@@ -78,10 +78,10 @@ class NectarlinkServiceClient(
 
     val isConnected: Boolean
         get() = (_state.value as? ConnectionState.Connected)?.status?.let {
-            NectarlinkServiceContract.isSupportedApiVersion(it.apiVersion)
+            WeavelaServiceContract.isSupportedApiVersion(it.apiVersion)
         } == true
 
-    private val callback = object : INectarlinkServiceCallback.Stub() {
+    private val callback = object : IWeavelaServiceCallback.Stub() {
         override fun onClipboardChanged(text: String?, html: String?, isSensitive: Boolean) {
             if (!text.isNullOrBlank()) {
                 _clipboardEvents.tryEmit(ClipboardEvent(text, html?.takeIf { it.isNotBlank() }, isSensitive))
@@ -94,7 +94,7 @@ class NectarlinkServiceClient(
 
         override fun onStatusChanged(status: ServiceStatus?) {
             if (status == null) return
-            if (!NectarlinkServiceContract.isSupportedApiVersion(status.apiVersion)) {
+            if (!WeavelaServiceContract.isSupportedApiVersion(status.apiVersion)) {
                 Log.w(TAG, "Refusing service status with unsupported API version ${status.apiVersion}")
                 refuseBinding("unsupported api version ${status.apiVersion}")
                 return
@@ -110,7 +110,7 @@ class NectarlinkServiceClient(
         }
     }
 
-    private fun refuseBinding(reason: String, api: INectarlinkService? = null) {
+    private fun refuseBinding(reason: String, api: IWeavelaService? = null) {
         binder = null
         if (api != null) {
             runCatching { api.unregisterCallback(callback) }
@@ -125,7 +125,7 @@ class NectarlinkServiceClient(
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
             val targetPkg = name?.packageName
-            if (targetPkg != NectarlinkServiceContract.SERVICE_PACKAGE ||
+            if (targetPkg != WeavelaServiceContract.SERVICE_PACKAGE ||
                 !isInstalled(appContext, requireSystemApp, trustedServiceCertSha256)
             ) {
                 Log.w(TAG, "Refusing untrusted service binding for $targetPkg")
@@ -133,12 +133,12 @@ class NectarlinkServiceClient(
                 connectWaiter?.complete(false)
                 return
             }
-            val api = INectarlinkService.Stub.asInterface(service)
+            val api = IWeavelaService.Stub.asInterface(service)
             scope.launch {
                 val ok = runCatching {
                     val apiVersion = api.apiVersion
-                    if (!NectarlinkServiceContract.isSupportedApiVersion(apiVersion)) {
-                        Log.w(TAG, "Refusing Nectarlink Services with unsupported API version $apiVersion")
+                    if (!WeavelaServiceContract.isSupportedApiVersion(apiVersion)) {
+                        Log.w(TAG, "Refusing Weavela Services with unsupported API version $apiVersion")
                         refuseBinding("unsupported api version $apiVersion")
                         return@runCatching false
                     }
@@ -154,7 +154,7 @@ class NectarlinkServiceClient(
                         true
                     }
                 }.getOrElse { e ->
-                    Log.w(TAG, "Failed to handshake with Nectarlink Services", e)
+                    Log.w(TAG, "Failed to handshake with Weavela Services", e)
                     refuseBinding(e.message ?: "handshake failed")
                     false
                 }
@@ -189,12 +189,12 @@ class NectarlinkServiceClient(
             _state.value = ConnectionState.Unavailable
             return false
         }
-        val intent = Intent(NectarlinkServiceContract.ACTION_BIND).apply {
-            setPackage(NectarlinkServiceContract.SERVICE_PACKAGE)
+        val intent = Intent(WeavelaServiceContract.ACTION_BIND).apply {
+            setPackage(WeavelaServiceContract.SERVICE_PACKAGE)
         }
         val resolveFlags = if (requireSystemApp) PackageManager.MATCH_SYSTEM_ONLY else 0
         val resolved = appContext.packageManager.resolveService(intent, resolveFlags)
-        if (resolved?.serviceInfo?.packageName != NectarlinkServiceContract.SERVICE_PACKAGE) {
+        if (resolved?.serviceInfo?.packageName != WeavelaServiceContract.SERVICE_PACKAGE) {
             _state.value = ConnectionState.Unavailable
             return false
         }
@@ -238,29 +238,29 @@ class NectarlinkServiceClient(
     fun status(): ServiceStatus? = call { it.status }
 
     fun provisionAppPermissions(targetPackage: String = appContext.packageName): Boolean {
-        if (!NectarlinkServiceContract.isAllowedProvisionPackage(targetPackage, setOf(appContext.packageName))) {
+        if (!WeavelaServiceContract.isAllowedProvisionPackage(targetPackage, setOf(appContext.packageName))) {
             return false
         }
         return call { it.provisionAppPermissions(targetPackage) } ?: false
     }
 
     fun injectTouch(displayId: Int = -1, action: Int, x: Float, y: Float): Boolean {
-        if (!NectarlinkServiceContract.isAllowedTouch(displayId, action, x, y)) return false
+        if (!WeavelaServiceContract.isAllowedTouch(displayId, action, x, y)) return false
         return call { it.injectTouch(displayId, action, x, y) } ?: false
     }
 
     fun injectScroll(displayId: Int = -1, x: Float, y: Float, dx: Float, dy: Float): Boolean {
-        if (!NectarlinkServiceContract.isAllowedScroll(displayId, x, y, dx, dy)) return false
+        if (!WeavelaServiceContract.isAllowedScroll(displayId, x, y, dx, dy)) return false
         return call { it.injectScroll(displayId, x, y, dx, dy) } ?: false
     }
 
     fun injectKey(displayId: Int = -1, keyCode: Int, metaState: Int = 0): Boolean {
-        if (!NectarlinkServiceContract.isAllowedKey(displayId, keyCode)) return false
+        if (!WeavelaServiceContract.isAllowedKey(displayId, keyCode)) return false
         return call { it.injectKey(displayId, keyCode, metaState) } ?: false
     }
 
     fun injectText(displayId: Int = -1, text: String): Boolean {
-        if (!NectarlinkServiceContract.isAllowedText(displayId, text)) return false
+        if (!WeavelaServiceContract.isAllowedText(displayId, text)) return false
         return call { it.injectText(displayId, text) } ?: false
     }
 
@@ -274,12 +274,12 @@ class NectarlinkServiceClient(
         lt: Int,
         rt: Int,
     ): Boolean {
-        if (!NectarlinkServiceContract.isAllowedGamepad(displayId, lx, ly, rx, ry, lt, rt)) return false
+        if (!WeavelaServiceContract.isAllowedGamepad(displayId, lx, ly, rx, ry, lt, rt)) return false
         return call { it.injectGamepad(displayId, buttons, lx, ly, rx, ry, lt, rt) } ?: false
     }
 
     fun pointerStart(edge: String, y: Float): PointerScreenInfo? {
-        if (!NectarlinkServiceContract.isAllowedPointerStart(edge, y)) return null
+        if (!WeavelaServiceContract.isAllowedPointerStart(edge, y)) return null
         return call { it.pointerStart(edge, y) }
     }
 
@@ -301,7 +301,7 @@ class NectarlinkServiceClient(
         fps: Int,
         codec: String = "h264",
     ): IDisplaySession? {
-        if (!NectarlinkServiceContract.isAllowedDisplayRequest(width, height, dpi, bitrate, fps, codec)) {
+        if (!WeavelaServiceContract.isAllowedDisplayRequest(width, height, dpi, bitrate, fps, codec)) {
             return null
         }
         return call { it.openScreenMirror(width, height, dpi, bitrate, fps, codec) }
@@ -316,8 +316,8 @@ class NectarlinkServiceClient(
         fps: Int,
         codec: String = "h264",
     ): IDisplaySession? {
-        if (!NectarlinkServiceContract.isValidPackageName(pkg) ||
-            !NectarlinkServiceContract.isAllowedDisplayRequest(width, height, dpi, bitrate, fps, codec)
+        if (!WeavelaServiceContract.isValidPackageName(pkg) ||
+            !WeavelaServiceContract.isAllowedDisplayRequest(width, height, dpi, bitrate, fps, codec)
         ) {
             return null
         }
@@ -348,7 +348,7 @@ class NectarlinkServiceClient(
     fun setHotspotEnabled(enabled: Boolean): Boolean = call { it.setHotspotEnabled(enabled) } ?: false
 
     fun setScreenBrightness(brightness: Int): Boolean {
-        if (!NectarlinkServiceContract.isAllowedBrightness(brightness)) return false
+        if (!WeavelaServiceContract.isAllowedBrightness(brightness)) return false
         return call { it.setScreenBrightness(brightness) } ?: false
     }
 
@@ -358,12 +358,12 @@ class NectarlinkServiceClient(
     }
 
     fun uninstallPackage(pkg: String): Boolean {
-        if (!NectarlinkServiceContract.isAllowedUninstallPackage(pkg, appContext.packageName)) return false
+        if (!WeavelaServiceContract.isAllowedUninstallPackage(pkg, appContext.packageName)) return false
         return call { it.uninstallPackage(pkg) } ?: false
     }
 
     fun launchActivityFromBackground(pkg: String, activityClass: String): Boolean {
-        if (!NectarlinkServiceContract.isAllowedBackgroundLaunch(
+        if (!WeavelaServiceContract.isAllowedBackgroundLaunch(
                 pkg,
                 activityClass,
                 setOf(appContext.packageName),
@@ -376,7 +376,7 @@ class NectarlinkServiceClient(
 
     fun openInputServerChannel(): ParcelFileDescriptor? = call { it.openInputServerChannel() }
 
-    private inline fun <T> call(block: (INectarlinkService) -> T): T? {
+    private inline fun <T> call(block: (IWeavelaService) -> T): T? {
         if (!isConnected) return null
         val api = binder ?: return null
         return runCatching { block(api) }.onFailure { e ->
@@ -385,13 +385,13 @@ class NectarlinkServiceClient(
     }
 
     companion object {
-        private const val TAG = "NectarlinkServiceClient"
+        private const val TAG = "WeavelaServiceClient"
 
         internal fun handshakeRejectionReason(apiVersion: Int, status: ServiceStatus?): String? = when {
-            !NectarlinkServiceContract.isSupportedApiVersion(apiVersion) ->
+            !WeavelaServiceContract.isSupportedApiVersion(apiVersion) ->
                 "unsupported api version $apiVersion"
             status == null -> "null status"
-            !NectarlinkServiceContract.isSupportedApiVersion(status.apiVersion) || status.apiVersion != apiVersion ->
+            !WeavelaServiceContract.isSupportedApiVersion(status.apiVersion) || status.apiVersion != apiVersion ->
                 "unsupported api version ${status.apiVersion}"
             !status.serviceEnabled -> "service disabled"
             !status.callerAuthorized -> "caller not authorized"
@@ -401,11 +401,11 @@ class NectarlinkServiceClient(
         fun isInstalled(
             context: Context,
             requireSystemApp: Boolean = true,
-            trustedCertSha256: Set<String> = NectarlinkServiceContract.TRUSTED_SERVICE_CERT_SHA256,
+            trustedCertSha256: Set<String> = WeavelaServiceContract.TRUSTED_SERVICE_CERT_SHA256,
         ): Boolean {
             val info = runCatching {
                 @Suppress("DEPRECATION")
-                context.packageManager.getApplicationInfo(NectarlinkServiceContract.SERVICE_PACKAGE, 0)
+                context.packageManager.getApplicationInfo(WeavelaServiceContract.SERVICE_PACKAGE, 0)
             }.getOrNull() ?: return false
             if (requireSystemApp) {
                 val flags = info.flags
@@ -415,7 +415,7 @@ class NectarlinkServiceClient(
             }
             return hasTrustedSigningCertificate(
                 context,
-                NectarlinkServiceContract.SERVICE_PACKAGE,
+                WeavelaServiceContract.SERVICE_PACKAGE,
                 trustedCertSha256,
             )
         }
@@ -423,13 +423,13 @@ class NectarlinkServiceClient(
         fun isAvailable(
             context: Context,
             requireSystemApp: Boolean = true,
-            trustedCertSha256: Set<String> = NectarlinkServiceContract.TRUSTED_SERVICE_CERT_SHA256,
+            trustedCertSha256: Set<String> = WeavelaServiceContract.TRUSTED_SERVICE_CERT_SHA256,
         ): Boolean {
             if (!isInstalled(context, requireSystemApp, trustedCertSha256)) return false
-            val intent = Intent(NectarlinkServiceContract.ACTION_BIND).setPackage(NectarlinkServiceContract.SERVICE_PACKAGE)
+            val intent = Intent(WeavelaServiceContract.ACTION_BIND).setPackage(WeavelaServiceContract.SERVICE_PACKAGE)
             val flags = if (requireSystemApp) PackageManager.MATCH_SYSTEM_ONLY else 0
             val resolved = context.packageManager.resolveService(intent, flags)
-            return resolved?.serviceInfo?.packageName == NectarlinkServiceContract.SERVICE_PACKAGE
+            return resolved?.serviceInfo?.packageName == WeavelaServiceContract.SERVICE_PACKAGE
         }
 
         internal fun hasTrustedSigningCertificate(

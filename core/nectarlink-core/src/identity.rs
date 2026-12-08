@@ -196,7 +196,7 @@ mod dpapi {
             unsafe {
                 CryptProtectData(
                     &input,
-                    windows::core::w!("NectarLink device key"),
+                    windows::core::w!("Weavela device key"),
                     Some(&entropy),
                     None,
                     None,
@@ -328,7 +328,7 @@ mod keychain {
     fn failure(what: &str, status: i32) -> io::Error {
         if matches!(status, ERR_AUTH_FAILED | ERR_INTERACTION_NOT_ALLOWED) {
             return io::Error::other(format!(
-                "macOS Keychain {what} was refused (OSStatus {status}); allow Nectarlink access to the login Keychain, then start it again"
+                "macOS Keychain {what} was refused (OSStatus {status}); allow Weavela access to the login Keychain, then start it again"
             ));
         }
         io::Error::other(format!("macOS Keychain {what} failed (OSStatus {status})"))
@@ -575,7 +575,7 @@ mod keychain {
 /// The install ID a device reports to its peers ([`DeviceInfo::install_id`]): a salted
 /// BLAKE3 hash of a platform ID that survives app reinstalls (Android's `ANDROID_ID`,
 /// Windows' `MachineGuid`). The raw ID never leaves the device; the salt keeps the hash
-/// specific to NectarLink, so it can't be matched against other apps' identifiers.
+/// specific to Weavela, so it can't be matched against other apps' identifiers.
 ///
 /// [`DeviceInfo::install_id`]: nectarlink_protocol::messages::DeviceInfo::install_id
 pub fn install_id_from(platform_id: &str) -> Option<String> {

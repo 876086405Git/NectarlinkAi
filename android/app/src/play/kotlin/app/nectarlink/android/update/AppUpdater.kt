@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
  * The Google Play build doesn't update itself: Google Play does. This keeps the entry
  * points the rest of the app calls. [updateIfDue] runs the daily follow-up the
  * GitHub build runs with its update check (the daily count, reports waiting to
- * go, replies to them), and [checkNow] opens NectarLink's page in the Play Store
+ * go, replies to them), and [checkNow] opens Weavela's page in the Play Store
  * (`BuildConfig.STORE_PAGE`). The GitHub build's updater is in src/github.
  */
 @androidx.compose.runtime.Stable

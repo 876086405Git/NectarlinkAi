@@ -6,7 +6,7 @@
 ## Context
 
 People want AI agents (Claude Code, Codex, Cursor, Gemini CLI, Antigravity,
-VS Code and the like) to use NectarLink: read notifications and texts, send a
+VS Code and the like) to use Weavela: read notifications and texts, send a
 file to the phone, reply to a message. Agents reach tools in different ways.
 IDE and chat agents speak MCP, shell agents run commands, and scripts use HTTP.
 
@@ -36,7 +36,7 @@ Rules that hold on every channel:
 - Off by default. Each agent gets its own token and scopes, named after the
   per-device permissions. A scope never beats a device's own permission.
 - Sending messages, calling, deleting and similar actions are confirmed by the
-  user in NectarLink's own window, bound to the exact arguments. The agent and
+  user in Weavela's own window, bound to the exact arguments. The agent and
   its client can't answer that window.
 - Text from outside is cleaned, capped, one-time codes are hidden, and results
   say which fields carry it.

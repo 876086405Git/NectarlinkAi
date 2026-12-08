@@ -5,7 +5,7 @@
 //! and lists which fields carry it, so the agent can treat them as data.
 //!
 //! None of this makes injection impossible. The confirmation the user gives
-//! in NectarLink's own window is what stops a hijacked agent from acting.
+//! in Weavela's own window is what stops a hijacked agent from acting.
 
 /// The longest a single field may be by default.
 pub const FIELD_MAX: usize = 2_000;

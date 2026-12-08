@@ -761,7 +761,7 @@ internal fun playerPackage(playerId: String): String = playerId.substringBefore(
 
 /**
  * Android's own output switcher for [appPackage], the app that plays. Not
- * MediaRouter2's showSystemOutputSwitcher: that one is for NectarLink's own
+ * MediaRouter2's showSystemOutputSwitcher: that one is for Weavela's own
  * sound, so picking a device there moved nothing and its slider did nothing.
  * Settings' media output panel takes the package; the volume panel, which has
  * the switcher too, is the fallback.

@@ -102,7 +102,7 @@ impl Actions<TrayClickAction> {
     }
 
     /// What selecting the icon with the keyboard does: the left-click's
-    /// action, or opening NectarlinkAi when that's Nothing, so the icon always
+    /// action, or opening Weavela when that's Nothing, so the icon always
     /// does something from the keyboard. Only Windows tells a keyboard
     /// selection apart.
     #[cfg_attr(not(windows), allow(dead_code))]

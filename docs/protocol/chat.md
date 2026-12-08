@@ -30,7 +30,7 @@ ChatMessage = {
 }
 ```
 
-The writer picks the ID (NectarLink uses 32 random hex digits). IDs are
+The writer picks the ID (Weavela uses 32 random hex digits). IDs are
 scoped to the chat between the two devices: the same ID in another chat is
 another note.
 

@@ -33,7 +33,7 @@ Item {
             Txt {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("Welcome to NectarlinkAi")
+                text: qsTr("Welcome to Weavela")
                 role: "displaySmall"
             }
             Txt {
@@ -43,7 +43,7 @@ Item {
                 role: "body"
                 muted: true
                 text: page.status === "failed"
-                      ? qsTr("NectarlinkAi couldn't start.")
+                      ? qsTr("Weavela couldn't start.")
                       : qsTr("Your phone and this PC, together. Pair once and they find each other from then on.")
             }
         }

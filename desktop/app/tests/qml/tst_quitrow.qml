@@ -3,7 +3,7 @@ import QtQuick
 import QtTest
 import app.nectarlink
 
-// Quit NectarLink at the foot of the Settings rail (#814): a button that asks
+// Quit Weavela at the foot of the Settings rail (#814): a button that asks
 // to quit, by mouse or keyboard, and that search can point at without quitting.
 Item {
     id: root
@@ -39,7 +39,7 @@ Item {
 
         function test_it_is_announced_as_a_button() {
             compare(row.Accessible.role, Accessible.Button)
-            compare(row.Accessible.name, "Quit NectarlinkAi")
+            compare(row.Accessible.name, "Quit Weavela")
             compare(row.Accessible.description, "Stop running on this PC until you open it again")
         }
 

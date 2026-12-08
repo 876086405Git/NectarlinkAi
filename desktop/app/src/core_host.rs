@@ -678,14 +678,14 @@ fn dispatch(host: &CoreHost, links: &mut LinkTracker, event: &nectarlink_core::N
     crate::bridge::app::on_home_event(event);
 }
 
-/// Where received files go unless the user chose a folder: `Downloads\Nectarlink`.
+/// Where received files go unless the user chose a folder: `Downloads\Weavela`.
 pub fn default_downloads_dir() -> PathBuf {
     dirs::download_dir()
         .or_else(|| try_host().map(|host| host.data_dir.join("received")))
         // No host yet (unit tests) and no Downloads folder (a bare Linux).
         .or_else(|| dirs::home_dir().map(|home| home.join("Downloads")))
         .unwrap_or_else(|| std::env::temp_dir().join("received"))
-        .join("Nectarlink")
+        .join("Weavela")
 }
 
 /// Where received files go now, and whether the folder the user chose was
@@ -695,7 +695,7 @@ static DOWNLOADS: Mutex<Option<(PathBuf, bool)>> = Mutex::new(None);
 static TOLD_PASSED_OVER: AtomicBool = AtomicBool::new(false);
 
 /// Where files received from devices go: the folder chosen in Settings, or
-/// `Downloads\Nectarlink`. Every receive path asks here.
+/// `Downloads\Weavela`. Every receive path asks here.
 pub fn downloads_dir() -> PathBuf {
     let known = DOWNLOADS.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(dir, _)| dir.clone());
     known.unwrap_or_else(|| {
@@ -709,7 +709,7 @@ pub fn downloads_dir() -> PathBuf {
 }
 
 /// Checks the chosen folder again and sends files there from now on (or to
-/// `Downloads\Nectarlink` when it can't take them). Transfers already under
+/// `Downloads\Weavela` when it can't take them). Transfers already under
 /// way keep their folder. Returns whether the chosen folder was passed over.
 pub fn refresh_downloads_dir() -> bool {
     let chosen = crate::settings::received_folder();
@@ -805,7 +805,7 @@ pub fn take_passed_over_notice() -> bool {
 }
 
 /// A folder as the user knows it: from their home folder when it's in it
-/// (`Downloads\Nectarlink`), else the whole path.
+/// (`Downloads\Weavela`), else the whole path.
 pub fn folder_label(dir: &Path) -> String {
     if let Some(home) = dirs::home_dir()
         && let Ok(rel) = dir.strip_prefix(&home)

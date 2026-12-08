@@ -44,15 +44,15 @@ import app.nectarlink.android.mirror.PcSoundVolume
 import app.nectarlink.android.toggles.PhoneToggles
 import app.nectarlink.android.webcam.WebcamRequests
 import app.nectarlink.android.webcam.WebcamService
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 import app.nectarlink.core.FfiQueueStatus
 import app.nectarlink.core.Event
 import app.nectarlink.core.EventListener
 import app.nectarlink.core.FileToSend
 import app.nectarlink.core.MirrorStream
 import app.nectarlink.core.Link
-import app.nectarlink.core.NectarlinkException
-import app.nectarlink.core.NectarlinkNode
+import app.nectarlink.core.WeavelaException
+import app.nectarlink.core.WeavelaNode
 import app.nectarlink.core.NodeOptions
 import app.nectarlink.core.Notification
 import app.nectarlink.core.PairingFailure
@@ -267,21 +267,21 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
      * Notification changes, in order: a removal must never overtake the post
      * it removes. Runs once the node is up.
      */
-    private val notificationOps = Channel<suspend (NectarlinkNode) -> Unit>(Channel.UNLIMITED)
+    private val notificationOps = Channel<suspend (WeavelaNode) -> Unit>(Channel.UNLIMITED)
 
     /**
      * Remote input for PCs, sent one after another: a button's release must
      * never overtake its press (or the PC's button would stay down), nor a
      * laser update its "off".
      */
-    private val remoteOps = Channel<suspend (NectarlinkNode) -> Unit>(Channel.UNLIMITED)
+    private val remoteOps = Channel<suspend (WeavelaNode) -> Unit>(Channel.UNLIMITED)
 
     private val opsLock = Any()
     // Guarded by opsLock and cleared when the current core run stops.
     private var lastPcMirrorRequest: Job? = null
     @Volatile private var isRunning = false
 
-    private fun enqueueNotificationOp(op: suspend (NectarlinkNode) -> Unit) {
+    private fun enqueueNotificationOp(op: suspend (WeavelaNode) -> Unit) {
         synchronized(opsLock) {
             if (isRunning && node != null) {
                 notificationOps.trySend(op)
@@ -289,7 +289,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         }
     }
 
-    private fun enqueueRemoteOp(op: suspend (NectarlinkNode) -> Unit) {
+    private fun enqueueRemoteOp(op: suspend (WeavelaNode) -> Unit) {
         synchronized(opsLock) {
             if (isRunning && node != null) {
                 remoteOps.trySend(op)
@@ -304,7 +304,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
     private val _reportLogs = MutableSharedFlow<String>(extraBufferCapacity = 4)
     private val _timelineRevision = MutableStateFlow(0)
     private val _chatUnsupported = MutableStateFlow<Set<String>>(emptySet())
-    @Volatile private var node: NectarlinkNode? = null
+    @Volatile private var node: WeavelaNode? = null
     /** Listens for the PCs' beacons while the node runs (#862). */
     @Volatile private var proximityMonitor: app.nectarlink.android.proximity.ProximityMonitor? = null
 
@@ -565,11 +565,11 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                 usbPort = 53319u.toUShort(),
             )
             val started = try {
-                NectarlinkNode.start(options, GuardedPlatform(context, platform), KeystoreKeyProtector(), this@Core)
+                WeavelaNode.start(options, GuardedPlatform(context, platform), KeystoreKeyProtector(), this@Core)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                // NectarlinkException, or a panic in the core, which comes as
+                // WeavelaException, or a panic in the core, which comes as
                 // another exception: the Failed screen, not a crash at every start.
                 startFailed(e)
                 return@launch
@@ -717,7 +717,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val initialRomService = Elevated.romServiceActive
             val initialRomCaps = Elevated.romServiceCapabilities
             val initialInputAccess = InputService.running ||
-                Elevated.hasCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION) ||
+                Elevated.hasCapability(WeavelaServiceContract.CAP_INPUT_INJECTION) ||
                 initialInputEnabled
             val initialAssistBlocked = HarmonyOs.assistBlocked(context)
             _state.update {
@@ -856,7 +856,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         }
     }
 
-    private suspend fun shutdownAndCloseNode(node: NectarlinkNode) {
+    private suspend fun shutdownAndCloseNode(node: WeavelaNode) {
         try {
             node.shutdown()
         } finally {
@@ -942,7 +942,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                         scope.launch { Elevated.start() }
                     }
                     val inputAccess = InputService.running ||
-                        Elevated.hasCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION) ||
+                        Elevated.hasCapability(WeavelaServiceContract.CAP_INPUT_INJECTION) ||
                         inputEnabled
                     val assistBlocked = HarmonyOs.assistBlocked(context)
                     val dndAccess = PhoneToggles.hasDndAccess(context)
@@ -1223,7 +1223,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                 _state.value.nameOf(event.id).orEmpty(),
             )
             // A PC heard of a new build: the updater checks the feed if it's for this phone.
-            is Event.UpdateHint -> (context.applicationContext as? app.nectarlink.android.NectarlinkApplication)
+            is Event.UpdateHint -> (context.applicationContext as? app.nectarlink.android.WeavelaApplication)
                 ?.updater?.onHint(event.channel, event.version)
             is Event.DeviceRemoved -> {
                 app.nectarlink.android.banking.AssistOnDemand.typing(context, event.id, false)
@@ -1425,14 +1425,14 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                     transferId = tid,
                     delivery = delivery,
                 )
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 val name = _state.value.nameOf(pcId).orEmpty()
                 when (e) {
-                    is NectarlinkException.Denied -> {
+                    is WeavelaException.Denied -> {
                         recordings.updateDelivery(recordingId, pcId, null, DeliveryState.Denied)
                         _messages.tryEmit(context.getString(R.string.recorder_denied_text, name))
                     }
-                    is NectarlinkException.Offline -> {
+                    is WeavelaException.Offline -> {
                         recordings.updateDelivery(recordingId, pcId, null, DeliveryState.Waiting)
                     }
                     else -> {
@@ -1523,10 +1523,10 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         val node = node ?: return null
         return try {
             node.webcamOpen(pcId)
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             val name = _state.value.nameOf(pcId).orEmpty()
             val msg = when (e) {
-                is NectarlinkException.Denied -> context.getString(R.string.webcam_denied_text, name)
+                is WeavelaException.Denied -> context.getString(R.string.webcam_denied_text, name)
                 else -> describe(e)
             }
             _messages.tryEmit(msg)
@@ -1540,7 +1540,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         val node = node ?: return null
         return try {
             node.micOpen(pcId)
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             _messages.tryEmit(describe(e))
             null
         }
@@ -1567,7 +1567,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         val node = node ?: return null
         return try {
             node.callAudioOpen(pcId)
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             Log.w(TAG, "can't send the call's sound", e)
             null
         }
@@ -1635,7 +1635,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         val linksOff: Set<String>,
     )
 
-    private fun perPcToggles(node: NectarlinkNode, ids: List<String>): PerPcToggles {
+    private fun perPcToggles(node: WeavelaNode, ids: List<String>): PerPcToggles {
         val storage = mutableSetOf<String>()
         val micOff = mutableSetOf<String>()
         val unlock = mutableSetOf<String>()
@@ -1825,7 +1825,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                     height = height.coerceAtLeast(1).toUInt(),
                     data = data,
                 )
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 _messages.tryEmit(describe(e))
             }
         }
@@ -1906,10 +1906,10 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                             ?: returnedId.takeIf { it.isNotBlank() }
                         emitOfflineQueuedNotice(pcId, name, qid)
                     }
-                } catch (e: NectarlinkException) {
+                } catch (e: WeavelaException) {
                     val name = _state.value.nameOf(pcId).orEmpty()
                     _messages.tryEmit(
-                        if (e is NectarlinkException.Denied) context.getString(R.string.transfer_off_for, name) else describe(e),
+                        if (e is WeavelaException.Denied) context.getString(R.string.transfer_off_for, name) else describe(e),
                     )
                 }
             } finally {
@@ -2131,7 +2131,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         }
     }
 
-    /** NectarLink was opened: look for PCs again, even after giving up or while backing off. */
+    /** Weavela was opened: look for PCs again, even after giving up or while backing off. */
     fun retryReconnecting() {
         onDialing {
             if (reconnect.gaveUp) {
@@ -2228,7 +2228,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         }
     }
 
-    private fun startBluetoothLink(node: NectarlinkNode) {
+    private fun startBluetoothLink(node: WeavelaNode) {
         if (!app.nectarlink.android.ui.Preferences.isBluetoothLinkEnabled(context)) return
         if (!app.nectarlink.android.bluetooth.BluetoothLink.hasPermission(context)) return
         val port = runCatching { node.startBluetoothListener() }.getOrNull() ?: return
@@ -2275,7 +2275,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val currentNode = node ?: return@launch
             try {
                 currentNode.setLocalsendEnabled(enabled)
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 _messages.tryEmit(describe(e))
             }
             updateLocalSendMulticast(enabled)
@@ -2335,7 +2335,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
 
     /**
      * Automatically sends non-sensitive text copied in the background while Elevated mode is running.
-     * Skips clips NectarLink itself wrote from a PC (`PhoneClipboard.isRecentEcho`).
+     * Skips clips Weavela itself wrote from a PC (`PhoneClipboard.isRecentEcho`).
      */
     /** Tells [pcId] how loud to play this phone's sound (#577): the volume keys. */
     fun mirrorVolume(pcId: String, level: Int) {
@@ -2436,7 +2436,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
     private suspend fun sendToPcs(
         image: Boolean,
         pcId: String? = null,
-        send: suspend (NectarlinkNode, String) -> Unit,
+        send: suspend (WeavelaNode, String) -> Unit,
     ): String {
         startJob?.join()
         val node = node ?: return context.getString(R.string.clip_no_pc)
@@ -2456,13 +2456,13 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                     queuedTo += pc
                     lastQueueId = runCatching { node.latestQueuedIdForPeer(pc.id) }.getOrNull()
                 }
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 failure = when (e) {
-                    is NectarlinkException.Denied -> context.getString(R.string.clip_off_for, pc.name)
-                    is NectarlinkException.TooLarge -> context.getString(
+                    is WeavelaException.Denied -> context.getString(R.string.clip_off_for, pc.name)
+                    is WeavelaException.TooLarge -> context.getString(
                         if (image) R.string.clip_image_too_large else R.string.clip_too_large,
                     )
-                    is NectarlinkException.Unsupported ->
+                    is WeavelaException.Unsupported ->
                         if (image) context.getString(R.string.clip_image_unsupported, pc.name) else describe(e)
                     else -> describe(e)
                 }
@@ -2517,7 +2517,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                     _messages.tryEmit(context.getString(R.string.clipboard_history_copied))
                 }
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 _messages.tryEmit(describe(e))
             }
         }
@@ -2613,7 +2613,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
 
     /** The newest [limit] entries of one kind for [deviceId] (newest first), and whether there are more. */
     private fun newestEntries(
-        node: NectarlinkNode,
+        node: WeavelaNode,
         kind: TimelineKind,
         deviceId: String,
         limit: Int,
@@ -2638,7 +2638,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         try {
             currentNode.sendChat(deviceId, text)
             true
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             onChatFailed(deviceId, e)
             false
         }
@@ -2651,7 +2651,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         try {
             currentNode.editChat(deviceId, noteId, text)
             true
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             onChatFailed(deviceId, e)
             false
         }
@@ -2664,18 +2664,18 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val currentNode = node ?: return@launch
             try {
                 currentNode.deleteChat(deviceId, noteId)
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 // Already gone: the chat shows that once it reads the timeline again.
-                if (e !is NectarlinkException.NotFound) _messages.tryEmit(describe(e))
+                if (e !is WeavelaException.NotFound) _messages.tryEmit(describe(e))
             }
         }
     }
 
-    private fun onChatFailed(deviceId: String, e: NectarlinkException) {
+    private fun onChatFailed(deviceId: String, e: WeavelaException) {
         when (e) {
             // The composer says so from now on.
-            is NectarlinkException.Unsupported -> _chatUnsupported.update { it + deviceId }
-            is NectarlinkException.Offline -> _messages.tryEmit(
+            is WeavelaException.Unsupported -> _chatUnsupported.update { it + deviceId }
+            is WeavelaException.Offline -> _messages.tryEmit(
                 context.getString(R.string.chat_not_connected, _state.value.nameOf(deviceId).orEmpty()),
             )
             else -> _messages.tryEmit(describe(e))
@@ -2822,7 +2822,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                             refreshSendQueue()
                             emitOfflineQueuedNotice(entry.deviceId, pcName)
                         }
-                    } catch (e: NectarlinkException) {
+                    } catch (e: WeavelaException) {
                         _messages.tryEmit(describe(e))
                     }
                 }
@@ -2862,7 +2862,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                                 FileToSend.Path(path = f.absolutePath, name = f.name, folder = null),
                                 emptyList(),
                             )
-                        } catch (e: NectarlinkException) {
+                        } catch (e: WeavelaException) {
                             _messages.tryEmit(describe(e))
                         }
                     }
@@ -2900,7 +2900,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             // A call's sound on the PC: only where the Elevated helper found it can reach it
             // (Android 13+ and the phone's audio HAL), so PCs show no button that can't work.
             (if (PhoneCalls.canControl(context) &&
-                    Elevated.hasCapability(NectarlinkServiceContract.CAP_CALL_AUDIO) &&
+                    Elevated.hasCapability(WeavelaServiceContract.CAP_CALL_AUDIO) &&
                     Elevated.callAudioSupported) {
                 listOf("call.audio")
             } else {
@@ -2940,25 +2940,25 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             }) +
             (if (WebcamService.hasPermission(context)) listOf("camera.stream") else emptyList()) +
             (if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) listOf("camera.capture") else emptyList()) +
-            (if (InputService.running || Elevated.hasCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION)) {
+            (if (InputService.running || Elevated.hasCapability(WeavelaServiceContract.CAP_INPUT_INJECTION)) {
                 listOf("mirror.input")
             } else {
                 emptyList()
             }) +
             // Another phone's touchpad and keyboard here (#651): a pointer of this
             // device's own, which needs the Elevated helper.
-            (if (Elevated.hasCapability(NectarlinkServiceContract.CAP_POINTER_FLOW) &&
-                    Elevated.hasCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION)) {
+            (if (Elevated.hasCapability(WeavelaServiceContract.CAP_POINTER_FLOW) &&
+                    Elevated.hasCapability(WeavelaServiceContract.CAP_INPUT_INJECTION)) {
                 listOf("input.inject")
             } else {
                 emptyList()
             }) +
-            (if (Elevated.hasCapability(NectarlinkServiceContract.CAP_CLIPBOARD_SYNC)) listOf("clip.read.auto") else emptyList()) +
+            (if (Elevated.hasCapability(WeavelaServiceContract.CAP_CLIPBOARD_SYNC)) listOf("clip.read.auto") else emptyList()) +
             // Apps in windows of their own run on displays the Elevated helper makes,
             // and only where Android runs apps on other displays: some phones
             // (Android Go ones among them) leave that out and open the app on the
             // phone's own screen instead (#635).
-            (if (Elevated.hasCapability(NectarlinkServiceContract.CAP_APP_VIRTUAL_DISPLAY) &&
+            (if (Elevated.hasCapability(WeavelaServiceContract.CAP_APP_VIRTUAL_DISPLAY) &&
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
                     context.packageManager.hasSystemFeature(PackageManager.FEATURE_ACTIVITIES_ON_SECONDARY_DISPLAYS)) {
                 if (Elevated.supportsAppProfiles) {
@@ -2974,7 +2974,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             (if (if (BuildConfig.PLAY) {
                     app.nectarlink.android.ui.Disclosures.appsShared(context)
                 } else {
-                    Elevated.hasCapability(NectarlinkServiceContract.CAP_UNINSTALL_PACKAGES)
+                    Elevated.hasCapability(WeavelaServiceContract.CAP_UNINSTALL_PACKAGES)
                 }
             ) {
                 // The Play build also says the phone asks first, so a PC says to look there.
@@ -2988,17 +2988,17 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             // Several of the PC's fingers at once, for key mapping in games (#739).
             (if (Elevated.supportsMultiTouch) listOf("mirror.touch.multi") else emptyList()) +
             // The PC's mouse over the edge of its screen, with a pointer of the phone's own (#107).
-            (if (Elevated.hasCapability(NectarlinkServiceContract.CAP_POINTER_FLOW)) listOf("mirror.pointer") else emptyList()) +
+            (if (Elevated.hasCapability(WeavelaServiceContract.CAP_POINTER_FLOW)) listOf("mirror.pointer") else emptyList()) +
             // Asked for when a PC wants the sound, or streamed via Elevated helper.
             (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ||
-                    Elevated.hasCapability(NectarlinkServiceContract.CAP_DEVICE_AUDIO)) {
+                    Elevated.hasCapability(WeavelaServiceContract.CAP_DEVICE_AUDIO)) {
                 listOf("mirror.audio.playback")
             } else {
                 emptyList()
             }) +
             // The same sound on its own, without the screen.
             (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ||
-                    Elevated.hasCapability(NectarlinkServiceContract.CAP_DEVICE_AUDIO)) {
+                    Elevated.hasCapability(WeavelaServiceContract.CAP_DEVICE_AUDIO)) {
                 listOf("mirror.sound", "mirror.volume")
             } else {
                 emptyList()
@@ -3065,10 +3065,10 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         _state.update { it.copy(pairing = PairingState.Joining) }
         try {
             it.pairingJoin(link)
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             val failure = when (e) {
-                is NectarlinkException.InvalidPairingLink -> PairingFailure.Other("not a NectarLink code")
-                is NectarlinkException.Denied -> PairingFailure.Rejected
+                is WeavelaException.InvalidPairingLink -> PairingFailure.Other("not a Weavela code")
+                is WeavelaException.Denied -> PairingFailure.Rejected
                 else -> PairingFailure.Unreachable
             }
             _state.update { s -> s.copy(pairing = PairingState.Failed(failure)) }
@@ -3084,7 +3084,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         val node = node ?: return null
         return try {
             node.pairingStartQr()
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             _messages.tryEmit(describe(e))
             null
         }
@@ -3095,7 +3095,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         _state.update { it.copy(pairing = PairingState.Connecting(peer)) }
         try {
             it.pairingStartNearby(peer)
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             _state.update { s ->
                 if (s.pairing is PairingState.Connecting) s.copy(pairing = PairingState.Failed(PairingFailure.Unreachable)) else s
             }
@@ -3174,14 +3174,14 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val node = node ?: return@launch
             try {
                 node.unlockFromPhone(id)
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 val name = _state.value.nameOf(id).orEmpty()
                 _messages.tryEmit(
                     when (e) {
-                        is NectarlinkException.PcUnlockRefused ->
+                        is WeavelaException.PcUnlockRefused ->
                             context.getString(pcUnlockRefusalText(e.reason), name)
                         // A PC before 0.1.7 doesn't say why.
-                        is NectarlinkException.Denied -> context.getString(R.string.pc_unlock_unavailable)
+                        is WeavelaException.Denied -> context.getString(R.string.pc_unlock_unavailable)
                         else -> describe(e)
                     }
                 )
@@ -3209,8 +3209,8 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val message = try {
                 node.pcPower(id, sleep)
                 context.getString(if (sleep) R.string.pc_sleeping else R.string.pc_locked, name)
-            } catch (e: NectarlinkException) {
-                if (e is NectarlinkException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
+            } catch (e: WeavelaException) {
+                if (e is WeavelaException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
             }
             _messages.tryEmit(message)
         }
@@ -3224,9 +3224,9 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val name = _state.value.nameOf(id).orEmpty()
             try {
                 node.askPcForPhoneSound(id)
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 _messages.tryEmit(
-                    if (e is NectarlinkException.Denied) context.getString(R.string.phone_sound_on_pc_off, name) else describe(e),
+                    if (e is WeavelaException.Denied) context.getString(R.string.phone_sound_on_pc_off, name) else describe(e),
                 )
             }
         }
@@ -3241,8 +3241,8 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val message = try {
                 node.pcShutdown(id)
                 context.getString(R.string.pc_shutting_down, name)
-            } catch (e: NectarlinkException) {
-                if (e is NectarlinkException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
+            } catch (e: WeavelaException) {
+                if (e is WeavelaException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
             }
             _messages.tryEmit(message)
         }
@@ -3257,8 +3257,8 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val message = try {
                 node.pcRestart(id)
                 context.getString(R.string.pc_restart_requested, name)
-            } catch (e: NectarlinkException) {
-                if (e is NectarlinkException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
+            } catch (e: WeavelaException) {
+                if (e is WeavelaException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
             }
             _messages.tryEmit(message)
         }
@@ -3273,8 +3273,8 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             val message = try {
                 node.pcHibernate(id)
                 context.getString(R.string.pc_hibernating, name)
-            } catch (e: NectarlinkException) {
-                if (e is NectarlinkException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
+            } catch (e: WeavelaException) {
+                if (e is WeavelaException.Denied) context.getString(R.string.pc_actions_off, name) else describe(e)
             }
             _messages.tryEmit(message)
         }
@@ -3312,13 +3312,13 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             try {
                 node.wake(id, wakeNetwork())
                 node.refresh()
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 wakeTimers.remove(id)?.cancel()
                 _state.update { it.withWakeState(id, WakeState.Idle) }
                 val name = _state.value.nameOf(id).orEmpty().ifBlank { context.getString(R.string.your_pc) }
                 val msg = when (e) {
-                    is NectarlinkException.Unsupported -> context.getString(R.string.wake_not_ready, name)
-                    is NectarlinkException.Network -> context.getString(R.string.wake_send_failed, name)
+                    is WeavelaException.Unsupported -> context.getString(R.string.wake_not_ready, name)
+                    is WeavelaException.Network -> context.getString(R.string.wake_send_failed, name)
                     else -> describe(e)
                 }
                 _messages.tryEmit(msg)
@@ -3377,8 +3377,8 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                 )
                 msg
             }
-        } catch (e: NectarlinkException) {
-            if (e is NectarlinkException.Denied) context.getString(R.string.links_off_on_pc, name) else describe(e)
+        } catch (e: WeavelaException) {
+            if (e is WeavelaException.Denied) context.getString(R.string.links_off_on_pc, name) else describe(e)
         }
     }
 
@@ -3391,10 +3391,10 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         return try {
             node.remoteCheck(id)
             RemoteAccess.Allowed
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             when (e) {
-                is NectarlinkException.Denied -> RemoteAccess.Denied
-                is NectarlinkException.Unsupported -> RemoteAccess.Unsupported
+                is WeavelaException.Denied -> RemoteAccess.Denied
+                is WeavelaException.Unsupported -> RemoteAccess.Unsupported
                 else -> RemoteAccess.Offline
             }
         }
@@ -3488,11 +3488,11 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         return try {
             sendPad(node, id, pad, reliable = true)
             PadAccess.Allowed
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             when (e) {
-                is NectarlinkException.Denied -> PadAccess.Denied
-                is NectarlinkException.Unsupported -> PadAccess.DriverMissing
-                is NectarlinkException.Internal -> PadAccess.Failed
+                is WeavelaException.Denied -> PadAccess.Denied
+                is WeavelaException.Unsupported -> PadAccess.DriverMissing
+                is WeavelaException.Internal -> PadAccess.Failed
                 else -> PadAccess.Offline
             }
         }
@@ -3528,7 +3528,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
     }
 
     private suspend fun sendPad(
-        node: NectarlinkNode,
+        node: WeavelaNode,
         id: String,
         pad: app.nectarlink.android.ui.remote.PadSnapshot,
         reliable: Boolean,
@@ -3546,7 +3546,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
 
     // Order just the screen requests, so a resumed view cannot overtake its stop
     // and a slow mirror reply does not hold up remote input.
-    private fun enqueuePcMirrorRequest(op: suspend (NectarlinkNode) -> Unit): Job? =
+    private fun enqueuePcMirrorRequest(op: suspend (WeavelaNode) -> Unit): Job? =
         synchronized(opsLock) {
             val currentRun = runScope ?: return@synchronized null
             val previous = lastPcMirrorRequest
@@ -3595,7 +3595,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                 sound && window == null,
                 window,
             )
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             if (window != null) _pcMirrorCaptureFailed.value = id
             _messages.tryEmit(describe(e))
         }
@@ -3629,19 +3629,19 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
     fun sendPcMirrorInput(id: String, input: app.nectarlink.core.MirrorInputEvent) {
         enqueueRemoteOp { node ->
             runCatching { node.sendPcMirrorInput(id, input) }
-                .onFailure { android.util.Log.w("Nectarlink", "screen input not sent", it) }
+                .onFailure { android.util.Log.w("Weavela", "screen input not sent", it) }
         }
     }
 
-    private fun remoteCommand(onStatus: ((RemoteAccess) -> Unit)?, block: suspend (NectarlinkNode) -> Unit) {
+    private fun remoteCommand(onStatus: ((RemoteAccess) -> Unit)?, block: suspend (WeavelaNode) -> Unit) {
         enqueueRemoteOp { node ->
             try {
                 block(node)
                 onStatus?.invoke(RemoteAccess.Allowed)
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 val status = when (e) {
-                    is NectarlinkException.Denied -> RemoteAccess.Denied
-                    is NectarlinkException.Unsupported -> RemoteAccess.Unsupported
+                    is WeavelaException.Denied -> RemoteAccess.Denied
+                    is WeavelaException.Unsupported -> RemoteAccess.Unsupported
                     else -> RemoteAccess.Offline
                 }
                 onStatus?.invoke(status)
@@ -3660,11 +3660,11 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         return try {
             node.deckPress(id, tile)
             DeckPressResult.Ok
-        } catch (e: NectarlinkException) {
+        } catch (e: WeavelaException) {
             when (e) {
-                is NectarlinkException.Denied -> DeckPressResult.Denied
-                is NectarlinkException.Offline -> DeckPressResult.Offline
-                is NectarlinkException.NotFound -> DeckPressResult.NotFound
+                is WeavelaException.Denied -> DeckPressResult.Denied
+                is WeavelaException.Offline -> DeckPressResult.Offline
+                is WeavelaException.NotFound -> DeckPressResult.NotFound
                 else -> {
                     _messages.tryEmit(describe(e))
                     DeckPressResult.Failed
@@ -3702,7 +3702,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                     } else {
                         current.outputDevices + app.nectarlink.core.AudioOutputDevice(
                             id = PHONE_SPEAKER_OUTPUT,
-                            name = "Phone speaker (NectarLink)",
+                            name = "Phone speaker (Weavela)",
                             isDefault = false,
                         )
                     }
@@ -3730,11 +3730,11 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
                 } else {
                     node.setPcAudio(id, wireVol, muted)
                 }
-            } catch (e: NectarlinkException) {
-                if (e is NectarlinkException.Denied) {
+            } catch (e: WeavelaException) {
+                if (e is WeavelaException.Denied) {
                     val name = _state.value.nameOf(id).orEmpty()
                     _messages.tryEmit(context.getString(R.string.remote_denied_title, name))
-                } else if (e !is NectarlinkException.Offline) {
+                } else if (e !is WeavelaException.Offline) {
                     _messages.tryEmit(describe(e))
                 }
             }
@@ -3756,11 +3756,11 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         enqueueRemoteOp { node ->
             try {
                 node.setPcRadio(id, wifi, bluetooth)
-            } catch (e: NectarlinkException) {
-                if (e is NectarlinkException.Denied) {
+            } catch (e: WeavelaException) {
+                if (e is WeavelaException.Denied) {
                     val name = _state.value.nameOf(id).orEmpty()
                     _messages.tryEmit(context.getString(R.string.remote_denied_title, name))
-                } else if (e !is NectarlinkException.Offline) {
+                } else if (e !is WeavelaException.Offline) {
                     _messages.tryEmit(describe(e))
                 }
             }
@@ -3786,11 +3786,11 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         enqueueRemoteOp { node ->
             try {
                 node.setPcAudioOutput(id, output)
-            } catch (e: NectarlinkException) {
-                if (e is NectarlinkException.Denied) {
+            } catch (e: WeavelaException) {
+                if (e is WeavelaException.Denied) {
                     val name = _state.value.nameOf(id).orEmpty()
                     _messages.tryEmit(context.getString(R.string.remote_denied_title, name))
-                } else if (e !is NectarlinkException.Offline) {
+                } else if (e !is WeavelaException.Offline) {
                     _messages.tryEmit(describe(e))
                 }
             }
@@ -3858,7 +3858,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
      * Blocks; call off the main thread.
      */
     fun readWatchFile(pcId: String, offset: Long, length: Long): ByteArray {
-        val running = node ?: throw java.io.IOException("NectarLink isn't running")
+        val running = node ?: throw java.io.IOException("Weavela isn't running")
         return running.watchFileRead(pcId, offset.toULong(), length.toULong()).data
     }
 
@@ -3872,15 +3872,15 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
             startJob?.join()
             val folder = try {
                 PcFolder(node?.listRemoteStorage(deviceId, path).orEmpty())
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 Log.i(TAG, "can't list a PC's folder: $e")
                 PcFolder(
                     emptyList(),
                     when (e) {
-                        is NectarlinkException.Denied -> R.string.pc_files_not_shared
-                        is NectarlinkException.Offline, is NectarlinkException.NotPaired -> R.string.pc_files_offline
-                        is NectarlinkException.Unsupported -> R.string.pc_files_update
-                        is NectarlinkException.NotFound -> R.string.pc_files_not_found
+                        is WeavelaException.Denied -> R.string.pc_files_not_shared
+                        is WeavelaException.Offline, is WeavelaException.NotPaired -> R.string.pc_files_offline
+                        is WeavelaException.Unsupported -> R.string.pc_files_update
+                        is WeavelaException.NotFound -> R.string.pc_files_not_found
                         else -> R.string.pc_files_error
                     },
                 )
@@ -3976,24 +3976,24 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
     }
 
     /** Runs a command on the node, turning errors into a message. */
-    private fun command(block: suspend (NectarlinkNode) -> Unit) {
+    private fun command(block: suspend (WeavelaNode) -> Unit) {
         scope.launch {
             startJob?.join()
             val node = node ?: return@launch
             try {
                 block(node)
-            } catch (e: NectarlinkException) {
+            } catch (e: WeavelaException) {
                 _messages.tryEmit(describe(e))
             }
         }
     }
 
-    private fun describe(e: NectarlinkException): String = when (e) {
-        is NectarlinkException.Offline -> context.getString(R.string.error_not_connected)
-        is NectarlinkException.NotPaired -> context.getString(R.string.error_not_paired)
-        is NectarlinkException.Timeout -> context.getString(R.string.error_timed_out)
-        is NectarlinkException.Unsupported -> context.getString(R.string.error_unsupported)
-        is NectarlinkException.QueueFull -> e.reason.ifBlank { context.getString(R.string.send_queue_full) }
+    private fun describe(e: WeavelaException): String = when (e) {
+        is WeavelaException.Offline -> context.getString(R.string.error_not_connected)
+        is WeavelaException.NotPaired -> context.getString(R.string.error_not_paired)
+        is WeavelaException.Timeout -> context.getString(R.string.error_timed_out)
+        is WeavelaException.Unsupported -> context.getString(R.string.error_unsupported)
+        is WeavelaException.QueueFull -> e.reason.ifBlank { context.getString(R.string.send_queue_full) }
         else -> context.getString(R.string.error_generic)
     }
 
@@ -4011,7 +4011,7 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
 
         /** How long setting up "Wake when PC is nearby" asks for the beacon: long enough for Android's search. */
         const val BEACON_SETUP_MS = 3 * 60_000L
-        const val TAG = "Nectarlink"
+        const val TAG = "Weavela"
         /** Longest name a device gives itself (the core keeps 64). */
         const val OWN_NAME_MAX = 64
         /** How long a PC may be away before its running tasks come off this phone. */

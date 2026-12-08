@@ -4,7 +4,7 @@ package app.nectarlink.android.storage
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 
 /**
  * Opens Android's folder picker and shares the folder picked with paired PCs,
@@ -17,7 +17,7 @@ import app.nectarlink.android.NectarlinkApplication
  */
 class PickFolderActivity : ComponentActivity() {
     private val pick = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
-        if (tree != null) (application as NectarlinkApplication).core.addSafFolder(tree)
+        if (tree != null) (application as WeavelaApplication).core.addSafFolder(tree)
         finish()
     }
 

@@ -3,7 +3,7 @@ package app.nectarlink.android.ui.home
 
 import android.content.Context
 import app.nectarlink.android.core.CoreState
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 
 /**
  * Home's "Permissions & setup" card: what it lists, and whether it shows after the user
@@ -32,10 +32,10 @@ internal object HomeSetupPrompt {
         if (!appsShared) add(APPS)
         if (!state.backgroundUnrestricted) add(BACKGROUND)
         if (!state.notificationAccess) add(NOTIFICATIONS)
-        if (!state.hasElevatedCapability(NectarlinkServiceContract.CAP_CLIPBOARD_SYNC)) add(CLIPBOARD)
+        if (!state.hasElevatedCapability(WeavelaServiceContract.CAP_CLIPBOARD_SYNC)) add(CLIPBOARD)
         // Nothing to turn on where the system won't run Assist (#541).
         if (!state.inputAccess && !state.assistBlocked &&
-            !state.hasElevatedCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION)
+            !state.hasElevatedCapability(WeavelaServiceContract.CAP_INPUT_INJECTION)
         ) {
             add(CONTROL)
         }

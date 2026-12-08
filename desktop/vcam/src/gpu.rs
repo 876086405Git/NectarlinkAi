@@ -96,7 +96,7 @@ impl Descriptor {
             .then_some(d)
     }
     fn name(self) -> HSTRING {
-        HSTRING::from(format!("Global\\NectarlinkVcamGpu_{}_{}_{}", self.pid, self.epoch, self.slot))
+        HSTRING::from(format!("Global\\WeavelaVcamGpu_{}_{}_{}", self.pid, self.epoch, self.slot))
     }
 }
 
@@ -900,7 +900,7 @@ mod tests {
 
     fn pair() -> (GpuPublisher, GpuReader) {
         let name = format!(
-            "Local\\NectarlinkGpuTest_{}_{}",
+            "Local\\WeavelaGpuTest_{}_{}",
             std::process::id(),
             TEST_ID.fetch_add(1, Ordering::Relaxed)
         );
@@ -1114,7 +1114,7 @@ mod tests {
     #[test]
     #[ignore = "requires D3D11 cross-process texture sharing"]
     fn separate_process_opens_and_verifies_shared_gpu_frames() {
-        let name = format!("Local\\NectarlinkGpuCrossProcess_{}", std::process::id());
+        let name = format!("Local\\WeavelaGpuCrossProcess_{}", std::process::id());
         let mut reader = reader_with_mapping(&name);
         let mut child = std::process::Command::new(std::env::current_exe().unwrap())
             .creation_flags(0x08000000)

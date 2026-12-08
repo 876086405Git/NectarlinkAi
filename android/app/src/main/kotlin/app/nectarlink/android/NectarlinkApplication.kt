@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Starts the core with the process and keeps it for the app's lifetime. */
-class NectarlinkApplication : Application(), DefaultLifecycleObserver {
+class WeavelaApplication : Application(), DefaultLifecycleObserver {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     @Volatile private var initializedCore: Core? = null
@@ -90,7 +90,7 @@ class NectarlinkApplication : Application(), DefaultLifecycleObserver {
         // A build the phone sees in a feed is passed on to its PCs.
         updater.onFeedSeen = { channel, version -> core.announceUpdate(channel, version) }
 
-        // After Quit, opening NectarLink in any way starts it again.
+        // After Quit, opening Weavela in any way starts it again.
         registerActivityLifecycleCallbacks(ResumeOnOpen(::resumeAfterQuit))
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         getSharedPreferences("appearance", Context.MODE_PRIVATE)

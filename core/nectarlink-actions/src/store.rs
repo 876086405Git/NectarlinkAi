@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-//! Agent clients and their activity, in `agents.db` next to NectarLink's own
+//! Agent clients and their activity, in `agents.db` next to Weavela's own
 //! data. A token is stored only as its SHA-256; the token itself lives in a
 //! file only its user can read, which the app writes when the client is made.
 

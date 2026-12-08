@@ -14,7 +14,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.media.ACTION_VOLUME_CHANGED
 import app.nectarlink.android.media.EXTRA_VOLUME_STREAM_TYPE
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -161,7 +161,7 @@ object PcSoundVolume {
         val clamped = level.coerceIn(0, 100)
         showLevel(pc, clamped)
         prefs(app).edit { putInt(pc, clamped) }
-        (app as NectarlinkApplication).core.mirrorVolume(pc, clamped)
+        (app as WeavelaApplication).core.mirrorVolume(pc, clamped)
     }
 
     private fun showLevel(pc: String, level: Int) {

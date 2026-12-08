@@ -77,7 +77,7 @@ jobs:
           $pdbs = Get-ChildItem 'target/release' -Filter *.pdb -File
           if (-not $pdbs) { throw 'no .pdb files in target/release' }
           $pdbs | ForEach-Object { $_.Name }
-          Compress-Archive -Path $pdbs.FullName -DestinationPath "target/package/Nectarlink-$env:VERSION-windows-x64-symbols.zip"
+          Compress-Archive -Path $pdbs.FullName -DestinationPath "target/package/Weavela-$env:VERSION-windows-x64-symbols.zip"
       - name: Check it updates the last release, keeping its data
         shell: pwsh
         env:
@@ -137,7 +137,7 @@ jobs:
           $pdbs = Get-ChildItem 'target/aarch64-pc-windows-msvc/release' -Filter *.pdb -File
           if (-not $pdbs) { throw 'no .pdb files in target/aarch64-pc-windows-msvc/release' }
           $pdbs | ForEach-Object { $_.Name }
-          Compress-Archive -Path $pdbs.FullName -DestinationPath "target/package/Nectarlink-$env:VERSION-windows-arm64-symbols.zip"
+          Compress-Archive -Path $pdbs.FullName -DestinationPath "target/package/Weavela-$env:VERSION-windows-arm64-symbols.zip"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: windows-arm64
@@ -266,7 +266,7 @@ jobs:
             *) want="|latest|" ;;
           esac
           if [ -n "$want" ]; then
-            case "$info" in gh-releases-zsync\|*"$want"Nectarlink-\*-x86_64.AppImage.zsync) ;; *) echo "unexpected update information"; exit 1 ;; esac
+            case "$info" in gh-releases-zsync\|*"$want"Weavela-\*-x86_64.AppImage.zsync) ;; *) echo "unexpected update information"; exit 1 ;; esac
             test -s dist/*.AppImage.zsync
           fi
           mkdir -p /tmp/tarball && tar -xzf dist/*.tar.gz -C /tmp/tarball
@@ -376,7 +376,7 @@ jobs:
           apk=android/app/build/outputs/apk/github/release/app-github-release.apk
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk"
           mkdir -p out
-          cp "$apk" "out/Nectarlink-${VERSION}-android.apk"
+          cp "$apk" "out/Weavela-${VERSION}-android.apk"
       - name: Keep the code map
         # The release APK is minified, so a crash report from the phone names
         # classes like HomeScreenKt$$ExternalSyntheticLambda120. R8's mapping
@@ -385,7 +385,7 @@ jobs:
         run: |
           mapping=android/app/build/outputs/mapping/githubRelease/mapping.txt
           test -s "$mapping"
-          (cd "$(dirname "$mapping")" && zip -q -9 "$GITHUB_WORKSPACE/out/Nectarlink-${VERSION}-android-symbols.zip" mapping.txt)
+          (cd "$(dirname "$mapping")" && zip -q -9 "$GITHUB_WORKSPACE/out/Weavela-${VERSION}-android-symbols.zip" mapping.txt)
       - name: Forget the key
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
@@ -426,9 +426,9 @@ jobs:
         run: |
           MNT=$(mktemp -d)
           hdiutil attach dist/*.dmg -mountpoint "$MNT" -nobrowse -quiet
-          "$MNT/NectarLink.app/Contents/MacOS/nectarlink-desktop" --version
-          ls "$MNT/NectarLink.app/Contents/Resources/"nectarlink_*.qm
-          codesign --verify --deep --strict "$MNT/NectarLink.app"
+          "$MNT/Weavela.app/Contents/MacOS/nectarlink-desktop" --version
+          ls "$MNT/Weavela.app/Contents/Resources/"nectarlink_*.qm
+          codesign --verify --deep --strict "$MNT/Weavela.app"
           hdiutil detach "$MNT" -quiet
           rmdir "$MNT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

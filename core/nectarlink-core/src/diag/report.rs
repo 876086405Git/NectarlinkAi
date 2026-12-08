@@ -219,7 +219,7 @@ impl Report {
     /// first, then each device, logs last so that's what's cut if too long.
     pub fn render(&self) -> String {
         let mut out = String::new();
-        let _ = writeln!(out, "NectarLink problem report (format {SCHEMA}, id {})", self.id);
+        let _ = writeln!(out, "Weavela problem report (format {SCHEMA}, id {})", self.id);
         let _ = writeln!(out, "Area: {}", self.area_line());
         let _ = writeln!(out, "Happened just now: {}", if self.just_now { "yes" } else { "no" });
         out.push_str("\n## What happened\n\n");
@@ -232,7 +232,7 @@ impl Report {
                 let f = &device.facts;
                 let _ = write!(out, "\n## About the {}\n\n", role.to_ascii_lowercase());
                 if !f.app_version.is_empty() {
-                    let _ = writeln!(out, "- NectarLink {} ({}, {})", f.app_version, f.channel, f.install);
+                    let _ = writeln!(out, "- Weavela {} ({}, {})", f.app_version, f.channel, f.install);
                 }
                 let _ = writeln!(out, "- {}", format!("{} {}", f.os, f.arch).trim());
                 for h in &f.hardware {
@@ -570,10 +570,10 @@ mod tests {
     #[test]
     fn a_report_reads_top_to_bottom() {
         let text = report().render();
-        assert!(text.starts_with("NectarLink problem report (format 1, id "), "{text}");
+        assert!(text.starts_with("Weavela problem report (format 1, id "), "{text}");
         assert!(text.contains("Area: Files and photos"));
         assert!(text.contains("## What happened\n\nSending a big video fails at 90%.\nEvery time."));
-        assert!(text.contains("## About the pc\n\n- NectarLink 0.1.6 (stable, setup)"));
+        assert!(text.contains("## About the pc\n\n- Weavela 0.1.6 (stable, setup)"));
         assert!(text.contains("- firewall: ok"));
         assert!(text.contains("## Recent activity log (PC)"));
     }

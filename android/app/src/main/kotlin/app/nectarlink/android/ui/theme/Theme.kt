@@ -421,7 +421,7 @@ fun nectarSwitchColors(): androidx.compose.material3.SwitchColors {
  * plain opaque background.
  */
 @Composable
-fun NectarlinkTheme(
+fun WeavelaTheme(
     appearance: Appearance = Appearance(),
     mediaSeedColor: UInt? = null,
     backdrop: Boolean = false,

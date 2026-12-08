@@ -86,7 +86,7 @@ object TaskNotifications {
     /**
      * Takes down the running tasks [fromId] showed: it was unpaired, or has been
      * away so long that no word of their end will come. Read from what's shown,
-     * so it also finds ones shown before NectarLink restarted.
+     * so it also finds ones shown before Weavela restarted.
      */
     fun cancelRunning(context: Context, fromId: String) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return

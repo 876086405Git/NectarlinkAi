@@ -34,7 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * What NectarLink does with personal data, said in the app before Android's
+ * What Weavela does with personal data, said in the app before Android's
  * own prompt or settings page for it, with Continue and Not now (Google Play's
  * prominent disclosure, .private Play plan section 4).
  *

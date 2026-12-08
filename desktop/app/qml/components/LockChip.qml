@@ -55,21 +55,21 @@ Rectangle {
         const s = feature || {}
         switch (lockKind) {
         case "assist":
-            return qsTr("On your phone, open NectarlinkAi › Settings › Permissions › Control from your PC and turn on the Accessibility service.")
+            return qsTr("On your phone, open Weavela › Settings › Permissions › Control from your PC and turn on the Accessibility service.")
         case "elevated":
-            return qsTr("Needs Elevated: set it up in NectarlinkAi › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.")
+            return qsTr("Needs Elevated: set it up in Weavela › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.")
         case "role":
-            return qsTr("On your phone, set NectarlinkAi as the default SMS/Caller ID app when prompted.")
+            return qsTr("On your phone, set Weavela as the default SMS/Caller ID app when prompted.")
         case "permission":
             if (s.target === "notification_access")
-                return qsTr("On your phone, open NectarlinkAi and allow Notification access.")
+                return qsTr("On your phone, open Weavela and allow Notification access.")
             if (s.target === "dnd_access")
-                return qsTr("On your phone, open NectarlinkAi and allow Do Not Disturb access.")
+                return qsTr("On your phone, open Weavela and allow Do Not Disturb access.")
             if (s.target === "write_settings")
-                return qsTr("On your phone, open NectarlinkAi and allow Modify system settings.")
-            return qsTr("Open NectarlinkAi on your phone and grant this permission in Settings.")
+                return qsTr("On your phone, open Weavela and allow Modify system settings.")
+            return qsTr("Open Weavela on your phone and grant this permission in Settings.")
         case "enableAddon":
-            return qsTr("Open Settings › Camera to set up the NectarlinkAi virtual camera add-on.")
+            return qsTr("Open Settings › Camera to set up the Weavela virtual camera add-on.")
         case "enablePath":
             return qsTr("Open Settings › Connection and turn on Connect over mobile data.")
         case "enableToggle":

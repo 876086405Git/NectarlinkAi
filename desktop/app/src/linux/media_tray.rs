@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The media tray icon on Linux (#911): a second Qt `QSystemTrayIcon` (a
-//! StatusNotifierItem where the desktop has one), beside NectarlinkAi's own
+//! StatusNotifierItem where the desktop has one), beside Weavela's own
 //! (`tray`). It shows what `crate::media_tray::view` works out, with the
 //! Play and Pause signs as symbolic theme icons that panels which recolor
 //! icons (KDE Plasma) match to their own colors, as the main icon's one-color
@@ -41,7 +41,7 @@ fn icon_path(data_dir: &Path, g: Glyph) -> PathBuf {
 }
 
 /// Puts the glyphs in the user's hicolor theme, where the panel finds them
-/// by name whatever way NectarlinkAi was installed. Each one's path, or `None`
+/// by name whatever way Weavela was installed. Each one's path, or `None`
 /// where it couldn't be written.
 fn install_icons() -> Vec<(Glyph, Option<PathBuf>)> {
     let data = dirs::data_dir().filter(|p| p.is_absolute());

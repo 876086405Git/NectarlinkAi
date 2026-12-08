@@ -47,7 +47,7 @@ class AssistListingDeciderTest {
 
     @Test
     fun alwaysListedWhereTheSystemNeverRunsIt() {
-        // HarmonyOS 5 and later: the listing is how NectarLink tells it won't run.
+        // HarmonyOS 5 and later: the listing is how Weavela tells it won't run.
         assertEquals(Listing.SHOW, decide(turnedOn = false, neverRuns = true))
         assertEquals(Listing.SHOW, decide(turnedOn = null, neverRuns = true))
     }

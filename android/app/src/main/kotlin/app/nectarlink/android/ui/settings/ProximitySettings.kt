@@ -40,7 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.core.Device
 import app.nectarlink.android.proximity.BluetoothBlock
@@ -75,11 +75,11 @@ internal fun ProximitySection(
     onFocused: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    val core = remember(context) { (context.applicationContext as NectarlinkApplication).core }
+    val core = remember(context) { (context.applicationContext as WeavelaApplication).core }
     val scope = rememberCoroutineScope()
     val name = device.name
     var scanAllowed by remember { mutableStateOf(ProximityMonitor.hasScanPermission(context)) }
-    // Nearby devices can change in Android's settings while NectarLink is in the background.
+    // Nearby devices can change in Android's settings while Weavela is in the background.
     LifecycleResumeEffect(Unit) {
         val now = ProximityMonitor.hasScanPermission(context)
         if (now != scanAllowed) {

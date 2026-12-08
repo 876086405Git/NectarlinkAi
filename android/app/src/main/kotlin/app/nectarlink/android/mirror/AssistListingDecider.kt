@@ -17,7 +17,7 @@ internal object AssistListingDecider {
     /** How long a trip to Android's accessibility settings keeps it listed, if the user doesn't come back first. */
     const val SETUP_WINDOW_MS = 10 * 60_000L
 
-    /** How long NectarLink waits for Android to list the service again before putting it back on gives up. */
+    /** How long Weavela waits for Android to list the service again before putting it back on gives up. */
     const val LIST_WAIT_MS = 10_000L
 
     /** How often it looks while it waits. */
@@ -39,10 +39,10 @@ internal object AssistListingDecider {
      * apps take it out of that list while they keep Assist off, so it's hidden
      * then too, and they list it again before putting it back.
      * [settingUp]: the user is on the way to turn it on in Android's settings,
-     * which only show a listed service. [waiting]: NectarLink waits for
+     * which only show a listed service. [waiting]: Weavela waits for
      * Android to list it, to put it back on. [neverRuns]: a system that
      * doesn't run accessibility services at all (HarmonyOS 5 and later),
-     * where the listing is how NectarLink tells, so it stays. [play]: the
+     * where the listing is how Weavela tells, so it stays. [play]: the
      * Play build, which never hides it. Hiding it is for banking apps that
      * refuse an app from outside the Play Store, which a Play install isn't,
      * and Play's own review must find it in Android's settings.

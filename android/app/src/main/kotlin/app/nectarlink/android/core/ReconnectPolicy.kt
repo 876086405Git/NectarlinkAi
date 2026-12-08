@@ -17,7 +17,7 @@ import java.security.MessageDigest
  *   A network is told apart by its router's address and its address range,
  *   which needs no location permission (a Wi-Fi network's name would).
  * - **Stop trying after** a while with no PC reachable: it waits until the
- *   network changes or NectarLink is opened.
+ *   network changes or Weavela is opened.
  *
  * A PC can still reach the phone either way; this only stops the phone's own
  * dialing, which is what costs battery.
@@ -130,7 +130,7 @@ internal class ReconnectPolicy(context: Context) {
         return (since + minutes * 60_000L - now).coerceAtLeast(0L)
     }
 
-    /** The network changed or NectarLink was opened: try again. */
+    /** The network changed or Weavela was opened: try again. */
     @Synchronized
     fun reset() {
         gaveUp = false

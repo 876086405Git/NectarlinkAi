@@ -127,7 +127,7 @@ pub enum NodeEvent {
         device: DeviceId,
         battery: Battery,
     },
-    /// `device` heard of a new NectarLink build on `channel` (`event.update`):
+    /// `device` heard of a new Weavela build on `channel` (`event.update`):
     /// worth checking that channel's feed now rather than at the next turn.
     UpdateHint {
         device: DeviceId,

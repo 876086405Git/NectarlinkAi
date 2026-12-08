@@ -15,7 +15,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.elevated.CallAudio
 import app.nectarlink.android.elevated.Elevated
@@ -125,7 +125,7 @@ class CallAudioService : Service() {
         }
     }
 
-    private fun core() = (application as NectarlinkApplication).core
+    private fun core() = (application as WeavelaApplication).core
 
     private fun notification(pcId: String): Notification {
         val pcName = core().state.value.nameOf(pcId).orEmpty().ifEmpty { getString(R.string.your_pc) }

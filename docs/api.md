@@ -1,11 +1,11 @@
-# NectarLink Local Authenticated Automation API (`docs/api.md`)
+# Weavela Local Authenticated Automation API (`docs/api.md`)
 
-NectarLink for Windows and Linux includes an opt-in, loopback-only HTTP/JSON API (`127.0.0.1:<port>`, default port `53320`) designed for local desktop automation tools:
+Weavela for Windows and Linux includes an opt-in, loopback-only HTTP/JSON API (`127.0.0.1:<port>`, default port `53320`) designed for local desktop automation tools:
 
 - **PowerToys Command Palette / PowerToys Run** (`tools/powertoys-extension`)
 - **AutoHotkey / Raycast for Windows / Flow Launcher**
 - **PowerShell & CLI scripts**
-- **Desktop shell panels**, such as the community [NectarLink plugin for Noctalia](https://github.com/vladikchi/nectarlink-plugins) by @vladikchi (see [Niri and Noctalia](guide/niri-and-noctalia.md))
+- **Desktop shell panels**, such as the community [Weavela plugin for Noctalia](https://github.com/vladikchi/nectarlink-plugins) by @vladikchi (see [Niri and Noctalia](guide/niri-and-noctalia.md))
 
 ### API level
 
@@ -22,9 +22,9 @@ Level 2 was worked out with @vladikchi for the Noctalia plugin (Discussion #511)
 
 ## 1. Enabling the API & Discovering the Token
 
-The Local API is **off by default**. Enable it in **Settings → Connection → Local automation API** (or set `"localApiEnabled": true` in `desktop-settings.json` in the data folder: `%LOCALAPPDATA%\Nectarlink` on Windows, `~/.local/share/Nectarlink` on Linux).
+The Local API is **off by default**. Enable it in **Settings → Connection → Local automation API** (or set `"localApiEnabled": true` in `desktop-settings.json` in the data folder: `%LOCALAPPDATA%\Weavela` on Windows, `~/.local/share/Weavela` on Linux).
 
-When enabled, NectarLink binds strictly to `127.0.0.1:<localApiPort>` (default `53320`) and writes `api-token.json` to the same folder (`%LOCALAPPDATA%\Nectarlink\api-token.json`, `~/.local/share/Nectarlink/api-token.json`), readable only by you:
+When enabled, Weavela binds strictly to `127.0.0.1:<localApiPort>` (default `53320`) and writes `api-token.json` to the same folder (`%LOCALAPPDATA%\Weavela\api-token.json`, `~/.local/share/Weavela/api-token.json`), readable only by you:
 
 ```json
 {
@@ -46,7 +46,7 @@ When disabled, the listener stops immediately and `api-token.json` is removed.
    ```
    Tokens are compared in constant time. Missing or invalid tokens receive `401 Unauthorized` (`{"ok":false,"error":"unauthorized"}`).
 3. **Browser Cross-Origin Protection**: Any HTTP request containing an `Origin` header (automatically attached by web browsers on cross-origin `fetch` / `XMLHttpRequest` calls) is rejected before routing with `403 Forbidden` (`{"ok":false,"error":"forbidden"}`).
-4. **Private data has its own switch**: a phone's notifications, conversations, call history and photos answer only while **Notifications and messages** is on (see [Notifications and messages](#notifications-and-messages)). Apps hidden in NectarLink stay out of every answer.
+4. **Private data has its own switch**: a phone's notifications, conversations, call history and photos answer only while **Notifications and messages** is on (see [Notifications and messages](#notifications-and-messages)). Apps hidden in Weavela stay out of every answer.
 5. **A named phone is the only one used**: where a request takes `device`, it is a device's ID (as `GET /v1/devices` writes it), the start of one, its name, or part of its name. When that matches no paired device, or more than one, the request does nothing and answers `409` (`no_device`) or `404` (`unknown_device`), never another phone. Without `device`, the first online phone is used, else the first paired one.
 
 A route that takes longer than 25 seconds answers `504` (`{"ok":false,"error":"timeout"}`). An action may still have happened then.
@@ -104,7 +104,7 @@ Lists paired devices with connection state and battery status.
 - `smsAllowed` and `appWindowsAllowed` say whether the phone's texts and app windows work from this PC right now; `null` while the phone is offline.
 - `controls.state` is the phone's switches as it last reported them (`null` before it has); `controls.allowed` says which [`POST /v1/phone-toggle`](#post-v1phone-toggle) can change now. The hotspot is never reported, only changed.
 - `privateMessages` says whether **Notifications and messages** is on. `privateReadEpoch` changes each time it's turned on, so a tool that saw it go from one value to another knows it was off in between and drops what it kept.
-- `notificationPolicy` (with `privateMessages` only) lists the apps hidden in NectarLink, without naming them: each app is a 64-character scope that also comes with its notifications and chats (`appScope`). Scopes change when the app restarts (`instance` changes with them); `revision` changes when the hidden apps do.
+- `notificationPolicy` (with `privateMessages` only) lists the apps hidden in Weavela, without naming them: each app is a 64-character scope that also comes with its notifications and chats (`appScope`). Scopes change when the app restarts (`instance` changes with them); `revision` changes when the hidden apps do.
 - `localMessageThreads` and `pageCacheV2` say that [`POST /v1/page`](#post-v1page) takes `local_only`, `thread_index`, `photo_rows_only` and `photo_ids`.
 
 ---
@@ -291,7 +291,7 @@ Returns recent cross-device timeline items. Accepts optional query parameters `?
       "timestamp": 1730000000,
       "title": "notes.txt",
       "detail": "File",
-      "target": "C:\\Users\\you\\Downloads\\Nectarlink\\notes.txt",
+      "target": "C:\\Users\\you\\Downloads\\Weavela\\notes.txt",
       "sizeBytes": 5
     }
   ]
@@ -316,7 +316,7 @@ paired answers `404` (`unknown_device`).
 ### `GET /v1/notifications`
 
 The phone notifications shown on this PC, newest first, with ongoing ones
-(calls, timers, downloads) first as in the feed. Apps hidden in NectarLink stay
+(calls, timers, downloads) first as in the feed. Apps hidden in Weavela stay
 out. Optional `?limit=20` (1 to 100).
 
 **Response (`200 OK`)**:
@@ -531,7 +531,7 @@ Does something on a page: sends a text or reply, dials, fetches a photo, opens a
 
 `request_only` means it was asked for; the phone doesn't confirm. `photo` answers with `transfer`, the ID of the transfer that brings it.
 
-An action needs `"confirm": true` and a `request_id` (16 to 128 letters, digits and `-`) it hasn't seen, and runs once: a `request_id` is used up even when the action fails, so a tool never sends the same action twice by mistake. One action runs at a time. Errors: `400` with `invalid_json` or `invalid_action`; `403` with `feature_denied`; `404` with `chat_unavailable`; `409` with `busy` (another action is running; the `request_id` isn't used up), `duplicate_request`, `no_call`, `no_app`, `no_tile`, `unavailable`, `action_failed_check_phone` (the phone said no or couldn't be reached), `uncertain_check_phone` (no answer in 20 seconds: it may have happened, so check before trying again) or `request_limit_restart_required` (after 10,000 actions, until NectarLink restarts).
+An action needs `"confirm": true` and a `request_id` (16 to 128 letters, digits and `-`) it hasn't seen, and runs once: a `request_id` is used up even when the action fails, so a tool never sends the same action twice by mistake. One action runs at a time. Errors: `400` with `invalid_json` or `invalid_action`; `403` with `feature_denied`; `404` with `chat_unavailable`; `409` with `busy` (another action is running; the `request_id` isn't used up), `duplicate_request`, `no_call`, `no_app`, `no_tile`, `unavailable`, `action_failed_check_phone` (the phone said no or couldn't be reached), `uncertain_check_phone` (no answer in 20 seconds: it may have happened, so check before trying again) or `request_limit_restart_required` (after 10,000 actions, until Weavela restarts).
 
 ---
 
@@ -540,7 +540,7 @@ An action needs `"confirm": true` and a `request_id` (16 to 128 letters, digits 
 ### PowerShell
 
 ```powershell
-$cfg = Get-Content "$env:LOCALAPPDATA\Nectarlink\api-token.json" | ConvertFrom-Json
+$cfg = Get-Content "$env:LOCALAPPDATA\Weavela\api-token.json" | ConvertFrom-Json
 $headers = @{ Authorization = "Bearer $($cfg.token)" }
 
 # List paired devices
@@ -554,8 +554,8 @@ Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$($cfg.port)/v1/ring" `
 ### curl
 
 ```bash
-TOKEN=$(jq -r .token "$LOCALAPPDATA/Nectarlink/api-token.json")
-PORT=$(jq -r .port "$LOCALAPPDATA/Nectarlink/api-token.json")
+TOKEN=$(jq -r .token "$LOCALAPPDATA/Weavela/api-token.json")
+PORT=$(jq -r .port "$LOCALAPPDATA/Weavela/api-token.json")
 
 curl -s -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:$PORT/v1/devices"
 curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \

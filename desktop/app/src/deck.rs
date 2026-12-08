@@ -55,7 +55,7 @@ fn sample_live_state() -> DeckState {
     if crate::pc_audio_stream::is_enabled() {
         output_devices.push(nectarlink_core::AudioOutputDevice {
             id: "nectarlink:phone_speaker".to_owned(),
-            name: "Phone speaker (NectarlinkAi)".to_owned(),
+            name: "Phone speaker (Weavela)".to_owned(),
             is_default: false,
         });
     }

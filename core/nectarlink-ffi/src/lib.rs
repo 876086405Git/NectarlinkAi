@@ -612,7 +612,7 @@ pub enum Event {
         id: String,
         battery: Battery,
     },
-    /// A device heard of a new NectarLink build on `channel` ("stable" or
+    /// A device heard of a new Weavela build on `channel` ("stable" or
     /// "nightly"): check that channel's feed now.
     UpdateHint {
         id: String,
@@ -1449,7 +1449,7 @@ pub enum MirrorSendResult {
 #[derive(Debug, uniffi::Object)]
 pub struct MirrorStream(core::MirrorStream);
 
-/// The RFCOMM service UUID NectarLink listens on.
+/// The RFCOMM service UUID Weavela listens on.
 #[uniffi::export]
 pub fn bluetooth_service_uuid() -> String {
     core::bluetooth::SERVICE_UUID.to_owned()
@@ -2273,7 +2273,7 @@ private_debug!(
 );
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error, uniffi::Error)]
-pub enum NectarlinkError {
+pub enum WeavelaError {
     #[error("device is not paired")]
     NotPaired,
     #[error("device is offline")]
@@ -2309,7 +2309,7 @@ pub enum NectarlinkError {
     #[error("internal error: {reason}")]
     Internal { reason: String },
     /// The PC won't start an unlock this phone asked for, or this phone
-    /// didn't ask (#981). A PC before 0.1.7 gives [`NectarlinkError::Denied`].
+    /// didn't ask (#981). A PC before 0.1.7 gives [`WeavelaError::Denied`].
     #[error("can't unlock the PC: {reason:?}")]
     PcUnlockRefused { reason: PcUnlockRefusal },
 }
@@ -2323,7 +2323,7 @@ pub enum PcUnlockRefusal {
     Away,
     /// The PC isn't locked.
     NotLocked,
-    /// The PC needs its password typed once since NectarLink started there.
+    /// The PC needs its password typed once since Weavela started there.
     PasswordFirst,
     /// The account on the PC isn't set up to unlock with this phone.
     NotEnrolled,
@@ -2350,43 +2350,43 @@ impl From<core::unlock::PcUnlockRefusal> for PcUnlockRefusal {
 
 // An exception in the app's answer (the key protector's): an error the core
 // handles, never a panic (#846).
-impl From<uniffi::UnexpectedUniFFICallbackError> for NectarlinkError {
+impl From<uniffi::UnexpectedUniFFICallbackError> for WeavelaError {
     fn from(e: uniffi::UnexpectedUniFFICallbackError) -> Self {
-        NectarlinkError::Internal { reason: e.reason }
+        WeavelaError::Internal { reason: e.reason }
     }
 }
 
-impl From<core::Error> for NectarlinkError {
+impl From<core::Error> for WeavelaError {
     fn from(e: core::Error) -> Self {
         match e {
-            core::Error::NotPaired => NectarlinkError::NotPaired,
-            core::Error::Offline => NectarlinkError::Offline,
-            core::Error::Denied | core::Error::PhoneAway => NectarlinkError::Denied,
-            core::Error::Declined => NectarlinkError::Declined,
-            core::Error::Timeout => NectarlinkError::Timeout,
+            core::Error::NotPaired => WeavelaError::NotPaired,
+            core::Error::Offline => WeavelaError::Offline,
+            core::Error::Denied | core::Error::PhoneAway => WeavelaError::Denied,
+            core::Error::Declined => WeavelaError::Declined,
+            core::Error::Timeout => WeavelaError::Timeout,
             core::Error::VersionTooOld { side } => {
-                NectarlinkError::VersionTooOld { this_device: side == core::Side::Local }
+                WeavelaError::VersionTooOld { this_device: side == core::Side::Local }
             }
-            core::Error::Unsupported => NectarlinkError::Unsupported,
-            core::Error::NotFound => NectarlinkError::NotFound,
-            core::Error::TooLarge => NectarlinkError::TooLarge,
-            core::Error::QueueFull(reason) => NectarlinkError::QueueFull { reason },
-            core::Error::NotPairing => NectarlinkError::NotPairing,
-            core::Error::InvalidPairingLink(_) => NectarlinkError::InvalidPairingLink,
-            core::Error::Network(reason) => NectarlinkError::Network { reason },
-            core::Error::Storage(reason) => NectarlinkError::Storage { reason },
-            core::Error::Io(e) => NectarlinkError::Storage { reason: e.to_string() },
+            core::Error::Unsupported => WeavelaError::Unsupported,
+            core::Error::NotFound => WeavelaError::NotFound,
+            core::Error::TooLarge => WeavelaError::TooLarge,
+            core::Error::QueueFull(reason) => WeavelaError::QueueFull { reason },
+            core::Error::NotPairing => WeavelaError::NotPairing,
+            core::Error::InvalidPairingLink(_) => WeavelaError::InvalidPairingLink,
+            core::Error::Network(reason) => WeavelaError::Network { reason },
+            core::Error::Storage(reason) => WeavelaError::Storage { reason },
+            core::Error::Io(e) => WeavelaError::Storage { reason: e.to_string() },
             core::Error::Protocol(reason) | core::Error::Internal(reason) => {
-                NectarlinkError::Internal { reason }
+                WeavelaError::Internal { reason }
             }
             core::Error::PcUnlockRefused(reason) => {
-                NectarlinkError::PcUnlockRefused { reason: reason.into() }
+                WeavelaError::PcUnlockRefused { reason: reason.into() }
             }
         }
     }
 }
 
-type Result<T, E = NectarlinkError> = std::result::Result<T, E>;
+type Result<T, E = WeavelaError> = std::result::Result<T, E>;
 
 // ---- Conversions ----
 
@@ -2859,7 +2859,7 @@ fn file_to_send(file: FileToSend) -> Result<core::OutgoingFile> {
         FileToSend::Fd { name, fd, folder } => {
             use std::os::fd::FromRawFd;
             if fd < 0 {
-                return Err(NectarlinkError::Internal { reason: "invalid file descriptor".into() });
+                return Err(WeavelaError::Internal { reason: "invalid file descriptor".into() });
             }
             // SAFETY: the caller hands over an open descriptor it no longer
             // uses (documented on `FileToSend::Fd`); the File closes it.
@@ -2869,7 +2869,7 @@ fn file_to_send(file: FileToSend) -> Result<core::OutgoingFile> {
         }
         #[cfg(not(unix))]
         FileToSend::Fd { .. } => {
-            return Err(NectarlinkError::Internal {
+            return Err(WeavelaError::Internal {
                 reason: "file descriptors exist only on Android".into(),
             });
         }
@@ -2880,7 +2880,7 @@ fn file_to_send(file: FileToSend) -> Result<core::OutgoingFile> {
 /// closed on drop) even when one item or a later check fails.
 fn files_to_send(files: Vec<FileToSend>) -> Result<Vec<core::OutgoingFile>> {
     let mut out = Vec::with_capacity(files.len());
-    let mut first_err: Option<NectarlinkError> = None;
+    let mut first_err: Option<WeavelaError> = None;
     for f in files {
         match file_to_send(f) {
             Ok(outgoing) => out.push(outgoing),
@@ -3076,7 +3076,7 @@ impl Event {
 }
 
 fn parse_id(id: &str) -> Result<DeviceId> {
-    id.parse().map_err(|_| NectarlinkError::InvalidDeviceId)
+    id.parse().map_err(|_| WeavelaError::InvalidDeviceId)
 }
 
 // ---- Foreign interfaces (implemented in Kotlin) ----
@@ -4306,20 +4306,20 @@ impl LinuxUnlockAttempt {
     }
 }
 
-/// The NectarLink engine. One per app process.
+/// The Weavela engine. One per app process.
 #[derive(uniffi::Object)]
-pub struct NectarlinkNode {
+pub struct WeavelaNode {
     runtime: Runtime,
     node: Node,
 }
 
-impl std::fmt::Debug for NectarlinkNode {
+impl std::fmt::Debug for WeavelaNode {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("NectarlinkNode").field("node", &self.node).finish_non_exhaustive()
+        f.debug_struct("WeavelaNode").field("node", &self.node).finish_non_exhaustive()
     }
 }
 
-impl NectarlinkNode {
+impl WeavelaNode {
     /// Runs `fut` on the node's runtime and waits for it from the caller's
     /// executor.
     async fn run<T: Send + 'static>(&self, fut: impl Future<Output = T> + Send + 'static) -> T {
@@ -4403,7 +4403,7 @@ fn resync_events(node: &Node, missed: Vec<NodeEvent>) -> Vec<Event> {
 }
 
 #[uniffi::export]
-impl NectarlinkNode {
+impl WeavelaNode {
     /// Loads or creates this device's identity and trust store, starts
     /// networking and starts delivering events to `listener`. Blocks for
     /// the (short) startup; call it off the main thread.
@@ -4419,7 +4419,7 @@ impl NectarlinkNode {
             .thread_name("nectarlink-core")
             .enable_all()
             .build()
-            .map_err(|e| NectarlinkError::Internal { reason: e.to_string() })?;
+            .map_err(|e| WeavelaError::Internal { reason: e.to_string() })?;
         let mut config =
             NodeConfig::new(PathBuf::from(options.data_dir), options.device.into(), options.app_version);
         config.power = options.power.into();
@@ -4437,7 +4437,7 @@ impl NectarlinkNode {
         let mut events = node.events();
         let node_for_events = node.clone();
         // The thread runs on its own and ends when `delivery` goes.
-        let (delivery, _thread) = spawn_event_delivery(listener).map_err(|e| NectarlinkError::Internal {
+        let (delivery, _thread) = spawn_event_delivery(listener).map_err(|e| WeavelaError::Internal {
             reason: format!("can't start the event thread: {e}"),
         })?;
         runtime.spawn(async move {
@@ -4474,7 +4474,7 @@ impl NectarlinkNode {
                 }
             }
         });
-        Ok(Arc::new(NectarlinkNode { runtime, node }))
+        Ok(Arc::new(WeavelaNode { runtime, node }))
     }
 
     /// This device's ID (z-base-32).
@@ -4592,7 +4592,7 @@ impl NectarlinkNode {
                 peer_parts().insert(peer, part);
                 state
             }
-            Err(NectarlinkError::Unsupported) => ReportPeer::Unsupported,
+            Err(WeavelaError::Unsupported) => ReportPeer::Unsupported,
             Err(_) => ReportPeer::Offline,
         }
     }
@@ -5336,7 +5336,7 @@ impl NectarlinkNode {
     /// subnet broadcasts, its last local address and `255.255.255.255` on
     /// ports 9 and 7, repeated a few times over ~2 s. With `network` (the
     /// phone's Wi-Fi or Ethernet `Network.getNetworkHandle()`), each packet
-    /// also goes out on that network. `NectarlinkError::Network` when not
+    /// also goes out on that network. `WeavelaError::Network` when not
     /// one packet went out.
     pub async fn wake(&self, id: String, network: Option<u64>) -> Result<()> {
         let id = parse_id(&id)?;
@@ -5354,7 +5354,7 @@ impl NectarlinkNode {
     // ---- Remote input (touchpad, keyboard, presentation) ----
 
     /// Checks whether a paired PC allows remote mouse/keyboard input from this
-    /// phone (`NectarlinkError::Denied` when `remote_input` is off on the PC,
+    /// phone (`WeavelaError::Denied` when `remote_input` is off on the PC,
     /// which also triggers a one-time confirmation prompt there).
     pub async fn remote_check(&self, id: String) -> Result<()> {
         let id = parse_id(&id)?;
@@ -5393,14 +5393,14 @@ impl NectarlinkNode {
             "left" => core::MouseButton::Left,
             "right" => core::MouseButton::Right,
             "middle" => core::MouseButton::Middle,
-            _ => return Err(NectarlinkError::Internal { reason: format!("invalid mouse button: {button}") }),
+            _ => return Err(WeavelaError::Internal { reason: format!("invalid mouse button: {button}") }),
         };
         let action = match action.as_str() {
             "down" => core::ButtonAction::Down,
             "up" => core::ButtonAction::Up,
             "click" => core::ButtonAction::Click,
             _ => {
-                return Err(NectarlinkError::Internal { reason: format!("invalid button action: {action}") });
+                return Err(WeavelaError::Internal { reason: format!("invalid button action: {action}") });
             }
         };
         let node = self.node.clone();
@@ -5428,7 +5428,7 @@ impl NectarlinkNode {
                 "alt" => core::KeyMod::Alt,
                 "shift" => core::KeyMod::Shift,
                 "win" => core::KeyMod::Win,
-                _ => return Err(NectarlinkError::Internal { reason: format!("invalid key modifier: {m}") }),
+                _ => return Err(WeavelaError::Internal { reason: format!("invalid key modifier: {m}") }),
             };
             parsed_mods.push(km);
         }
@@ -5458,7 +5458,7 @@ impl NectarlinkNode {
             "desktop_previous" => G::DesktopPrevious,
             "zoom_in" => G::ZoomIn,
             "zoom_out" => G::ZoomOut,
-            _ => return Err(NectarlinkError::Internal { reason: format!("invalid gesture: {gesture}") }),
+            _ => return Err(WeavelaError::Internal { reason: format!("invalid gesture: {gesture}") }),
         };
         let node = self.node.clone();
         self.run(async move { Ok(node.remote_input(id, core::RemoteInput::Gesture { gesture }).await?) })
@@ -5475,7 +5475,7 @@ impl NectarlinkNode {
             "start" => core::SlideAction::Start,
             "stop" => core::SlideAction::Stop,
             "black" => core::SlideAction::Black,
-            _ => return Err(NectarlinkError::Internal { reason: format!("invalid slide action: {action}") }),
+            _ => return Err(WeavelaError::Internal { reason: format!("invalid slide action: {action}") }),
         };
         let node = self.node.clone();
         self.run(async move { Ok(node.remote_input(id, core::RemoteInput::Slide { action }).await?) }).await
@@ -5492,7 +5492,7 @@ impl NectarlinkNode {
     /// Sends the phone's game controller as it is now to a paired PC
     /// (`input.gamepad`). With `reliable`, it goes on the control stream and
     /// answers whether the PC could plug a controller in
-    /// (`NectarlinkError::Unsupported` when its driver is missing); otherwise
+    /// (`WeavelaError::Unsupported` when its driver is missing); otherwise
     /// in a QUIC datagram, repeated by the caller while the controller is open.
     /// `buttons` uses the XInput bits; sticks run -32768 to 32767, `y` up.
     #[allow(clippy::too_many_arguments)]
@@ -5933,7 +5933,7 @@ impl NectarlinkNode {
             "photo" => core::CameraCaptureMode::Photo,
             "scan" => core::CameraCaptureMode::Scan,
             other => {
-                return Err(NectarlinkError::Internal { reason: format!("unknown capture mode {other:?}") });
+                return Err(WeavelaError::Internal { reason: format!("unknown capture mode {other:?}") });
             }
         };
         let meta = core::CameraCaptureResultMeta {
@@ -5973,7 +5973,7 @@ impl NectarlinkNode {
             "photo" => core::CameraCaptureMode::Photo,
             "scan" => core::CameraCaptureMode::Scan,
             other => {
-                return Err(NectarlinkError::Internal { reason: format!("unknown capture mode {other:?}") });
+                return Err(WeavelaError::Internal { reason: format!("unknown capture mode {other:?}") });
             }
         };
         let node = self.node.clone();
@@ -6000,7 +6000,7 @@ impl NectarlinkNode {
         peer: String,
         offset: u64,
         length: u64,
-    ) -> Result<WatchFileChunk, NectarlinkError> {
+    ) -> Result<WatchFileChunk, WeavelaError> {
         let peer_id = parse_id(&peer)?;
         let node = self.node.clone();
         let (size, data) =
@@ -6014,7 +6014,7 @@ impl NectarlinkNode {
         &self,
         peer: String,
         path: String,
-    ) -> Result<Vec<RemoteStorageEntry>, NectarlinkError> {
+    ) -> Result<Vec<RemoteStorageEntry>, WeavelaError> {
         let peer_id = parse_id(&peer)?;
         let node = self.node.clone();
         let req_path = path.clone();
@@ -6087,9 +6087,9 @@ impl NectarlinkNode {
     pub fn wake_via_relay(&self, relay_peer: String, mac: String, broadcast: Option<String>) -> Result<()> {
         let peer_id = parse_id(&relay_peer)?;
         let mac_bytes = core::parse_mac(&mac)
-            .ok_or_else(|| NectarlinkError::Internal { reason: "invalid MAC address".into() })?;
+            .ok_or_else(|| WeavelaError::Internal { reason: "invalid MAC address".into() })?;
         let bcast = match broadcast.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-            Some(s) => Some(s.parse::<std::net::Ipv4Addr>().map_err(|_| NectarlinkError::Internal {
+            Some(s) => Some(s.parse::<std::net::Ipv4Addr>().map_err(|_| WeavelaError::Internal {
                 reason: "invalid broadcast IPv4 address".into(),
             })?),
             None => None,
@@ -6339,7 +6339,7 @@ pub fn init_logging(filter: String, diag_dir: String, data_dir: String, version:
     diag::crash::install_panic_hook();
     let filter = EnvFilter::try_new(&filter).unwrap_or_else(|_| EnvFilter::new("info"));
     #[cfg(target_os = "android")]
-    let layer = paranoid_android::layer("Nectarlink").with_ansi(false);
+    let layer = paranoid_android::layer("Weavela").with_ansi(false);
     #[cfg(not(target_os = "android"))]
     let layer = tracing_subscriber::fmt::layer();
     let ring = RingLog::open(&diag_dir.join("logs"), PHONE_LOG_SEGMENT_BYTES)
@@ -6459,7 +6459,7 @@ pub enum ReportPeer {
     Busy,
     /// It's offline, or didn't answer in time.
     Offline,
-    /// It runs a NectarLink that doesn't answer yet.
+    /// It runs a Weavela that doesn't answer yet.
     Unsupported,
 }
 
@@ -7012,21 +7012,21 @@ mod tests {
 
     #[test]
     fn errors_map_to_actionable_variants() {
-        assert_eq!(NectarlinkError::from(core::Error::Offline), NectarlinkError::Offline);
+        assert_eq!(WeavelaError::from(core::Error::Offline), WeavelaError::Offline);
         assert_eq!(
-            NectarlinkError::from(core::Error::VersionTooOld { side: core::Side::Remote }),
-            NectarlinkError::VersionTooOld { this_device: false }
+            WeavelaError::from(core::Error::VersionTooOld { side: core::Side::Remote }),
+            WeavelaError::VersionTooOld { this_device: false }
         );
         assert!(matches!(
-            NectarlinkError::from(core::Error::Internal("x".into())),
-            NectarlinkError::Internal { reason } if reason == "x"
+            WeavelaError::from(core::Error::Internal("x".into())),
+            WeavelaError::Internal { reason } if reason == "x"
         ));
         assert_eq!(
-            NectarlinkError::from(core::Error::PcUnlockRefused(core::unlock::PcUnlockRefusal::PasswordFirst)),
-            NectarlinkError::PcUnlockRefused { reason: PcUnlockRefusal::PasswordFirst }
+            WeavelaError::from(core::Error::PcUnlockRefused(core::unlock::PcUnlockRefusal::PasswordFirst)),
+            WeavelaError::PcUnlockRefused { reason: PcUnlockRefusal::PasswordFirst }
         );
         // A PC before 0.1.7 still reads as a plain denial.
-        assert_eq!(NectarlinkError::from(core::Error::Denied), NectarlinkError::Denied);
+        assert_eq!(WeavelaError::from(core::Error::Denied), WeavelaError::Denied);
     }
 
     // Every error a foreign trait returns must take an unexpected exception
@@ -7042,8 +7042,8 @@ mod tests {
             )
         }
         assert!(matches!(
-            unexpected::<NectarlinkError>(),
-            Err(NectarlinkError::Internal { reason }) if reason == "boom"
+            unexpected::<WeavelaError>(),
+            Err(WeavelaError::Internal { reason }) if reason == "boom"
         ));
         assert!(unexpected::<UnlockRefusal>().is_err());
         assert!(unexpected::<NotificationFailure>().is_err());

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// GitHub, as the NectarLink Reports app: one repository, Issues only.
+// GitHub, as the Weavela Reports app: one repository, Issues only.
 
 export interface GitHub {
   createIssue(title: string, body: string, labels: string[]): Promise<number>;

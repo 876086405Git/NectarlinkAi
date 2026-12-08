@@ -1,11 +1,11 @@
 name: Report from the app
-description: Opened by Report a problem in NectarLink, with the details filled in.
+description: Opened by Report a problem in Weavela, with the details filled in.
 labels: [bug, from-app]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. NectarLink copied your report: paste it into the
+        Thanks for reporting. Weavela copied your report: paste it into the
         **Report** box below. Everything here is public.
   - type: input
     id: area
@@ -27,7 +27,7 @@ body:
     id: report
     attributes:
       label: Report
-      description: Paste the report NectarLink copied (Ctrl+V).
+      description: Paste the report Weavela copied (Ctrl+V).
       render: text
     validations:
       required: true

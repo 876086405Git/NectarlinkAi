@@ -4,7 +4,7 @@ If your phone and PC cannot find each other, disconnect when your phone screen t
 
 ## 1. Run the `Connection Doctor` First
 
-NectarLink includes a built-in diagnostic tool on Windows that automatically detects the most common network blockers and fixes what it can.
+Weavela includes a built-in diagnostic tool on Windows that automatically detects the most common network blockers and fixes what it can.
 
 1. On your PC, open **Settings › Connection**.
 2. Next to **Connection Doctor**, click **Check**.
@@ -21,83 +21,83 @@ No shared Wi-Fi at all? Connect the PC to the phone's hotspot or USB tethering. 
 
 ## 2. Phone Disconnects When Its Screen Is Off (Per-OEM Battery Guides)
 
-If NectarLink stays connected while the Android app is open on screen, but drops its connection a few minutes after you lock your phone (causing inline replies, notifications, or file transfers from your PC to wait or time out), Android or your phone manufacturer's battery manager is putting NectarLink to sleep.
+If Weavela stays connected while the Android app is open on screen, but drops its connection a few minutes after you lock your phone (causing inline replies, notifications, or file transfers from your PC to wait or time out), Android or your phone manufacturer's battery manager is putting Weavela to sleep.
 
 ### Step 1: Allow Standard Android Background Access
 
-1. On your phone, open **NectarLink › Settings › Permissions › Background & battery**.
-2. Next to **Stay reachable in the background**, tap **Allow** and confirm Android's prompt to let NectarLink run without battery restrictions (`Unrestricted`).
+1. On your phone, open **Weavela › Settings › Permissions › Background & battery**.
+2. Next to **Stay reachable in the background**, tap **Allow** and confirm Android's prompt to let Weavela run without battery restrictions (`Unrestricted`).
 
 ### Step 2: Apply Your Phone Brand's Extra Battery Setting
 
-Several Android manufacturers add their own proprietary background task killers on top of standard Android. NectarLink detects your phone's manufacturer and shows the matching guide right inside **Settings › Permissions › Background & battery** (tap **Battery settings** there to jump directly to the system screen):
+Several Android manufacturers add their own proprietary background task killers on top of standard Android. Weavela detects your phone's manufacturer and shows the matching guide right inside **Settings › Permissions › Background & battery** (tap **Battery settings** there to jump directly to the system screen):
 
 | Phone Brand | Required Settings |
 | :--- | :--- |
-| **Samsung (One UI)** | 1. Open **Android Settings › Apps › NectarLink › Battery** and select **Unrestricted**.<br>2. Open **Android Settings › Device care › Battery › Background usage limits** and make sure NectarLink is not in **Sleeping apps** or **Deep sleeping apps** (add it to **Never auto sleeping apps**). |
-| **Google Pixel** | Open **Android Settings › Apps › NectarLink › App battery usage**, tap **Allow background usage** (the row text itself, not just the toggle), and select **Unrestricted**. |
-| **Xiaomi / Redmi / POCO (HyperOS / MIUI)** | 1. Open **Android Settings › Apps › Manage apps › NectarLink** and turn **Autostart** (or **Background autostart**) **On**.<br>2. Tap **Battery saver** and select **No restrictions**. |
-| **OnePlus (OxygenOS)** | Open **Android Settings › Apps › App management › NectarLink › Battery usage** and turn on both **Allow background activity** and **Allow auto-launch**. |
-| **Oppo / Realme (ColorOS / Realme UI)** | Open **Android Settings › Apps › App management › NectarLink › Battery usage** and turn on both **Allow background activity** and **Allow auto-launch**. |
-| **Vivo / iQOO (Funtouch OS / OriginOS)** | Open **Android Settings › Apps › NectarLink › Battery**, select **Unrestricted** (or **High background power usage**), and enable **Autostart** in Background power consumption management. |
-| **Huawei / Honor (EMUI)** | Open **Phone Manager (or System Optimizer) › App launch**, turn **Off** **Manage automatically** for NectarLink, and keep all three toggles (**Auto-launch**, **Secondary launch**, and **Run in background**) turned **On**. |
+| **Samsung (One UI)** | 1. Open **Android Settings › Apps › Weavela › Battery** and select **Unrestricted**.<br>2. Open **Android Settings › Device care › Battery › Background usage limits** and make sure Weavela is not in **Sleeping apps** or **Deep sleeping apps** (add it to **Never auto sleeping apps**). |
+| **Google Pixel** | Open **Android Settings › Apps › Weavela › App battery usage**, tap **Allow background usage** (the row text itself, not just the toggle), and select **Unrestricted**. |
+| **Xiaomi / Redmi / POCO (HyperOS / MIUI)** | 1. Open **Android Settings › Apps › Manage apps › Weavela** and turn **Autostart** (or **Background autostart**) **On**.<br>2. Tap **Battery saver** and select **No restrictions**. |
+| **OnePlus (OxygenOS)** | Open **Android Settings › Apps › App management › Weavela › Battery usage** and turn on both **Allow background activity** and **Allow auto-launch**. |
+| **Oppo / Realme (ColorOS / Realme UI)** | Open **Android Settings › Apps › App management › Weavela › Battery usage** and turn on both **Allow background activity** and **Allow auto-launch**. |
+| **Vivo / iQOO (Funtouch OS / OriginOS)** | Open **Android Settings › Apps › Weavela › Battery**, select **Unrestricted** (or **High background power usage**), and enable **Autostart** in Background power consumption management. |
+| **Huawei / Honor (EMUI)** | Open **Phone Manager (or System Optimizer) › App launch**, turn **Off** **Manage automatically** for Weavela, and keep all three toggles (**Auto-launch**, **Secondary launch**, and **Run in background**) turned **On**. |
 
 ## 3. Android Sideloading: Play Protect Blocks and Android 13+ "Restricted Settings"
 
 ### Google Play Protect Blocks the APK Without an "Install anyway" Button
 
-When you download `Nectarlink-<version>-android.apk` in a mobile browser, Google Play Protect may show a prompt:
+When you download `Weavela-<version>-android.apk` in a mobile browser, Google Play Protect may show a prompt:
 
 - **If "More details" is shown**: Tap **More details › Install anyway**.
 - **If there is no "Install anyway" button (only "OK")**: Google Play Protect's **Enhanced Fraud Protection**, on in 185 markets including India, automatically blocks browser-sideloaded APKs that declare `READ_SMS`, `BIND_NOTIFICATION_LISTENER_SERVICE`, or `BIND_ACCESSIBILITY_SERVICE` in `AndroidManifest.xml`. To install:
-  1. **Option A (On phone)**: Open **Google Play Store**, tap your **profile icon** (top right) › **Play Protect** › **Settings** (gear icon), and temporarily toggle off **Scan apps with Play Protect** (choose **Pause**). Install `Nectarlink-<version>-android.apk`, then turn **Scan apps with Play Protect** back on.
-  2. **Option B (Over USB from PC)**: Connect your phone with USB debugging enabled and run `adb install -r Nectarlink-<version>-android.apk`.
+  1. **Option A (On phone)**: Open **Google Play Store**, tap your **profile icon** (top right) › **Play Protect** › **Settings** (gear icon), and temporarily toggle off **Scan apps with Play Protect** (choose **Pause**). Install `Weavela-<version>-android.apk`, then turn **Scan apps with Play Protect** back on.
+  2. **Option B (Over USB from PC)**: Connect your phone with USB debugging enabled and run `adb install -r Weavela-<version>-android.apk`.
 
 ### Android 13+ "Restricted Settings" (Grayed-Out Notification or Accessibility Switch)
 
 On Android 13 and newer, if you install an APK downloaded from a browser or GitHub Releases, Android disables the **Notification access** and **Accessibility** switches until you explicitly allow restricted settings for that app:
 
-1. Tap **Allow** on the **Show notifications on your PC** or **Use your PC's mouse and keyboard** row in NectarLink so Android sees that you tried to turn it on once.
-2. Return to NectarLink's **Settings › Permissions** and tap **App info** (or open **Android Settings › Apps › NectarLink**).
+1. Tap **Allow** on the **Show notifications on your PC** or **Use your PC's mouse and keyboard** row in Weavela so Android sees that you tried to turn it on once.
+2. Return to Weavela's **Settings › Permissions** and tap **App info** (or open **Android Settings › Apps › Weavela**).
 3. Tap the **three-dot menu** in the top-right corner of the App info screen and tap **Allow restricted settings**.
 4. Authenticate with your fingerprint, face, or PIN.
-5. Go back to NectarLink and tap **Allow** again. The switch can now be turned on normally.
+5. Go back to Weavela and tap **Allow** again. The switch can now be turned on normally.
 
 ## 4. Troubleshooting `Elevated` (Wireless Debugging)
 
 ### The 6-Digit Pairing Code Notification Does Not Appear or Fails
 
-- **Keep the code dialog open on screen**: Android invalidates the 6-digit Wireless Debugging pairing code the moment you navigate away from the **Pair device with pairing code** dialog. Keep that dialog visible on screen, pull down your notification shade over it, tap **Enter code** on NectarLink's notification, and type the 6 digits there.
-- **No field appears when you tap Enter code**: Some phones and tablets (Xiaomi Pad 5 on MIUI 13, for one) don't show the notification's reply field. Tap **Type in app** on the notification, or **Type the code** in NectarLink's **Settings › Permissions › Control from your PC**. On a tablet, keep Settings beside NectarLink in split screen (**Open Settings beside this** does that where Android can), since the code goes away when Settings is covered.
+- **Keep the code dialog open on screen**: Android invalidates the 6-digit Wireless Debugging pairing code the moment you navigate away from the **Pair device with pairing code** dialog. Keep that dialog visible on screen, pull down your notification shade over it, tap **Enter code** on Weavela's notification, and type the 6 digits there.
+- **No field appears when you tap Enter code**: Some phones and tablets (Xiaomi Pad 5 on MIUI 13, for one) don't show the notification's reply field. Tap **Type in app** on the notification, or **Type the code** in Weavela's **Settings › Permissions › Control from your PC**. On a tablet, keep Settings beside Weavela in split screen (**Open Settings beside this** does that where Android can), since the code goes away when Settings is covered.
 - **Make sure Wi-Fi is connected**: Android's built-in Wireless Debugging only runs while connected to a Wi-Fi network.
-- **If the phone says "The phone forgot NectarLink's pairing"**: If you tapped **Forget all** under Paired devices in Android's Wireless Debugging settings, open NectarLink's **Settings › Permissions › Control from your PC** and tap **Set up** to pair Wireless Debugging again.
+- **If the phone says "The phone forgot Weavela's pairing"**: If you tapped **Forget all** under Paired devices in Android's Wireless Debugging settings, open Weavela's **Settings › Permissions › Control from your PC** and tap **Set up** to pair Wireless Debugging again.
 
 ### `Elevated` Stops After Turning Developer Options Off
 
-- If you turn the master **Developer options** switch off in Android Settings, Android stops Wireless Debugging and terminates the `Elevated` shell helper. Keep **Developer options** turned on if you use `Elevated` features. When you reboot your phone or reconnect to Wi-Fi with Developer options on, NectarLink turns Wireless debugging back on and restarts `Elevated` by itself, as long as **Turn on Wireless debugging by itself** is on (the default) in **Settings › Permissions › Control from your PC**. With it off, turn Wireless debugging on yourself in Developer options.
+- If you turn the master **Developer options** switch off in Android Settings, Android stops Wireless Debugging and terminates the `Elevated` shell helper. Keep **Developer options** turned on if you use `Elevated` features. When you reboot your phone or reconnect to Wi-Fi with Developer options on, Weavela turns Wireless debugging back on and restarts `Elevated` by itself, as long as **Turn on Wireless debugging by itself** is on (the default) in **Settings › Permissions › Control from your PC**. With it off, turn Wireless debugging on yourself in Developer options.
 
 ### A Banking App Won't Open
 
-Many banking apps refuse to run while **Developer options**, USB or Wireless Debugging, or an accessibility service is on, all of which `Elevated` and Assist use. NectarLink can switch them off while those apps are open:
+Many banking apps refuse to run while **Developer options**, USB or Wireless Debugging, or an accessibility service is on, all of which `Elevated` and Assist use. Weavela can switch them off while those apps are open:
 
 1. Open **Settings › Permissions › Control from your PC › Pause for banking apps** and tap **Choose apps**.
-2. Pick your banking and payment apps. NectarLink needs `Elevated` set up once, and usage access (tap **Allow** if it asks), to see which app is open.
-3. Open a banking app as usual. NectarLink turns off Developer options, debugging and its accessibility service while it's open, and turns back on exactly what was on when you leave. A notification shows while it's paused, with **Turn back on**.
+2. Pick your banking and payment apps. Weavela needs `Elevated` set up once, and usage access (tap **Allow** if it asks), to see which app is open.
+3. Open a banking app as usual. Weavela turns off Developer options, debugging and its accessibility service while it's open, and turns back on exactly what was on when you leave. A notification shows while it's paused, with **Turn back on**.
 
-Whenever Assist is off, whether you turned it off, Pause did, or **Assist only while a PC uses the phone** did, NectarLink also hides its accessibility service from Android, so other apps don't see it installed. To turn Assist on again, start from NectarLink (**Use your PC's mouse and keyboard** in **Settings › Permissions › Control from your PC**): Android's Accessibility settings list it only after NectarLink opens them.
+Whenever Assist is off, whether you turned it off, Pause did, or **Assist only while a PC uses the phone** did, Weavela also hides its accessibility service from Android, so other apps don't see it installed. To turn Assist on again, start from Weavela (**Use your PC's mouse and keyboard** in **Settings › Permissions › Control from your PC**): Android's Accessibility settings list it only after Weavela opens them.
 
-If it still refuses, open it from a shortcut first. NectarLink only notices a banking app once it's on screen, and many check as they start, before that. Tap **Add shortcut** next to the app and open it from that home screen shortcut: NectarLink pauses first, then opens the app. If NectarLink paused for an app you opened another way, its notification says so too.
+If it still refuses, open it from a shortcut first. Weavela only notices a banking app once it's on screen, and many check as they start, before that. Tap **Add shortcut** next to the app and open it from that home screen shortcut: Weavela pauses first, then opens the app. If Weavela paused for an app you opened another way, its notification says so too.
 
-The pause runs in NectarLink's background service. With **Run in the background** off, NectarLink can't see a banking app open, and the shortcut opens it without pausing; the card says so. Turn it on in **Settings › Background & battery**.
+The pause runs in Weavela's background service. With **Run in the background** off, Weavela can't see a banking app open, and the shortcut opens it without pausing; the card says so. Turn it on in **Settings › Background & battery**.
 
-If the card says Android kept some settings on, or didn't let NectarLink turn them off, a banking app may still see them. Turn off **Developer options** and Assist by hand before you open it.
+If the card says Android kept some settings on, or didn't let Weavela turn them off, a banking app may still see them. Turn off **Developer options** and Assist by hand before you open it.
 
-Some apps only mind the accessibility service, and crash or close even when opened from the app drawer. With `Elevated` set up, turn on **Assist only while a PC uses the phone** in the same section: Assist is then on only while a PC shows the phone's screen, an app window, or types on it, and off again about 15 seconds after. That's all `Elevated` still needs Assist for (pressing Send in chat apps, and typing letters outside the basic Latin set). The first time you add a banking app to Pause with `Elevated` ready, NectarLink also offers to turn this on with **Turn on** / **Not now** (never on its own, and only once on that phone; you can still change the switch in Settings later).
+Some apps only mind the accessibility service, and crash or close even when opened from the app drawer. With `Elevated` set up, turn on **Assist only while a PC uses the phone** in the same section: Assist is then on only while a PC shows the phone's screen, an app window, or types on it, and off again about 15 seconds after. That's all `Elevated` still needs Assist for (pressing Send in chat apps, and typing letters outside the basic Latin set). The first time you add a banking app to Pause with `Elevated` ready, Weavela also offers to turn this on with **Turn on** / **Not now** (never on its own, and only once on that phone; you can still change the switch in Settings later).
 
-Some banking apps also check things the pause can't switch off, and NectarLink can't change those:
+Some banking apps also check things the pause can't switch off, and Weavela can't change those:
 
 - A phone that is or was ever rooted (on Samsung phones, a tripped Knox flag), or Shizuku.
-- Apps installed from outside the Play Store that could control the screen, record it or draw over other apps, which can include NectarLink itself while it runs.
+- Apps installed from outside the Play Store that could control the screen, record it or draw over other apps, which can include Weavela itself while it runs.
 - Known remote-control or screen-sharing apps being installed at all, even when switched off.
 
 ## 5. Troubleshooting USB Auto-Pair and `On USB` Transport
@@ -107,15 +107,15 @@ If plugging your phone into your PC with a USB cable does not trigger USB auto-p
 1. **Check the USB cable**: Use a USB cable that carries data (some charging-only cables lack data wires).
 2. **Enable USB debugging on the phone**: Open **Android Settings › Developer options** and turn on **USB debugging**.
 3. **Approve the RSA key prompt on the phone**: Wake your phone screen when plugging it into the PC, check **Always allow from this computer**, and tap **Allow** on Android's **Allow USB debugging?** dialog.
-4. **Check adb in the Connection Doctor**: The PC reaches a phone on a cable through Android's `adb`. The Doctor says whether it's running, with a **Start adb** button when it isn't, and whether it's missing. NectarLink finds `adb` from Android Studio's SDK folder, `ANDROID_HOME`, `ANDROID_SDK_ROOT` or your `PATH`; if there's none, install Google's platform-tools.
-5. **Declined or failed a moment ago**: after a pairing over USB is declined or fails, the phone pairs over USB only with its pairing screen open for a few minutes. Open **Pair with your PC** on the phone and plug the cable in again. A PC on NectarLink 0.1.5 or older needs that pairing screen open every time, so update it or pair by QR code.
+4. **Check adb in the Connection Doctor**: The PC reaches a phone on a cable through Android's `adb`. The Doctor says whether it's running, with a **Start adb** button when it isn't, and whether it's missing. Weavela finds `adb` from Android Studio's SDK folder, `ANDROID_HOME`, `ANDROID_SDK_ROOT` or your `PATH`; if there's none, install Google's platform-tools.
+5. **Declined or failed a moment ago**: after a pairing over USB is declined or fails, the phone pairs over USB only with its pairing screen open for a few minutes. Open **Pair with your PC** on the phone and plug the cable in again. A PC on Weavela 0.1.5 or older needs that pairing screen open every time, so update it or pair by QR code.
 
 ### Home says `USB network`
 
 The phone's **USB tethering** is on, and the connection goes over it rather than through `adb`. It's the same cable, so nothing needs fixing. A few things to know while it's on:
 
 - Android's USB tethering shares the phone's mobile data with the PC, and the PC may send its own internet traffic through the phone. Turn it off on the phone when you don't need it.
-- Windows usually marks the tethering network as **Public**, and the Connection Doctor may suggest making it Private. NectarLink still connects over it (the PC dials the phone), so you can leave it Public.
+- Windows usually marks the tethering network as **Public**, and the Connection Doctor may suggest making it Private. Weavela still connects over it (the PC dials the phone), so you can leave it Public.
 - Pairing over USB, `Elevated` over USB and installing the phone app from the PC still need USB debugging.
 - A Mac shows the tethering as an ordinary network, since macOS doesn't say which networks are USB.
 
@@ -132,7 +132,7 @@ The phone's **USB tethering** is on, and the connection goes over it rather than
 
 ### "Needs Windows' Media Feature Pack" on Windows N Editions
 
-Windows N and KN editions (for example Windows 11 Pro N or Enterprise N LTSC) come without Windows' media components. NectarLink starts and connects without them, but showing the phone's video (mirroring and app windows), sharing the PC's screen, recordings and the phone webcam need them. Add them in **Settings › System › Optional features › View features**: search for **Media Feature Pack**, install it, and restart the PC.
+Windows N and KN editions (for example Windows 11 Pro N or Enterprise N LTSC) come without Windows' media components. Weavela starts and connects without them, but showing the phone's video (mirroring and app windows), sharing the PC's screen, recordings and the phone webcam need them. Add them in **Settings › System › Optional features › View features**: search for **Media Feature Pack**, install it, and restart the PC.
 
 ### No Sound on PC During Screen Mirroring
 
@@ -140,20 +140,20 @@ Windows N and KN editions (for example Windows 11 Pro N or Enterprise N LTSC) co
 - Check that the speaker icon in the `mirror` window toolbar on your PC is not muted, and that your phone's media volume is turned up.
 - Note that some Android apps explicitly block third-party `AudioPlaybackCapture` in their manifest (see [Known Limitations](known-limitations.md)).
 
-## 7. Troubleshooting Phone as Webcam (`NectarLink Webcam`)
+## 7. Troubleshooting Phone as Webcam (`Weavela Webcam`)
 
-### `NectarLink Webcam` Does Not Appear in Zoom, Teams, Meet, or OBS
+### `Weavela Webcam` Does Not Appear in Zoom, Teams, Meet, or OBS
 
-1. Open NectarLink on your PC and go to **Settings › Camera**.
+1. Open Weavela on your PC and go to **Settings › Camera**.
 2. Check the **Virtual camera add-on** row. If it shows **Set up** instead of **Ready**, click **Set up** and approve the Windows Administrator prompt.
 3. Restart Zoom, Teams, your web browser, or OBS so the application refreshes its list of Windows Media Foundation video capture devices.
 
 ### Clicking "Start Webcam" on the PC Waits on "Asking..."
 
-- By design, a PC cannot turn on your phone's camera silently. Look at your phone and tap the **`<PC>` wants to use your camera** notification (or open NectarLink on your phone and tap **Webcam › Start webcam**).
+- By design, a PC cannot turn on your phone's camera silently. Look at your phone and tap the **`<PC>` wants to use your camera** notification (or open Weavela on your phone and tap **Webcam › Start webcam**).
 
 ## 8. Reporting a Problem
 
-On your PC, open **Settings › Help and about** and click **Report a problem** (also at the bottom of the `Connection Doctor`). Pick what it's about, say what happened, and NectarLink adds what helps us find the cause: app and system versions, what the Doctor checked, how features have been doing, recent crashes and the recent activity log. You see the whole report before anything leaves your PC, and you can leave any part out. **Send** files it as an issue for you and tells you its number, with no GitHub account needed; if the PC is offline, it goes out by itself later. **Open on GitHub** opens a new issue with the short parts filled in and copies the report to paste into it. Reports are public on GitHub.
+On your PC, open **Settings › Help and about** and click **Report a problem** (also at the bottom of the `Connection Doctor`). Pick what it's about, say what happened, and Weavela adds what helps us find the cause: app and system versions, what the Doctor checked, how features have been doing, recent crashes and the recent activity log. You see the whole report before anything leaves your PC, and you can leave any part out. **Send** files it as an issue for you and tells you its number, with no GitHub account needed; if the PC is offline, it goes out by itself later. **Open on GitHub** opens a new issue with the short parts filled in and copies the report to paste into it. Reports are public on GitHub.
 
-The report holds no names, messages, files, numbers or addresses from NectarLink: the log is written that way from the start ([privacy](privacy-and-security.md)). **Open logs**, next to the version in the same section, opens the log folder itself. For a problem that comes and goes, such as a phone on a USB cable that doesn't come back, turn on **Detailed log** and use **View the log** (both in **Settings › Connection**) to see each step as it happens, then include the log in the report.
+The report holds no names, messages, files, numbers or addresses from Weavela: the log is written that way from the start ([privacy](privacy-and-security.md)). **Open logs**, next to the version in the same section, opens the log folder itself. For a problem that comes and goes, such as a phone on a USB cable that doesn't come back, turn on **Detailed log** and use **View the log** (both in **Settings › Connection**) to see each step as it happens, then include the log in the report.

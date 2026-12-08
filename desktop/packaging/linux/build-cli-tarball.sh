@@ -4,7 +4,7 @@ set -euo pipefail
 
 version="${1:?Usage: build-cli-tarball.sh VERSION}"
 binary="target/release/nectarlink"
-archive="dist/Nectarlink-${version}-linux-aarch64-cli.tar.gz"
+archive="dist/Weavela-${version}-linux-aarch64-cli.tar.gz"
 
 if [[ "$(uname -m)" != aarch64 ]]; then
     echo "The Linux ARM64 CLI archive must be built on aarch64." >&2

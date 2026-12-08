@@ -107,13 +107,13 @@ impl From<nectarlink_core::Error> for ActionError {
         match e {
             E::NotPaired => ActionError::new(Code::DeviceNotFound, "That device isn't paired."),
             E::Offline => ActionError::new(Code::DeviceOffline, "The device isn't connected right now.")
-                .user_action("Make sure the phone is on, nearby or on the same network, and NectarLink is running on it."),
+                .user_action("Make sure the phone is on, nearby or on the same network, and Weavela is running on it."),
             E::Denied => ActionError::new(Code::Denied, "The device refused this. It may be turned off for this PC.")
-                .user_action("Check the permissions for this device in NectarLink on both devices."),
+                .user_action("Check the permissions for this device in Weavela on both devices."),
             E::Declined => ActionError::new(Code::Denied, "Someone declined it on the device."),
             E::Timeout => ActionError::new(Code::Timeout, "The device didn't answer in time."),
-            E::VersionTooOld { .. } => ActionError::new(Code::Unsupported, "One of the NectarLink apps is too old for this.")
-                .user_action("Update NectarLink on the PC and the phone."),
+            E::VersionTooOld { .. } => ActionError::new(Code::Unsupported, "One of the Weavela apps is too old for this.")
+                .user_action("Update Weavela on the PC and the phone."),
             E::Unsupported => ActionError::new(Code::Unsupported, "The device doesn't support this."),
             E::NotFound => ActionError::new(Code::NotFound, "It no longer exists."),
             E::TooLarge => ActionError::invalid("It's too large to send."),

@@ -106,7 +106,7 @@ describe("the stats page", () => {
     await send(ping({ hardware: "Pixel 9 (A)" }), "a", NOW - 86_400);
     await send(ping({ platform: "windows", os: "Windows 11", hardware: "nvidia" }), "b", NOW - 86_400);
     const html = await (await stats("test-stats-key")).text();
-    expect(html).toContain("NectarLink stats");
+    expect(html).toContain("Weavela stats");
     expect(html).toContain("<b>2</b>devices");
     expect(html).toContain("Pixel 9 (A)");
     expect(html).toContain("unreachable");

@@ -16,10 +16,10 @@ fn the_links_are_pinned() {
     // This fork's own repository: the upstream project's addresses (and its
     // Discord, X and donation pages) must not come back here.
     for (key, url) in [
-        ("repo", "https://github.com/876086405Git/NectarlinkAi"),
-        ("releases", "https://github.com/876086405Git/NectarlinkAi/releases"),
-        ("latestRelease", "https://github.com/876086405Git/NectarlinkAi/releases/latest"),
-        ("privacy", "https://github.com/876086405Git/NectarlinkAi/blob/main/docs/guide/privacy-and-security.md"),
+        ("repo", "https://github.com/876086405Git/Weavela"),
+        ("releases", "https://github.com/876086405Git/Weavela/releases"),
+        ("latestRelease", "https://github.com/876086405Git/Weavela/releases/latest"),
+        ("privacy", "https://github.com/876086405Git/Weavela/blob/main/docs/guide/privacy-and-security.md"),
     ] {
         let line = format!("readonly property string {key}: \"{url}\"");
         assert!(LINKS.contains(&line), "{key} must be {url}");

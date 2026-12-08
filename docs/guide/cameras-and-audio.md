@@ -1,6 +1,6 @@
 # Cameras and Audio
 
-NectarLink lets your PC use your phone's cameras and audio hardware in four ways: streaming your phone's camera as a Windows webcam (`NectarLink Webcam`), snapping photos or scanning documents straight into your PC clipboard (**Continuity Camera**), playing your PC's system audio through your phone (**Phone as speaker**), and recording voice notes on your phone that land automatically on your PC (**Voice recorder**).
+Weavela lets your PC use your phone's cameras and audio hardware in four ways: streaming your phone's camera as a Windows webcam (`Weavela Webcam`), snapping photos or scanning documents straight into your PC clipboard (**Continuity Camera**), playing your PC's system audio through your phone (**Phone as speaker**), and recording voice notes on your phone that land automatically on your PC (**Voice recorder**).
 
 <p align="center">
   <img src="images/webcam-live.png" alt="Camera and Audio settings on Windows showing a live webcam preview from the phone" width="760">
@@ -23,11 +23,11 @@ Your phone's main camera sensor offers much better optics and low-light quality 
 
 #### One-Time Virtual Camera Add-On Setup
 
-You can preview your phone's camera inside NectarLink's **Settings › Camera** immediately with zero setup. To make **NectarLink Webcam** appear as a selectable camera inside Zoom, Microsoft Teams, Google Meet, Discord, OBS Studio, and the Windows Camera app:
+You can preview your phone's camera inside Weavela's **Settings › Camera** immediately with zero setup. To make **Weavela Webcam** appear as a selectable camera inside Zoom, Microsoft Teams, Google Meet, Discord, OBS Studio, and the Windows Camera app:
 
 1. On your PC, open **Settings › Camera**.
 2. Next to **Virtual camera add-on**, click **Set up** and approve the Windows User Account Control (UAC) administrator prompt.
-3. NectarLink registers `nectarlink_vcam.dll` with Windows 11's Media Foundation `MFCreateVirtualCamera` service. Once registered, the status indicator shows **Ready** (and you can unregister it at any time by clicking **Remove**).
+3. Weavela registers `nectarlink_vcam.dll` with Windows 11's Media Foundation `MFCreateVirtualCamera` service. Once registered, the status indicator shows **Ready** (and you can unregister it at any time by clicking **Remove**).
 
 #### Starting and Controlling the Webcam Stream
 
@@ -40,11 +40,11 @@ You can preview your phone's camera inside NectarLink's **Settings › Camera** 
    - **Zoom**: Tap `1x` or `2x` presets or drag the continuous zoom slider on your phone.
    - **Flashlight (Torch)**: Toggle the rear LED flash on or off for fill lighting.
    - **Mirror image**: Horizontally flip the video feed in PC **Settings › Camera**.
-3. Open your video conferencing app on Windows and select **NectarLink Webcam** as your camera.
+3. Open your video conferencing app on Windows and select **Weavela Webcam** as your camera.
 
 #### The Camera in Its Own Window
 
-To see the camera bigger than the preview on Home, click **Open in a window** (the small window icon) on the **Phone as webcam** tile or on the webcam card on Home. The window shows the same picture apps get from **NectarLink Webcam**, so a video call keeps its camera while the window is open.
+To see the camera bigger than the preview on Home, click **Open in a window** (the small window icon) on the **Phone as webcam** tile or on the webcam card on Home. The window shows the same picture apps get from **Weavela Webcam**, so a video call keeps its camera while the window is open.
 
 - Drag the picture to move the window, and drag its edges to resize it. It keeps the picture's shape.
 - Point at the window to show its buttons: switch between the front and back cameras, turn the picture a quarter (`Ctrl+R`; only the window turns, not what apps see), keep it on top (on by default), minimize it, and close it. On macOS there's no minimize button.
@@ -63,10 +63,10 @@ When you need to insert a photo of a physical object, whiteboard, or multi-corne
 3. **In Photo mode**: Frame your shot, tap **Capture photo**, inspect the preview, and tap **Use photo** (or **Retake**).
 4. **In Scan mode**:
    - Capture the page or receipt.
-   - Drag the four corner handles (**Adjust corners**) to match the edges of the document. NectarLink corrects the perspective geometry into a flat rectangle.
+   - Drag the four corner handles (**Adjust corners**) to match the edges of the document. Weavela corrects the perspective geometry into a flat rectangle.
    - Toggle **Enhance document** to apply high-contrast black-and-white document enhancement for crisp, readable text.
    - Tap **Send scan**.
-5. The captured photo or enhanced scan arrives on your PC in the folder chosen in **Settings › Files › Save received files in** (`Downloads\Nectarlink` by default) and is automatically placed onto your Windows clipboard so you can press `Ctrl+V` straight into Word, Notion, Slack, email, or any image editor.
+5. The captured photo or enhanced scan arrives on your PC in the folder chosen in **Settings › Files › Save received files in** (`Downloads\Weavela` by default) and is automatically placed onto your Windows clipboard so you can press `Ctrl+V` straight into Word, Notion, Slack, email, or any image editor.
 
 ### 3. Phone as Speaker: Listening to PC Audio on Your Phone
 
@@ -82,7 +82,7 @@ If your desktop PC lacks speakers, or you want to walk around the room while lis
      The first time a phone asks, the PC asks you first, since everything it plays, calls included, would go to that phone: **Allow** for this time, or **Allow for this device**.
 2. Both switches stay synchronized in real time. Your PC captures system playback via Windows WASAPI loopback and streams it as uncompressed 16-bit PCM in small QUIC datagrams. The phone plays it through a regular media `AudioTrack`, so its own speaker tuning and sound effects still apply, and keeps about 40 ms buffered to absorb Wi-Fi jitter.
    - Audio goes to the phone that turned **Use phone as speaker** on. When you turn it on from the PC, it goes to the first connected phone.
-   - On Windows, your PC's own speakers go quiet while the phone plays its sound, so you don't hear it twice, and come back as they were when it stops, when the phone disconnects or when NectarLink quits. If NectarLink crashes meanwhile, they come back at its next start. Speakers you had muted stay muted. Turn off **Mute this PC while a phone plays its sound** in **Settings › Sound and media** to keep both playing. While NectarLink plays your phone's sound or a call on the PC, the PC's speakers stay on.
+   - On Windows, your PC's own speakers go quiet while the phone plays its sound, so you don't hear it twice, and come back as they were when it stops, when the phone disconnects or when Weavela quits. If Weavela crashes meanwhile, they come back at its next start. Speakers you had muted stay muted. Turn off **Mute this PC while a phone plays its sound** in **Settings › Sound and media** to keep both playing. While Weavela plays your phone's sound or a call on the PC, the PC's speakers stay on.
 3. From the **PC audio** card on your phone (or in `Deck`), you can also adjust your PC's master volume slider, toggle mute, and switch between your PC's connected audio output devices.
 
 #### The other way: your phone's sound on the PC
@@ -104,9 +104,9 @@ Use your phone's microphone to record voice notes, interviews, or meeting memos 
 2. While recording, a live level meter shows your microphone input, and recording continues cleanly in a foreground service even if you turn your phone's screen off.
 3. Tap **Pause** and **Resume** as needed. To flag an important moment while recording, type an optional label and tap **Add marker** to record a timestamped marker.
 4. When you finish and tap **Send**:
-   - If your PC is online, the recording transfers immediately and lands in your chosen recordings folder (`Downloads\Nectarlink` or `Documents\Nectarlink Recordings` by default).
+   - If your PC is online, the recording transfers immediately and lands in your chosen recordings folder (`Downloads\Weavela` or `Documents\Weavela Recordings` by default).
    - If you chose **MP3**, **WAV**, or **FLAC** in PC **Settings › Files › Voice recordings** (instead of the default **M4A**), your PC automatically converts the audio file upon arrival.
-   - If you added markers during the recording, NectarLink writes a companion `<filename>.markers.txt` file right beside the audio file listing every marker's timestamp and label.
+   - If you added markers during the recording, Weavela writes a companion `<filename>.markers.txt` file right beside the audio file listing every marker's timestamp and label.
    - If your PC is offline when you finish recording, the voice note stays saved on your phone and is sent automatically as soon as your PC reconnects.
 
 ## What the Options Do
@@ -114,23 +114,23 @@ Use your phone's microphone to record voice notes, interviews, or meeting memos 
 - **Stream PC audio to phone** (`Settings › Sound and media` on PC, default: **Off**): Streams real-time Windows system audio to your connected phone.
 - **Mute this PC while a phone plays its sound** (`Settings › Sound and media` on PC, Windows and Linux, default: **On**): Mutes the PC's speakers while a phone plays its sound and puts them back afterwards. On Linux it applies to **Play on phone** and **Sound on phone**, not to **Phone as speaker**.
 - **Media during calls** (`Settings › Calls` on PC, default: **Pause**): Pauses PC media, lowers this PC's volume, or does nothing while your phone rings or is in a call, and puts it back when the call ends. **Not for calls my phone keeps quiet** (default: **On**) leaves it alone while a call rings that Do Not Disturb, vibrate or silent keeps quiet on the phone.
-- **Virtual camera add-on** (`Settings › Camera` on PC): Registers or removes the Windows 11 `NectarLink Webcam` Media Foundation virtual camera.
+- **Virtual camera add-on** (`Settings › Camera` on PC): Registers or removes the Windows 11 `Weavela Webcam` Media Foundation virtual camera.
 - **Phone** (`Settings › Camera` on PC, shown when multiple phones are paired): Selects which paired phone is used for the webcam.
 - **Camera** (`Settings › Camera` on PC, default: **Back**): Selects the **Back** or **Front** phone lens.
 - **Mirror image** (`Settings › Camera` on PC, default: **Off**): Flips the webcam video horizontally.
 - **Resolution** (`Settings › Camera` on PC, default: **720p**): Selects **720p**, **1080p**, or **4K** (`2160p`) webcam output.
-- **Voice recordings** (`Settings › Files` on PC, default format: **M4A**): Sets the destination folder (**Choose folder** / **Reset**; a folder that can't take files isn't saved, and NectarLink says why) and output format (**M4A**, **MP3**, **WAV**, or **FLAC**) for incoming voice recordings.
+- **Voice recordings** (`Settings › Files` on PC, default format: **M4A**): Sets the destination folder (**Choose folder** / **Reset**; a folder that can't take files isn't saved, and Weavela says why) and output format (**M4A**, **MP3**, **WAV**, or **FLAC**) for incoming voice recordings.
 - **Take photo / Scan document shortcuts** (`Settings › Shortcuts and rules` on PC, defaults: `Ctrl+Alt+C` and `Ctrl+Alt+D`): Global Windows hotkeys for Continuity Camera.
 
 ## Data and Privacy
 
-- **Explicit camera consent on the phone**: A paired PC can never open your phone's camera unless you allowed it. Whenever you click **Start webcam** or trigger **Continuity Camera** from the PC, your phone displays a notification requiring a physical tap on the phone before the camera opens, unless you turned on **Start the camera and microphone without asking** for that PC (webcam and microphone only). While streaming, Android's green camera privacy indicator and NectarLink's persistent **Streaming camera to `<PC>`** notification remain visible on your phone with a one-tap **Stop** button.
-- **Shared memory isolation**: On Windows, decoded webcam frames are passed to the Media Foundation virtual camera DLL through a logon-session-scoped shared memory ring buffer (`Local\NectarlinkVirtualCamera_v2`) with strict atomic bounds checking (`MAX_WIDTH = 3840`, `MAX_HEIGHT = 2160`) so other Windows user accounts cannot read the feed.
+- **Explicit camera consent on the phone**: A paired PC can never open your phone's camera unless you allowed it. Whenever you click **Start webcam** or trigger **Continuity Camera** from the PC, your phone displays a notification requiring a physical tap on the phone before the camera opens, unless you turned on **Start the camera and microphone without asking** for that PC (webcam and microphone only). While streaming, Android's green camera privacy indicator and Weavela's persistent **Streaming camera to `<PC>`** notification remain visible on your phone with a one-tap **Stop** button.
+- **Shared memory isolation**: On Windows, decoded webcam frames are passed to the Media Foundation virtual camera DLL through a logon-session-scoped shared memory ring buffer (`Local\WeavelaVirtualCamera_v2`) with strict atomic bounds checking (`MAX_WIDTH = 3840`, `MAX_HEIGHT = 2160`) so other Windows user accounts cannot read the feed.
 - **Temporary camera cache**: Temporary Continuity Camera captures on the phone are stored in the app's private cache and deleted automatically within 24 hours (or immediately via **Settings › Features & Data › Data & storage › Photo thumbnails & camera cache › Clear**).
 
 ## Limits
 
 - **4K Webcam Hardware Support**: 4K (`3840 x 2160`) webcam streaming requires a phone camera sensor and hardware encoder that support 4K 30 fps output, plus sufficient Wi-Fi or USB bandwidth. If a phone camera only supports up to 1080p, it streams at its highest supported resolution.
 - **8-Bit SDR Webcam Pipeline**: The webcam pipeline uses 8-bit SDR color (`NV12` / `RGB32` Media Foundation media types) for broad compatibility across Zoom, Teams, Meet, Chrome, and OBS; 10-bit HDR video is not used.
-- **Administrator Prompt for Virtual Camera Registration**: Registering or removing a system-wide Media Foundation virtual camera on Windows 11 (**Virtual camera add-on › Set up**) requires a one-time Administrator (UAC) approval. Previewing the webcam inside NectarLink's own window works without Administrator privileges.
+- **Administrator Prompt for Virtual Camera Registration**: Registering or removing a system-wide Media Foundation virtual camera on Windows 11 (**Virtual camera add-on › Set up**) requires a one-time Administrator (UAC) approval. Previewing the webcam inside Weavela's own window works without Administrator privileges.
 - **Continuity Camera Request Expiry**: If you trigger **Take photo** or **Scan document** while your phone is offline, the queued request expires after **2 minutes** so your phone does not unexpectedly prompt for a photo hours later.

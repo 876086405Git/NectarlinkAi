@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Explorer's "Send to" menu: a shortcut per paired phone, which starts
-//! NectarlinkAi with `--send-to <device> <files…>`. On Windows the phones are
+//! Weavela with `--send-to <device> <files…>`. On Windows the phones are
 //! also in the menu's first level ([`crate::win::send_menu`]), which starts it
 //! the same way. The running app sends the
 //! files and follows the transfer in a Windows notification with a progress
@@ -110,7 +110,7 @@ fn sync() {
             }
             #[cfg(windows)]
             if let Err(e) = crate::win::send_menu::write(&desired) {
-                tracing::warn!(error = %e, "can't update Explorer's Send with NectarlinkAi entry");
+                tracing::warn!(error = %e, "can't update Explorer's Send with Weavela entry");
             }
             match reconcile(&dir, &desired, &exe) {
                 Ok(()) => *lock(&APPLIED) = Some(desired),
@@ -131,7 +131,7 @@ fn sync() {
 pub fn remove_all() -> io::Result<()> {
     #[cfg(windows)]
     if let Err(e) = crate::win::send_menu::clear() {
-        tracing::warn!(error = %e, "can't remove Explorer's Send with NectarlinkAi entry");
+        tracing::warn!(error = %e, "can't remove Explorer's Send with Weavela entry");
     }
     let res = match (shortcut::send_to_dir(), std::env::current_exe()) {
         (Some(dir), Ok(exe)) => reconcile(&dir, &[], &exe),
@@ -166,8 +166,8 @@ fn reconcile(dir: &Path, desired: &[(DeviceId, String)], exe: &Path) -> io::Resu
                     .any(|(p, _)| p.file_name().is_some_and(|n| n.to_string_lossy().to_lowercase() == lower))
         };
         let candidate = std::iter::once(base.clone())
-            .chain(std::iter::once(format!("{base} (NectarlinkAi)")))
-            .chain((2..).map(|n| format!("{base} (NectarlinkAi {n})")))
+            .chain(std::iter::once(format!("{base} (Weavela)")))
+            .chain((2..).map(|n| format!("{base} (Weavela {n})")))
             .find(|c| !taken(c))
             .unwrap_or(base);
         planned.push((
@@ -175,7 +175,7 @@ fn reconcile(dir: &Path, desired: &[(DeviceId, String)], exe: &Path) -> io::Resu
             Shortcut {
                 target: exe.to_owned(),
                 arguments: format!("{ARG} {id}"),
-                description: tr!("SendTo", "Send to %1 with NectarlinkAi", name),
+                description: tr!("SendTo", "Send to %1 with Weavela", name),
             },
         ));
     }
@@ -283,7 +283,7 @@ fn share(files: Vec<PathBuf>, url: Option<String>, text: Option<String>) {
         let Some((device_id, device_name)) = target else {
             failed(
                 &tr!("SendTo", "No phone paired"),
-                &tr!("SendTo", "Pair your phone in NectarlinkAi to share with it."),
+                &tr!("SendTo", "Pair your phone in Weavela to share with it."),
             );
             return;
         };
@@ -313,7 +313,7 @@ fn share(files: Vec<PathBuf>, url: Option<String>, text: Option<String>) {
                             } else {
                                 tr!("SendTo", "Copied to your phone's clipboard.")
                             },
-                            attribution: "NectarlinkAi".into(),
+                            attribution: "Weavela".into(),
                             icon: None,
                             image: None,
                             actions: Vec::new(),
@@ -437,7 +437,7 @@ fn send(device: String, paths: Vec<PathBuf>) {
             }
             Err(Error::Denied) => failed(
                 &tr!("SendTo", "Couldn't send to %1", name),
-                &tr!("SendTo", "Files are turned off for this device. Turn them on in NectarlinkAi."),
+                &tr!("SendTo", "Files are turned off for this device. Turn them on in Weavela."),
             ),
             Err(e) => failed(&tr!("SendTo", "Couldn't send to %1", name), &describe(&e)),
         }
@@ -450,7 +450,7 @@ fn failed(title: &str, body: &str) {
         key: format!("failed-{title}"),
         title: title.into(),
         body: body.into(),
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: None,
         image: None,
         actions: Vec::new(),
@@ -479,7 +479,7 @@ fn track(id: String, device_name: String) {
             key: id,
             title,
             body: tr!("SendTo", "%1 is offline. Will send when it's back.", device_name),
-            attribution: "NectarlinkAi".into(),
+            attribution: "Weavela".into(),
             icon: None,
             image: None,
             actions: vec![(ACTION_CANCEL.into(), tr!("SendTo", "Cancel"))],
@@ -509,7 +509,7 @@ fn update(map: &mut HashMap<String, Tracked>, transfer: &Transfer) {
         key: transfer.id.clone(),
         title,
         body,
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: None,
         image: None,
         actions: Vec::new(),
@@ -638,11 +638,11 @@ mod tests {
         reconcile(dir.path(), &[(a, "Pixel".into()), (b, "Tab".into()), (c, "Pixel".into())], &exe).unwrap();
         assert_eq!(
             names(dir.path()),
-            ["Pixel (NectarlinkAi).lnk", "Pixel.lnk", "Tab (NectarlinkAi).lnk", "Tab.lnk"]
+            ["Pixel (Weavela).lnk", "Pixel.lnk", "Tab (Weavela).lnk", "Tab.lnk"]
         );
         assert_eq!(shortcut::arguments(&dir.path().join("Pixel.lnk")).unwrap(), format!("{ARG} {a}"));
         assert_eq!(
-            shortcut::arguments(&dir.path().join("Pixel (NectarlinkAi).lnk")).unwrap(),
+            shortcut::arguments(&dir.path().join("Pixel (Weavela).lnk")).unwrap(),
             format!("{ARG} {c}")
         );
 

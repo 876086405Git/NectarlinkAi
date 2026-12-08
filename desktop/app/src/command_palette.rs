@@ -418,7 +418,7 @@ fn open_voice_recordings(device: DeviceId) {
         core_host::host().hub.read(|s| s.name_of(&device)).unwrap_or_else(|| tr!("App", "your phone"));
     show_message(tr!(
         "CommandPalette",
-        "Opened Recordings folder. Start a voice note in NectarlinkAi on %1 to send it here.",
+        "Opened Recordings folder. Start a voice note in Weavela on %1 to send it here.",
         phone_name
     ));
 }
@@ -741,7 +741,7 @@ fn build_candidates() -> Vec<PaletteCandidate> {
             },
             subtitle: tr!(
                 "CommandPalette",
-                "Stream %1's camera into the NectarlinkAi virtual webcam",
+                "Stream %1's camera into the Weavela virtual webcam",
                 dev_name
             ),
             category: tr!("CommandPalette", "Actions"),
@@ -1330,12 +1330,12 @@ fn clipboard_number_candidates(candidates: &[PaletteCandidate], clip: &str) -> V
     ]
 }
 
-/// Quit NectarlinkAi (#814). Last on an empty search, so it never sits above
+/// Quit Weavela (#814). Last on an empty search, so it never sits above
 /// the everyday actions; "quit", "exit" and the like find it first.
 fn quit_candidate() -> PaletteCandidate {
     PaletteCandidate {
         id: "action:quit".into(),
-        title: tr!("CommandPalette", "Quit NectarlinkAi"),
+        title: tr!("CommandPalette", "Quit Weavela"),
         subtitle: tr!("CommandPalette", "Stop running on this PC until you open it again"),
         category: tr!("CommandPalette", "Actions"),
         icon: "power".into(),
@@ -1757,7 +1757,7 @@ mod tests {
     fn quit_is_found_by_name_and_never_leads_the_empty_list() {
         let mut candidates = sample_candidates();
         candidates.push(quit_candidate());
-        for query in ["quit", "exit", "Quit NectarlinkAi", "shut down"] {
+        for query in ["quit", "exit", "Quit Weavela", "shut down"] {
             assert_eq!(filter_and_rank(&candidates, query)[0].id, "action:quit", "{query}");
         }
         let first = filter_and_rank(&candidates, "");

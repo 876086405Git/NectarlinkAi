@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 //! Pure-Rust client for the local ADB server (`127.0.0.1:5037`) used to detect
-//! USB-attached Android devices and set up TCP port forwarding for NectarLink's
+//! USB-attached Android devices and set up TCP port forwarding for Weavela's
 //! USB QUIC tunnel.
 
 use std::{
@@ -61,7 +61,7 @@ fn find_adb(var: impl Fn(&str) -> Option<std::ffi::OsString>) -> std::path::Path
         .unwrap_or_else(|| exe.into())
 }
 
-/// An adb NectarLink downloaded itself (Google's platform-tools, kept in
+/// An adb Weavela downloaded itself (Google's platform-tools, kept in
 /// its data folder), used when this PC has none of its own.
 static FALLBACK_ADB: std::sync::RwLock<Option<std::path::PathBuf>> = std::sync::RwLock::new(None);
 
@@ -73,7 +73,7 @@ pub fn set_fallback_adb(adb: Option<std::path::PathBuf>) {
 
 /// The adb to run: an SDK's or one on `PATH` (the PC's own come first, so
 /// an adb server someone already runs is the same version), else the one
-/// NectarLink downloaded. `var` reads an environment variable.
+/// Weavela downloaded. `var` reads an environment variable.
 fn resolve_adb(var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<std::path::PathBuf> {
     let adb = find_adb(&var);
     if adb.is_absolute() {
@@ -85,7 +85,7 @@ fn resolve_adb(var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<std::
 }
 
 /// The adb [`start_server`] runs, if this PC has one: in an SDK folder, on
-/// `PATH`, or the one NectarLink downloaded ([`set_fallback_adb`]).
+/// `PATH`, or the one Weavela downloaded ([`set_fallback_adb`]).
 pub fn locate_adb() -> Option<std::path::PathBuf> {
     resolve_adb(|name| std::env::var_os(name))
 }

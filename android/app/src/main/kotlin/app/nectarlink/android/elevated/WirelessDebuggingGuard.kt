@@ -21,7 +21,7 @@ import java.security.MessageDigest
  *
  * Networks are told apart two ways ([WifiId]). The access point's own ID is
  * what Android keys "Always allow" by, but Android only gives it to apps with
- * location access, which NectarLink doesn't ask for; with it, what's learned
+ * location access, which Weavela doesn't ask for; with it, what's learned
  * is kept ([Store]). Otherwise only the network's
  * [app.nectarlink.android.core.ReconnectPolicy.fingerprint] is known, which
  * two homes can share (192.168.1.0/24 behind 192.168.1.1). Then a network

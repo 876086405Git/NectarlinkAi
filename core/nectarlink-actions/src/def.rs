@@ -211,7 +211,7 @@ pub enum Risk {
     High,
 }
 
-/// When the user must approve a call in NectarLink's own window.
+/// When the user must approve a call in Weavela's own window.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ConfirmRule {
     /// No prompt.
@@ -244,7 +244,7 @@ pub enum RateClass {
 /// Which device an action works on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Target {
-    /// None: it's about this PC or NectarLink itself.
+    /// None: it's about this PC or Weavela itself.
     None,
     /// A paired device, named by the `device` argument.
     Device,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! macOS on-demand phone storage mount (`~/Nectarlink/<Phone name>`) via a
+//! macOS on-demand phone storage mount (`~/Weavela/<Phone name>`) via a
 //! local loopback WebDAV server mounted into Finder with `/sbin/mount_webdav`.
 //!
 //! Zero third-party kernel extensions (no macFUSE required): every Mac with
@@ -684,7 +684,7 @@ fn handle_connection(
             }
             AuthHostCheck::Unauthorized => {
                 let resp = "HTTP/1.1 401 Unauthorized\r\n\
-                            WWW-Authenticate: Basic realm=\"Nectarlink\"\r\n\
+                            WWW-Authenticate: Basic realm=\"Weavela\"\r\n\
                             Content-Length: 0\r\n\
                             Connection: close\r\n\r\n";
                 let _ = stream.write_all(resp.as_bytes());

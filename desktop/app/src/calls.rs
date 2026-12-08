@@ -509,7 +509,7 @@ fn show_ringing(device: DeviceId, call: &CallState, silenced: bool) {
         key: key(device, &call.id),
         title: caller(call),
         body,
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: caller_photo(device, call),
         image: None,
         actions,
@@ -551,7 +551,7 @@ fn show_in_progress(device: DeviceId, call: &CallState) {
             Some(app) => tr!("Calls", "%1 call on %2", app, phone_name(device)),
             None => tr!("Calls", "On %1", phone_name(device)),
         },
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: caller_photo(device, call),
         image: None,
         actions,
@@ -602,7 +602,7 @@ fn show_missed(device: DeviceId, call: &CallState) {
         key: format!("missed {}", key(device, &call.id)),
         title: tr!("Calls", "Missed call from %1", caller(call)),
         body: tr!("Calls", "On %1", phone_name(device)),
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: caller_photo(device, call),
         image: None,
         actions: Vec::new(),
@@ -1171,7 +1171,7 @@ pub fn dial_problem(error: &Error) -> String {
         Error::Denied => tr!("Calls", "Calls are turned off for this phone."),
         Error::Unsupported => tr!(
             "Calls",
-            "The phone doesn't place calls for this PC. Allow it in the NectarlinkAi app on the phone."
+            "The phone doesn't place calls for this PC. Allow it in the Weavela app on the phone."
         ),
         Error::Offline | Error::NotPaired | Error::Timeout => tr!("Calls", "The phone isn't connected."),
         _ => tr!("Calls", "The phone couldn't place that call."),

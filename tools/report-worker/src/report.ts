@@ -36,7 +36,7 @@ export interface Report {
   sig?: string;
   /** The first words of the description, for the title. */
   summary: string;
-  /** NectarLink versions of the devices in the report. */
+  /** Weavela versions of the devices in the report. */
   versions: string[];
   platforms: string[];
   /** The report as the app showed it to the user. */

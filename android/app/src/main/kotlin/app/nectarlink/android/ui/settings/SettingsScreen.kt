@@ -93,7 +93,7 @@ import app.nectarlink.android.elevated.PairingCodeActivity
 import app.nectarlink.android.elevated.PairingNotification
 import app.nectarlink.android.elevated.ElevatedMethod
 import app.nectarlink.android.elevated.ShizukuElevated
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 import app.nectarlink.android.mirror.InputService
 import app.nectarlink.android.photos.RecentPhotos
 import app.nectarlink.android.sms.PhoneSms
@@ -721,7 +721,7 @@ fun SettingsScreen(
                             // Another phone using this one as its touchpad target (#651): off until allowed.
                             if (device.isAndroid) {
                                 val controlTitle = stringResource(R.string.device_control_toggle)
-                                val controlCore = (context.applicationContext as app.nectarlink.android.NectarlinkApplication).core
+                                val controlCore = (context.applicationContext as app.nectarlink.android.WeavelaApplication).core
                                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                     Column(Modifier.weight(1f).padding(end = 12.dp)) {
                                         Text(controlTitle, style = MaterialTheme.typography.bodyMedium)
@@ -871,7 +871,7 @@ fun SettingsScreen(
                                 )
                             }
                             val linksTitle = stringResource(R.string.links_device_toggle)
-                            val linksCore = (context.applicationContext as app.nectarlink.android.NectarlinkApplication).core
+                            val linksCore = (context.applicationContext as app.nectarlink.android.WeavelaApplication).core
                             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                 Column(Modifier.weight(1f).padding(end = 12.dp)) {
                                     Text(linksTitle, style = MaterialTheme.typography.bodyMedium)
@@ -1054,7 +1054,7 @@ fun SettingsScreen(
                     // Not in the Play build made without them (BuildConfig.BANKING_PAUSE).
                     if (BuildConfig.BANKING_PAUSE) {
                         AssistOnDemandAccess(
-                            state.hasElevatedCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION),
+                            state.hasElevatedCapability(WeavelaServiceContract.CAP_INPUT_INJECTION),
                             state.hideElevated,
                         )
                         SettingRowDivider()
@@ -1065,7 +1065,7 @@ fun SettingsScreen(
                     SettingRowDivider()
                     WriteSettingsAccess(
                         state.writeSettingsAccess ||
-                            state.hasElevatedCapability(NectarlinkServiceContract.CAP_SYSTEM_TOGGLES),
+                            state.hasElevatedCapability(WeavelaServiceContract.CAP_SYSTEM_TOGGLES),
                     )
                 }
             }
@@ -1717,7 +1717,7 @@ private fun openAppInfoSettings(context: Context) {
     }
 }
 
-/** Shizuku's app, where it's started and where NectarLink is allowed. */
+/** Shizuku's app, where it's started and where Weavela is allowed. */
 private fun openShizuku(context: Context) {
     context.packageManager.getLaunchIntentForPackage(ShizukuElevated.PACKAGE)
         ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -1842,7 +1842,7 @@ private fun CompanionWakeAccess(
         val triggerAssociate = {
             val activity = context.findActivity()
             if (activity != null) {
-                val core = (context.applicationContext as app.nectarlink.android.NectarlinkApplication).core
+                val core = (context.applicationContext as app.nectarlink.android.WeavelaApplication).core
                 // The PC broadcasts its beacon only while a phone asks for it.
                 core.wantBeaconForSetup()
                 PcCompanion.requestAssociation(
@@ -1917,7 +1917,7 @@ private fun WriteSettingsAccess(granted: Boolean) {
 }
 
 /**
- * Control from the PC: NectarLink's accessibility service, turned on in
+ * Control from the PC: Weavela's accessibility service, turned on in
  * Android's settings. Where the system won't run it ([blocked], HarmonyOS 5
  * and later, #541), it says so and offers nothing to tap.
  */
@@ -2140,7 +2140,7 @@ private fun ElevatedSetup(state: Elevated.State) {
                 Elevated.State.Starting -> {}
             }
         }
-        // Set up through Wireless debugging: whether NectarLink may turn it back on by
+        // Set up through Wireless debugging: whether Weavela may turn it back on by
         // itself (on networks where it has worked), or leaves that to the user.
         if (Elevated.isSetUp() && !viaShizuku && !Elevated.rootActive && state != Elevated.State.Starting) {
             var turnsOn by remember { mutableStateOf(Elevated.turnsOnWirelessDebugging()) }
@@ -2560,7 +2560,7 @@ private fun HomeCardColorSetting(seed: String?, onSelect: (String?) -> Unit) {
 @Composable
 private fun OwnNameSetting() {
     val context = LocalContext.current
-    val core = (context.applicationContext as app.nectarlink.android.NectarlinkApplication).core
+    val core = (context.applicationContext as app.nectarlink.android.WeavelaApplication).core
     val systemName = remember { app.nectarlink.android.core.systemDeviceName(context) }
     var given by remember { mutableStateOf(app.nectarlink.android.ui.Preferences.ownName(context)) }
     var editing by rememberSaveable { mutableStateOf(false) }
@@ -2684,7 +2684,7 @@ private const val MORE_LANGUAGES = "more"
 /** When the phone looks for its PCs by itself (#397). */
 @Composable
 private fun ReconnectSettings() {
-    val core = (LocalContext.current.applicationContext as app.nectarlink.android.NectarlinkApplication).core
+    val core = (LocalContext.current.applicationContext as app.nectarlink.android.WeavelaApplication).core
     var knownOnly by remember { mutableStateOf(core.reconnectKnownOnly) }
     var giveUp by remember { mutableStateOf(core.reconnectGiveUpMinutes) }
     var known by remember { mutableStateOf(core.reconnectKnownNetworks) }

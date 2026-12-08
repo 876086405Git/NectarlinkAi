@@ -41,7 +41,7 @@ object LinkNotifications {
 
     /**
      * Shows a link, video with timestamp, or map location from a PC: opened right away
-     * while NectarLink is in front, otherwise as a notification to tap (never opened over
+     * while Weavela is in front, otherwise as a notification to tap (never opened over
      * whatever the user is doing). False if it could do neither.
      */
     fun show(context: Context, pcName: String, url: String): Boolean {

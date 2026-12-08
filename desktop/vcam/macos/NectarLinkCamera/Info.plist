@@ -11,9 +11,9 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>NectarLink Webcam</string>
+	<string>Weavela Webcam</string>
 	<key>CFBundleDisplayName</key>
-	<string>NectarLink Webcam</string>
+	<string>Weavela Webcam</string>
 	<key>CFBundlePackageType</key>
 	<string>SYSX</string>
 	<key>CFBundleShortVersionString</key>
@@ -26,6 +26,6 @@
 		<string>$(TeamIdentifierPrefix)com.nectarlink.desktop.camera-extension</string>
 	</dict>
 	<key>NSSystemExtensionUsageDescription</key>
-	<string>NectarLink uses a Camera Extension to provide your phone's camera as a virtual webcam to apps like Zoom, Teams, and Meet.</string>
+	<string>Weavela uses a Camera Extension to provide your phone's camera as a virtual webcam to apps like Zoom, Teams, and Meet.</string>
 </dict>
 </plist>

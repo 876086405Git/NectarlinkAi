@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Puts NectarLink's icons into a hicolor tree for a package: the mark at every
+# Puts Weavela's icons into a hicolor tree for a package: the mark at every
 # hicolor size, drawn from desktop/app/src/mark.rs (`cargo xtask hicolor`), so
 # each size has its own hand-tuned geometry instead of a scaled 512 px image;
 # the scalable SVG; and the one-colour symbolic icon panels recolor.

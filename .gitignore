@@ -74,3 +74,7 @@ __pycache__/
 
 # Local brand drafts, not part of the project
 .brand-drafts/
+
+# Icon and logo drafts, generated locally and not part of the build.
+trae-images/
+.brand-drafts/

@@ -186,14 +186,14 @@ internal class PhonePlatform(
         contacts().list(query, offset.toInt(), limit.toInt())
 
     /**
-     * A PC asked to uninstall [pkg] (D349): through Elevated, never NectarLink
+     * A PC asked to uninstall [pkg] (D349): through Elevated, never Weavela
      * itself. True once Android no longer has it (checked for 8 s, since the
      * helper runs the command on its own).
      */
     override fun appUninstallRequested(pcId: String, pkg: String): Boolean {
         if (BuildConfig.PLAY) return uninstallWithDialog(pcId, pkg)
-        if (!app.nectarlink.services.client.NectarlinkServiceContract.isAllowedUninstallPackage(pkg, context.packageName) ||
-            !Elevated.hasCapability(app.nectarlink.services.client.NectarlinkServiceContract.CAP_UNINSTALL_PACKAGES)
+        if (!app.nectarlink.services.client.WeavelaServiceContract.isAllowedUninstallPackage(pkg, context.packageName) ||
+            !Elevated.hasCapability(app.nectarlink.services.client.WeavelaServiceContract.CAP_UNINSTALL_PACKAGES)
         ) {
             return false
         }
@@ -212,7 +212,7 @@ internal class PhonePlatform(
      * is gone, within the time the PC waits for an answer.
      */
     private fun uninstallWithDialog(pcId: String, pkg: String): Boolean {
-        if (!app.nectarlink.services.client.NectarlinkServiceContract.isAllowedUninstallPackage(pkg, context.packageName)) return false
+        if (!app.nectarlink.services.client.WeavelaServiceContract.isAllowedUninstallPackage(pkg, context.packageName)) return false
         val info = runCatching { context.packageManager.getApplicationInfo(pkg, 0) }.getOrNull() ?: return false
         val label = runCatching { context.packageManager.getApplicationLabel(info).toString() }.getOrDefault(pkg)
         val pc = nameOf(pcId).ifEmpty { context.getString(R.string.your_pc).replaceFirstChar { it.titlecase() } }
@@ -418,7 +418,7 @@ internal class PhonePlatform(
         }
         val cipher = runCatching { UnlockKeys.newWrapCipher(pc, user) }.getOrElse {
             // Not "turn it on": it's on, and this phone's key storage said no.
-            android.util.Log.w("NectarLinkUnlock", "no unlock key", it)
+            android.util.Log.w("WeavelaUnlock", "no unlock key", it)
             UnlockPrompts.keyRefused(context, pcName)
             throw UnlockRefusal.Unsupported()
         }

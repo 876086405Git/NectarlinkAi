@@ -8,17 +8,17 @@ import app.nectarlink.android.clipboard.SendActivity
 import app.nectarlink.android.ui.MainActivity
 
 /**
- * Starts NectarLink again after Quit whenever the user opens it, however they
+ * Starts Weavela again after Quit whenever the user opens it, however they
  * get there: the launcher, an app shortcut, a pairing link, a notification,
  * Recents, or the share sheet.
  *
  * It runs as the activity is created, so the app is running again before the
  * activity reads its state, and again as it starts, for a return from Recents.
  * Activities that only the PC opens, and the banking shortcut, don't count:
- * they aren't the user asking for NectarLink.
+ * they aren't the user asking for Weavela.
  */
 internal class ResumeOnOpen(private val resume: () -> Unit) : Application.ActivityLifecycleCallbacks {
-    /** Resumes when [activity] is one the user opens to use NectarLink. */
+    /** Resumes when [activity] is one the user opens to use Weavela. */
     fun onOpened(activity: Class<*>) {
         if (activity in USER_OPENED) resume()
     }

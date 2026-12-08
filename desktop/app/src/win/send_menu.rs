@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! "Send with NectarlinkAi" in the first level of File Explorer's right-click
+//! "Send with Weavela" in the first level of File Explorer's right-click
 //! menu (#451): `nectarlink_shellmenu.dll`, declared in the sparse package,
 //! shows the phones this writes to the registry. Kept with the "Send to"
 //! shortcuts, by the same preference.
@@ -34,7 +34,7 @@ pub fn write(phones: &[(DeviceId, String)]) -> windows::core::Result<()> {
         .map(|(id, name)| menu::Phone {
             id: id.to_string(),
             name: name.clone(),
-            title: tr!("SendTo", "Send to %1 with NectarlinkAi", name),
+            title: tr!("SendTo", "Send to %1 with Weavela", name),
         })
         .collect();
     let mut key = HKEY::default();
@@ -53,7 +53,7 @@ pub fn write(phones: &[(DeviceId, String)]) -> windows::core::Result<()> {
         )
     }
     .ok()?;
-    let title = tr!("SendTo", "Send with NectarlinkAi");
+    let title = tr!("SendTo", "Send with Weavela");
     let result = set(key, menu::TITLE, REG_SZ, &[title])
         .and_then(|()| set(key, menu::PHONES, REG_MULTI_SZ, &menu::encode(&phones)));
     // SAFETY: the key was opened above.

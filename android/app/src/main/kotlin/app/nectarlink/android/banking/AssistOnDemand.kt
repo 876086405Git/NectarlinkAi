@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * Assist only while a PC uses the phone (#400). Some apps (banking ones, say)
  * crash or refuse to open while any accessibility service is on. With Elevated
- * set up, NectarLink needs its accessibility service (Assist) for three things
+ * set up, Weavela needs its accessibility service (Assist) for three things
  * only, pressing Send in chat apps, typing characters outside ASCII and hiding
  * the phone's keyboard while a PC types (#921), and only while a PC shows the
  * phone's screen, an app window, types on it, or has its mouse on it (#892).
@@ -195,7 +195,7 @@ object AssistOnDemand {
         if (changed) reconcile(context)
     }
 
-    /** No PC's mouse is on the phone any more (NectarLink stopped). */
+    /** No PC's mouse is on the phone any more (Weavela stopped). */
     @Synchronized
     fun noPointers(context: Context) {
         if (pointerPcs.isEmpty()) return

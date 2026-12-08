@@ -7,7 +7,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.core.content.edit
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.elevated.Elevated
 import app.nectarlink.android.mic.MicService
 import app.nectarlink.android.ui.finishOverlay
@@ -80,7 +80,7 @@ object PcAutoStart {
      */
     fun tryStart(context: Context, kind: Kind, pcId: String): Boolean {
         if (!isOn(context, pcId) ||
-            !Elevated.hasCapability(app.nectarlink.services.client.NectarlinkServiceContract.CAP_BACKGROUND_LAUNCH)
+            !Elevated.hasCapability(app.nectarlink.services.client.WeavelaServiceContract.CAP_BACKGROUND_LAUNCH)
         ) {
             return false
         }
@@ -133,7 +133,7 @@ class PcStartActivity : Activity() {
     private fun start() {
         val request = PcAutoStart.take() ?: return
         if (!PcAutoStart.isOn(this, request.pcId)) return
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val state = core.state.value
         when (request.kind) {
             PcAutoStart.Kind.WEBCAM -> {

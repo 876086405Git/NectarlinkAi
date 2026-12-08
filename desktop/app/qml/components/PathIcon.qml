@@ -3,7 +3,7 @@ import QtQuick
 import QtQuick.Shapes
 import app.nectarlink
 
-// A filled vector mark from Icons (the NectarLink mark, the brands), on a
+// A filled vector mark from Icons (the Weavela mark, the brands), on a
 // 24×24 grid, drawn at a whole-pixel size on whole pixels. With `largePath`
 // (Icons.markLarge), that form is drawn from 32 device pixels up.
 Item {

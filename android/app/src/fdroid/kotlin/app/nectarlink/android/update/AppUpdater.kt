@@ -15,7 +15,7 @@ import kotlinx.coroutines.withContext
  * The F-Droid build doesn't update itself: F-Droid does. This keeps the entry
  * points the rest of the app calls. [updateIfDue] runs the daily follow-up the
  * GitHub build runs with its update check (the daily count, reports waiting to
- * go, replies to them), and [checkNow] opens NectarLink's page in F-Droid
+ * go, replies to them), and [checkNow] opens Weavela's page in F-Droid
  * (`BuildConfig.STORE_PAGE`). The GitHub build's updater is in src/github.
  */
 @androidx.compose.runtime.Stable

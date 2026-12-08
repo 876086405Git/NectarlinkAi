@@ -23,7 +23,7 @@ internal object SecureSettingsGrant {
     }
 
     /**
-     * Whether NectarLink gives WRITE_SECURE_SETTINGS back: in the Play build, once it
+     * Whether Weavela gives WRITE_SECURE_SETTINGS back: in the Play build, once it
      * has it ([granted]) and nothing the user turned on writes secure settings any
      * more ([needed]). The other builds keep it as Elevated grants it.
      */

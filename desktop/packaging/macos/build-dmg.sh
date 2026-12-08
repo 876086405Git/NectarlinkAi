@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds a macOS .app bundle and compressed .dmg installer for NectarLink Desktop:
-#   dist/Nectarlink-<version>-macos-<arch>.dmg
+# Builds a macOS .app bundle and compressed .dmg installer for Weavela Desktop:
+#   dist/Weavela-<version>-macos-<arch>.dmg
 
 set -euo pipefail
 
@@ -61,7 +61,7 @@ fi
 STAGE_DIR="$(mktemp -d -t nectarlink-macos-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 
-APP_DIR="${STAGE_DIR}/NectarLink.app"
+APP_DIR="${STAGE_DIR}/Weavela.app"
 CONTENTS_DIR="${APP_DIR}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
 RESOURCES_DIR="${CONTENTS_DIR}/Resources"
@@ -107,7 +107,7 @@ sed -e "s/@VERSION@/${VERSION}/g" -e "s/@BUNDLE_VERSION@/${BUNDLE_VERSION}/g" \
     "${SCRIPT_DIR}/Info.plist.in" > "${CONTENTS_DIR}/Info.plist"
 
 if [[ -f "${REPO_ROOT}/assets/brand/icon-512.png" ]]; then
-    ICONSET_DIR="${STAGE_DIR}/NectarLink.iconset"
+    ICONSET_DIR="${STAGE_DIR}/Weavela.iconset"
     mkdir -p "${ICONSET_DIR}"
     SRC_PNG="${REPO_ROOT}/assets/brand/icon-512.png"
     for size in 16 32 128 256; do
@@ -116,7 +116,7 @@ if [[ -f "${REPO_ROOT}/assets/brand/icon-512.png" ]]; then
         sips -z "${dbl}" "${dbl}" "${SRC_PNG}" --out "${ICONSET_DIR}/icon_${size}x${size}@2x.png" >/dev/null
     done
     cp "${SRC_PNG}" "${ICONSET_DIR}/icon_512x512.png"
-    iconutil -c icns "${ICONSET_DIR}" -o "${RESOURCES_DIR}/NectarLink.icns"
+    iconutil -c icns "${ICONSET_DIR}" -o "${RESOURCES_DIR}/Weavela.icns"
     rm -rf "${ICONSET_DIR}"
 fi
 
@@ -130,11 +130,11 @@ ln -s /Applications "${STAGE_DIR}/Applications"
 
 OUT_DIR="${OUT_DIR:-${REPO_ROOT}/dist}"
 mkdir -p "${OUT_DIR}"
-DMG_PATH="${OUT_DIR}/Nectarlink-${VERSION}-macos-${DMG_ARCH}.dmg"
+DMG_PATH="${OUT_DIR}/Weavela-${VERSION}-macos-${DMG_ARCH}.dmg"
 rm -f "${DMG_PATH}"
 
 echo "Creating ${DMG_PATH}..."
-hdiutil create -volname "NectarLink ${VERSION}" \
+hdiutil create -volname "Weavela ${VERSION}" \
     -srcfolder "${STAGE_DIR}" \
     -ov -format UDZO \
     "${DMG_PATH}" >/dev/null

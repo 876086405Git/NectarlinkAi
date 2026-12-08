@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The NectarLink report service: takes a report from the app and files it as
+// The Weavela report service: takes a report from the app and files it as
 // an issue, so people without a GitHub account can send one.
 //
 //   POST /v1/report        -> 200 { issue, url } or 202 { queued: true }

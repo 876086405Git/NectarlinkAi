@@ -12,7 +12,7 @@ import android.content.pm.PackageManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 
 /**
@@ -64,7 +64,7 @@ object DeviceControlRequest {
         override fun onReceive(context: Context, intent: Intent) {
             val deviceId = intent.getStringExtra(EXTRA_DEVICE) ?: return
             when (intent.action) {
-                ACTION_ALLOW -> (context.applicationContext as NectarlinkApplication).core.setControlAllowed(deviceId, true)
+                ACTION_ALLOW -> (context.applicationContext as WeavelaApplication).core.setControlAllowed(deviceId, true)
                 else -> dismiss(context, deviceId)
             }
         }

@@ -1,6 +1,6 @@
-# Translating NectarLink
+# Translating Weavela
 
-NectarLink's Android and desktop apps can be translated into any language.
+Weavela's Android and desktop apps can be translated into any language.
 Simplified Chinese, Traditional Chinese, German, Spanish, Japanese, Polish, Turkish,
 Brazilian Portuguese, Vietnamese, Russian, Ukrainian and Indonesian are complete today.
 
@@ -25,7 +25,7 @@ tools or Git needed.
 A few things that keep translations consistent:
 
 - Name each language in its own language in pickers ("Deutsch", "简体中文").
-- Keep the product name "NectarLink" as it is.
+- Keep the product name "Weavela" as it is.
 - Keep feature names in English too: Elevated, Assist, Deck, Shelf, Nectar
   Island, Timeline, and the update channels Stable, Nightly and Canary. Leave
   the name undeclined and fit the words around it instead ("die Timeline",
@@ -79,7 +79,7 @@ the test above fails otherwise.
 ## Setting up Weblate (maintainers)
 
 [Hosted Weblate](https://hosted.weblate.org/) is free for open-source projects
-(the Libre plan). Create a project named NectarLink with the repository
+(the Libre plan). Create a project named Weavela with the repository
 `https://github.com/thtbee/nectarlink.git`, branch `main`, and have Weblate
 push to a fork and open pull requests rather than push to `main`. Then add
 two components:

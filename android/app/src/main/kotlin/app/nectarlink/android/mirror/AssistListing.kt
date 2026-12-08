@@ -25,7 +25,7 @@ import app.nectarlink.android.mirror.AssistListingDecider.Wait
  * other app, turned on or not, and some banking apps refuse to run while an
  * app from outside the Play Store has one that can tap and read the screen.
  * So [InputService] stays disabled as a component unless it's in Android's
- * enabled accessibility services, and is enabled again before NectarLink puts
+ * enabled accessibility services, and is enabled again before Weavela puts
  * it there or sends the user to Android's settings to turn it on (which only
  * show a listed service). Disabling it kills nothing: it isn't bound while
  * it's off anyway.
@@ -37,7 +37,7 @@ import app.nectarlink.android.mirror.AssistListingDecider.Wait
  * and the caller tries again then.
  *
  * The manifest still declares it enabled, so an update never takes away a
- * service the user had on; it's hidden the first time NectarLink starts, if
+ * service the user had on; it's hidden the first time Weavela starts, if
  * it was off.
  *
  * The Play build never hides it: a Play install isn't from outside the Play
@@ -51,7 +51,7 @@ object AssistListing {
     /** When the user last set off to turn Assist on in Android's settings (wall clock, ms). */
     private const val SETUP_AT = "setup_at"
 
-    /** Coming back to NectarLink sooner than this after setting off isn't coming back from the settings. */
+    /** Coming back to Weavela sooner than this after setting off isn't coming back from the settings. */
     private const val RESUME_GRACE_MS = 2_000L
 
     private val main = Handler(Looper.getMainLooper())
@@ -121,7 +121,7 @@ object AssistListing {
      * accessibility manager reports it as installed, or after
      * [AssistListingDecider.SETUP_WAIT_MS] so settings always opens. Without
      * waiting, Accessibility settings can open before the package change
-     * reaches AccessibilityManager and omit NectarLink (#892).
+     * reaches AccessibilityManager and omit Weavela (#892).
      */
     fun beforeSetupThen(context: Context, open: () -> Unit) {
         val app = context.applicationContext
@@ -139,7 +139,7 @@ object AssistListing {
         Log.i(TAG, "waiting for Android to list Assist before opening settings")
     }
 
-    /** NectarLink is in front again: back from Android's settings, whether Assist was turned on or not. */
+    /** Weavela is in front again: back from Android's settings, whether Assist was turned on or not. */
     fun onAppResumed(context: Context) {
         if (BuildConfig.PLAY) {
             reconcile(context)
@@ -225,7 +225,7 @@ object AssistListing {
         }
     }
 
-    /** Whether NectarLink hid the service from Android, so Android not listing it says nothing about the system. */
+    /** Whether Weavela hid the service from Android, so Android not listing it says nothing about the system. */
     fun hidden(context: Context): Boolean = !componentEnabled(context)
 
     /** One look while waiting (worker thread): runs the retries once Android lists the service. */

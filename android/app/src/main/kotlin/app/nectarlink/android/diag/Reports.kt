@@ -252,7 +252,7 @@ object Reports {
             connectTimeout = 15_000
             readTimeout = 30_000
             instanceFollowRedirects = false
-            setRequestProperty("User-Agent", "Nectarlink/${BuildConfig.VERSION_NAME} (Android)")
+            setRequestProperty("User-Agent", "Weavela/${BuildConfig.VERSION_NAME} (Android)")
             setRequestProperty("Accept", "application/json")
         }
         try {

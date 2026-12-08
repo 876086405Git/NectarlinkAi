@@ -115,7 +115,7 @@ impl Ctx {
     }
 
     pub fn node(&self) -> Result<&Arc<Node>, ActionError> {
-        self.node.as_ref().ok_or_else(|| ActionError::new(Code::AppNotReady, "NectarLink is still starting."))
+        self.node.as_ref().ok_or_else(|| ActionError::new(Code::AppNotReady, "Weavela is still starting."))
     }
 
     pub fn device(&self) -> Result<DeviceId, ActionError> {
@@ -222,13 +222,13 @@ impl Gateway {
         let client =
             self.store.client_by_token(token).map_err(|e| ActionError::internal(e.to_string()))?.ok_or_else(
                 || {
-                    ActionError::new(Code::Unauthenticated, "This agent isn't known to NectarLink.")
-                        .user_action("Add the agent in NectarLink: Settings > AI agents.")
+                    ActionError::new(Code::Unauthenticated, "This agent isn't known to Weavela.")
+                        .user_action("Add the agent in Weavela: Settings > AI agents.")
                 },
             )?;
         if client.paused {
-            return Err(ActionError::new(Code::ClientPaused, "This agent is paused in NectarLink.")
-                .user_action("Resume it in NectarLink: Settings > AI agents."));
+            return Err(ActionError::new(Code::ClientPaused, "This agent is paused in Weavela.")
+                .user_action("Resume it in Weavela: Settings > AI agents."));
         }
         Ok(client)
     }
@@ -299,7 +299,7 @@ impl Gateway {
             Target::Device | Target::OptionalDevice => {
                 let node = node
                     .as_ref()
-                    .ok_or_else(|| ActionError::new(Code::AppNotReady, "NectarLink is still starting."))?;
+                    .ok_or_else(|| ActionError::new(Code::AppNotReady, "Weavela is still starting."))?;
                 let wanted = args.get("device").and_then(Value::as_str).map(str::to_owned);
                 let (id, name) = resolve_device(node, client, wanted.as_deref())?;
                 record.device = Some(name.clone());
@@ -326,8 +326,8 @@ impl Gateway {
         // over an approval that was already open.
         let current = self.authenticate(token)?;
         if current.id != client.id {
-            return Err(ActionError::new(Code::Unauthenticated, "This agent isn't known to NectarLink.")
-                .user_action("Add the agent in NectarLink: Settings > AI agents."));
+            return Err(ActionError::new(Code::Unauthenticated, "This agent isn't known to Weavela.")
+                .user_action("Add the agent in Weavela: Settings > AI agents."));
         }
         self.check_grant(&current, def)?;
         if let Some(id) = device {
@@ -336,7 +336,7 @@ impl Gateway {
             }
             let node = node
                 .as_ref()
-                .ok_or_else(|| ActionError::new(Code::AppNotReady, "NectarLink is still starting."))?;
+                .ok_or_else(|| ActionError::new(Code::AppNotReady, "Weavela is still starting."))?;
             check_toggle(node, id, def.scope)?;
         }
         // The user may have edited the tile while the window was open: what
@@ -372,14 +372,14 @@ impl Gateway {
                 format!("This agent doesn't have the {} permission.", def.grant().to_text()),
             )
             .user_action(format!(
-                "In NectarLink, Settings > AI agents, give this agent {} if you want it to do this.",
+                "In Weavela, Settings > AI agents, give this agent {} if you want it to do this.",
                 def.grant().to_text()
             ))
             .details(json!({ "scope": def.grant().to_text() })));
         }
         if def.access == Access::Write && (self.switches().read_only || client.read_only) {
-            return Err(ActionError::new(Code::ReadOnly, "Agents are read-only in NectarLink right now.")
-                .user_action("Turn off read-only in NectarLink: Settings > AI agents."));
+            return Err(ActionError::new(Code::ReadOnly, "Agents are read-only in Weavela right now.")
+                .user_action("Turn off read-only in Weavela: Settings > AI agents."));
         }
         Ok(())
     }
@@ -419,21 +419,21 @@ impl Gateway {
                 ),
             )
             .user_action(format!(
-                "In NectarLink, Settings > AI agents, give this agent {} if you want it to do this.",
+                "In Weavela, Settings > AI agents, give this agent {} if you want it to do this.",
                 POWER_GRANT.to_text()
             ))
             .details(json!({ "scope": POWER_GRANT.to_text() })));
         }
         if effects.runs_command {
             let node =
-                node.ok_or_else(|| ActionError::new(Code::AppNotReady, "NectarLink is still starting."))?;
+                node.ok_or_else(|| ActionError::new(Code::AppNotReady, "Weavela is still starting."))?;
             if !on_for_any_device(node, client, nectarlink_core::DECK_COMMANDS_TOGGLE)? {
                 return Err(ActionError::new(
                     Code::Denied,
                     "Deck commands are turned off for every device this agent may use.",
                 )
                 .user_action(
-                    "Turn on Deck commands for a device in NectarLink's device permissions if you want agents to press tiles that run commands.",
+                    "Turn on Deck commands for a device in Weavela's device permissions if you want agents to press tiles that run commands.",
                 ));
             }
         }
@@ -519,7 +519,7 @@ impl Gateway {
         match value {
             None => Err(ActionError::new(
                 Code::ConfirmationPending,
-                "Waiting for the user to approve this in NectarLink. Tell them to look at the NectarLink window.",
+                "Waiting for the user to approve this in Weavela. Tell them to look at the Weavela window.",
             )
             .details(json!({ "confirmation_id": id, "expires_in_s": CONFIRM_EXPIRES_S }))),
             Some(answer) => {
@@ -612,8 +612,8 @@ struct Record<'a> {
 }
 
 fn access_off() -> ActionError {
-    ActionError::new(Code::AgentAccessOff, "AI agent access is turned off in NectarLink.")
-        .user_action("Turn it on in NectarLink: Settings > AI agents.")
+    ActionError::new(Code::AgentAccessOff, "AI agent access is turned off in Weavela.")
+        .user_action("Turn it on in Weavela: Settings > AI agents.")
 }
 
 fn decision_of(code: Code) -> &'static str {
@@ -704,9 +704,9 @@ fn check_toggle(node: &Node, device: DeviceId, scope: Scope) -> Result<(), Actio
     if toggles.iter().any(|(name, on)| *name == toggle && !*on) {
         return Err(ActionError::new(
             Code::Denied,
-            format!("{toggle} is turned off for this device in NectarLink."),
+            format!("{toggle} is turned off for this device in Weavela."),
         )
-        .user_action(format!("Turn on {toggle} for this device in NectarLink's device permissions.")));
+        .user_action(format!("Turn on {toggle} for this device in Weavela's device permissions.")));
     }
     Ok(())
 }

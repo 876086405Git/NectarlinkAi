@@ -341,9 +341,9 @@ jobs:
         run: |
           MNT=$(mktemp -d)
           hdiutil attach dist/*.dmg -mountpoint "$MNT" -nobrowse -quiet
-          "$MNT/NectarLink.app/Contents/MacOS/nectarlink-desktop" --version
-          ls "$MNT/NectarLink.app/Contents/Resources/"nectarlink_*.qm
-          codesign --verify --deep --strict "$MNT/NectarLink.app"
+          "$MNT/Weavela.app/Contents/MacOS/nectarlink-desktop" --version
+          ls "$MNT/Weavela.app/Contents/Resources/"nectarlink_*.qm
+          codesign --verify --deep --strict "$MNT/Weavela.app"
           hdiutil detach "$MNT" -quiet
           rmdir "$MNT"
 
@@ -638,8 +638,8 @@ jobs:
       - name: Check the Google Play bundle without banking pause
         run: |
           mkdir -p out/play-without-banking-pause
-          cp android/app/build/outputs/bundle/playRelease/app-play-release.aab out/play-without-banking-pause/Nectarlink-play-without-banking-pause.aab
-          python3 android/scripts/check-store-build.py play out/play-without-banking-pause/Nectarlink-play-without-banking-pause.aab \
+          cp android/app/build/outputs/bundle/playRelease/app-play-release.aab out/play-without-banking-pause/Weavela-play-without-banking-pause.aab
+          python3 android/scripts/check-store-build.py play out/play-without-banking-pause/Weavela-play-without-banking-pause.aab \
             --readelf "$READELF" --without-banking-pause
       - name: Google Play bundle
         working-directory: android
@@ -653,12 +653,12 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
           mkdir -p out/play
-          cp android/app/build/outputs/bundle/playRelease/app-play-release.aab out/play/Nectarlink-play.aab
+          cp android/app/build/outputs/bundle/playRelease/app-play-release.aab out/play/Weavela-play.aab
           "$BUILD_TOOLS/apksigner" sign --ks "$ks" --ks-pass pass:android \
-            --out out/play/Nectarlink-play-debugsigned.apk android/app/build/outputs/apk/play/release/app-play-release-unsigned.apk
+            --out out/play/Weavela-play-debugsigned.apk android/app/build/outputs/apk/play/release/app-play-release-unsigned.apk
       - name: Check the Google Play build
         run: |
-          python3 android/scripts/check-store-build.py play out/play/Nectarlink-play.aab out/play/Nectarlink-play-debugsigned.apk \
+          python3 android/scripts/check-store-build.py play out/play/Weavela-play.aab out/play/Weavela-play-debugsigned.apk \
             --readelf "$READELF" --aapt2 "$BUILD_TOOLS/aapt2"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: github.event_name != 'push'

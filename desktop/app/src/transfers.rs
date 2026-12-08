@@ -335,7 +335,7 @@ pub fn on_event(event: &NodeEvent) {
             title: tr!("Transfers", "%1 wants to send %2", device, title(t)),
             body: tr!(
                 "Transfers",
-                "Accept in NectarlinkAi to save to %1",
+                "Accept in Weavela to save to %1",
                 core_host::folder_label(&core_host::downloads_dir())
             ),
             attribution: "LocalSend".into(),
@@ -395,7 +395,7 @@ pub fn on_event(event: &NodeEvent) {
         } else {
             tr!("Transfers", "From %1, saved in %2", device, folder)
         },
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: None,
         image: None,
         actions: vec![

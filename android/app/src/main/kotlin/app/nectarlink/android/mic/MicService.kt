@@ -24,7 +24,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.core.MirrorSendResult
 import app.nectarlink.core.VideoPacketKind
@@ -83,7 +83,7 @@ class MicService : Service() {
                 running = false
                 // The phone's user stopped it: tell the PC.
                 if (intent.getBooleanExtra(EXTRA_FROM_USER, false) && pcId != null) {
-                    (application as NectarlinkApplication).core.micStop(pcId)
+                    (application as WeavelaApplication).core.micStop(pcId)
                 }
                 if (job == null) stopSelf(startId)
             }
@@ -111,7 +111,7 @@ class MicService : Service() {
         } else {
             0
         }
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val startedFg = runCatching {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(pcId), type)
         }.onFailure {
@@ -215,7 +215,7 @@ class MicService : Service() {
     }
 
     private fun notification(pcId: String): Notification {
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val pcName = core.state.value.nameOf(pcId).orEmpty().ifEmpty { getString(R.string.your_pc) }
         val stop = PendingIntent.getService(
             this,
@@ -277,7 +277,7 @@ class MicService : Service() {
                 ContextCompat.startForegroundService(context, intent)
             }.onFailure {
                 Log.w(TAG, "can't start mic service", it)
-                (context.applicationContext as? NectarlinkApplication)?.core?.micStop(pcId)
+                (context.applicationContext as? WeavelaApplication)?.core?.micStop(pcId)
             }
         }
 

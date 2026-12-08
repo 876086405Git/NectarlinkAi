@@ -394,7 +394,7 @@ mod tests {
         let xml_str = std::fs::read_to_string(&manifest_path).expect("read AppxManifest.xml");
         let doc = XmlDocument::new().unwrap();
         doc.LoadXml(&HSTRING::from(&xml_str)).expect("valid AppxManifest.xml");
-        assert!(xml_str.contains(r#"Name="Nectarlink.Desktop""#));
+        assert!(xml_str.contains(r#"Name="Weavela.Desktop""#));
         assert!(xml_str.contains("uap10:AllowExternalContent"));
         assert!(xml_str.contains(r#"Category="windows.shareTarget""#));
         for format in ["StorageItems", "WebLink", "Uri", "Text", "Bitmap"] {
@@ -407,7 +407,7 @@ mod tests {
     #[test]
     fn the_package_name_comes_from_the_installed_manifest() {
         let manifest = include_str!("../../../installer/AppxManifest.xml");
-        assert_eq!(manifest_name(manifest).as_deref(), Some("Nectarlink.Desktop"));
+        assert_eq!(manifest_name(manifest).as_deref(), Some("Weavela.Desktop"));
         assert_eq!(manifest_name(r#"<Identity Version="1.0.0.0" Name="A.B" />"#).as_deref(), Some("A.B"));
         // Only the Identity's own Name, never one further on.
         assert_eq!(manifest_name(r#"<Identity Version="1" /><Application Name="x" />"#), None);
@@ -419,7 +419,7 @@ mod tests {
         // An auto-updated install with Developer Mode on (#84).
         assert!(needs_admin(
             "Deployment failed with HRESULT: 0x80070005, Access is denied. Creating the package metadata \
-             directory C:\\Program Files\\Nectarlink\\microsoft.system.package.metadata failed."
+             directory C:\\Program Files\\Weavela\\microsoft.system.package.metadata failed."
         ));
         // Without Developer Mode: admin rights don't help, so no prompt.
         assert!(!needs_admin(
@@ -431,7 +431,7 @@ mod tests {
 
     #[test]
     fn a_package_that_isnt_there_is_not_registered() {
-        assert!(!registered("Nectarlink.NoSuchPackage"));
+        assert!(!registered("Weavela.NoSuchPackage"));
     }
 
     #[test]

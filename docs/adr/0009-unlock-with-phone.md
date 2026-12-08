@@ -68,7 +68,7 @@ chunks whose OAEP label names the Windows user and the chunk's place, so a
 blob made for one user, or with its chunks reordered, doesn't open. Only the
 credential provider, running as SYSTEM, opens it. Turning the feature off
 deletes the key. So malware running as the user that gets `K` (by asking the
-phone's owner, or from NectarLink's memory) still has only a blob it can't
+phone's owner, or from Weavela's memory) still has only a blob it can't
 open.
 
 What each side holds:
@@ -110,7 +110,7 @@ What each side holds:
   it. An unlock already waiting on the phone ends too: the PC opens the
   password only if the same enrollment is still there. When Windows refuses
   the password the tile handed it (wrong password, not a locked account), the
-  tile tells NectarLink over the pipe, which forgets that user's enrollment and
+  tile tells Weavela over the pipe, which forgets that user's enrollment and
   asks to set it up again, so an old password isn't tried again and again under
   an account lockout policy. A forget message that doesn't parse, or names an
   invalid user, is ignored rather than read as "everyone".
@@ -118,20 +118,20 @@ What each side holds:
   `CPUS_LOGON` (sign-in and unlock were merged; `CPUS_UNLOCK_WORKSTATION` only in
   some setups), so the provider takes both but offers its tile only to the account
   already signed in to this session (WTS session user), and only while that
-  user's NectarLink serves the pipe. At the first sign-in after a restart nobody
+  user's Weavela serves the pipe. At the first sign-in after a restart nobody
   is signed in, so there's no tile; the app also answers only while the session
   is locked. A Windows restart always asks for the real password once: when
   Windows signs in by itself after an update and locks the session ("use my
-  sign-in info to finish setting up"), NectarLink answers only once Windows
+  sign-in info to finish setting up"), Weavela answers only once Windows
   has reported the session unlocked since that sign-in. It remembers that for
   the logon in a volatile registry value (gone at sign-out or restart) holding
-  the session, its logon time and the user's SID, so a NectarLink restart or
+  the session, its logon time and the user's SID, so a Weavela restart or
   update inside the same logon doesn't ask again. It's noted only when Windows
   positively says "unlocked" and gives a logon time; an error or an unknown
   state counts as locked.
 - **The pipe:** only SYSTEM may open it, and OWNER RIGHTS keeps the user who
   owns it from rewriting that. The tile talks only to a server that is the
-  NectarLink next to its DLL, running as the session's account in that session,
+  Weavela next to its DLL, running as the session's account in that session,
   since pipe names are machine-wide and another account could otherwise serve
   this session's pipe.
 - **Off by default**, behind a clear explanation.
@@ -142,7 +142,7 @@ What each side holds:
   while the existing Windows session is locked. The PC keeps one intent for
   ten seconds, tied to the requesting phone. The sign-in provider can consume
   it once and start the same biometric challenge for that phone.
-- **Only for accounts set up with a phone:** NectarLink serves the pipe only
+- **Only for accounts set up with a phone:** Weavela serves the pipe only
   once its user has set up a phone, and the tile shows only while the pipe is
   served, so other accounts on a PC where the provider is registered never see
   it.
@@ -155,8 +155,8 @@ What each side holds:
 - **Phone (Kotlin):** the Keystore key, the biometric prompt with a
   `CryptoObject`, and the protocol handler.
 - **Credential provider (`desktop/credprov`, Rust):** a small COM DLL in
-  LogonUI. It knows nothing about phones: it asks the user's NectarLink, over
-  a named pipe whose ACL admits only that user's NectarLink, for "the
+  LogonUI. It knows nothing about phones: it asks the user's Weavela, over
+  a named pipe whose ACL admits only that user's Weavela, for "the
   credential for user X", opens the sealed password it gets with the machine
   key, and serializes it. Kept small so it's easy
   to review.
@@ -216,12 +216,12 @@ What each side holds:
   present, per-use strong biometric, invalidated by a new fingerprint) and
   `unlock/UnlockPrompts.kt` (BiometricPrompt with a CryptoObject).
 - Credential provider: `desktop/credprov` (Rust; only for the account signed in to the locked session; the
-  pipe client checks the server is the NectarLink next to the DLL and connects
+  pipe client checks the server is the Weavela next to the DLL and connects
   at identification level; 40 s cap; panics caught). Its tile carries a picture
   (Windows 10 and later list a provider under "Sign-in options" by it), is never
   the default (the user picks it), and asks the phone as soon as it's picked,
   once per lock screen; its arrow asks again. What LogonUI asked and what it answered go to
-  the Application event log (source "NectarLink Unlock"), never names, SIDs or
+  the Application event log (source "Weavela Unlock"), never names, SIDs or
   passwords.
 - PC app: `win/unlock.rs` (registration, the SYSTEM-only pipe answering
   LogonUI in this session while it's locked, enrolling with a Windows password

@@ -13,7 +13,7 @@ import android.text.format.DateUtils
 import android.util.Log
 import android.widget.RemoteViews
 import androidx.core.content.edit
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.core.CoreState
 import app.nectarlink.android.core.CoreStatus
@@ -34,7 +34,7 @@ abstract class BloomWidget : AppWidgetProvider() {
     }
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        val core = (context.applicationContext as? NectarlinkApplication)?.core ?: return
+        val core = (context.applicationContext as? WeavelaApplication)?.core ?: return
         core.start()
         val state = core.state.value
         // While Core starts, the devices aren't loaded yet: keep what's drawn
@@ -44,7 +44,7 @@ abstract class BloomWidget : AppWidgetProvider() {
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) {
-        val state = (context.applicationContext as? NectarlinkApplication)?.core?.state?.value
+        val state = (context.applicationContext as? WeavelaApplication)?.core?.state?.value
         runCatching { manager.updateAppWidget(id, render(context, id, options, state)) }
             .onFailure { Log.w(TAG, "couldn't draw widget $id", it) }
     }
@@ -73,7 +73,7 @@ object Widgets {
     /** Redraws every placed widget, from [state] or Core's current one. */
     fun refreshAll(context: Context, state: CoreState? = null) {
         val manager = runCatching { AppWidgetManager.getInstance(context) }.getOrNull() ?: return
-        val current = state ?: (context.applicationContext as? NectarlinkApplication)?.core?.state?.value
+        val current = state ?: (context.applicationContext as? WeavelaApplication)?.core?.state?.value
         for (widget in providers) {
             val ids = runCatching { manager.getAppWidgetIds(ComponentName(context, widget.javaClass)) }.getOrNull()
             if (ids == null || ids.isEmpty()) continue

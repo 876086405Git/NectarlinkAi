@@ -12,7 +12,7 @@ import android.content.pm.PackageManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 
 /**
@@ -71,6 +71,6 @@ class LogAnswerReceiver : BroadcastReceiver() {
         val pc = intent.getStringExtra(LogRequests.EXTRA_PC) ?: return
         val share = intent.getBooleanExtra(LogRequests.EXTRA_SHARE, false)
         LogRequests.dismiss(context, pc)
-        (context.applicationContext as NectarlinkApplication).core.answerLogRequest(pc, share)
+        (context.applicationContext as WeavelaApplication).core.answerLogRequest(pc, share)
     }
 }

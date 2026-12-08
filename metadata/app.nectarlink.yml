@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# NectarLink's recipe for F-Droid, as it goes into fdroiddata
+# Weavela's recipe for F-Droid, as it goes into fdroiddata
 # (https://gitlab.com/fdroid/fdroiddata, metadata/app.nectarlink.yml). It builds
 # the `fdroid` flavor: the GitHub build without its self-updater
 # (docs/technical/app-stores.md). The texts F-Droid shows come from
@@ -15,7 +15,7 @@ IssueTracker: https://github.com/thtbee/nectarlink/issues
 Changelog: https://github.com/thtbee/nectarlink/blob/main/CHANGELOG.md
 Donate: https://buymeacoffee.com/thtbee_
 
-AutoName: NectarLink
+AutoName: Weavela
 
 RepoType: git
 Repo: https://github.com/thtbee/nectarlink.git

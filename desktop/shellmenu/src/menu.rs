@@ -4,7 +4,7 @@
 //! time Explorer opens a menu. Shared by source with the app.
 
 /// The key, under `HKEY_CURRENT_USER`.
-pub const KEY: &str = r"Software\Nectarlink\SendMenu";
+pub const KEY: &str = r"Software\Weavela\SendMenu";
 /// `REG_SZ`: the entry's title when it opens a list of phones.
 pub const TITLE: &str = "Title";
 /// `REG_MULTI_SZ`: one string per phone, from [`encode`].
@@ -17,7 +17,7 @@ pub struct Phone {
     pub id: String,
     /// Its name, its entry in the list of phones.
     pub name: String,
-    /// The entry's title when it's the only phone ("Send to Pixel with NectarLink").
+    /// The entry's title when it's the only phone ("Send to Pixel with Weavela").
     pub title: String,
 }
 
@@ -63,7 +63,7 @@ mod tests {
     use super::*;
 
     fn phone(id: &str, name: &str) -> Phone {
-        Phone { id: id.into(), name: name.into(), title: format!("Send to {name} with NectarLink") }
+        Phone { id: id.into(), name: name.into(), title: format!("Send to {name} with Weavela") }
     }
 
     #[test]

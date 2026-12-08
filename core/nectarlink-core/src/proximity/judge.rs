@@ -80,7 +80,7 @@ pub enum Radio {
     On,
     Off,
     /// Nearby devices isn't allowed (or Android is older than 12, where
-    /// scanning needs location, which NectarLink doesn't ask for).
+    /// scanning needs location, which Weavela doesn't ask for).
     NoPermission,
 }
 

@@ -4,7 +4,7 @@
 //! It talks to the Discord app on this PC through Discord's local Rich
 //! Presence IPC: a named pipe on Windows (`\\.\pipe\discord-ipc-N`), a Unix
 //! socket elsewhere (`discord-ipc-N` in `$XDG_RUNTIME_DIR`, `$TMPDIR` or
-//! `/tmp`). NectarlinkAi makes no network call of its own here; what's shown
+//! `/tmp`). Weavela makes no network call of its own here; what's shown
 //! leaves the PC only through Discord's own client.
 //!
 //! The protocol is small: every frame is a little-endian `u32` opcode, a
@@ -12,7 +12,7 @@
 //! (opcode 0) names the Discord application, Discord answers `READY`, and
 //! each `SET_ACTIVITY` command (opcode 1) sets or, without an activity,
 //! clears the status. Discord clears it too when the pipe closes, so it goes
-//! when NectarlinkAi quits.
+//! when Weavela quits.
 //!
 //! One worker thread owns the pipe, so the UI thread never waits on Discord.
 //! The hub wakes it when what's playing changes; while nothing should show it
@@ -41,7 +41,7 @@ use crate::{i18n::tr, state::PlayerView};
 // Set by the owner: the Discord application's id (developer portal).
 pub const DISCORD_APP_ID: &str = "";
 
-/// The Rich Presence art asset's key for NectarlinkAi's icon, uploaded to the
+/// The Rich Presence art asset's key for Weavela's icon, uploaded to the
 /// Discord application (developer portal › Rich Presence › Art Assets).
 const SMALL_IMAGE: &str = "nectarlink";
 
@@ -221,7 +221,7 @@ fn run(wake: &mpsc::Receiver<()>) {
                     }
                 }
                 if let Some(session) = link.as_mut() {
-                    let small_text = tr!("DiscordPresence", "via NectarlinkAi");
+                    let small_text = tr!("DiscordPresence", "via Weavela");
                     match session.set_activity(target, std::process::id(), &small_text) {
                         Ok(()) => {
                             shown = target.cloned();
@@ -622,13 +622,13 @@ mod tests {
         // Sampled at 1,000 s, 50 s in, 200 s long.
         assert_eq!(activity.start_ms, Some(950_000));
         assert_eq!(activity.end_ms, Some(1_150_000));
-        let json = activity.to_json("via NectarlinkAi");
+        let json = activity.to_json("via Weavela");
         assert_eq!(json["type"], 2);
         assert_eq!(json["details"], "Song");
         assert_eq!(json["state"], "Artist");
         assert_eq!(json["timestamps"]["start"], 950);
         assert_eq!(json["timestamps"]["end"], 1_150);
-        assert_eq!(json["assets"]["small_text"], "via NectarlinkAi");
+        assert_eq!(json["assets"]["small_text"], "via Weavela");
         assert_eq!(json["assets"]["small_image"], SMALL_IMAGE);
     }
 
@@ -792,8 +792,8 @@ mod tests {
         ]);
         let mut session = Session::open(discord, "123").unwrap();
         let activity = Activity::from_view(&view(PHONE, player("app", true))).unwrap();
-        session.set_activity(Some(&activity), 42, "via NectarlinkAi").unwrap();
-        session.set_activity(None, 42, "via NectarlinkAi").unwrap();
+        session.set_activity(Some(&activity), 42, "via Weavela").unwrap();
+        session.set_activity(None, 42, "via Weavela").unwrap();
         let told = session.stream.told();
         assert_eq!(told[0], (OP_HANDSHAKE, json!({ "v": 1, "client_id": "123" })));
         assert_eq!(told[1].0, OP_FRAME);

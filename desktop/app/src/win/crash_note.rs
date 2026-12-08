@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! A note of where NectarlinkAi crashed outside Rust, written by the crashing
+//! A note of where Weavela crashed outside Rust, written by the crashing
 //! process itself (#1099). Windows' own record of such a crash
 //! (`crash_events`) names only the module and the offset it stopped at; this
 //! adds what makes the crash readable with the build's symbols: the code, the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Nectar Island in the macOS menu bar: what NectarlinkAi's menu bar item shows
+//! Nectar Island in the macOS menu bar: what Weavela's menu bar item shows
 //! while something is live, and where the Island's card opens under it. Kept
 //! apart from AppKit so the rules are tested on every system; `mac/tray.rs`
 //! and `mac_status_item.mm` put the result on screen.
@@ -23,7 +23,7 @@ const MAX_NAME_CHARS: usize = 40;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(i32)]
 pub enum Glyph {
-    /// NectarlinkAi's own icon: nothing is live.
+    /// Weavela's own icon: nothing is live.
     App = 0,
     Call = 1,
     Transfer = 2,
@@ -138,7 +138,7 @@ pub fn look(live: &Live) -> Look {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Style {
     Off,
-    /// On NectarlinkAi's menu bar item, with its card under it.
+    /// On Weavela's menu bar item, with its card under it.
     MenuBar,
     /// The floating pill below the menu bar.
     Floating,
@@ -158,7 +158,7 @@ impl Style {
 
 /// Whether the Island shows a call where it can be seen, so the call's
 /// notification is left out (one surface per call): the Island on with its
-/// Calls, and NectarlinkAi's menu bar item in sight. Otherwise (a full-screen
+/// Calls, and Weavela's menu bar item in sight. Otherwise (a full-screen
 /// app, the menu bar set to hide, the item hidden or behind the camera
 /// housing) the card can't open under the item and the pill isn't over
 /// full-screen apps, so the notification rings.

@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package app.nectarlink.services.client
 
-object NectarlinkServiceContract {
+object WeavelaServiceContract {
     const val SERVICE_PACKAGE = "sn.nectarlink.services"
-    const val SERVICE_CLASS = "app.nectarlink.services.service.NectarlinkPrivilegedService"
+    const val SERVICE_CLASS = "app.nectarlink.services.service.WeavelaPrivilegedService"
     const val ACTION_BIND = "sn.nectarlink.services.ACTION_BIND"
     const val ACTION_SETTINGS = "sn.nectarlink.services.ACTION_SETTINGS"
 
     const val API_VERSION = 1
     const val MIN_SUPPORTED_API_VERSION = 1
 
-    /** Package prefix reserved for NectarLink app variants; never eligible for remote uninstall. */
+    /** Package prefix reserved for Weavela app variants; never eligible for remote uninstall. */
     const val OWN_PACKAGE_PREFIX = "app.nectarlink"
 
-    /** Only activity that may be launched from the background on behalf of NectarLink. */
+    /** Only activity that may be launched from the background on behalf of Weavela. */
     const val ALLOWED_BACKGROUND_ACTIVITY = "app.nectarlink.android.service.PcStartActivity"
 
     const val MIN_DISPLAY_DIMENSION = 16
@@ -49,12 +49,12 @@ object NectarlinkServiceContract {
 
     fun isValidPackageName(pkg: String): Boolean = PACKAGE_NAME_REGEX.matches(pkg)
 
-    fun isNectarlinkPackage(pkg: String): Boolean =
+    fun isWeavelaPackage(pkg: String): Boolean =
         pkg == OWN_PACKAGE_PREFIX || pkg.startsWith("$OWN_PACKAGE_PREFIX.")
 
     fun isAllowedUninstallPackage(pkg: String, extraForbiddenPackage: String? = null): Boolean {
         if (!isValidPackageName(pkg)) return false
-        if (isNectarlinkPackage(pkg) || pkg == SERVICE_PACKAGE || pkg.startsWith("$SERVICE_PACKAGE.")) return false
+        if (isWeavelaPackage(pkg) || pkg == SERVICE_PACKAGE || pkg.startsWith("$SERVICE_PACKAGE.")) return false
         if (extraForbiddenPackage != null && pkg == extraForbiddenPackage) return false
         return true
     }
@@ -69,7 +69,7 @@ object NectarlinkServiceContract {
 
     /**
      * Apps a PC may never stop, clear or turn off (#762): Android's own core,
-     * whatever NectarLink and Elevated run on (the shell is what the helper
+     * whatever Weavela and Elevated run on (the shell is what the helper
      * runs as), and the installer a PC's .apk goes through. The phone adds the
      * ones it reads when asked: its home screen, keyboard, texts and phone apps.
      */
@@ -93,7 +93,7 @@ object NectarlinkServiceContract {
 
     /** Whether the phone refuses to stop, clear or turn off [pkg] (App info opens for any app). */
     fun isProtectedApp(pkg: String, extraProtected: Set<String> = emptySet()): Boolean =
-        isNectarlinkPackage(pkg) ||
+        isWeavelaPackage(pkg) ||
             pkg == SERVICE_PACKAGE ||
             pkg.startsWith("$SERVICE_PACKAGE.") ||
             pkg in PROTECTED_APP_PACKAGES ||

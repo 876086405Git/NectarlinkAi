@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Folder Sync (§3.6 P2): one-way (Phone → PC) and two-way folder
-//! synchronization over the NectarlinkAi storage service (`storage.list`,
+//! synchronization over the Weavela storage service (`storage.list`,
 //! `storage.read`, `storage.write`), with conflict-safe renaming so neither
 //! side's edits are ever lost.
 
@@ -74,7 +74,7 @@ fn show_progress(rule: &FolderSyncRule, phone: &str, done: usize, total: usize, 
             key: rule.id.clone(),
             title: rule.phone_folder.clone(),
             body: rule.pc_folder.clone(),
-            attribution: "NectarlinkAi".into(),
+            attribution: "Weavela".into(),
             icon: None,
             image: None,
             actions: Vec::new(),

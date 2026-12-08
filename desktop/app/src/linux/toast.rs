@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, mpsc};
 use std::time::Duration;
 
-pub const AUMID: &str = "Nectarlink.Desktop";
+pub const AUMID: &str = "Weavela.Desktop";
 pub const CALL_ANSWER: &str = "answer";
 pub const CALL_DECLINE: &str = "decline";
 pub const CALL_END: &str = "end";
@@ -671,7 +671,7 @@ fn format_summary(title: &str, attribution: &str) -> String {
     } else if !attribution.trim().is_empty() {
         attribution.trim().to_string()
     } else {
-        "NectarlinkAi".to_string()
+        "Weavela".to_string()
     }
 }
 
@@ -814,7 +814,7 @@ fn send_notification(
             Some("org.freedesktop.Notifications"),
             "Notify",
             &(
-                "NectarlinkAi",
+                "Weavela",
                 replaces_id,
                 icon_path,
                 summary,

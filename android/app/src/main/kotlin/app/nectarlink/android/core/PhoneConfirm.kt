@@ -23,7 +23,7 @@ import app.nectarlink.android.companion.PcCompanion
  * build, where uninstalling and deleting need a yes on the device itself:
  * Android's own uninstall dialog for an app, and its "Move to trash?" for
  * photos and videos. The dialog opens straight away when Android lets
- * NectarLink open a screen now (it's in front, or the PC is its companion
+ * Weavela open a screen now (it's in front, or the PC is its companion
  * device); a notification waits for a tap either way, since Android drops a
  * blocked start without a word.
  */

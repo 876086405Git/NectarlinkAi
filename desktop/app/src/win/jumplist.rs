@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Windows Taskbar Jump List: quick user tasks when right-clicking the
-//! NectarlinkAi icon on the taskbar or Start menu (`ICustomDestinationList`).
+//! Weavela icon on the taskbar or Start menu (`ICustomDestinationList`).
 
 use std::path::Path;
 
@@ -21,7 +21,7 @@ use windows::{
 use super::with_com;
 use crate::i18n::tr;
 
-/// The command-line flag Jump List tasks pass back to NectarlinkAi.
+/// The command-line flag Jump List tasks pass back to Weavela.
 pub const ARG: &str = "--task";
 
 /// The 5 user tasks shown in the Windows Taskbar Jump List: `(action,

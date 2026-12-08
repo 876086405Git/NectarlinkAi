@@ -100,7 +100,7 @@ internal object ShellTethering {
                 "onResult" -> report(args?.getOrNull(0) as? Int ?: 0).let { null }
                 "hashCode" -> System.identityHashCode(binder)
                 "equals" -> args?.getOrNull(0) === self
-                "toString" -> "NectarlinkTetheringListener"
+                "toString" -> "WeavelaTetheringListener"
                 else -> null
             }
         }.also { self = it }

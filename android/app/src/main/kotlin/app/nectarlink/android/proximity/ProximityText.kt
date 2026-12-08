@@ -57,7 +57,7 @@ fun counting(view: ProximityView?): Boolean = view?.reason == REASON_OVERRIDE &&
 
 /** Why only "On the same network" can be picked. */
 enum class BluetoothBlock {
-    /** Android 8 to 11 scan only with location, which NectarLink never asks for. */
+    /** Android 8 to 11 scan only with location, which Weavela never asks for. */
     OLD_ANDROID,
 
     /** The PC says it has no Bluetooth. */

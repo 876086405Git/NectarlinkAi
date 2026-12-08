@@ -316,7 +316,7 @@ pub enum TrayClickAction {
     Flyout,
     /// Show or hide the File Shelf.
     Shelf,
-    /// Open NectarlinkAi with the Send files picker.
+    /// Open Weavela with the Send files picker.
     SendFiles,
     /// Show the phone's screen.
     Mirror,
@@ -513,7 +513,7 @@ tray_click!(
 );
 
 /// The double-click setting for a settings file from before it existed: a
-/// double-click opened NectarlinkAi when a left-click did, and added nothing
+/// double-click opened Weavela when a left-click did, and added nothing
 /// when a left-click showed Now playing. "none" keeps that, and keeps one
 /// click on the flyout from waiting to see if a second follows.
 fn legacy_tray_double_click(left: &str) -> String {
@@ -692,7 +692,7 @@ static USB_DEBUGGING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 static SYNC_WIFI_ONLY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 static OPEN_SHARED_FILES: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 static RING_SOUND: std::sync::Mutex<Option<PathBuf>> = std::sync::Mutex::new(None);
-/// The folder the user chose for received files (`None` = `Downloads\Nectarlink`).
+/// The folder the user chose for received files (`None` = `Downloads\Weavela`).
 static RECEIVED_FOLDER: std::sync::Mutex<Option<PathBuf>> = std::sync::Mutex::new(None);
 
 static FOLDER_SYNC_RULES: std::sync::OnceLock<std::sync::Mutex<Vec<crate::folder_sync::FolderSyncRule>>> =
@@ -742,7 +742,7 @@ pub fn set_mirror_quality(quality: &str) {
     quality.clone_into(&mut MIRROR_QUALITY.lock().unwrap_or_else(|e| e.into_inner()));
 }
 
-/// Whether NectarlinkAi uses phones' USB debugging (adb) at all (#439). Off,
+/// Whether Weavela uses phones' USB debugging (adb) at all (#439). Off,
 /// it never asks a phone on a cable for it: no USB connection, pairing,
 /// installing or starting Elevated over USB. Read at startup.
 pub fn usb_debugging() -> bool {
@@ -1409,7 +1409,7 @@ pub struct Settings {
     /// reduced motion or battery saver whatever this says).
     #[serde(default = "default_true", alias = "comb_motion")]
     pub comb_motion: bool,
-    /// Closing the window keeps NectarlinkAi running in the tray.
+    /// Closing the window keeps Weavela running in the tray.
     #[serde(default = "default_close_to_tray", alias = "close_to_tray")]
     pub close_to_tray: bool,
     /// The user has said what closing the window does (#814): the first close
@@ -1517,7 +1517,7 @@ pub struct Settings {
     /// (#1090). Answering the call still pauses or lowers it. On by default.
     #[serde(default = "default_true", alias = "call_media_skip_quiet")]
     pub call_media_skip_quiet: bool,
-    /// Play one at a time (#867): pressing Play in NectarlinkAi first pauses
+    /// Play one at a time (#867): pressing Play in Weavela first pauses
     /// every other player it shows, this PC's and the phones'.
     #[serde(alias = "exclusive_playback")]
     pub exclusive_playback: bool,
@@ -1678,7 +1678,7 @@ pub struct Settings {
     /// doesn't.
     #[serde(skip_serializing_if = "Option::is_none", alias = "start_with_windows")]
     pub start_with_windows: Option<bool>,
-    /// Where voice recordings from phones are saved (`None` = `Documents\Nectarlink Recordings`).
+    /// Where voice recordings from phones are saved (`None` = `Documents\Weavela Recordings`).
     #[serde(skip_serializing_if = "Option::is_none", alias = "recordings_folder")]
     pub recordings_folder: Option<PathBuf>,
     /// Output format for saved voice recordings (`m4a`, `mp3`, `wav`, or `flac`).
@@ -1739,7 +1739,7 @@ pub struct Settings {
     /// conversations (`GET /v1/notifications`, `GET /v1/messages`); off by default.
     #[serde(default, alias = "local_api_private")]
     pub local_api_private: bool,
-    /// Whether AI agents may use NectarlinkAi through MCP, the CLI or the v2
+    /// Whether AI agents may use Weavela through MCP, the CLI or the v2
     /// API (off by default; see `crate::agents`).
     pub agent_access_enabled: bool,
     /// Every agent is read-only, whatever its own permissions say.
@@ -1748,10 +1748,10 @@ pub struct Settings {
     #[serde(default = "default_true", alias = "clipboard_auto_copy_received_files")]
     pub clipboard_auto_copy_received_files: bool,
     /// Open a single photo or document shared from the phone as soon as it
-    /// arrives. Off by default: it's saved in Downloads\Nectarlink either way.
+    /// arrives. Off by default: it's saved in Downloads\Weavela either way.
     #[serde(default, alias = "open_shared_files")]
     pub open_shared_files: bool,
-    /// Where files received from devices are saved (`None` = `Downloads\Nectarlink`).
+    /// Where files received from devices are saved (`None` = `Downloads\Weavela`).
     #[serde(skip_serializing_if = "Option::is_none", alias = "received_folder")]
     pub received_folder: Option<PathBuf>,
     /// Show a floating drop pill when dragging files to the screen edge (Windows, off by default).
@@ -1841,7 +1841,7 @@ pub struct Settings {
     /// How big the Island draws, in percent ([`ISLAND_SIZES`]), on top of `ui_scale`.
     #[serde(default = "default_percent")]
     pub nectar_island_size: u16,
-    /// On a Mac, Nectar Island in the menu bar: NectarlinkAi's menu bar item
+    /// On a Mac, Nectar Island in the menu bar: Weavela's menu bar item
     /// shows what's live (a call's time, a transfer's percentage, a badge for
     /// media) and opens the Island's card under it. On by default; the
     /// floating pill (`nectar_island`) takes its place while that's on.
@@ -1926,7 +1926,7 @@ pub struct Settings {
     /// Whether the main window was maximized when last open.
     #[serde(default, alias = "window_maximized")]
     pub window_maximized: bool,
-    /// Exclude NectarlinkAi windows from screen sharing and screenshots (Windows 10 2004+).
+    /// Exclude Weavela windows from screen sharing and screenshots (Windows 10 2004+).
     #[serde(default, alias = "hide_from_screen_capture")]
     pub hide_from_screen_capture: bool,
     /// The sound file this PC rings with when a phone finds it (`None` is the default sound).
@@ -2352,7 +2352,7 @@ impl Settings {
         }
     }
 
-    /// Settings saves every field, so a Mac that ran NectarlinkAi before the one-color menu bar icon
+    /// Settings saves every field, so a Mac that ran Weavela before the one-color menu bar icon
     /// became the default has `trayOneColour: false` in its file without having chosen it. Once,
     /// on macOS, that is moved to the default; a choice made afterwards is kept.
     fn move_tray_icon_default(&mut self) {
@@ -3680,7 +3680,7 @@ mod tests {
         assert_eq!(old.tray_double_click, "none");
         // A middle-click kept running at once: a middle double-click does nothing.
         assert_eq!(old.tray_middle_double_click, "none");
-        // A left-click that opened NectarlinkAi: a double-click opened it too.
+        // A left-click that opened Weavela: a double-click opened it too.
         fs::write(dir.path().join(FILE_NAME), r#"{ "trayLeftClick": "open" }"#).unwrap();
         assert_eq!(Settings::load(dir.path()).tray_double_click, "open");
         // Once chosen, the choice is kept whatever the left-click does.
@@ -3691,7 +3691,7 @@ mod tests {
 
     #[test]
     fn received_files_go_to_the_default_until_a_folder_is_chosen() {
-        let default = PathBuf::from("Downloads").join("Nectarlink");
+        let default = PathBuf::from("Downloads").join("Weavela");
         assert_eq!(pick_received_folder(None, default.clone()), (default.clone(), false));
         assert_eq!(
             pick_received_folder(Some(Path::new("")), default.clone()),

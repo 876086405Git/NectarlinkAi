@@ -266,10 +266,10 @@ pub fn adapters() -> Adapters {
     found
 }
 
-/// NectarlinkAi's own firewall rule, named as setup names it
-/// (desktop/installer/nectarlink.nsi). Never NectarlinkAi itself: that's what
+/// Weavela's own firewall rule, named as setup names it
+/// (desktop/installer/nectarlink.nsi). Never Weavela itself: that's what
 /// Windows names the rules it makes from its "allow access" prompt.
-const FIREWALL_RULE: &str = "NectarlinkAi phone connections";
+const FIREWALL_RULE: &str = "Weavela phone connections";
 
 /// Lets `exe` through the firewall on all network profiles, removing any
 /// rules that block it. Asks for administrator rights (the UAC prompt) and
@@ -314,7 +314,7 @@ pub fn fix_firewall(exe: &Path) -> windows::core::Result<bool> {
 }
 
 /// Opens Windows Defender Firewall's Control Panel / settings page so the user
-/// can inspect or toggle NectarlinkAi directly.
+/// can inspect or toggle Weavela directly.
 pub fn open_firewall_settings() -> bool {
     let mut info = SHELLEXECUTEINFOW {
         cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,

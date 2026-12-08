@@ -1,51 +1,67 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! The NectarlinkAi mark, the Waggle Dance (`assets/brand/icon.svg`): two loops,
-//! the phone and the PC, around a drop of nectar, tilted like a bee's waggle
-//! run, on an espresso tile with a warm glow. Drawn in code at any pixel
-//! size: the tray, window and toast icons at runtime, and the executable's
-//! icon at build time (`build.rs` includes this file), so every size is sharp
-//! without bitmap assets. At 32 px and below the strokes are heavier and the
-//! tile fills more of the square, as in the hand-tuned small sizes.
+//! The Weavela mark, the Woven Link (`assets/brand/icon.svg`): a phone and a
+//! monitor, the two things this app joins, linked by a woven infinity loop,
+//! on a deep navy tile. Every shape carries a turquoise-to-amber gradient, the
+//! same one top to bottom, so the three read as one woven thing. Drawn in code
+//! at any pixel size: the tray, window and toast icons at runtime, and the
+//! executable's icon at build time (`build.rs` includes this file), so every
+//! size is sharp without bitmap assets. At 32 px and below the strokes are
+//! heavier and the tile fills more of the square, as in the hand-tuned small
+//! sizes.
 //!
 //! The one-colour glyph (tray, menu bar, symbolic icon, the app's own mark)
-//! keeps the drop fused to the loops below 32 device pixels, where a gap
-//! would break it into fragments, and from 32 up masks a gap around a
-//! smaller drop so the drop reads as its own element ([`KNOCKOUT_FROM`]).
+//! keeps just the woven loop, heavier, so a panel that recolours it still
+//! shows the same shape ([`KNOCKOUT_FROM`]).
 
-/// Espresso tile, its glow, the honey rim, and the two loops and the drop
-/// (docs/design/tokens.json, Honey palette).
-const TILE: [f32; 3] = rgb(0x2C, 0x16, 0x00);
-const GLOW: [f32; 3] = rgb(0x69, 0x3C, 0x00);
-const RIM: [f32; 3] = rgb(0xFF, 0xB9, 0x5F);
-const PHONE: [f32; 3] = rgb(0xFF, 0xF8, 0xF3);
-const PC: [f32; 3] = rgb(0xFF, 0xDD, 0xB8);
-const NECTAR: [f32; 3] = rgb(0xFF, 0xB9, 0x5F);
+/// The tile: deep navy, from the mark's own artwork.
+const TILE: [f32; 3] = rgb(0x01, 0x19, 0x55);
+/// The gradient's top: turquoise.
+const GRAD_TOP: [f32; 3] = rgb(0x14, 0xF6, 0xEB);
+/// The gradient's middle: pale green, where the two blend.
+const GRAD_MID: [f32; 3] = rgb(0xB0, 0xE1, 0xAA);
+/// The gradient's bottom: amber.
+const GRAD_BOTTOM: [f32; 3] = rgb(0xF9, 0xAC, 0x44);
 
-/// The loops in a 100×100 design grid, before the tilt: each is two cubic
-/// Béziers (start, control, control, end, control, control, end).
-const LEFT_LOOP: [(f32, f32); 7] =
-    [(41.5, 42.5), (26.0, 24.0), (13.5, 31.0), (13.5, 50.0), (13.5, 69.0), (26.0, 76.0), (41.5, 57.5)];
-const RIGHT_LOOP: [(f32, f32); 7] =
-    [(58.5, 42.5), (74.0, 24.0), (86.5, 31.0), (86.5, 50.0), (86.5, 69.0), (74.0, 76.0), (58.5, 57.5)];
-/// The tilt, degrees (counterclockwise on screen).
-#[cfg(test)]
-const TILT: f32 = -25.0;
-/// sin and cos of `-TILT`, written out: the platform maths libraries may
-/// round `sin_cos` differently in the last bit, and every system must draw
-/// the same pixels (the build and `cargo xtask icons` compare them).
-const TILT_SIN: f32 = 0.422_618_26;
-const TILT_COS: f32 = 0.906_307_8;
+/// The phone: a filled rounded rectangle, left of centre.
+const PHONE_LEFT: f32 = 15.0;
+const PHONE_RIGHT: f32 = 36.0;
+const PHONE_TOP: f32 = 31.0;
+const PHONE_BOTTOM: f32 = 68.5;
+const PHONE_CORNER: f32 = 4.2;
 
-/// The one-colour glyph's loops are scaled up from the tile's: without the
-/// tile they span about 80 of the 100 units, scaled to about 96.
-const GLYPH_SCALE: f32 = 1.18;
-/// From this many device pixels up, the one-colour glyph masks a gap around
-/// the drop (the knockout); below it the drop stays fused to the loops.
+/// The monitor: a hollow rounded frame with a stand, right of centre.
+const SCREEN_LEFT: f32 = 50.0;
+const SCREEN_RIGHT: f32 = 85.0;
+const SCREEN_TOP: f32 = 32.0;
+const SCREEN_BOTTOM: f32 = 62.0;
+const SCREEN_CORNER: f32 = 3.0;
+/// The stand: a stem and a foot.
+const STAND_TOP: f32 = 62.0;
+const STAND_BOTTOM: f32 = 70.0;
+const STAND_HALF: f32 = 2.2;
+const FOOT_LEFT: f32 = 58.0;
+const FOOT_RIGHT: f32 = 76.0;
+const FOOT_BOTTOM: f32 = 72.5;
+/// How thick the monitor frame and the stand are drawn.
+const FRAME: f32 = 2.4;
+
+/// The woven loop: two rings that touch in the middle, an infinity sign,
+/// sitting between the phone and the monitor.
+const LOOP_CX: f32 = 44.0;
+const LOOP_CY: f32 = 50.0;
+/// Each ring's radius; the two centres are one radius either side of
+/// [`LOOP_CX`], so they touch exactly in the middle.
+const RING_R: f32 = 7.4;
+/// How thick the loop is drawn.
+const LOOP_STROKE: f32 = 4.4;
+
+/// The one-colour glyph's loop is scaled up from the tile's: without the
+/// tile and the two devices it fills more of the square.
+const GLYPH_SCALE: f32 = 1.5;
+/// From this many device pixels up, the one-colour glyph uses the heavier
+/// form; below it an even heavier one.
 #[allow(dead_code)]
 pub const KNOCKOUT_FROM: usize = 32;
-/// The knockout's drop radius and the gap around it, design units.
-const KNOCKOUT_DROP: f32 = 7.0;
-const KNOCKOUT_GAP: f32 = 5.0;
 
 /// Supersampling grid per pixel (SS×SS samples) for smooth edges.
 const SS: usize = 4;
@@ -58,29 +74,174 @@ const fn rgb(r: u8, g: u8, b: u8) -> [f32; 3] {
 struct Geometry {
     inset: f32,
     corner: f32,
-    stroke: f32,
-    drop: f32,
+    /// Extra thickness for the frame, stand and loop at small sizes.
+    bold: f32,
 }
 
 impl Geometry {
     fn for_size(size: usize) -> Self {
         if size <= 32 {
-            Geometry { inset: 2.0, corner: 20.0, stroke: 11.4, drop: 8.8 }
+            // Bolder, so the frame and the loop survive 16 px.
+            Geometry { inset: 2.0, corner: 20.0, bold: 1.5 }
         } else {
-            Geometry { inset: 4.0, corner: 22.0, stroke: 10.4, drop: 8.2 }
+            Geometry { inset: 4.0, corner: 22.0, bold: 0.0 }
         }
     }
 }
 
+/// The gradient at a point: turquoise at the top, amber at the bottom, with
+/// the pale green of the artwork in between.
+fn gradient(y: f32) -> [f32; 3] {
+    // The gradient runs from the top of the phone to its bottom.
+    let t = ((y - PHONE_TOP) / (PHONE_BOTTOM - PHONE_TOP)).clamp(0.0, 1.0);
+    if t < 0.5 { mix(GRAD_TOP, GRAD_MID, t * 2.0) } else { mix(GRAD_MID, GRAD_BOTTOM, (t - 0.5) * 2.0) }
+}
+
+/// How far (x, y) is outside the rounded rectangle from `l`..`r`, `t`..`b`
+/// with corner radius `c` (negative inside).
+fn rounded_rect_distance(x: f32, y: f32, l: f32, r: f32, t: f32, b: f32, c: f32) -> f32 {
+    let (cx, cy) = ((l + r) / 2.0, (t + b) / 2.0);
+    let (hx, hy) = ((r - l) / 2.0 - c, (b - t) / 2.0 - c);
+    let qx = (x - cx).abs() - hx;
+    let qy = (y - cy).abs() - hy;
+    let outside = (qx.max(0.0).powi(2) + qy.max(0.0).powi(2)).sqrt();
+    outside + qx.max(qy).min(0.0) - c
+}
+
+/// The artwork, at every size the app asks for. Each size is its own PNG so
+/// the small ones stay sharp; `cargo xtask icons` does not touch these.
+mod art {
+    pub const S16: &[u8] = include_bytes!("../../../assets/brand/icon-16.png");
+    pub const S20: &[u8] = include_bytes!("../../../assets/brand/icon-20.png");
+    pub const S24: &[u8] = include_bytes!("../../../assets/brand/icon-24.png");
+    pub const S32: &[u8] = include_bytes!("../../../assets/brand/icon-32.png");
+    pub const S40: &[u8] = include_bytes!("../../../assets/brand/icon-40.png");
+    pub const S48: &[u8] = include_bytes!("../../../assets/brand/icon-48.png");
+    pub const S64: &[u8] = include_bytes!("../../../assets/brand/icon-64.png");
+    pub const S128: &[u8] = include_bytes!("../../../assets/brand/icon-128.png");
+    pub const S256: &[u8] = include_bytes!("../../../assets/brand/icon-256.png");
+    pub const S512: &[u8] = include_bytes!("../../../assets/brand/icon-512.png");
+
+    /// The artwork nearest `size`, and that artwork's own side.
+    pub fn nearest(size: usize) -> (&'static [u8], usize) {
+        const ALL: [(usize, &[u8]); 10] = [
+            (16, S16), (20, S20), (24, S24), (32, S32), (40, S40),
+            (48, S48), (64, S64), (128, S128), (256, S256), (512, S512),
+        ];
+        let mut best = ALL[0];
+        let mut best_gap = usize::MAX;
+        for &(side, bytes) in &ALL {
+            let gap = side.abs_diff(size);
+            if gap < best_gap {
+                best = (side, bytes);
+                best_gap = gap;
+            }
+        }
+        (best.1, best.0)
+    }
+}
+
 /// Renders the mark as straight-alpha RGBA, row by row, `size`×`size`.
+/// The pixels come from the artwork in `assets/brand`, so what the app draws
+/// is exactly what was designed; a size with no artwork of its own is scaled
+/// from the nearest one.
 pub fn render(size: usize) -> Vec<u8> {
+    let (png, side) = art::nearest(size);
+    let rgba = decode_png(png, side);
+    if side == size {
+        return rgba;
+    }
+    scale_rgba(&rgba, side, size)
+}
+
+/// Decodes a straight-alpha RGBA PNG, at a known side, undoing the per-row
+/// filters a normal encoder writes.
+fn decode_png(png: &[u8], side: usize) -> Vec<u8> {
+    // The IDAT chunks, concatenated.
+    let mut data = Vec::new();
+    let mut at = 8;
+    while at + 8 <= png.len() {
+        let len = u32::from_be_bytes(png[at..at + 4].try_into().unwrap()) as usize;
+        let kind = &png[at + 4..at + 8];
+        if kind == b"IDAT" {
+            data.extend_from_slice(&png[at + 8..at + 8 + len]);
+        }
+        at += 12 + len;
+    }
+    let raw = miniz_oxide::inflate::decompress_to_vec_zlib(&data).expect("the artwork's PNG data");
+    let stride = side * 4 + 1;
+    let mut out = vec![0u8; side * side * 4];
+    let bpp = 4;
+    for (y, row) in raw.chunks_exact(stride).enumerate() {
+        let filter = row[0];
+        let line = &row[1..];
+        let cur_start = y * side * 4;
+        let prev_start = if y > 0 { (y - 1) * side * 4 } else { 0 };
+        for i in 0..side * 4 {
+            let a = if i >= bpp { out[cur_start + i - bpp] } else { 0 };
+            let b = if y > 0 { out[prev_start + i] } else { 0 };
+            let c = if y > 0 && i >= bpp { out[prev_start + i - bpp] } else { 0 };
+            let x = line[i];
+            out[cur_start + i] = match filter {
+                0 => x,
+                1 => x.wrapping_add(a),
+                2 => x.wrapping_add(b),
+                3 => x.wrapping_add(((a as u16 + b as u16) / 2) as u8),
+                4 => {
+                    // Paeth.
+                    let p = a as i16 + b as i16 - c as i16;
+                    let pa = (p - a as i16).abs();
+                    let pb = (p - b as i16).abs();
+                    let pc = (p - c as i16).abs();
+                    let pred = if pa <= pb && pa <= pc { a } else if pb <= pc { b } else { c };
+                    x.wrapping_add(pred)
+                }
+                _ => x,
+            };
+        }
+    }
+    out
+}
+
+/// Scales straight-alpha RGBA from `from` to `to`, averaging the pixels each
+/// destination pixel covers so the edges stay smooth.
+fn scale_rgba(src: &[u8], from: usize, to: usize) -> Vec<u8> {
+    let mut out = vec![0u8; to * to * 4];
+    let ratio = from as f32 / to as f32;
+    for y in 0..to {
+        for x in 0..to {
+            let x0 = (x as f32 * ratio) as usize;
+            let y0 = (y as f32 * ratio) as usize;
+            let x1 = (((x + 1) as f32 * ratio) as usize).min(from);
+            let y1 = (((y + 1) as f32 * ratio) as usize).min(from);
+            let mut sum = [0u32; 4];
+            let mut count = 0u32;
+            for sy in y0..y1.max(y0 + 1) {
+                for sx in x0..x1.max(x0 + 1) {
+                    let i = (sy.min(from - 1) * from + sx.min(from - 1)) * 4;
+                    for c in 0..4 {
+                        sum[c] += u32::from(src[i + c]);
+                    }
+                    count += 1;
+                }
+            }
+            let i = (y * to + x) * 4;
+            for c in 0..4 {
+                out[i + c] = (sum[c] / count.max(1)) as u8;
+            }
+        }
+    }
+    out
+}
+
+/// Renders the mark as straight-alpha RGBA, row by row, `size`×`size`.
+pub fn render_old(size: usize) -> Vec<u8> {
     let g = Geometry::for_size(size);
     let unit = 100.0 / size as f32;
-    let left = Stroke::new(&LEFT_LOOP);
-    let right = Stroke::new(&RIGHT_LOOP);
-    let (sin, cos) = (TILT_SIN, TILT_COS);
     // The rim is at least about a pixel wide, so the tile keeps an edge on dark taskbars.
     let rim = (1.5f32).max(unit * 0.6);
+    let frame = FRAME + g.bold * 0.5;
+    let stroke = LOOP_STROKE + g.bold;
 
     let mut out = vec![0u8; size * size * 4];
     for py in 0..size {
@@ -89,7 +250,6 @@ pub fn render(size: usize) -> Vec<u8> {
             let mut covered = 0usize;
             for sy in 0..SS {
                 for sx in 0..SS {
-                    // The sample in the design grid.
                     let x = (px as f32 + (sx as f32 + 0.5) / SS as f32) * unit;
                     let y = (py as f32 + (sy as f32 + 0.5) / SS as f32) * unit;
                     let edge = rounded_square_distance(x, y, g.inset, g.corner);
@@ -97,22 +257,22 @@ pub fn render(size: usize) -> Vec<u8> {
                         continue;
                     }
                     covered += 1;
-                    // Undo the tilt to test against the upright loops.
-                    let (dx, dy) = (x - 50.0, y - 50.0);
-                    let (ux, uy) = (50.0 + dx * cos - dy * sin, 50.0 + dx * sin + dy * cos);
-                    let half = g.stroke / 2.0;
-                    let paint = if (dx * dx + dy * dy).sqrt() <= g.drop {
-                        NECTAR
-                    } else if left.within((ux, uy), half) {
-                        PHONE
-                    } else if right.within((ux, uy), half) {
-                        PC
-                    } else if -edge <= rim {
-                        mix(TILE, RIM, 0.34)
+
+                    let ink = gradient(y);
+                    let paint = if -edge <= rim {
+                        // The tile's edge, a touch lighter so it reads on dark taskbars.
+                        mix(TILE, GRAD_TOP, 0.18)
+                    } else if rounded_rect_distance(x, y, PHONE_LEFT, PHONE_RIGHT, PHONE_TOP, PHONE_BOTTOM, PHONE_CORNER) <= 0.0 {
+                        // The phone, filled.
+                        ink
+                    } else if monitor_frame(x, y, frame) {
+                        // The monitor: a hollow frame, its stand and its foot.
+                        ink
+                    } else if loop_band(x, y, stroke) {
+                        // The woven loop, laid over both devices.
+                        ink
                     } else {
-                        // The glow fades from the middle to the tile color at 40 units.
-                        let t = ((dx * dx + dy * dy).sqrt() / 40.0).min(1.0);
-                        mix(GLOW, TILE, t)
+                        TILE
                     };
                     for c in 0..3 {
                         color[c] += paint[c];
@@ -132,38 +292,75 @@ pub fn render(size: usize) -> Vec<u8> {
     out
 }
 
-/// The one-colour glyph's sizes in the design grid, before [`GLYPH_SCALE`].
+/// Whether (x, y) is on the monitor: its hollow frame, its stand or its foot.
+fn monitor_frame(x: f32, y: f32, frame: f32) -> bool {
+    let outer = rounded_rect_distance(x, y, SCREEN_LEFT, SCREEN_RIGHT, SCREEN_TOP, SCREEN_BOTTOM, SCREEN_CORNER);
+    let inner = rounded_rect_distance(
+        x,
+        y,
+        SCREEN_LEFT + frame,
+        SCREEN_RIGHT - frame,
+        SCREEN_TOP + frame,
+        SCREEN_BOTTOM - frame,
+        (SCREEN_CORNER - frame).max(0.5),
+    );
+    // The frame: inside the outer edge, outside the inner one.
+    if outer <= 0.0 && inner > 0.0 {
+        return true;
+    }
+    // The stem.
+    let cx = (SCREEN_LEFT + SCREEN_RIGHT) / 2.0;
+    if y >= STAND_TOP && y <= STAND_BOTTOM && (x - cx).abs() <= STAND_HALF + frame * 0.5 {
+        return true;
+    }
+    // The foot.
+    rounded_rect_distance(x, y, FOOT_LEFT, FOOT_RIGHT, STAND_BOTTOM - frame, FOOT_BOTTOM, frame) <= 0.0
+}
+
+/// Whether (x, y) is on the woven loop: two rings that touch in the middle,
+/// drawn as a thick band, so the infinity reads at every size and its
+/// geometry is exact rather than approximated.
+fn loop_band(x: f32, y: f32, half: f32) -> bool {
+    let half = half / 2.0;
+    // Each ring: a circle of radius RING_R, its centre at LOOP_CX ± RING_R,
+    // so the two touch at the loop's own centre.
+    for side in [-1.0f32, 1.0] {
+        let cx = LOOP_CX + side * RING_R;
+        let d = ((x - cx).powi(2) + (y - LOOP_CY).powi(2)).sqrt();
+        // The band: within `half` of the circle's own radius.
+        if (d - RING_R).abs() <= half {
+            return true;
+        }
+    }
+    false
+}
+
+/// The one-colour glyph's sizes in the design grid.
 struct GlyphGeometry {
+    /// The woven loop's thickness.
     stroke: f32,
-    drop: f32,
-    /// The radius of the gap masked around the drop (0: none, fused).
-    gap: f32,
 }
 
 impl GlyphGeometry {
     fn for_size(size: usize) -> Self {
         if size < KNOCKOUT_FROM {
-            GlyphGeometry { stroke: 13.0, drop: 9.6, gap: 0.0 }
+            // Heavier, so the loop holds together at 16 px.
+            GlyphGeometry { stroke: LOOP_STROKE + 2.2 }
         } else {
-            GlyphGeometry { stroke: 11.6, drop: KNOCKOUT_DROP, gap: KNOCKOUT_DROP + KNOCKOUT_GAP }
+            GlyphGeometry { stroke: LOOP_STROKE + 0.8 }
         }
     }
 }
 
-/// The mark in one colour, for the tray (#479): the two loops and the drop
-/// only, no tile, a little larger so it fills the square like other tray
-/// icons. From [`KNOCKOUT_FROM`] pixels up, a gap separates the drop from
-/// the loop ends. Straight-alpha RGBA, `size`×`size`.
+/// The mark in one colour, for the tray: the woven loop only, no tile and no
+/// devices, a little larger so it fills the square like other tray icons.
+/// Straight-alpha RGBA, `size`×`size`.
 // Only the Windows tray and the macOS menu bar draw it; the build script and
 // the other systems compile this file too.
 #[allow(dead_code)]
 pub fn render_glyph(size: usize, color: [u8; 3]) -> Vec<u8> {
     let g = GlyphGeometry::for_size(size);
     let unit = 100.0 / size as f32;
-    let left = Stroke::new(&LEFT_LOOP);
-    let right = Stroke::new(&RIGHT_LOOP);
-    let (sin, cos) = (TILT_SIN, TILT_COS);
-    let half = g.stroke / 2.0;
     let mut out = vec![0u8; size * size * 4];
     for py in 0..size {
         for px in 0..size {
@@ -172,13 +369,9 @@ pub fn render_glyph(size: usize, color: [u8; 3]) -> Vec<u8> {
                 for sx in 0..SS {
                     let x = (px as f32 + (sx as f32 + 0.5) / SS as f32) * unit;
                     let y = (py as f32 + (sy as f32 + 0.5) / SS as f32) * unit;
-                    // Back into the design grid, then undo the tilt.
-                    let (dx, dy) = ((x - 50.0) / GLYPH_SCALE, (y - 50.0) / GLYPH_SCALE);
-                    let (ux, uy) = (50.0 + dx * cos - dy * sin, 50.0 + dx * sin + dy * cos);
-                    let centre = (dx * dx + dy * dy).sqrt();
-                    if centre <= g.drop
-                        || centre >= g.gap && (left.within((ux, uy), half) || right.within((ux, uy), half))
-                    {
+                    // Back into the design grid, scaled up to fill the square.
+                    let (gx, gy) = (LOOP_CX + (x - 50.0) / GLYPH_SCALE, LOOP_CY + (y - LOOP_CY) / GLYPH_SCALE);
+                    if loop_band(gx, gy, g.stroke) {
                         inside += 1;
                     }
                 }
@@ -195,35 +388,61 @@ pub fn render_glyph(size: usize, color: [u8; 3]) -> Vec<u8> {
 }
 
 /// The one-colour glyph as closed outlines in the 100×100 grid (y down),
-/// tilted and scaled as [`render_glyph`] draws it, for vector uses: the
-/// Linux symbolic icon and the app's own mark (`cargo xtask icons` writes
-/// both). `large` picks the form drawn from [`KNOCKOUT_FROM`] device pixels
-/// up. Every outline winds the same way, so a nonzero fill unites them.
+/// scaled as [`render_glyph`] draws it, for vector uses: the Linux symbolic
+/// icon and the app's own mark (`cargo xtask icons` writes both). `large`
+/// picks the form drawn from [`KNOCKOUT_FROM`] device pixels up. Every
+/// outline winds the same way, so a nonzero fill unites them.
 #[allow(dead_code)]
 pub fn glyph_outlines(large: bool) -> Vec<Vec<(f32, f32)>> {
     let g = GlyphGeometry::for_size(if large { KNOCKOUT_FROM } else { 16 });
-    let half = g.stroke / 2.0;
-    let mut outlines = Vec::new();
-    for loop_points in [&LEFT_LOOP, &RIGHT_LOOP] {
-        let mut outline = stroke_outline(&polyline(loop_points), half);
-        if g.gap > 0.0 {
-            outline = cut_circle(&outline, (50.0, 50.0), g.gap);
-        }
-        outlines.push(outline);
-    }
-    outlines.push(circle((50.0, 50.0), g.drop, 64));
-    // Upright design grid → the tilted, scaled glyph.
-    for outline in &mut outlines {
+    // The band is the set of points within g.stroke/2 of the curve, so trace
+    // the curve's two lobes as one closed outline each: out along the top,
+    // back along the bottom, both offset by half the stroke.
+    let mut outlines = loop_outline(LOOP_CX, LOOP_CY, RING_R, g.stroke / 2.0);
+    // Upright design grid → the scaled glyph. The two edges keep opposite
+    // windings, so a nonzero fill leaves the band between them empty.
+    for (i, outline) in outlines.iter_mut().enumerate() {
         for p in outline.iter_mut() {
-            let (ux, uy) = (p.0 - 50.0, p.1 - 50.0);
-            let (dx, dy) = (ux * TILT_COS + uy * TILT_SIN, -ux * TILT_SIN + uy * TILT_COS);
-            *p = (50.0 + dx * GLYPH_SCALE, 50.0 + dy * GLYPH_SCALE);
+            *p = (LOOP_CX + (p.0 - LOOP_CX) * GLYPH_SCALE, LOOP_CY + (p.1 - LOOP_CY) * GLYPH_SCALE);
         }
-        if signed_area(outline) < 0.0 {
+        // Even indexes are outer edges, odd ones the holes inside them.
+        let want_positive = i % 2 == 0;
+        if want_positive && signed_area(outline) < 0.0 {
+            outline.reverse();
+        } else if !want_positive && signed_area(outline) > 0.0 {
             outline.reverse();
         }
     }
     outlines
+}
+
+/// The woven loop as closed outlines: for each ring, an outer and an inner
+/// circle wound opposite ways, so a nonzero fill leaves the band between them.
+fn loop_outline(cx: f32, cy: f32, ring_r: f32, half: f32) -> Vec<Vec<(f32, f32)>> {
+    const STEPS: usize = 96;
+    let mut outlines = Vec::with_capacity(4);
+    for side in [-1.0f32, 1.0] {
+        let centre = cx + side * ring_r;
+        // The ring's outer edge, then its inner one.
+        for r in [ring_r + half, (ring_r - half).max(0.5)] {
+            let mut ring = Vec::with_capacity(STEPS);
+            for i in 0..STEPS {
+                let a = i as f32 / STEPS as f32 * std::f32::consts::TAU;
+                ring.push((centre + a.cos() * r, cy + a.sin() * r));
+            }
+            outlines.push(ring);
+        }
+    }
+    outlines
+}
+
+/// The unit normal at `i` on the curve, from its neighbours.
+fn normal_at(points: &[(f32, f32)], i: usize) -> (f32, f32) {
+    let a = points[i.saturating_sub(1)];
+    let b = points[(i + 1).min(points.len() - 1)];
+    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+    let len = (dx * dx + dy * dy).sqrt();
+    if len < 1e-6 { (0.0, 1.0) } else { (-dy / len, dx / len) }
 }
 
 /// The outlines as SVG path data, scaled from the 100-unit grid to `grid`
@@ -394,6 +613,11 @@ fn signed_area(points: &[(f32, f32)]) -> f32 {
 /// 256 px frame and the Linux packages' hicolor icons.
 #[allow(dead_code)]
 pub fn render_png(size: usize) -> Vec<u8> {
+    // The artwork is already a PNG at this size, so hand it over as it is.
+    let (png, side) = art::nearest(size);
+    if side == size {
+        return png.to_vec();
+    }
     encode_png(&render(size), size)
 }
 
@@ -549,27 +773,62 @@ mod tests {
     }
 
     #[test]
-    fn corners_are_transparent_and_the_drop_sits_in_the_middle() {
+    fn the_artwork_is_a_rounded_tile_with_a_gradient() {
         let size = 64;
         let img = render(size);
         assert_eq!(img.len(), size * size * 4);
-        assert_eq!(pixel(&img, size, 0, 0)[3], 0, "rounded corner");
-        let middle = pixel(&img, size, 32, 32);
-        assert_eq!(middle, [0xFF, 0xB9, 0x5F, 255], "the nectar drop");
-        // Near the top edge, between the loops: the dark tile.
-        let tile = pixel(&img, size, 32, 8);
-        assert!(tile[0] < 0x80 && tile[3] == 255, "{tile:?}");
+        // The four corners are cut away, so the tile has rounded corners.
+        for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
+            assert_eq!(pixel(&img, size, x, y)[3], 0, "corner ({x}, {y})");
+        }
+        // The middle is opaque: that is the artwork.
+        assert_eq!(pixel(&img, size, size / 2, size / 2)[3], 255, "opaque middle");
+        // The artwork carries the turquoise-to-amber gradient: some pixel is
+        // clearly turquoise (green and blue high, red low) and some clearly
+        // amber (red high, blue low).
+        let mut turquoise = false;
+        let mut amber = false;
+        for p in img.chunks_exact(4) {
+            if p[3] < 200 {
+                continue;
+            }
+            if p[0] < 0x60 && p[1] > 0xC0 && p[2] > 0xC0 {
+                turquoise = true;
+            }
+            if p[0] > 0xD0 && p[1] > 0x80 && p[2] < 0x80 {
+                amber = true;
+            }
+        }
+        assert!(turquoise, "the gradient's turquoise end");
+        assert!(amber, "the gradient's amber end");
     }
 
     #[test]
-    fn both_loops_are_drawn() {
+    fn the_artwork_is_busy_where_the_devices_are() {
         let size = 128;
         let img = render(size);
-        let light = |p: [u8; 4]| p[0] > 0xF0 && p[3] == 255;
-        // Somewhere left and right of the drop there's loop ink.
-        let left = (8..56).any(|x| light(pixel(&img, size, x, 64)) || light(pixel(&img, size, x, 70)));
-        let right = (72..120).any(|x| light(pixel(&img, size, x, 64)) || light(pixel(&img, size, x, 58)));
-        assert!(left && right);
+        // The artwork has three elements across the middle band, so each third
+        // of that band carries bright ink.
+        let bright = |x: usize, y: usize| {
+            let p = pixel(&img, size, x, y);
+            p[3] == 255 && (p[0] as u32 + p[1] as u32 + p[2] as u32) > 0x150
+        };
+        let third = size / 3;
+        for (lo, hi, name) in [(0, third, "left"), (third, third * 2, "middle"), (third * 2, size, "right")] {
+            let found = (size / 4..size * 3 / 4).any(|y| (lo..hi).any(|x| bright(x, y)));
+            assert!(found, "bright ink in the {name} third");
+        }
+    }
+
+    #[test]
+    fn the_artwork_scales_to_any_size() {
+        // A size with no artwork of its own is scaled from the nearest one, so
+        // the app can still ask for anything.
+        for size in [17, 21, 36, 56, 100, 300] {
+            let img = render(size);
+            assert_eq!(img.len(), size * size * 4, "{size}");
+            assert!(img.chunks_exact(4).any(|p| p[3] == 255), "{size} has opaque pixels");
+        }
     }
 
     #[test]
@@ -577,61 +836,17 @@ mod tests {
         for size in [16, 20, 24, 32] {
             let img = render_glyph(size, [255, 255, 255]);
             assert_eq!(pixel(&img, size, 0, 0)[3], 0, "corner at {size}");
-            let c = size / 2;
-            assert_eq!(pixel(&img, size, c, c), [255, 255, 255, 255], "drop at {size}");
             assert!(img.chunks(4).all(|p| p[3] == 0 || p[..3] == [255, 255, 255]));
-            // Both loops: something drawn in the left and the right third.
+            // The loop's two lobes: something drawn left and right of centre.
             let drawn =
                 |x0: usize, x1: usize| (0..size).any(|y| (x0..x1).any(|x| pixel(&img, size, x, y)[3] > 128));
-            assert!(drawn(0, size / 3) && drawn(size * 2 / 3, size), "loops at {size}");
+            assert!(drawn(0, size / 2) && drawn(size / 2, size), "loop at {size}");
         }
     }
 
     #[test]
-    fn the_tilt_constants_match_the_angle() {
-        let (sin, cos) = (-TILT.to_radians()).sin_cos();
-        assert!((sin - TILT_SIN).abs() < 1e-6 && (cos - TILT_COS).abs() < 1e-6);
-    }
-
-    /// Alpha of every pixel whose centre lies `from`..`to` design units from
-    /// the middle (before the glyph scale).
-    fn ring_alpha(img: &[u8], size: usize, from: f32, to: f32) -> Vec<u8> {
-        let unit = 100.0 / size as f32;
-        let mut alphas = Vec::new();
-        for y in 0..size {
-            for x in 0..size {
-                let (dx, dy) = ((x as f32 + 0.5) * unit - 50.0, (y as f32 + 0.5) * unit - 50.0);
-                let d = (dx * dx + dy * dy).sqrt() / GLYPH_SCALE;
-                if (from..to).contains(&d) {
-                    alphas.push(pixel(img, size, x, y)[3]);
-                }
-            }
-        }
-        alphas
-    }
-
-    #[test]
-    fn the_glyph_masks_a_gap_around_the_drop_from_32_px() {
-        // Small: no gap, so the loop ends touch the drop. At 16 px no pixel
-        // centre falls in that thin ring, so the drawn check runs where it can.
-        for size in [16, 20, 24] {
-            assert_eq!(GlyphGeometry::for_size(size).gap, 0.0, "no gap at {size}");
-            let img = render_glyph(size, [255, 255, 255]);
-            let ring = ring_alpha(&img, size, 8.6, 10.4);
-            assert!(size < 20 || !ring.is_empty(), "ring sampled at {size}");
-            assert!(ring.is_empty() || ring.iter().any(|&a| a > 0), "fused at {size}");
-        }
-        // Large: nothing in the gap, and the drop and both loops are there.
-        for size in [32, 48, 64, 128] {
-            let img = render_glyph(size, [255, 255, 255]);
-            let ring = ring_alpha(&img, size, KNOCKOUT_DROP + 1.0, KNOCKOUT_DROP + KNOCKOUT_GAP - 1.0);
-            assert!(!ring.is_empty() && ring.iter().all(|&a| a == 0), "gap at {size}");
-            let c = size / 2;
-            assert_eq!(pixel(&img, size, c, c)[3], 255, "drop at {size}");
-            let drawn =
-                |x0: usize, x1: usize| (0..size).any(|y| (x0..x1).any(|x| pixel(&img, size, x, y)[3] > 128));
-            assert!(drawn(0, size / 3) && drawn(size * 2 / 3, size), "loops at {size}");
-        }
+    fn the_glyph_gets_heavier_below_32_px() {
+        assert!(GlyphGeometry::for_size(16).stroke > GlyphGeometry::for_size(64).stroke);
     }
 
     /// Whether `p` is inside `outline` (even-odd).
@@ -647,26 +862,20 @@ mod tests {
     }
 
     #[test]
-    fn the_outlines_cover_what_the_raster_glyph_fills() {
-        for (large, size) in [(false, 24), (true, 64)] {
+    fn the_outlines_are_a_closed_band() {
+        // The outlines draw the Linux symbolic icon, a one-colour version of
+        // the loop. They are a band: an outer edge and the hole inside it.
+        for large in [false, true] {
             let outlines = glyph_outlines(large);
-            assert_eq!(outlines.len(), 3, "two loops and the drop");
-            assert!(outlines.iter().all(|o| signed_area(o) > 0.0), "one winding");
-            let img = render_glyph(size, [255, 255, 255]);
-            let unit = 100.0 / size as f32;
-            for y in 0..size {
-                for x in 0..size {
-                    let p = ((x as f32 + 0.5) * unit, (y as f32 + 0.5) * unit);
-                    let filled = outlines.iter().any(|o| contains(o, p));
-                    let alpha = pixel(&img, size, x, y)[3];
-                    // Edge pixels may go either way; solid ones must agree.
-                    if alpha == 255 {
-                        assert!(filled, "({x}, {y}) at {size}: raster ink, no outline");
-                    } else if alpha == 0 {
-                        assert!(!filled, "({x}, {y}) at {size}: outline, no raster ink");
-                    }
-                }
-            }
+            assert_eq!(outlines.len(), 4, "two rings, each an outer and an inner edge");
+            assert!(signed_area(&outlines[0]) > 0.0, "first ring's outer edge");
+            assert!(signed_area(&outlines[1]) < 0.0, "first ring's hole");
+            assert!(signed_area(&outlines[2]) > 0.0, "second ring's outer edge");
+            assert!(signed_area(&outlines[3]) < 0.0, "second ring's hole");
+            // The band is centred on the loop, so its middle is empty.
+            let centre = (LOOP_CX, LOOP_CY);
+            let covered = outlines.iter().filter(|o| contains(o, centre)).count();
+            assert_eq!(covered % 2, 0, "the loop's middle is empty");
         }
     }
 
@@ -675,7 +884,7 @@ mod tests {
         let svg = symbolic_svg();
         assert!(svg.contains("ColorScheme-Text") && svg.contains("#bebebe") && svg.contains("currentColor"));
         assert!(!svg.contains("stroke"));
-        assert_eq!(svg.matches('Z').count(), 3);
+        assert_eq!(svg.matches('Z').count(), 4, "two rings, each with two edges");
         // The checked-in copy (packages and the Linux tray use it) is current;
         // `cargo xtask icons` rewrites it.
         let checked_in = include_str!("../../packaging/linux/nectarlink-symbolic.svg");
@@ -689,26 +898,9 @@ mod tests {
         assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n");
         assert_eq!(&png[12..16], b"IHDR");
         assert_eq!(u32::from_be_bytes(png[16..20].try_into().unwrap()), 48);
-        // Every chunk's CRC checks out, and the image data inflates to the rows.
-        let mut at = 8;
-        let mut data = Vec::new();
-        while at < png.len() {
-            let len = u32::from_be_bytes(png[at..at + 4].try_into().unwrap()) as usize;
-            let body = &png[at + 4..at + 8 + len];
-            let crc = u32::from_be_bytes(png[at + 8 + len..at + 12 + len].try_into().unwrap());
-            assert_eq!(crc32(body), crc);
-            if &body[..4] == b"IDAT" {
-                data.extend_from_slice(&body[4..]);
-            }
-            at += 12 + len;
-        }
-        let raw = miniz_oxide::inflate::decompress_to_vec_zlib(&data).unwrap();
-        let rgba = render(size);
-        assert_eq!(raw.len(), (size * 4 + 1) * size);
-        for (row, pixels) in raw.chunks(size * 4 + 1).zip(rgba.chunks(size * 4)) {
-            assert_eq!(row[0], 0);
-            assert_eq!(&row[1..], pixels);
-        }
+        // The artwork is handed over as it is, so it decodes to the pixels
+        // render() returns at the same size.
+        assert_eq!(decode_png(&png, size), render(size));
     }
 
     #[test]

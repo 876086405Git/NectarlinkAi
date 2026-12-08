@@ -168,8 +168,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="8"/>
-        <source>%1. Open NectarlinkAi to allow or deny it.</source>
-        <translation>%1. Otwórz NectarlinkAi, aby zezwolić lub odmówić.</translation>
+        <source>%1. Open Weavela to allow or deny it.</source>
+        <translation>%1. Otwórz Weavela, aby zezwolić lub odmówić.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="9"/>
@@ -206,8 +206,8 @@
         <translation type="vanished">Claude Code nie jest zainstalowany na tym komputerze.</translation>
     </message>
     <message>
-        <source>Its settings file has comments or something NectarlinkAi can&apos;t safely change. Paste the lines below into it instead.</source>
-        <translation type="vanished">Plik ustawień zawiera komentarze lub coś, czego NectarlinkAi nie może bezpiecznie zmienić. Zamiast tego wklej do niego poniższe wiersze.</translation>
+        <source>Its settings file has comments or something Weavela can&apos;t safely change. Paste the lines below into it instead.</source>
+        <translation type="vanished">Plik ustawień zawiera komentarze lub coś, czego Weavela nie może bezpiecznie zmienić. Zamiast tego wklej do niego poniższe wiersze.</translation>
     </message>
     <message>
         <source>The app doesn&apos;t seem to be installed on this PC.</source>
@@ -368,8 +368,8 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../qml/components/AgentsSection.qml" line="110"/>
-        <source>Let AI agents use NectarlinkAi</source>
-        <translation>Pozwól agentom AI używać NectarlinkAi</translation>
+        <source>Let AI agents use Weavela</source>
+        <translation>Pozwól agentom AI używać Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="107"/>
@@ -378,8 +378,8 @@
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="108"/>
-        <source>AI assistants on this PC can read and act through NectarlinkAi, with your approval.</source>
-        <translation>Asystenci AI na tym komputerze mogą czytać i działać przez NectarlinkAi, za Twoją zgodą.</translation>
+        <source>AI assistants on this PC can read and act through Weavela, with your approval.</source>
+        <translation>Asystenci AI na tym komputerze mogą czytać i działać przez Weavela, za Twoją zgodą.</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="196"/>
@@ -442,8 +442,8 @@
         <translation>Dodaj to do ustawień MCP agenta.</translation>
     </message>
     <message>
-        <source>Claude Code, Codex, Cursor and other AI assistants on this PC can read and act through NectarlinkAi, with your approval.</source>
-        <translation type="vanished">Claude Code, Codex, Cursor i inni asystenci AI na tym komputerze mogą czytać i działać przez NectarlinkAi, za twoją zgodą.</translation>
+        <source>Claude Code, Codex, Cursor and other AI assistants on this PC can read and act through Weavela, with your approval.</source>
+        <translation type="vanished">Claude Code, Codex, Cursor i inni asystenci AI na tym komputerze mogą czytać i działać przez Weavela, za twoją zgodą.</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="120"/>
@@ -509,8 +509,8 @@
         <translation type="vanished">Dodaj do %1</translation>
     </message>
     <message>
-        <source>Done. Restart %1 so it picks up NectarlinkAi.</source>
-        <translation type="vanished">Gotowe. Uruchom ponownie %1, aby wczytał NectarlinkAi.</translation>
+        <source>Done. Restart %1 so it picks up Weavela.</source>
+        <translation type="vanished">Gotowe. Uruchom ponownie %1, aby wczytał Weavela.</translation>
     </message>
     <message>
         <source>Or add it yourself:</source>
@@ -684,28 +684,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="30"/>
-        <source>NectarlinkAi · %1</source>
-        <translation>NectarlinkAi · %1</translation>
+        <source>Weavela · %1</source>
+        <translation>Weavela · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="31"/>
-        <source>NectarlinkAi · %1 devices connected</source>
-        <translation>NectarlinkAi · połączone urządzenia: %1</translation>
+        <source>Weavela · %1 devices connected</source>
+        <translation>Weavela · połączone urządzenia: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="32"/>
-        <source>NectarlinkAi · 1 device connected</source>
-        <translation>NectarlinkAi · 1 połączone urządzenie</translation>
+        <source>Weavela · 1 device connected</source>
+        <translation>Weavela · 1 połączone urządzenie</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="33"/>
-        <source>NectarlinkAi · no devices paired</source>
-        <translation>NectarlinkAi · brak sparowanych urządzeń</translation>
+        <source>Weavela · no devices paired</source>
+        <translation>Weavela · brak sparowanych urządzeń</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="34"/>
-        <source>NectarlinkAi · not connected</source>
-        <translation>NectarlinkAi · brak połączenia</translation>
+        <source>Weavela · not connected</source>
+        <translation>Weavela · brak połączenia</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="36"/>
@@ -714,8 +714,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="38"/>
-        <source>Open NectarlinkAi</source>
-        <translation>Otwórz NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>Otwórz Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="39"/>
@@ -729,8 +729,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="41"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>Zamknij NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>Zamknij Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="42"/>
@@ -829,8 +829,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="26"/>
-        <source>Installing. NectarlinkAi reopens by itself.</source>
-        <translation>Instalowanie. NectarlinkAi uruchomi się ponownie sam.</translation>
+        <source>Installing. Weavela reopens by itself.</source>
+        <translation>Instalowanie. Weavela uruchomi się ponownie sam.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="35"/>
@@ -962,8 +962,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="80"/>
-        <source>The phone needs %1, so NectarlinkAi leaves it as it is.</source>
-        <translation>Telefon potrzebuje aplikacji %1, więc NectarlinkAi zostawia ją bez zmian.</translation>
+        <source>The phone needs %1, so Weavela leaves it as it is.</source>
+        <translation>Telefon potrzebuje aplikacji %1, więc Weavela zostawia ją bez zmian.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="81"/>
@@ -1030,8 +1030,8 @@
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
-        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
-        <translation>Skonfiguruj debugowanie bezprzewodowe w NectarlinkAi na telefonie, aby otwierać tutaj jego aplikacje.</translation>
+        <source>Set up Wireless debugging in Weavela on the phone to open its apps here.</source>
+        <translation>Skonfiguruj debugowanie bezprzewodowe w Weavela na telefonie, aby otwierać tutaj jego aplikacje.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="256"/>
@@ -1435,8 +1435,8 @@
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="179"/>
-        <source>This PC only: the phone&apos;s NectarlinkAi doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
-        <translation>Tylko ten komputer: NectarlinkAi na telefonie nie oferuje tego testu (zaktualizuj go albo sprawdź, czy rozmowy przez ten komputer są dla niego włączone). Nagrywa 5 sekund, a potem je odtwarza.</translation>
+        <source>This PC only: the phone&apos;s Weavela doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
+        <translation>Tylko ten komputer: Weavela na telefonie nie oferuje tego testu (zaktualizuj go albo sprawdź, czy rozmowy przez ten komputer są dla niego włączone). Nagrywa 5 sekund, a potem je odtwarza.</translation>
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="188"/>
@@ -1769,8 +1769,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="112"/>
-        <source>This phone doesn&apos;t let NectarlinkAi reach its calls&apos; sound.</source>
-        <translation>Ten telefon nie pozwala NectarlinkAi na dostęp do dźwięku rozmów.</translation>
+        <source>This phone doesn&apos;t let Weavela reach its calls&apos; sound.</source>
+        <translation>Ten telefon nie pozwala Weavela na dostęp do dźwięku rozmów.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="113"/>
@@ -1779,13 +1779,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="115"/>
-        <source>Windows keeps NectarlinkAi off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
-        <translation>Windows nie daje NectarlinkAi dostępu do mikrofonu. Włącz Ustawienia › Prywatność i zabezpieczenia › Mikrofon › Zezwalaj aplikacjom klasycznym na dostęp do mikrofonu i spróbuj ponownie.</translation>
+        <source>Windows keeps Weavela off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
+        <translation>Windows nie daje Weavela dostępu do mikrofonu. Włącz Ustawienia › Prywatność i zabezpieczenia › Mikrofon › Zezwalaj aplikacjom klasycznym na dostęp do mikrofonu i spróbuj ponownie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="116"/>
-        <source>macOS keeps NectarlinkAi off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarlinkAi, then try again.</source>
-        <translation>macOS nie daje NectarlinkAi dostępu do mikrofonu. Włącz Ustawienia systemowe › Prywatność i ochrona › Mikrofon › NectarlinkAi i spróbuj ponownie.</translation>
+        <source>macOS keeps Weavela off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › Weavela, then try again.</source>
+        <translation>macOS nie daje Weavela dostępu do mikrofonu. Włącz Ustawienia systemowe › Prywatność i ochrona › Mikrofon › Weavela i spróbuj ponownie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="107"/>
@@ -1859,8 +1859,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="110"/>
-        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarlinkAi app on the phone.</source>
-        <translation>Telefon nie nawiązuje połączeń dla tego komputera. Zezwól na to w aplikacji NectarlinkAi na telefonie.</translation>
+        <source>The phone doesn&apos;t place calls for this PC. Allow it in the Weavela app on the phone.</source>
+        <translation>Telefon nie nawiązuje połączeń dla tego komputera. Zezwól na to w aplikacji Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="111"/>
@@ -2171,8 +2171,8 @@
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="32"/>
-        <source>Phone camera · NectarlinkAi</source>
-        <translation>Aparat telefonu · NectarlinkAi</translation>
+        <source>Phone camera · Weavela</source>
+        <translation>Aparat telefonu · Weavela</translation>
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="286"/>
@@ -2272,8 +2272,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="123"/>
-        <source>Update NectarlinkAi on the device to chat.</source>
-        <translation>Zaktualizuj NectarlinkAi na urządzeniu, aby czatować.</translation>
+        <source>Update Weavela on the device to chat.</source>
+        <translation>Zaktualizuj Weavela na urządzeniu, aby czatować.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="119"/>
@@ -2356,8 +2356,8 @@
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="22"/>
-        <source>Update NectarlinkAi on %1 to chat</source>
-        <translation>Zaktualizuj NectarlinkAi na %1, aby czatować</translation>
+        <source>Update Weavela on %1 to chat</source>
+        <translation>Zaktualizuj Weavela na %1, aby czatować</translation>
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="90"/>
@@ -2511,8 +2511,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="135"/>
-        <source>Update NectarlinkAi on %1 to send it images.</source>
-        <translation>Zaktualizuj NectarlinkAi na %1, aby wysyłać tam obrazy.</translation>
+        <source>Update Weavela on %1 to send it images.</source>
+        <translation>Zaktualizuj Weavela na %1, aby wysyłać tam obrazy.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="136"/>
@@ -2534,18 +2534,18 @@
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="21"/>
-        <source>Your desktop has no system tray, so closing the window quits NectarlinkAi.</source>
-        <translation>Twoje środowisko nie ma tacy systemowej, więc zamknięcie okna zamyka NectarlinkAi.</translation>
+        <source>Your desktop has no system tray, so closing the window quits Weavela.</source>
+        <translation>Twoje środowisko nie ma tacy systemowej, więc zamknięcie okna zamyka Weavela.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="22"/>
-        <source>Keep NectarlinkAi running in the menu bar, or quit it.</source>
-        <translation>Pozostaw NectarlinkAi działający na pasku menu albo go zamknij.</translation>
+        <source>Keep Weavela running in the menu bar, or quit it.</source>
+        <translation>Pozostaw Weavela działający na pasku menu albo go zamknij.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="23"/>
-        <source>Keep NectarlinkAi running in the tray, or quit it.</source>
-        <translation>Pozostaw NectarlinkAi działający w tacy systemowej albo go zamknij.</translation>
+        <source>Keep Weavela running in the tray, or quit it.</source>
+        <translation>Pozostaw Weavela działający w tacy systemowej albo go zamknij.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="37"/>
@@ -2822,8 +2822,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="222"/>
-        <source>Opened Recordings folder. Start a voice note in NectarlinkAi on %1 to send it here.</source>
-        <translation>Otwarto folder nagrań. Rozpocznij notatkę głosową w NectarlinkAi na %1, aby ją tu wysłać.</translation>
+        <source>Opened Recordings folder. Start a voice note in Weavela on %1 to send it here.</source>
+        <translation>Otwarto folder nagrań. Rozpocznij notatkę głosową w Weavela na %1, aby ją tu wysłać.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="224"/>
@@ -2997,8 +2997,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="272"/>
-        <source>Stream %1&apos;s camera into the NectarlinkAi virtual webcam</source>
-        <translation>Przesyłaj obraz z kamery urządzenia %1 do wirtualnej kamery NectarlinkAi</translation>
+        <source>Stream %1&apos;s camera into the Weavela virtual webcam</source>
+        <translation>Przesyłaj obraz z kamery urządzenia %1 do wirtualnej kamery Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="273"/>
@@ -3407,8 +3407,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>Zamknij NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>Zamknij Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="269"/>
@@ -3543,13 +3543,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="321"/>
-        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>„%1” nie jest już otwarte, więc NectarlinkAi nie wkleił automatycznie. Przejdź do okna, w którym chcesz umieścić zdjęcie z %2, i kliknij Wklej do aktywnego okna albo naciśnij Ctrl+V w dowolnym miejscu.</translation>
+        <source>“%1” is no longer open, so Weavela didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>„%1” nie jest już otwarte, więc Weavela nie wkleił automatycznie. Przejdź do okna, w którym chcesz umieścić zdjęcie z %2, i kliknij Wklej do aktywnego okna albo naciśnij Ctrl+V w dowolnym miejscu.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="322"/>
-        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>„%1” nie jest już otwarte, więc NectarlinkAi nie wkleił automatycznie. Przejdź do okna, w którym chcesz umieścić zeskanowany dokument z %2, i kliknij Wklej do aktywnego okna albo naciśnij Ctrl+V w dowolnym miejscu.</translation>
+        <source>“%1” is no longer open, so Weavela didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>„%1” nie jest już otwarte, więc Weavela nie wkleił automatycznie. Przejdź do okna, w którym chcesz umieścić zeskanowany dokument z %2, i kliknij Wklej do aktywnego okna albo naciśnij Ctrl+V w dowolnym miejscu.</translation>
     </message>
 </context>
 <context>
@@ -3569,13 +3569,13 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="53"/>
-        <source>NectarlinkAi closed unexpectedly</source>
-        <translation>NectarlinkAi niespodziewanie się zamknął</translation>
+        <source>Weavela closed unexpectedly</source>
+        <translation>Weavela niespodziewanie się zamknął</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="62"/>
-        <source>This crash is fixed in NectarlinkAi %1. Update to get the fix.</source>
-        <translation>Ta awaria jest naprawiona w NectarlinkAi %1. Zaktualizuj, aby dostać poprawkę.</translation>
+        <source>This crash is fixed in Weavela %1. Update to get the fix.</source>
+        <translation>Ta awaria jest naprawiona w Weavela %1. Zaktualizuj, aby dostać poprawkę.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="64"/>
@@ -3584,8 +3584,8 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="65"/>
-        <source>A crash report helps fix it. It says where in NectarlinkAi it happened and which versions you run, nothing personal.</source>
-        <translation>Raport o awarii pomaga ją naprawić. Mówi, gdzie w NectarlinkAi do niej doszło i jakich wersji używasz, nic osobistego.</translation>
+        <source>A crash report helps fix it. It says where in Weavela it happened and which versions you run, nothing personal.</source>
+        <translation>Raport o awarii pomaga ją naprawić. Mówi, gdzie w Weavela do niej doszło i jakich wersji używasz, nic osobistego.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="73"/>
@@ -4466,8 +4466,8 @@
     <name>DiscordPresence</name>
     <message>
         <location filename="rust_strings.h" line="363"/>
-        <source>via NectarlinkAi</source>
-        <translation>przez NectarlinkAi</translation>
+        <source>via Weavela</source>
+        <translation>przez Weavela</translation>
     </message>
 </context>
 <context>
@@ -4510,13 +4510,13 @@
     <name>Doctor</name>
     <message>
         <location filename="rust_strings.h" line="365"/>
-        <source>%1 Open NectarlinkAi on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 Otwórz NectarlinkAi na telefonie i upewnij się, że oba urządzenia są w tej samej sieci. Jeśli telefon poprosi o zgodę na działanie w tle, zezwól na to.</translation>
+        <source>%1 Open Weavela on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
+        <translation>%1 Otwórz Weavela na telefonie i upewnij się, że oba urządzenia są w tej samej sieci. Jeśli telefon poprosi o zgodę na działanie w tle, zezwól na to.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="366"/>
-        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarlinkAi connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 zgłasza się pod adresem %2, który nie należy do prywatnego zakresu, takiego jak 192.168.x.x. NectarlinkAi może łączyć się w takiej sieci po zaktualizowaniu obu aplikacji. Do tego czasu włącz opcję łączenia przez dane komórkowe w obu aplikacjach lub połącz urządzenia kablem USB.</translation>
+        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. Weavela connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
+        <translation>%1 zgłasza się pod adresem %2, który nie należy do prywatnego zakresu, takiego jak 192.168.x.x. Weavela może łączyć się w takiej sieci po zaktualizowaniu obu aplikacji. Do tego czasu włącz opcję łączenia przez dane komórkowe w obu aplikacjach lub połącz urządzenia kablem USB.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="367"/>
@@ -4585,8 +4585,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="381"/>
-        <source>A firewall rule blocks incoming NectarlinkAi connections. Allow it, and your phone can connect.</source>
-        <translation>Reguła zapory blokuje przychodzące połączenia NectarlinkAi. Zezwól na nie, aby telefon mógł się połączyć.</translation>
+        <source>A firewall rule blocks incoming Weavela connections. Allow it, and your phone can connect.</source>
+        <translation>Reguła zapory blokuje przychodzące połączenia Weavela. Zezwól na nie, aby telefon mógł się połączyć.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="382"/>
@@ -4665,23 +4665,23 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="398"/>
-        <source>NectarlinkAi can&apos;t show its icon in the top bar</source>
-        <translation>NectarlinkAi nie może wyświetlić ikony na górnym pasku</translation>
+        <source>Weavela can&apos;t show its icon in the top bar</source>
+        <translation>Weavela nie może wyświetlić ikony na górnym pasku</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="399"/>
-        <source>NectarlinkAi is in the top bar</source>
-        <translation>NectarlinkAi jest na górnym pasku</translation>
+        <source>Weavela is in the top bar</source>
+        <translation>Weavela jest na górnym pasku</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="400"/>
-        <source>NectarlinkAi isn&apos;t allowed through Windows Firewall</source>
-        <translation>NectarlinkAi nie ma zezwolenia na dostęp przez zaporę Windows</translation>
+        <source>Weavela isn&apos;t allowed through Windows Firewall</source>
+        <translation>Weavela nie ma zezwolenia na dostęp przez zaporę Windows</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="401"/>
-        <source>NectarlinkAi isn&apos;t allowed through the firewall</source>
-        <translation>NectarlinkAi nie ma zezwolenia na dostęp przez zaporę</translation>
+        <source>Weavela isn&apos;t allowed through the firewall</source>
+        <translation>Weavela nie ma zezwolenia na dostęp przez zaporę</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="402"/>
@@ -4705,28 +4705,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="406"/>
-        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarlinkAi, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>Huawei / Honor: otwórz Ustawienia → Bateria → Uruchamianie aplikacji, wyłącz Zarządzaj automatycznie dla NectarlinkAi i pozostaw włączone opcje Automatyczne uruchamianie, Uruchamianie pośrednie i Działanie w tle.</translation>
+        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for Weavela, and keep Auto-launch, Secondary launch, and Run in background on.</source>
+        <translation>Huawei / Honor: otwórz Ustawienia → Bateria → Uruchamianie aplikacji, wyłącz Zarządzaj automatycznie dla Weavela i pozostaw włączone opcje Automatyczne uruchamianie, Uruchamianie pośrednie i Działanie w tle.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="407"/>
-        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>OnePlus / OxygenOS: otwórz Ustawienia → Aplikacje → Zarządzanie aplikacjami → NectarlinkAi → Użycie baterii i włącz Zezwalaj na działanie w tle oraz Zezwalaj na automatyczne uruchamianie.</translation>
+        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → Weavela → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>OnePlus / OxygenOS: otwórz Ustawienia → Aplikacje → Zarządzanie aplikacjami → Weavela → Użycie baterii i włącz Zezwalaj na działanie w tle oraz Zezwalaj na automatyczne uruchamianie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="408"/>
-        <source>On Oppo / Realme: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>Oppo / Realme: otwórz Ustawienia → Aplikacje → Zarządzanie aplikacjami → NectarlinkAi → Użycie baterii i włącz Zezwalaj na działanie w tle oraz Zezwalaj na automatyczne uruchamianie.</translation>
+        <source>On Oppo / Realme: open Settings → Apps → App management → Weavela → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>Oppo / Realme: otwórz Ustawienia → Aplikacje → Zarządzanie aplikacjami → Weavela → Użycie baterii i włącz Zezwalaj na działanie w tle oraz Zezwalaj na automatyczne uruchamianie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
-        <source>On Pixel: open Settings → Apps → See all apps → NectarlinkAi → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>Pixel: otwórz Ustawienia → Aplikacje → Zobacz wszystkie aplikacje → NectarlinkAi → Użycie baterii przez aplikację, dotknij Zezwalaj na działanie w tle i wybierz Bez ograniczeń.</translation>
+        <source>On Pixel: open Settings → Apps → See all apps → Weavela → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
+        <translation>Pixel: otwórz Ustawienia → Aplikacje → Zobacz wszystkie aplikacje → Weavela → Użycie baterii przez aplikację, dotknij Zezwalaj na działanie w tle i wybierz Bez ograniczeń.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
-        <source>On Samsung: open Settings → Apps → NectarlinkAi → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarlinkAi is never put to sleep.</source>
-        <translation>Samsung: otwórz Ustawienia → Aplikacje → NectarlinkAi → Bateria i wybierz Bez ograniczeń. Następnie w Pielęgnacja urządzenia → Bateria → Limity użycia w tle upewnij się, że NectarlinkAi nigdy nie jest usypiany.</translation>
+        <source>On Samsung: open Settings → Apps → Weavela → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure Weavela is never put to sleep.</source>
+        <translation>Samsung: otwórz Ustawienia → Aplikacje → Weavela → Bateria i wybierz Bez ograniczeń. Następnie w Pielęgnacja urządzenia → Bateria → Limity użycia w tle upewnij się, że Weavela nigdy nie jest usypiany.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="411"/>
@@ -4735,13 +4735,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="412"/>
-        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarlinkAi and choose Unrestricted, and allow Autostart.</source>
-        <translation>Vivo / OriginOS / Funtouch: otwórz Ustawienia → Bateria → Zarządzanie zużyciem energii w tle → NectarlinkAi, wybierz Bez ograniczeń i zezwól na automatyczne uruchamianie.</translation>
+        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → Weavela and choose Unrestricted, and allow Autostart.</source>
+        <translation>Vivo / OriginOS / Funtouch: otwórz Ustawienia → Bateria → Zarządzanie zużyciem energii w tle → Weavela, wybierz Bez ograniczeń i zezwól na automatyczne uruchamianie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="413"/>
-        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarlinkAi, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>Xiaomi / HyperOS / MIUI: otwórz Ustawienia → Aplikacje → Zarządzaj aplikacjami → NectarlinkAi, włącz Automatyczne uruchamianie i ustaw Oszczędzanie baterii na Bez ograniczeń.</translation>
+        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → Weavela, turn on Autostart, and set Battery saver to No restrictions.</source>
+        <translation>Xiaomi / HyperOS / MIUI: otwórz Ustawienia → Aplikacje → Zarządzaj aplikacjami → Weavela, włącz Automatyczne uruchamianie i ustaw Oszczędzanie baterii na Bez ograniczeń.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="414"/>
@@ -4785,8 +4785,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="424"/>
-        <source>Phones on a USB cable connect through adb. NectarlinkAi starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>Telefony podłączone kablem USB łączą się przez adb. NectarlinkAi uruchamia je mniej więcej co minutę. Uruchom je teraz, jeśli telefon podłączony kablem nie jest widoczny.</translation>
+        <source>Phones on a USB cable connect through adb. Weavela starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
+        <translation>Telefony podłączone kablem USB łączą się przez adb. Weavela uruchamia je mniej więcej co minutę. Uruchom je teraz, jeśli telefon podłączony kablem nie jest widoczny.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="425"/>
@@ -4825,13 +4825,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="432"/>
-        <source>Testing the speed needs a newer NectarlinkAi on %1</source>
-        <translation>Test prędkości wymaga nowszej wersji NectarlinkAi na %1</translation>
+        <source>Testing the speed needs a newer Weavela on %1</source>
+        <translation>Test prędkości wymaga nowszej wersji Weavela na %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="433"/>
-        <source>The firewall blocks NectarlinkAi</source>
-        <translation>Zapora blokuje NectarlinkAi</translation>
+        <source>The firewall blocks Weavela</source>
+        <translation>Zapora blokuje Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
@@ -4870,8 +4870,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="441"/>
-        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarlinkAi and tap Reconnect for this PC.</source>
-        <translation>Ten komputer dociera do %1, ale ponowne łączenie z tym komputerem jest tam wyłączone. Na telefonie otwórz NectarlinkAi i stuknij Połącz ponownie przy tym komputerze.</translation>
+        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open Weavela and tap Reconnect for this PC.</source>
+        <translation>Ten komputer dociera do %1, ale ponowne łączenie z tym komputerem jest tam wyłączone. Na telefonie otwórz Weavela i stuknij Połącz ponownie przy tym komputerze.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="442"/>
@@ -4885,9 +4885,9 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="444"/>
-        <source>To connect over a cable, NectarlinkAi can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
+        <source>To connect over a cable, Weavela can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
         <oldsource>To connect over a cable, install Android&apos;s platform-tools or Android Studio, and turn on USB debugging on the phone. Wi-Fi works without it.</oldsource>
-        <translation>Aby połączyć się kablem, NectarlinkAi może pobrać dla Ciebie narzędzia USB dla systemu Android od Google. Na telefonie trzeba też włączyć debugowanie USB. Wi-Fi działa bez tych narzędzi.</translation>
+        <translation>Aby połączyć się kablem, Weavela może pobrać dla Ciebie narzędzia USB dla systemu Android od Google. Na telefonie trzeba też włączyć debugowanie USB. Wi-Fi działa bez tych narzędzi.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="445"/>
@@ -4901,8 +4901,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="447"/>
-        <source>Windows Firewall blocks NectarlinkAi</source>
-        <translation>Zapora Windows blokuje NectarlinkAi</translation>
+        <source>Windows Firewall blocks Weavela</source>
+        <translation>Zapora Windows blokuje Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="448"/>
@@ -5082,8 +5082,8 @@
     <name>EdgeDropWindow</name>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="13"/>
-        <source>NectarlinkAi Drop</source>
-        <translation>NectarlinkAi Drop</translation>
+        <source>Weavela Drop</source>
+        <translation>Weavela Drop</translation>
     </message>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="49"/>
@@ -5173,8 +5173,8 @@
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="133"/>
-        <source>Open NectarlinkAi on %1 to allow it.</source>
-        <translation>Otwórz NectarlinkAi na %1, aby na to pozwolić.</translation>
+        <source>Open Weavela on %1 to allow it.</source>
+        <translation>Otwórz Weavela na %1, aby na to pozwolić.</translation>
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="169"/>
@@ -5339,8 +5339,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="598"/>
-        <source>Every feature in NectarlinkAi, what it needs, and where to find it.</source>
-        <translation>Wszystkie funkcje NectarlinkAi, ich wymagania i miejsca, w których je znajdziesz.</translation>
+        <source>Every feature in Weavela, what it needs, and where to find it.</source>
+        <translation>Wszystkie funkcje Weavela, ich wymagania i miejsca, w których je znajdziesz.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="636"/>
@@ -5634,8 +5634,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="262"/>
-        <source>Use your phone camera as the NectarlinkAi Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>Używaj aparatu telefonu jako wirtualnej kamery NectarlinkAi w Zoom, Teams, Meet i OBS.</translation>
+        <source>Use your phone camera as the Weavela Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
+        <translation>Używaj aparatu telefonu jako wirtualnej kamery Weavela w Zoom, Teams, Meet i OBS.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="263"/>
@@ -5987,8 +5987,8 @@
     <name>FirstCloseSheet</name>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="38"/>
-        <source>Keep NectarlinkAi running in the tray?</source>
-        <translation>Pozostawić NectarlinkAi działający w tacy systemowej?</translation>
+        <source>Keep Weavela running in the tray?</source>
+        <translation>Pozostawić Weavela działający w tacy systemowej?</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="46"/>
@@ -6053,15 +6053,15 @@
     <name>Guide</name>
     <message>
         <location filename="rust_strings.h" line="474"/>
-        <source>1. Install NectarlinkAi on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
+        <source>1. Install Weavela on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
 2. Connect both devices to the same Wi-Fi network, or plug your phone into your PC with a USB cable.
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
-4. Scan the QR code from the NectarlinkAi Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
+4. Scan the QR code from the Weavela Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. Zainstaluj NectarlinkAi na komputerze (Windows, macOS lub Linux) i telefonie z Android (Android 8.0 lub nowszy).
+        <translation>1. Zainstaluj Weavela na komputerze (Windows, macOS lub Linux) i telefonie z Android (Android 8.0 lub nowszy).
 2. Połącz oba urządzenia z tą samą siecią Wi-Fi lub podłącz telefon do komputera kablem USB.
 3. Otwórz krok Sparuj w przewodniku konfiguracji lub kliknij + (Sparuj nowe urządzenie) u dołu lewego paska.
-4. Zeskanuj kod QR w aplikacji NectarlinkAi na Android lub wybierz telefon z listy urządzeń w pobliżu i potwierdź, że na obu ekranach widnieje ten sam 6-cyfrowy kod.
+4. Zeskanuj kod QR w aplikacji Weavela na Android lub wybierz telefon z listy urządzeń w pobliżu i potwierdź, że na obu ekranach widnieje ten sam 6-cyfrowy kod.
 5. Wybierz funkcje udostępniane temu telefonowi i przyznaj tylko te uprawnienia Android, z których chcesz korzystać.</translation>
     </message>
     <message>
@@ -6134,15 +6134,15 @@
         <source>If your phone and PC do not see each other:
 
 1. Open Connection Doctor from Settings › Connection &amp; About or the Command Palette.
-2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarlinkAi through Windows Firewall.
+2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow Weavela through Windows Firewall.
 3. Verify that both devices are on the same subnet and that guest Wi-Fi client isolation is turned off on your router.
-4. You can also connect over a USB cable with USB debugging enabled; NectarlinkAi automatically sets up a local tunnel.</source>
+4. You can also connect over a USB cable with USB debugging enabled; Weavela automatically sets up a local tunnel.</source>
         <translation>Jeśli telefon i komputer się nie widzą:
 
 1. Otwórz Diagnostykę połączenia w Ustawienia › Połączenie i informacje lub w palecie poleceń.
-2. Sprawdź, czy profil sieci Wi-Fi w Windows jest ustawiony jako Prywatny, a nie Publiczny, lub kliknij Napraw w Diagnostyce połączenia, aby zezwolić NectarlinkAi na komunikację przez zaporę Windows.
+2. Sprawdź, czy profil sieci Wi-Fi w Windows jest ustawiony jako Prywatny, a nie Publiczny, lub kliknij Napraw w Diagnostyce połączenia, aby zezwolić Weavela na komunikację przez zaporę Windows.
 3. Sprawdź, czy oba urządzenia są w tej samej podsieci, a izolacja klientów gościnnej sieci Wi-Fi na routerze jest wyłączona.
-4. Możesz też połączyć urządzenia kablem USB przy włączonym debugowaniu USB. NectarlinkAi automatycznie utworzy lokalny tunel.</translation>
+4. Możesz też połączyć urządzenia kablem USB przy włączonym debugowaniu USB. Weavela automatycznie utworzy lokalny tunel.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="489"/>
@@ -6185,7 +6185,7 @@ Funkcje wymagające szczególnej ostrożności, takie jak Udostępnij foldery ko
     </message>
     <message>
         <location filename="rust_strings.h" line="494"/>
-        <source>Most NectarlinkAi features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
+        <source>Most Weavela features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
 
 Elevated mode (Wireless debugging or root)
 - Captures the phone screen without showing the Android cast confirmation prompt every time.
@@ -6194,8 +6194,8 @@ Elevated mode (Wireless debugging or root)
 
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
-- NectarlinkAi never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>Większość funkcji NectarlinkAi działa w trybie standardowym ze zwykłymi uprawnieniami Android. Dwa opcjonalne tryby umożliwiają głębszą integrację z systemem:
+- Weavela never reads screen text or logs keystrokes through the Accessibility service.</source>
+        <translation>Większość funkcji Weavela działa w trybie standardowym ze zwykłymi uprawnieniami Android. Dwa opcjonalne tryby umożliwiają głębszą integrację z systemem:
 
 Tryb Elevated (debugowanie bezprzewodowe lub root)
 - Przechwytuje ekran telefonu bez każdorazowego wyświetlania monitu Android o zgodę na przesyłanie ekranu.
@@ -6204,7 +6204,7 @@ Tryb Elevated (debugowanie bezprzewodowe lub root)
 
 Tryb Assist (usługa ułatwień dostępu Android)
 - Przekazuje kliknięcia myszą, przewijanie i gesty dotykowe podczas sterowania telefonem z komputera.
-- NectarlinkAi nigdy nie odczytuje tekstu z ekranu ani nie rejestruje naciśnięć klawiszy za pomocą usługi ułatwień dostępu.</translation>
+- Weavela nigdy nie odczytuje tekstu z ekranu ani nie rejestruje naciśnięć klawiszy za pomocą usługi ułatwień dostępu.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="495"/>
@@ -6213,7 +6213,7 @@ Tryb Assist (usługa ułatwień dostępu Android)
     </message>
     <message>
         <location filename="rust_strings.h" line="496"/>
-        <source>NectarlinkAi links your Android phone and your PC directly on your local network or over a USB cable.
+        <source>Weavela links your Android phone and your PC directly on your local network or over a USB cable.
 
 How it works
 - Devices discover each other over local Wi-Fi (mDNS) or USB (ADB reverse tunnel) and connect over QUIC (TLS 1.3).
@@ -6224,7 +6224,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarlinkAi łączy telefon z Android i komputer bezpośrednio przez sieć lokalną lub kabel USB.
+        <translation>Weavela łączy telefon z Android i komputer bezpośrednio przez sieć lokalną lub kabel USB.
 
 Jak to działa
 - Urządzenia wykrywają się przez lokalną sieć Wi-Fi (mDNS) lub USB (odwrotny tunel ADB) i łączą przez QUIC (TLS 1.3).
@@ -6238,14 +6238,14 @@ Poziomy funkcji na Android
     </message>
     <message>
         <location filename="rust_strings.h" line="497"/>
-        <source>NectarlinkAi never asks for every permission up front. Each feature works independently:
+        <source>Weavela never asks for every permission up front. Each feature works independently:
 
 - Notification Access: Required only if you want phone notifications, inline replies, and notification-backed chat threads on your PC.
 - SMS and Contacts: Required only if you want to read and send SMS/MMS messages or look up contact names on your PC.
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarlinkAi nigdy nie prosi od razu o wszystkie uprawnienia. Każda funkcja działa niezależnie:
+        <translation>Weavela nigdy nie prosi od razu o wszystkie uprawnienia. Każda funkcja działa niezależnie:
 
 - Dostęp do powiadomień: wymagany tylko do wyświetlania powiadomień z telefonu, odpowiadania bezpośrednio w nich i obsługi wątków czatu opartych na powiadomieniach na komputerze.
 - SMS i kontakty: wymagane tylko do czytania i wysyłania wiadomości SMS/MMS lub wyszukiwania nazw kontaktów na komputerze.
@@ -6255,8 +6255,8 @@ Poziomy funkcji na Android
     </message>
     <message>
         <location filename="rust_strings.h" line="498"/>
-        <source>NectarlinkAi overview</source>
-        <translation>NectarlinkAi w skrócie</translation>
+        <source>Weavela overview</source>
+        <translation>Weavela w skrócie</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="499"/>
@@ -6428,7 +6428,7 @@ Wymagania
     <message>
         <location filename="rust_strings.h" line="520"/>
         <source>What it does
-Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarlinkAi actions.
+Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger Weavela actions.
 
 Where to find it
 - Settings › Connection &amp; About › Local automation API.
@@ -6436,7 +6436,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>Co robi
-Po włączeniu udostępnia lokalne API HTTP/JSON i Server-Sent Events pod adresem 127.0.0.1 (domyślny port 53320), chronione tokenem Bearer. Pozwala to skryptom, narzędziom CLI i wtyczkom Stream Deck uruchamiać działania NectarlinkAi.
+Po włączeniu udostępnia lokalne API HTTP/JSON i Server-Sent Events pod adresem 127.0.0.1 (domyślny port 53320), chronione tokenem Bearer. Pozwala to skryptom, narzędziom CLI i wtyczkom Stream Deck uruchamiać działania Weavela.
 
 Gdzie znaleźć
 - Ustawienia › Połączenie i informacje › Lokalne API automatyzacji.
@@ -6454,7 +6454,7 @@ Where to find it
 - Command Palette › Type on phone with PC keyboard.
 
 What it needs
-- Assist mode (Accessibility service), the NectarlinkAi input method, or Elevated mode on your phone.</source>
+- Assist mode (Accessibility service), the Weavela input method, or Elevated mode on your phone.</source>
         <translation>Co robi
 Przekazuje naciśnięcia klawiszy i tekst wklejany na komputerze bezpośrednio do telefonu, bez konieczności uruchamiania lustra ekranu.
 
@@ -6463,7 +6463,7 @@ Gdzie znaleźć
 - Paleta poleceń › Pisz na telefonie klawiaturą komputera.
 
 Wymagania
-- Tryb Assist (usługa ułatwień dostępu), metoda wprowadzania NectarlinkAi lub tryb Elevated na telefonie.</translation>
+- Tryb Assist (usługa ułatwień dostępu), metoda wprowadzania Weavela lub tryb Elevated na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="522"/>
@@ -6583,7 +6583,7 @@ Where to find it
 - Settings › General › Copy one-time codes.
 
 What it needs
-- Notification Access permission enabled for NectarlinkAi on your Android phone.
+- Notification Access permission enabled for Weavela on your Android phone.
 - The per-device Notifications toggle enabled on your PC.</source>
         <translation>Co robi
 Wyświetla powiadomienia z telefonu na ekranie głównym i w wyskakujących powiadomieniach Windows. Możesz odpowiadać bezpośrednio na wiadomości, klikać przyciski działań, usuwać pojedyncze powiadomienia lub grupy i cofać ostatnie usunięcie.
@@ -6594,7 +6594,7 @@ Gdzie znaleźć
 - Ustawienia › Ogólne › Kopiuj kody jednorazowe.
 
 Wymagania
-- Uprawnienie dostępu do powiadomień włączone dla NectarlinkAi na telefonie z Android.
+- Uprawnienie dostępu do powiadomień włączone dla Weavela na telefonie z Android.
 - Przełącznik Powiadomienia włączony na komputerze dla danego urządzenia.</translation>
     </message>
     <message>
@@ -6603,7 +6603,7 @@ Wymagania
 Opens a keyboard-first search bar over actions, contacts, message threads, mirrorable apps, phone quick toggles, clipboard history, and navigation pages.
 
 Where to find it
-- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarlinkAi window).
+- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the Weavela window).
 - Commands in the top bar.
 
 What it needs
@@ -6612,7 +6612,7 @@ What it needs
 Otwiera obsługiwany klawiaturą pasek wyszukiwania działań, kontaktów, wątków wiadomości, aplikacji obsługujących lustro ekranu, szybkich przełączników telefonu, historii schowka i stron aplikacji.
 
 Gdzie znaleźć
-- Globalny skrót Ctrl+Alt+Space (lub Ctrl+K w oknie NectarlinkAi).
+- Globalny skrót Ctrl+Alt+Space (lub Ctrl+K w oknie Weavela).
 - Polecenia na górnym pasku.
 
 Wymagania
@@ -6705,7 +6705,7 @@ Wymagania
     <message>
         <location filename="rust_strings.h" line="533"/>
         <source>What it does
-Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarlinkAi places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
+Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, Weavela places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
 
 Where to find it
 - Home › Send files button, drag-and-drop anywhere on the window, Waiting to send card, and Transfers list.
@@ -6714,7 +6714,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>Co robi
-Przesyła pliki, foldery, linki i tekst między telefonem a komputerem z szybkością sieci lokalnej. Jeśli telefon jest offline podczas wysyłania, NectarlinkAi umieszcza element w kolejce Oczekujące na wysłanie i dostarcza go automatycznie, gdy telefon połączy się ponownie.
+Przesyła pliki, foldery, linki i tekst między telefonem a komputerem z szybkością sieci lokalnej. Jeśli telefon jest offline podczas wysyłania, Weavela umieszcza element w kolejce Oczekujące na wysłanie i dostarcza go automatycznie, gdy telefon połączy się ponownie.
 
 Gdzie znaleźć
 - Ekran główny › przycisk Wyślij pliki, przeciąganie i upuszczanie w dowolnym miejscu okna, karta Oczekujące na wysłanie i lista Transfery.
@@ -6753,7 +6753,7 @@ Where to find it
 
 What it needs
 - Automatic PC-to-phone clipboard send works whenever your phone is connected.
-- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarlinkAi quick tile, or Elevated mode.</source>
+- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the Weavela quick tile, or Elevated mode.</source>
         <translation>Co robi
 Udostępnia między komputerem a telefonem skopiowany tekst, tekst formatowany HTML/RTF, obrazy i niewielkie zestawy skopiowanych plików. Przechowuje zaszyfrowaną lokalną historię do 50 elementów z przypinaniem i inteligentnymi przyciskami kontekstowymi dla linków, numerów telefonów, adresów i kodów śledzenia przesyłek.
 
@@ -6763,7 +6763,7 @@ Gdzie znaleźć
 
 Wymagania
 - Automatyczne wysyłanie schowka z komputera na telefon działa, gdy telefon jest połączony.
-- Synchronizacja schowka z telefonu na komputer w tle na Android 10+ korzysta z powiadomień, kafelka szybkich ustawień NectarlinkAi lub trybu Elevated.</translation>
+- Synchronizacja schowka z telefonu na komputer w tle na Android 10+ korzysta z powiadomień, kafelka szybkich ustawień Weavela lub trybu Elevated.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="536"/>
@@ -6815,7 +6815,7 @@ Wymagania
 Streams your PC&apos;s screen to your phone so you can view your desktop from across the room and use your phone as a trackpad or laser pointer.
 
 Where to find it
-- Started from the NectarlinkAi app on your phone.
+- Started from the Weavela app on your phone.
 - Settings › Devices › Share PC screen to phone.
 
 What it needs
@@ -6824,7 +6824,7 @@ What it needs
 Przesyła ekran komputera na telefon, aby można było oglądać pulpit z drugiego końca pokoju i używać telefonu jako gładzika lub wskaźnika laserowego.
 
 Gdzie znaleźć
-- Uruchamianie w aplikacji NectarlinkAi na telefonie.
+- Uruchamianie w aplikacji Weavela na telefonie.
 - Ustawienia › Urządzenia › Udostępnij ekran komputera telefonowi.
 
 Wymagania
@@ -6833,7 +6833,7 @@ Wymagania
     <message>
         <location filename="rust_strings.h" line="539"/>
         <source>What it does
-Streams your phone camera into the NectarlinkAi Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
+Streams your phone camera into the Weavela Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
 
 Where to find it
 - Home › Phone as webcam.
@@ -6843,7 +6843,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>Co robi
-Przesyła obraz z aparatu telefonu do NectarlinkAi Virtual Camera w Windows, aby Zoom, Teams, Meet, Discord i OBS mogły korzystać z tylnego lub przedniego aparatu telefonu w rozdzielczości do 4K.
+Przesyła obraz z aparatu telefonu do Weavela Virtual Camera w Windows, aby Zoom, Teams, Meet, Discord i OBS mogły korzystać z tylnego lub przedniego aparatu telefonu w rozdzielczości do 4K.
 
 Gdzie znaleźć
 - Ekran główny › Kamera telefonu.
@@ -9024,8 +9024,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="969"/>
-        <source>Click to view in NectarlinkAi</source>
-        <translation>Kliknij, aby wyświetlić w NectarlinkAi</translation>
+        <source>Click to view in Weavela</source>
+        <translation>Kliknij, aby wyświetlić w Weavela</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="976"/>
@@ -9087,8 +9087,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="552"/>
-        <source>Open the chronological activity feed in NectarlinkAi</source>
-        <translation>Otwórz chronologiczną historię aktywności w NectarlinkAi</translation>
+        <source>Open the chronological activity feed in Weavela</source>
+        <translation>Otwórz chronologiczną historię aktywności w Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="553"/>
@@ -9320,8 +9320,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="598"/>
-        <source>This isn&apos;t a key mapping NectarlinkAi can read.</source>
-        <translation>To nie jest mapowanie klawiszy, które NectarlinkAi potrafi odczytać.</translation>
+        <source>This isn&apos;t a key mapping Weavela can read.</source>
+        <translation>To nie jest mapowanie klawiszy, które Weavela potrafi odczytać.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="599"/>
@@ -9506,8 +9506,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="612"/>
-        <source>Update NectarlinkAi on %1.</source>
-        <translation>Zaktualizuj NectarlinkAi na %1.</translation>
+        <source>Update Weavela on %1.</source>
+        <translation>Zaktualizuj Weavela na %1.</translation>
     </message>
 </context>
 <context>
@@ -9579,18 +9579,18 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
-        <source>On your phone, open NectarlinkAi › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation>Na telefonie otwórz NectarlinkAi › Ustawienia › Uprawnienia › Sterowanie z komputera i włącz usługę ułatwień dostępu.</translation>
+        <source>On your phone, open Weavela › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
+        <translation>Na telefonie otwórz Weavela › Ustawienia › Uprawnienia › Sterowanie z komputera i włącz usługę ułatwień dostępu.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
-        <source>Needs Elevated: set it up in NectarlinkAi › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>Wymaga Elevated: skonfiguruj je w NectarlinkAi › Ustawienia › Uprawnienia › Sterowanie z komputera lub podłącz telefon przez USB z włączonym debugowaniem USB.</translation>
+        <source>Needs Elevated: set it up in Weavela › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <translation>Wymaga Elevated: skonfiguruj je w Weavela › Ustawienia › Uprawnienia › Sterowanie z komputera lub podłącz telefon przez USB z włączonym debugowaniem USB.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
-        <source>Open Settings › Camera to set up the NectarlinkAi virtual camera add-on.</source>
-        <translation>Otwórz Ustawienia › Kamera, aby skonfigurować dodatek wirtualnej kamery NectarlinkAi.</translation>
+        <source>Open Settings › Camera to set up the Weavela virtual camera add-on.</source>
+        <translation>Otwórz Ustawienia › Kamera, aby skonfigurować dodatek wirtualnej kamery Weavela.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
@@ -9608,12 +9608,12 @@ Wymagania
         <translation>Telefon nie pozwolił jeszcze na to temu komputerowi. Ustawienia › Uprawnienia mogą o to poprosić.</translation>
     </message>
     <message>
-        <source>On your phone, open NectarlinkAi › Settings › Control from your PC and turn on the Accessibility service.</source>
-        <translation type="vanished">Na telefonie otwórz NectarlinkAi › Ustawienia › Sterowanie z komputera i włącz usługę ułatwień dostępu.</translation>
+        <source>On your phone, open Weavela › Settings › Control from your PC and turn on the Accessibility service.</source>
+        <translation type="vanished">Na telefonie otwórz Weavela › Ustawienia › Sterowanie z komputera i włącz usługę ułatwień dostępu.</translation>
     </message>
     <message>
-        <source>Needs Elevated: set up Wireless debugging in NectarlinkAi › Settings › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation type="vanished">Wymaga podwyższonych uprawnień: skonfiguruj debugowanie bezprzewodowe w NectarlinkAi › Ustawienia › Sterowanie z komputera lub podłącz telefon przez USB z włączonym debugowaniem USB.</translation>
+        <source>Needs Elevated: set up Wireless debugging in Weavela › Settings › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <translation type="vanished">Wymaga podwyższonych uprawnień: skonfiguruj debugowanie bezprzewodowe w Weavela › Ustawienia › Sterowanie z komputera lub podłącz telefon przez USB z włączonym debugowaniem USB.</translation>
     </message>
     <message>
         <source>Needs Elevated: set up Wireless debugging or connect over USB.</source>
@@ -9621,32 +9621,32 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
-        <source>On your phone, set NectarlinkAi as the default SMS/Caller ID app when prompted.</source>
-        <translation>Na telefonie ustaw NectarlinkAi jako domyślną aplikację do SMS i identyfikacji rozmówcy, gdy pojawi się prośba.</translation>
+        <source>On your phone, set Weavela as the default SMS/Caller ID app when prompted.</source>
+        <translation>Na telefonie ustaw Weavela jako domyślną aplikację do SMS i identyfikacji rozmówcy, gdy pojawi się prośba.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="65"/>
-        <source>On your phone, open NectarlinkAi and allow Notification access.</source>
-        <translation>Na telefonie otwórz NectarlinkAi i zezwól na dostęp do powiadomień.</translation>
+        <source>On your phone, open Weavela and allow Notification access.</source>
+        <translation>Na telefonie otwórz Weavela i zezwól na dostęp do powiadomień.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="67"/>
-        <source>On your phone, open NectarlinkAi and allow Do Not Disturb access.</source>
-        <translation>Na telefonie otwórz NectarlinkAi i zezwól na dostęp do trybu Nie przeszkadzać.</translation>
+        <source>On your phone, open Weavela and allow Do Not Disturb access.</source>
+        <translation>Na telefonie otwórz Weavela i zezwól na dostęp do trybu Nie przeszkadzać.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="69"/>
-        <source>On your phone, open NectarlinkAi and allow Modify system settings.</source>
-        <translation>Na telefonie otwórz NectarlinkAi i zezwól na zmianę ustawień systemowych.</translation>
+        <source>On your phone, open Weavela and allow Modify system settings.</source>
+        <translation>Na telefonie otwórz Weavela i zezwól na zmianę ustawień systemowych.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="70"/>
-        <source>Open NectarlinkAi on your phone and grant this permission in Settings.</source>
-        <translation>Otwórz NectarlinkAi na telefonie i nadaj to uprawnienie w ustawieniach.</translation>
+        <source>Open Weavela on your phone and grant this permission in Settings.</source>
+        <translation>Otwórz Weavela na telefonie i nadaj to uprawnienie w ustawieniach.</translation>
     </message>
     <message>
-        <source>Open Settings › Camera &amp; Audio to set up the NectarlinkAi virtual camera add-on.</source>
-        <translation type="vanished">Otwórz Ustawienia › Kamera i dźwięk, aby skonfigurować dodatek wirtualnej kamery NectarlinkAi.</translation>
+        <source>Open Settings › Camera &amp; Audio to set up the Weavela virtual camera add-on.</source>
+        <translation type="vanished">Otwórz Ustawienia › Kamera i dźwięk, aby skonfigurować dodatek wirtualnej kamery Weavela.</translation>
     </message>
     <message>
         <source>Open Settings › Connection &amp; About and turn on Connect over mobile data.</source>
@@ -9935,8 +9935,8 @@ Wymagania
     <name>MediaFlyoutWindow</name>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="15"/>
-        <source>NectarlinkAi Now playing</source>
-        <translation>NectarlinkAi W trakcie odtwarzania</translation>
+        <source>Weavela Now playing</source>
+        <translation>Weavela W trakcie odtwarzania</translation>
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="151"/>
@@ -9956,8 +9956,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="285"/>
-        <source>Open NectarlinkAi</source>
-        <translation>Otwórz NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>Otwórz Weavela</translation>
     </message>
 </context>
 <context>
@@ -10216,8 +10216,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="640"/>
-        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarlinkAi app on the phone.</source>
-        <translation>Telefon nie wysyła SMS-ów dla tego komputera. Zezwól na to w aplikacji NectarlinkAi na telefonie.</translation>
+        <source>The phone doesn&apos;t send texts for this PC. Allow it in the Weavela app on the phone.</source>
+        <translation>Telefon nie wysyła SMS-ów dla tego komputera. Zezwól na to w aplikacji Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="641"/>
@@ -10226,13 +10226,13 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="645"/>
-        <source>To reply to a group, update NectarlinkAi on the phone.</source>
-        <translation>Aby odpowiedzieć grupie, zaktualizuj NectarlinkAi na telefonie.</translation>
+        <source>To reply to a group, update Weavela on the phone.</source>
+        <translation>Aby odpowiedzieć grupie, zaktualizuj Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="646"/>
-        <source>To text a group, update NectarlinkAi on the phone.</source>
-        <translation>Aby napisać do grupy, zaktualizuj NectarlinkAi na telefonie.</translation>
+        <source>To text a group, update Weavela on the phone.</source>
+        <translation>Aby napisać do grupy, zaktualizuj Weavela na telefonie.</translation>
     </message>
 </context>
 <context>
@@ -10712,13 +10712,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1265"/>
-        <source>Update NectarlinkAi on the phone to text a group</source>
-        <translation>Zaktualizuj NectarlinkAi na telefonie, aby pisać do grupy</translation>
+        <source>Update Weavela on the phone to text a group</source>
+        <translation>Zaktualizuj Weavela na telefonie, aby pisać do grupy</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1675"/>
-        <source>Update NectarlinkAi on the phone to reply to a group</source>
-        <translation>Zaktualizuj NectarlinkAi na telefonie, aby odpowiedzieć grupie</translation>
+        <source>Update Weavela on the phone to reply to a group</source>
+        <translation>Zaktualizuj Weavela na telefonie, aby odpowiedzieć grupie</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1679"/>
@@ -10848,13 +10848,13 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="663"/>
-        <source>Recording from %1, saved in Downloads/Nectarlink</source>
-        <translation>Nagranie z %1, zapisane w Downloads/Nectarlink</translation>
+        <source>Recording from %1, saved in Downloads/Weavela</source>
+        <translation>Nagranie z %1, zapisane w Downloads/Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="664"/>
-        <source>Recording from %1, saved in Downloads\Nectarlink</source>
-        <translation>Nagranie z %1, zapisane w Downloads\Nectarlink</translation>
+        <source>Recording from %1, saved in Downloads\Weavela</source>
+        <translation>Nagranie z %1, zapisane w Downloads\Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="666"/>
@@ -10863,13 +10863,13 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="667"/>
-        <source>Saved %1 to Downloads/Nectarlink.</source>
-        <translation>Zapisano %1 w Downloads/Nectarlink.</translation>
+        <source>Saved %1 to Downloads/Weavela.</source>
+        <translation>Zapisano %1 w Downloads/Weavela.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="668"/>
-        <source>Saved %1 to Downloads\Nectarlink.</source>
-        <translation>Zapisano %1 w Downloads\Nectarlink.</translation>
+        <source>Saved %1 to Downloads\Weavela.</source>
+        <translation>Zapisano %1 w Downloads\Weavela.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="670"/>
@@ -10878,13 +10878,13 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="671"/>
-        <source>Screenshot from %1, saved in Downloads/Nectarlink</source>
-        <translation>Zrzut ekranu z %1, zapisany w Downloads/Nectarlink</translation>
+        <source>Screenshot from %1, saved in Downloads/Weavela</source>
+        <translation>Zrzut ekranu z %1, zapisany w Downloads/Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="672"/>
-        <source>Screenshot from %1, saved in Downloads\Nectarlink</source>
-        <translation>Zrzut ekranu z %1, zapisany w Downloads\Nectarlink</translation>
+        <source>Screenshot from %1, saved in Downloads\Weavela</source>
+        <translation>Zrzut ekranu z %1, zapisany w Downloads\Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="673"/>
@@ -10898,8 +10898,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="675"/>
-        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
-        <translation>Skonfiguruj debugowanie bezprzewodowe w NectarlinkAi na telefonie, aby otwierać tutaj jego aplikacje.</translation>
+        <source>Set up Wireless debugging in Weavela on the phone to open its apps here.</source>
+        <translation>Skonfiguruj debugowanie bezprzewodowe w Weavela na telefonie, aby otwierać tutaj jego aplikacje.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="676"/>
@@ -10908,8 +10908,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="678"/>
-        <source>The app didn&apos;t open on the phone. Try again, or open NectarlinkAi on the phone to check Wireless debugging.</source>
-        <translation>Aplikacja nie otworzyła się na telefonie. Spróbuj ponownie lub otwórz NectarlinkAi na telefonie, aby sprawdzić debugowanie bezprzewodowe.</translation>
+        <source>The app didn&apos;t open on the phone. Try again, or open Weavela on the phone to check Wireless debugging.</source>
+        <translation>Aplikacja nie otworzyła się na telefonie. Spróbuj ponownie lub otwórz Weavela na telefonie, aby sprawdzić debugowanie bezprzewodowe.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="680"/>
@@ -10948,8 +10948,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="687"/>
-        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarlinkAi on the phone.</source>
-        <translation>Aplikacja na tym telefonie nie udostępnia jeszcze ekranu. Zaktualizuj NectarlinkAi na telefonie.</translation>
+        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update Weavela on the phone.</source>
+        <translation>Aplikacja na tym telefonie nie udostępnia jeszcze ekranu. Zaktualizuj Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="688"/>
@@ -10998,8 +10998,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="658"/>
-        <source>On your phone, tap Allow / turn on Control from your PC in NectarlinkAi</source>
-        <translation>Na telefonie dotknij Zezwól lub włącz Sterowanie z komputera w NectarlinkAi</translation>
+        <source>On your phone, tap Allow / turn on Control from your PC in Weavela</source>
+        <translation>Na telefonie dotknij Zezwól lub włącz Sterowanie z komputera w Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="660"/>
@@ -11066,8 +11066,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="695"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarlinkAi on the phone.</source>
-        <translation>Telefon nie udostępnia tego temu komputerowi. Zezwól na to w NectarlinkAi na telefonie.</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in Weavela on the phone.</source>
+        <translation>Telefon nie udostępnia tego temu komputerowi. Zezwól na to w Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="696"/>
@@ -11144,8 +11144,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="557"/>
-        <source>Share a file with NectarlinkAi from any app on the phone. It shows up here, ready to drag onto your PC.</source>
-        <translation>Udostępnij plik NectarlinkAi z dowolnej aplikacji na telefonie. Pojawi się tutaj, gotowy do przeciągnięcia na komputer.</translation>
+        <source>Share a file with Weavela from any app on the phone. It shows up here, ready to drag onto your PC.</source>
+        <translation>Udostępnij plik Weavela z dowolnej aplikacji na telefonie. Pojawi się tutaj, gotowy do przeciągnięcia na komputer.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="558"/>
@@ -11159,13 +11159,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="559"/>
-        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarlinkAi on the phone.</source>
-        <translation>Zdjęcia nie są udostępniane temu komputerowi. Włącz je dla tego telefonu w Ustawieniach i zezwól na nie w NectarlinkAi na telefonie.</translation>
+        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in Weavela on the phone.</source>
+        <translation>Zdjęcia nie są udostępniane temu komputerowi. Włącz je dla tego telefonu w Ustawieniach i zezwól na nie w Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="560"/>
-        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
-        <translation>Zezwól temu komputerowi na przeglądanie plików w aplikacji NectarlinkAi na telefonie, a potem spróbuj ponownie.</translation>
+        <source>Allow this PC to browse files in the Weavela app on the phone, then try again.</source>
+        <translation>Zezwól temu komputerowi na przeglądanie plików w aplikacji Weavela na telefonie, a potem spróbuj ponownie.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="561"/>
@@ -11202,13 +11202,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>%1 · NectarlinkAi</source>
-        <translation>%1 · NectarlinkAi</translation>
+        <source>%1 · Weavela</source>
+        <translation>%1 · Weavela</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>Phone screen · NectarlinkAi</source>
-        <translation>Ekran telefonu · NectarlinkAi</translation>
+        <source>Phone screen · Weavela</source>
+        <translation>Ekran telefonu · Weavela</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="110"/>
@@ -11449,18 +11449,18 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1991"/>
-        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
-        <translation>%1 działa na HarmonyOS, który nie pozwala NectarlinkAi sterować ekranem. Nadal możesz go oglądać.</translation>
+        <source>%1 runs on HarmonyOS, which doesn&apos;t let Weavela control its screen. You can still view it.</source>
+        <translation>%1 działa na HarmonyOS, który nie pozwala Weavela sterować ekranem. Nadal możesz go oglądać.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1992"/>
-        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
-        <translation>Ten telefon działa na HarmonyOS, który nie pozwala NectarlinkAi sterować ekranem. Nadal możesz go oglądać.</translation>
+        <source>This phone runs on HarmonyOS, which doesn&apos;t let Weavela control its screen. You can still view it.</source>
+        <translation>Ten telefon działa na HarmonyOS, który nie pozwala Weavela sterować ekranem. Nadal możesz go oglądać.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1993"/>
-        <source>To control the phone, turn on Control from your PC in NectarlinkAi&apos;s settings on the phone.</source>
-        <translation>Aby sterować telefonem, włącz opcję sterowania z komputera w ustawieniach NectarlinkAi na telefonie.</translation>
+        <source>To control the phone, turn on Control from your PC in Weavela&apos;s settings on the phone.</source>
+        <translation>Aby sterować telefonem, włącz opcję sterowania z komputera w ustawieniach Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2005"/>
@@ -12031,8 +12031,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="531"/>
-        <source>Turn on Notification access in NectarlinkAi on your phone to see alerts here.</source>
-        <translation>Włącz Dostęp do powiadomień w aplikacji NectarlinkAi na telefonie, aby widzieć powiadomienia tutaj.</translation>
+        <source>Turn on Notification access in Weavela on your phone to see alerts here.</source>
+        <translation>Włącz Dostęp do powiadomień w aplikacji Weavela na telefonie, aby widzieć powiadomienia tutaj.</translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="533"/>
@@ -12375,8 +12375,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
-        <source>Install NectarlinkAi</source>
-        <translation>Zainstaluj NectarlinkAi</translation>
+        <source>Install Weavela</source>
+        <translation>Zainstaluj Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
@@ -12408,8 +12408,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
-        <source>Open NectarlinkAi on your phone</source>
-        <translation>Otwórz NectarlinkAi na telefonie</translation>
+        <source>Open Weavela on your phone</source>
+        <translation>Otwórz Weavela na telefonie</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
@@ -12417,13 +12417,13 @@ Wymagania
         <translation>Zeskanuj ten kod QR</translation>
     </message>
     <message>
-        <source>On your phone, open NectarlinkAi and choose “Pair nearby”. It shows up here.</source>
-        <translation type="vanished">Na telefonie otwórz NectarlinkAi i wybierz „Sparuj w pobliżu”. Telefon pojawi się tutaj.</translation>
+        <source>On your phone, open Weavela and choose “Pair nearby”. It shows up here.</source>
+        <translation type="vanished">Na telefonie otwórz Weavela i wybierz „Sparuj w pobliżu”. Telefon pojawi się tutaj.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="248"/>
-        <source>On your phone, open NectarlinkAi and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
-        <translation>Na telefonie otwórz NectarlinkAi i wybierz „Sparuj w pobliżu”. Pojawi się tutaj. Aby sparować inny komputer, otwórz to również na tamtym komputerze.</translation>
+        <source>On your phone, open Weavela and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
+        <translation>Na telefonie otwórz Weavela i wybierz „Sparuj w pobliżu”. Pojawi się tutaj. Aby sparować inny komputer, otwórz to również na tamtym komputerze.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="278"/>
@@ -12533,8 +12533,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="53"/>
-        <source>Open NectarlinkAi on %1 to allow it.</source>
-        <translation>Otwórz NectarlinkAi na %1, aby na to pozwolić.</translation>
+        <source>Open Weavela on %1 to allow it.</source>
+        <translation>Otwórz Weavela na %1, aby na to pozwolić.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="82"/>
@@ -12638,8 +12638,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="285"/>
-        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Wymaga NectarlinkAi w domyślnym folderze, Program Files. Zainstaluj go tam ponownie, aby z tego korzystać; ustawienia i sparowania zostaną.</translation>
+        <source>Needs Weavela in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>Wymaga Weavela w domyślnym folderze, Program Files. Zainstaluj go tam ponownie, aby z tego korzystać; ustawienia i sparowania zostaną.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="295"/>
@@ -13377,8 +13377,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="754"/>
-        <source>Another build of NectarlinkAi is on this phone</source>
-        <translation>Na tym telefonie jest już inna kompilacja NectarlinkAi</translation>
+        <source>Another build of Weavela is on this phone</source>
+        <translation>Na tym telefonie jest już inna kompilacja Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="755"/>
@@ -13417,8 +13417,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="762"/>
-        <source>NectarlinkAi needs Android 8.0 or newer.</source>
-        <translation>NectarlinkAi wymaga systemu Android 8.0 lub nowszego.</translation>
+        <source>Weavela needs Android 8.0 or newer.</source>
+        <translation>Weavela wymaga systemu Android 8.0 lub nowszego.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="763"/>
@@ -13462,8 +13462,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="771"/>
-        <source>There&apos;s nothing to install. Open NectarlinkAi on the phone to pair it.</source>
-        <translation>Nie ma nic do zainstalowania. Otwórz NectarlinkAi na telefonie, aby go sparować.</translation>
+        <source>There&apos;s nothing to install. Open Weavela on the phone to pair it.</source>
+        <translation>Nie ma nic do zainstalowania. Otwórz Weavela na telefonie, aby go sparować.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="772"/>
@@ -13475,13 +13475,13 @@ Wymagania
     <name>PhoneInstallPane</name>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="146"/>
-        <source>Put NectarlinkAi on a phone over USB</source>
-        <translation>Zainstaluj NectarlinkAi na telefonie przez USB</translation>
+        <source>Put Weavela on a phone over USB</source>
+        <translation>Zainstaluj Weavela na telefonie przez USB</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="154"/>
-        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarlinkAi checks what&apos;s needed and walks you through the rest.</source>
-        <translation>Dla telefonów, które blokują instalację z przeglądarki, lub gdy po prostu łatwiej użyć kabla. NectarlinkAi sprawdzi, co jest potrzebne, i poprowadzi Cię przez kolejne kroki.</translation>
+        <source>For phones that block installing from a browser, or when a cable is simply easier. Weavela checks what&apos;s needed and walks you through the rest.</source>
+        <translation>Dla telefonów, które blokują instalację z przeglądarki, lub gdy po prostu łatwiej użyć kabla. Weavela sprawdzi, co jest potrzebne, i poprowadzi Cię przez kolejne kroki.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="172"/>
@@ -13490,8 +13490,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="182"/>
-        <source>USB is turned off for this copy of NectarlinkAi.</source>
-        <translation>Obsługa USB jest wyłączona w tej kopii NectarlinkAi.</translation>
+        <source>USB is turned off for this copy of Weavela.</source>
+        <translation>Obsługa USB jest wyłączona w tej kopii Weavela.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="183"/>
@@ -13505,18 +13505,18 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="194"/>
-        <source>Ready. NectarlinkAi uses the copy it downloaded from Google.</source>
-        <translation>Gotowe. NectarlinkAi korzysta z narzędzi pobranych z Google.</translation>
+        <source>Ready. Weavela uses the copy it downloaded from Google.</source>
+        <translation>Gotowe. Weavela korzysta z narzędzi pobranych z Google.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="195"/>
-        <source>Ready. NectarlinkAi uses the ones already on this PC.</source>
-        <translation>Gotowe. NectarlinkAi korzysta z narzędzi dostępnych już na tym komputerze.</translation>
+        <source>Ready. Weavela uses the ones already on this PC.</source>
+        <translation>Gotowe. Weavela korzysta z narzędzi dostępnych już na tym komputerze.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="206"/>
-        <source>This PC doesn&apos;t have them yet. NectarlinkAi can get them from Google: about 8 MB, kept in NectarlinkAi&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>Na tym komputerze nie ma jeszcze tych narzędzi. NectarlinkAi może je pobrać z Google: zajmują około 8 MB, są przechowywane w folderze NectarlinkAi i służą też do łączenia telefonów przez kabel.</translation>
+        <source>This PC doesn&apos;t have them yet. Weavela can get them from Google: about 8 MB, kept in Weavela&apos;s own folder, and also used to connect phones over a cable.</source>
+        <translation>Na tym komputerze nie ma jeszcze tych narzędzi. Weavela może je pobrać z Google: zajmują około 8 MB, są przechowywane w folderze Weavela i służą też do łączenia telefonów przez kabel.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="214"/>
@@ -13625,18 +13625,18 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="334"/>
-        <source>Install NectarlinkAi</source>
-        <translation>Zainstaluj NectarlinkAi</translation>
+        <source>Install Weavela</source>
+        <translation>Zainstaluj Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="344"/>
-        <source>NectarlinkAi %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarlinkAi %1 pochodzi z oficjalnych wydań aplikacji w serwisie GitHub i jest sprawdzany przed wysłaniem na telefon.</translation>
+        <source>Weavela %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>Weavela %1 pochodzi z oficjalnych wydań aplikacji w serwisie GitHub i jest sprawdzany przed wysłaniem na telefon.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="345"/>
-        <source>NectarlinkAi comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarlinkAi pochodzi z oficjalnych wydań aplikacji w serwisie GitHub i jest sprawdzany przed wysłaniem na telefon.</translation>
+        <source>Weavela comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>Weavela pochodzi z oficjalnych wydań aplikacji w serwisie GitHub i jest sprawdzany przed wysłaniem na telefon.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="615"/>
@@ -13650,18 +13650,18 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="620"/>
-        <source>NectarlinkAi isn&apos;t on it yet</source>
-        <translation>nie ma jeszcze aplikacji NectarlinkAi</translation>
+        <source>Weavela isn&apos;t on it yet</source>
+        <translation>nie ma jeszcze aplikacji Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="622"/>
-        <source>has NectarlinkAi %1, %2 is newer</source>
-        <translation>ma NectarlinkAi %1, wersja %2 jest nowsza</translation>
+        <source>has Weavela %1, %2 is newer</source>
+        <translation>ma Weavela %1, wersja %2 jest nowsza</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="624"/>
-        <source>has NectarlinkAi %1</source>
-        <translation>ma NectarlinkAi %1</translation>
+        <source>has Weavela %1</source>
+        <translation>ma Weavela %1</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="639"/>
@@ -13681,13 +13681,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="660"/>
-        <source>Downloading NectarlinkAi… %1%</source>
-        <translation>Pobieranie NectarlinkAi… %1%</translation>
+        <source>Downloading Weavela… %1%</source>
+        <translation>Pobieranie Weavela… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="661"/>
-        <source>Getting NectarlinkAi…</source>
-        <translation>Pobieranie NectarlinkAi…</translation>
+        <source>Getting Weavela…</source>
+        <translation>Pobieranie Weavela…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="663"/>
@@ -13706,8 +13706,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="708"/>
-        <source>NectarlinkAi %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarlinkAi %1 został zainstalowany i otwiera się na telefonie. Dokończ tam konfigurację, a następnie sparuj telefon z tym komputerem na ekranie głównym.</translation>
+        <source>Weavela %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
+        <translation>Weavela %1 został zainstalowany i otwiera się na telefonie. Dokończ tam konfigurację, a następnie sparuj telefon z tym komputerem na ekranie głównym.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="721"/>
@@ -13726,8 +13726,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="770"/>
-        <source>Remove the NectarlinkAi on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>Usunąć NectarlinkAi z %1 wraz ze wszystkimi danymi, w tym listą sparowanych komputerów? Tej operacji nie można cofnąć.</translation>
+        <source>Remove the Weavela on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
+        <translation>Usunąć Weavela z %1 wraz ze wszystkimi danymi, w tym listą sparowanych komputerów? Tej operacji nie można cofnąć.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="776"/>
@@ -13754,8 +13754,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="775"/>
-        <source>Update NectarlinkAi on %1 to use its microphone.</source>
-        <translation>Zaktualizuj NectarlinkAi na %1, aby użyć mikrofonu telefonu.</translation>
+        <source>Update Weavela on %1 to use its microphone.</source>
+        <translation>Zaktualizuj Weavela na %1, aby użyć mikrofonu telefonu.</translation>
     </message>
 </context>
 <context>
@@ -13782,8 +13782,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="780"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarlinkAi app on the phone.</source>
-        <translation>Telefon nie udostępnia tego temu komputerowi. Zezwól na to w aplikacji NectarlinkAi na telefonie.</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in the Weavela app on the phone.</source>
+        <translation>Telefon nie udostępnia tego temu komputerowi. Zezwól na to w aplikacji Weavela na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="781"/>
@@ -13921,13 +13921,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="425"/>
-        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
-        <translation>Zezwól temu komputerowi na przeglądanie plików w aplikacji NectarlinkAi na telefonie, a potem spróbuj ponownie.</translation>
+        <source>Allow this PC to browse files in the Weavela app on the phone, then try again.</source>
+        <translation>Zezwól temu komputerowi na przeglądanie plików w aplikacji Weavela na telefonie, a potem spróbuj ponownie.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="426"/>
-        <source>Grant access to files in the NectarlinkAi app on %1.</source>
-        <translation>Przyznaj dostęp do plików w aplikacji NectarlinkAi na: %1.</translation>
+        <source>Grant access to files in the Weavela app on %1.</source>
+        <translation>Przyznaj dostęp do plików w aplikacji Weavela na: %1.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="427"/>
@@ -13964,8 +13964,8 @@ Wymagania
     <name>PhonePictureRow</name>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="44"/>
-        <source>Needs NectarlinkAi 0.1.7 on the phone.</source>
-        <translation>Wymaga NectarlinkAi 0.1.7 na telefonie.</translation>
+        <source>Needs Weavela 0.1.7 on the phone.</source>
+        <translation>Wymaga Weavela 0.1.7 na telefonie.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="45"/>
@@ -14092,8 +14092,8 @@ Wymagania
     <name>PhoneSound</name>
     <message>
         <location filename="rust_strings.h" line="782"/>
-        <source>%1 couldn&apos;t ask to share its sound. Check that NectarlinkAi can show notifications on the phone.</source>
-        <translation>%1 nie może poprosić o udostępnienie dźwięku. Sprawdź, czy NectarlinkAi ma uprawnienie do wyświetlania powiadomień na telefonie.</translation>
+        <source>%1 couldn&apos;t ask to share its sound. Check that Weavela can show notifications on the phone.</source>
+        <translation>%1 nie może poprosić o udostępnienie dźwięku. Sprawdź, czy Weavela ma uprawnienie do wyświetlania powiadomień na telefonie.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="783"/>
@@ -14107,8 +14107,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="785"/>
-        <source>Update NectarlinkAi on %1 to play its sound here.</source>
-        <translation>Zaktualizuj NectarlinkAi na %1, aby odtwarzać tutaj dźwięk z telefonu.</translation>
+        <source>Update Weavela on %1 to play its sound here.</source>
+        <translation>Zaktualizuj Weavela na %1, aby odtwarzać tutaj dźwięk z telefonu.</translation>
     </message>
 </context>
 <context>
@@ -14160,8 +14160,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="795"/>
-        <source>Update NectarlinkAi on %1 to back up its photos.</source>
-        <translation>Zaktualizuj NectarlinkAi na %1, aby tworzyć kopie zapasowe zdjęć z telefonu.</translation>
+        <source>Update Weavela on %1 to back up its photos.</source>
+        <translation>Zaktualizuj Weavela na %1, aby tworzyć kopie zapasowe zdjęć z telefonu.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="796"/>
@@ -14264,8 +14264,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="829"/>
-        <source>Update NectarlinkAi on the phone to move originals. You can still save a copy.</source>
-        <translation>Zaktualizuj NectarlinkAi na telefonie, aby przenosić oryginały. Nadal możesz zapisać kopię.</translation>
+        <source>Update Weavela on the phone to move originals. You can still save a copy.</source>
+        <translation>Zaktualizuj Weavela na telefonie, aby przenosić oryginały. Nadal możesz zapisać kopię.</translation>
     </message>
     <message>
         <source>Saved %1 to %2.</source>
@@ -14332,12 +14332,12 @@ Wymagania
         <translation>Nie udało się skopiować zdjęcia. Znajdziesz je w %1.</translation>
     </message>
     <message>
-        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Nectarlink.</source>
-        <translation type="vanished">Nie udało się przenieść %1 z %2 elementów do %3. Znajdziesz je w Downloads\Nectarlink.</translation>
+        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Weavela.</source>
+        <translation type="vanished">Nie udało się przenieść %1 z %2 elementów do %3. Znajdziesz je w Downloads\Weavela.</translation>
     </message>
     <message>
-        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
-        <translation type="vanished">Nie udało się skopiować zdjęcia. Znajdziesz je w Downloads\Nectarlink.</translation>
+        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Weavela.</source>
+        <translation type="vanished">Nie udało się skopiować zdjęcia. Znajdziesz je w Downloads\Weavela.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="801"/>
@@ -14898,8 +14898,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="835"/>
-        <source>Update NectarlinkAi on %1 to play on it.</source>
-        <translation>Zaktualizuj NectarlinkAi na %1, aby odtwarzać na tym urządzeniu.</translation>
+        <source>Update Weavela on %1 to play on it.</source>
+        <translation>Zaktualizuj Weavela na %1, aby odtwarzać na tym urządzeniu.</translation>
     </message>
 </context>
 <context>
@@ -14994,8 +14994,8 @@ Wymagania
     <message>
         <location filename="../qml/components/QuitRow.qml" line="31"/>
         <location filename="../qml/components/QuitRow.qml" line="59"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>Zamknij NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>Zamknij Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitRow.qml" line="32"/>
@@ -15007,8 +15007,8 @@ Wymagania
     <name>QuitSheet</name>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="23"/>
-        <source>Quit NectarlinkAi?</source>
-        <translation>Zamknąć NectarlinkAi?</translation>
+        <source>Quit Weavela?</source>
+        <translation>Zamknąć Weavela?</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="48"/>
@@ -15472,8 +15472,8 @@ Wymagania
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../qml/components/ReportSheet.qml" line="120"/>
-        <source>What part of NectarlinkAi?</source>
-        <translation>Której części NectarlinkAi?</translation>
+        <source>What part of Weavela?</source>
+        <translation>Której części Weavela?</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="124"/>
@@ -15504,8 +15504,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="216"/>
-        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarlinkAi, only what you wrote above.</source>
-        <translation>To wszystko, co zawiera zgłoszenie. Będzie publiczne na GitHubie. Nie ma w nim nazw, wiadomości, plików, numerów ani adresów z NectarlinkAi, tylko to, co napisałeś powyżej.</translation>
+        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from Weavela, only what you wrote above.</source>
+        <translation>To wszystko, co zawiera zgłoszenie. Będzie publiczne na GitHubie. Nie ma w nim nazw, wiadomości, plików, numerów ani adresów z Weavela, tylko to, co napisałeś powyżej.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="224"/>
@@ -15564,8 +15564,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="315"/>
-        <source>NectarlinkAi couldn&apos;t reach the report service. It will send the report later by itself.</source>
-        <translation>NectarlinkAi nie może połączyć się z usługą zgłoszeń. Wyśle zgłoszenie później samodzielnie.</translation>
+        <source>Weavela couldn&apos;t reach the report service. It will send the report later by itself.</source>
+        <translation>Weavela nie może połączyć się z usługą zgłoszeń. Wyśle zgłoszenie później samodzielnie.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="316"/>
@@ -15650,13 +15650,13 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="878"/>
-        <source>Send to %1 with NectarlinkAi</source>
-        <translation>Wyślij do %1 przez NectarlinkAi</translation>
+        <source>Send to %1 with Weavela</source>
+        <translation>Wyślij do %1 przez Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="879"/>
-        <source>Send with NectarlinkAi</source>
-        <translation>Wyślij przez NectarlinkAi</translation>
+        <source>Send with Weavela</source>
+        <translation>Wyślij przez Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="880"/>
@@ -15700,8 +15700,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="874"/>
-        <source>Files are turned off for this device. Turn them on in NectarlinkAi.</source>
-        <translation>Przesyłanie plików jest wyłączone dla tego urządzenia. Włącz je w NectarlinkAi.</translation>
+        <source>Files are turned off for this device. Turn them on in Weavela.</source>
+        <translation>Przesyłanie plików jest wyłączone dla tego urządzenia. Włącz je w Weavela.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="877"/>
@@ -15730,8 +15730,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="876"/>
-        <source>Pair your phone in NectarlinkAi to share with it.</source>
-        <translation>Sparuj telefon w NectarlinkAi, aby coś mu udostępnić.</translation>
+        <source>Pair your phone in Weavela to share with it.</source>
+        <translation>Sparuj telefon w Weavela, aby coś mu udostępnić.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="882"/>
@@ -15899,8 +15899,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="144"/>
-        <source>Needs a newer NectarlinkAi on %1</source>
-        <translation>Wymaga nowszego NectarlinkAi na %1</translation>
+        <source>Needs a newer Weavela on %1</source>
+        <translation>Wymaga nowszego Weavela na %1</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="146"/>
@@ -16024,8 +16024,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4815"/>
-        <source>Keep NectarlinkAi windows, mirrored screens, and popups out of screen shares and screenshots.</source>
-        <translation>Okna NectarlinkAi, wyświetlane ekrany telefonu i okienka nie pojawiają się w udostępnianym ekranie ani na zrzutach ekranu.</translation>
+        <source>Keep Weavela windows, mirrored screens, and popups out of screen shares and screenshots.</source>
+        <translation>Okna Weavela, wyświetlane ekrany telefonu i okienka nie pojawiają się w udostępnianym ekranie ani na zrzutach ekranu.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5132"/>
@@ -16137,8 +16137,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5629"/>
-        <source>Support NectarlinkAi</source>
-        <translation>Wesprzyj NectarlinkAi</translation>
+        <source>Support Weavela</source>
+        <translation>Wesprzyj Weavela</translation>
     </message>
     <message>
         <source>Help keep it going</source>
@@ -16480,8 +16480,8 @@ Wymagania
         <translation>Rozmiar interfejsu</translation>
     </message>
     <message>
-        <source>Makes text and everything else bigger. Applies when you restart NectarlinkAi.</source>
-        <translation type="vanished">Powiększa tekst i pozostałe elementy interfejsu. Zmiana zostanie zastosowana po ponownym uruchomieniu NectarlinkAi.</translation>
+        <source>Makes text and everything else bigger. Applies when you restart Weavela.</source>
+        <translation type="vanished">Powiększa tekst i pozostałe elementy interfejsu. Zmiana zostanie zastosowana po ponownym uruchomieniu Weavela.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3412"/>
@@ -16567,13 +16567,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3880"/>
-        <source>NectarlinkAi follows the system unless you pick one.</source>
-        <translation>NectarlinkAi używa języka systemu, chyba że wybierzesz inny.</translation>
+        <source>Weavela follows the system unless you pick one.</source>
+        <translation>Weavela używa języka systemu, chyba że wybierzesz inny.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3879"/>
-        <source>NectarlinkAi follows Windows unless you pick one.</source>
-        <translation>NectarlinkAi używa języka Windows, chyba że wybierzesz inny.</translation>
+        <source>Weavela follows Windows unless you pick one.</source>
+        <translation>Weavela używa języka Windows, chyba że wybierzesz inny.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3369"/>
@@ -17398,8 +17398,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1595"/>
-        <source>Pause pop-ups on Home stays on until you resume them, even when NectarlinkAi or the PC restarts.</source>
-        <translation>„Wstrzymaj wyskakujące powiadomienia” na stronie głównej działa, dopóki ich nie wznowisz, nawet po ponownym uruchomieniu NectarlinkAi lub komputera.</translation>
+        <source>Pause pop-ups on Home stays on until you resume them, even when Weavela or the PC restarts.</source>
+        <translation>„Wstrzymaj wyskakujące powiadomienia” na stronie głównej działa, dopóki ich nie wznowisz, nawet po ponownym uruchomieniu Weavela lub komputera.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1606"/>
@@ -18015,8 +18015,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5209"/>
-        <source>Applies when NectarlinkAi restarts.</source>
-        <translation>Zadziała po ponownym uruchomieniu NectarlinkAi.</translation>
+        <source>Applies when Weavela restarts.</source>
+        <translation>Zadziała po ponownym uruchomieniu Weavela.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5211"/>
@@ -18025,8 +18025,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5212"/>
-        <source>Off: NectarlinkAi never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
-        <translation>Wył.: NectarlinkAi nigdy nie prosi telefonu podłączonego kablem o debugowanie USB. Wi-Fi działa jak zwykle.</translation>
+        <source>Off: Weavela never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
+        <translation>Wył.: Weavela nigdy nie prosi telefonu podłączonego kablem o debugowanie USB. Wi-Fi działa jak zwykle.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5239"/>
@@ -18146,8 +18146,8 @@ Wymagania
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5379"/>
         <location filename="../qml/pages/SettingsPage.qml" line="5565"/>
-        <source>NectarlinkAi %1</source>
-        <translation>NectarlinkAi %1</translation>
+        <source>Weavela %1</source>
+        <translation>Weavela %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5566"/>
@@ -18247,8 +18247,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5603"/>
-        <source>Follow me. I post what&apos;s coming to NectarlinkAi and other things I make.</source>
-        <translation>Obserwuj mnie. Piszę o tym, co nadchodzi w NectarlinkAi, i o innych rzeczach, które robię.</translation>
+        <source>Follow me. I post what&apos;s coming to Weavela and other things I make.</source>
+        <translation>Obserwuj mnie. Piszę o tym, co nadchodzi w Weavela, i o innych rzeczach, które robię.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5616"/>
@@ -18262,8 +18262,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5630"/>
-        <source>NectarlinkAi is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarlinkAi jest bezpłatny i ma otwarty kod źródłowy. Jeśli choć trochę ułatwia Ci codzienne życie, możesz wesprzeć jego dalszy rozwój. Dziękujemy!</translation>
+        <source>Weavela is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
+        <translation>Weavela jest bezpłatny i ma otwarty kod źródłowy. Jeśli choć trochę ułatwia Ci codzienne życie, możesz wesprzeć jego dalszy rozwój. Dziękujemy!</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5635"/>
@@ -18358,8 +18358,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6117"/>
-        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarlinkAi never sees them.</source>
-        <translation>Sieci Wi-Fi, z którymi ten komputer już się łączył. System przechowuje ich hasła; NectarlinkAi nigdy nie ma do nich dostępu.</translation>
+        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; Weavela never sees them.</source>
+        <translation>Sieci Wi-Fi, z którymi ten komputer już się łączył. System przechowuje ich hasła; Weavela nigdy nie ma do nich dostępu.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6118"/>
@@ -18368,8 +18368,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6120"/>
-        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarlinkAi never sees them.</source>
-        <translation>Sieci Wi-Fi, z którymi ten komputer już się łączył. Windows przechowuje ich hasła; NectarlinkAi nigdy nie ma do nich dostępu.</translation>
+        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; Weavela never sees them.</source>
+        <translation>Sieci Wi-Fi, z którymi ten komputer już się łączył. Windows przechowuje ich hasła; Weavela nigdy nie ma do nich dostępu.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6121"/>
@@ -18653,8 +18653,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
-        <source>Use it as this PC&apos;s camera, as NectarlinkAi Webcam.</source>
-        <translation>Używaj go jako kamery tego komputera, jako NectarlinkAi Webcam.</translation>
+        <source>Use it as this PC&apos;s camera, as Weavela Webcam.</source>
+        <translation>Używaj go jako kamery tego komputera, jako Weavela Webcam.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -18995,8 +18995,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3317"/>
-        <source>Makes everything bigger, text included. Applies when you restart NectarlinkAi.</source>
-        <translation>Powiększa wszystko, również tekst. Działa po ponownym uruchomieniu NectarlinkAi.</translation>
+        <source>Makes everything bigger, text included. Applies when you restart Weavela.</source>
+        <translation>Powiększa wszystko, również tekst. Działa po ponownym uruchomieniu Weavela.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3335"/>
@@ -19283,8 +19283,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5463"/>
-        <source>It&apos;s the same for everyone who uses NectarlinkAi on this PC.</source>
-        <translation>Jest taki sam dla wszystkich, którzy używają NectarlinkAi na tym komputerze.</translation>
+        <source>It&apos;s the same for everyone who uses Weavela on this PC.</source>
+        <translation>Jest taki sam dla wszystkich, którzy używają Weavela na tym komputerze.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5467"/>
@@ -19333,8 +19333,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5874"/>
-        <source>The phone asks once to let this PC in. NectarlinkAi there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>Telefon jednorazowo poprosi o zezwolenie na dostęp z tego komputera. NectarlinkAi na telefonie potrzebuje też uprawnienia „Dostęp do wszystkich plików” lub dostępu do tego folderu w opcji „Tylko wybrane foldery”.</translation>
+        <source>The phone asks once to let this PC in. Weavela there also needs All files access, or this folder under Selected folders only.</source>
+        <translation>Telefon jednorazowo poprosi o zezwolenie na dostęp z tego komputera. Weavela na telefonie potrzebuje też uprawnienia „Dostęp do wszystkich plików” lub dostępu do tego folderu w opcji „Tylko wybrane foldery”.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5911"/>
@@ -19528,8 +19528,8 @@ Wymagania
         <translation type="vanished">Prawy przycisk nadal otwiera menu, w którym jest też W trakcie odtwarzania.</translation>
     </message>
     <message>
-        <source>Open NectarlinkAi</source>
-        <translation type="vanished">Otwórz NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation type="vanished">Otwórz Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4005"/>
@@ -19708,13 +19708,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="70"/>
-        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Wymaga NectarlinkAi w domyślnym folderze, Program Files. Zainstaluj go tam ponownie, aby z tego korzystać; ustawienia i sparowania zostaną.</translation>
+        <source>Needs Weavela in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>Wymaga Weavela w domyślnym folderze, Program Files. Zainstaluj go tam ponownie, aby z tego korzystać; ustawienia i sparowania zostaną.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="143"/>
-        <source>Windows only loads this from NectarlinkAi in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
-        <translation>Windows wczytuje to tylko z NectarlinkAi w Program Files. Zainstaluj go ponownie w domyślnym folderze, a potem wyłącz i włącz tę opcję.</translation>
+        <source>Windows only loads this from Weavela in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
+        <translation>Windows wczytuje to tylko z Weavela w Program Files. Zainstaluj go ponownie w domyślnym folderze, a potem wyłącz i włącz tę opcję.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2809"/>
@@ -19724,8 +19724,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2811"/>
-        <source>Pressing Play in NectarlinkAi pauses whatever else is playing on this PC and your phones.</source>
-        <translation>Naciśnięcie Odtwórz w NectarlinkAi wstrzymuje wszystko inne, co gra na tym komputerze i Twoich telefonach.</translation>
+        <source>Pressing Play in Weavela pauses whatever else is playing on this PC and your phones.</source>
+        <translation>Naciśnięcie Odtwórz w Weavela wstrzymuje wszystko inne, co gra na tym komputerze i Twoich telefonach.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2823"/>
@@ -19807,8 +19807,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="245"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>Zamknij NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>Zamknij Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="246"/>
@@ -19863,8 +19863,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1575"/>
-        <source>Change this in NectarlinkAi on %1</source>
-        <translation>Zmień to w NectarlinkAi na %1</translation>
+        <source>Change this in Weavela on %1</source>
+        <translation>Zmień to w Weavela na %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1576"/>
@@ -19906,8 +19906,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="895"/>
-        <source>Couldn&apos;t uninstall NectarlinkAi: %1</source>
-        <translation>Nie udało się odinstalować NectarlinkAi: %1</translation>
+        <source>Couldn&apos;t uninstall Weavela: %1</source>
+        <translation>Nie udało się odinstalować Weavela: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="900"/>
@@ -19936,8 +19936,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="906"/>
-        <source>The uninstaller is missing. Reinstall NectarlinkAi, then uninstall it.</source>
-        <translation>Brakuje deinstalatora. Zainstaluj ponownie NectarlinkAi, a następnie go odinstaluj.</translation>
+        <source>The uninstaller is missing. Reinstall Weavela, then uninstall it.</source>
+        <translation>Brakuje deinstalatora. Zainstaluj ponownie Weavela, a następnie go odinstaluj.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="907"/>
@@ -19971,8 +19971,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="892"/>
-        <source>Closing NectarlinkAi</source>
-        <translation>Zamykanie NectarlinkAi</translation>
+        <source>Closing Weavela</source>
+        <translation>Zamykanie Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="893"/>
@@ -20019,18 +20019,18 @@ Wymagania
     <name>SetupWindow</name>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>Uninstall NectarlinkAi</source>
-        <translation>Odinstaluj NectarlinkAi</translation>
+        <source>Uninstall Weavela</source>
+        <translation>Odinstaluj Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>NectarlinkAi Setup</source>
-        <translation>Instalator NectarlinkAi</translation>
+        <source>Weavela Setup</source>
+        <translation>Instalator Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="70"/>
-        <source>Install NectarlinkAi in</source>
-        <translation>Zainstaluj NectarlinkAi w</translation>
+        <source>Install Weavela in</source>
+        <translation>Zainstaluj Weavela w</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="123"/>
@@ -20042,13 +20042,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="191"/>
-        <source>NectarlinkAi</source>
-        <translation>NectarlinkAi</translation>
+        <source>Weavela</source>
+        <translation>Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
-        <source>Couldn&apos;t uninstall NectarlinkAi</source>
-        <translation>Nie udało się odinstalować NectarlinkAi</translation>
+        <source>Couldn&apos;t uninstall Weavela</source>
+        <translation>Nie udało się odinstalować Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
@@ -20057,28 +20057,28 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="222"/>
-        <source>Uninstalling NectarlinkAi</source>
-        <translation>Odinstalowywanie NectarlinkAi</translation>
+        <source>Uninstalling Weavela</source>
+        <translation>Odinstalowywanie Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
-        <source>Updating NectarlinkAi</source>
-        <translation>Aktualizowanie NectarlinkAi</translation>
+        <source>Updating Weavela</source>
+        <translation>Aktualizowanie Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="224"/>
-        <source>Installing NectarlinkAi</source>
-        <translation>Instalowanie NectarlinkAi</translation>
+        <source>Installing Weavela</source>
+        <translation>Instalowanie Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="225"/>
-        <source>Uninstall NectarlinkAi?</source>
-        <translation>Odinstalować NectarlinkAi?</translation>
+        <source>Uninstall Weavela?</source>
+        <translation>Odinstalować Weavela?</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="240"/>
-        <source>Sorry to see you go. This uninstalls NectarlinkAi and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>Szkoda, że odchodzisz. Spowoduje to odinstalowanie NectarlinkAi oraz usunięcie ustawień i parowań na tym komputerze. Odebrane pliki pozostaną w %1.</translation>
+        <source>Sorry to see you go. This uninstalls Weavela and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
+        <translation>Szkoda, że odchodzisz. Spowoduje to odinstalowanie Weavela oraz usunięcie ustawień i parowań na tym komputerze. Odebrane pliki pozostaną w %1.</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="242"/>
@@ -20127,8 +20127,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="302"/>
-        <source>Keep NectarlinkAi</source>
-        <translation>Zachowaj NectarlinkAi</translation>
+        <source>Keep Weavela</source>
+        <translation>Zachowaj Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="360"/>
@@ -20158,13 +20158,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarlinkAi is uninstalled</source>
-        <translation>NectarlinkAi został odinstalowany</translation>
+        <source>Weavela is uninstalled</source>
+        <translation>Weavela został odinstalowany</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarlinkAi is ready</source>
-        <translation>NectarlinkAi jest gotowy</translation>
+        <source>Weavela is ready</source>
+        <translation>Weavela jest gotowy</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="485"/>
@@ -20188,13 +20188,13 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="535"/>
-        <source>Open NectarlinkAi</source>
-        <translation>Otwórz NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>Otwórz Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="595"/>
-        <source>NectarlinkAi goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarlinkAi zostanie zainstalowany w Program Files lub wybranym folderze dla wszystkich użytkowników tego komputera. Instalator także:</translation>
+        <source>Weavela goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
+        <translation>Weavela zostanie zainstalowany w Program Files lub wybranym folderze dla wszystkich użytkowników tego komputera. Instalator także:</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="597"/>
@@ -20202,8 +20202,8 @@ Wymagania
         <translation>dodaje zadanie instalujące aktualizacje bez pytania o uprawnienia administratora, jeśli tylko administratorzy mogą modyfikować folder</translation>
     </message>
     <message>
-        <source>NectarlinkAi goes into Program Files for everyone on this PC. Setup also:</source>
-        <translation type="vanished">NectarlinkAi zostanie zainstalowany w Program Files dla wszystkich użytkowników tego komputera. Instalator także:</translation>
+        <source>Weavela goes into Program Files for everyone on this PC. Setup also:</source>
+        <translation type="vanished">Weavela zostanie zainstalowany w Program Files dla wszystkich użytkowników tego komputera. Instalator także:</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="596"/>
@@ -20243,8 +20243,8 @@ Wymagania
     <name>ShelfWindow</name>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="16"/>
-        <source>NectarlinkAi Shelf</source>
-        <translation>NectarlinkAi Shelf</translation>
+        <source>Weavela Shelf</source>
+        <translation>Weavela Shelf</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="53"/>
@@ -20481,8 +20481,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="311"/>
-        <source>Enjoying NectarlinkAi?</source>
-        <translation>Podoba Ci się NectarlinkAi?</translation>
+        <source>Enjoying Weavela?</source>
+        <translation>Podoba Ci się Weavela?</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="321"/>
@@ -20509,13 +20509,13 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="918"/>
-        <source>On the phone, allow All files access for NectarlinkAi.</source>
-        <translation>Na telefonie zezwól NectarlinkAi na dostęp do wszystkich plików.</translation>
+        <source>On the phone, allow All files access for Weavela.</source>
+        <translation>Na telefonie zezwól Weavela na dostęp do wszystkich plików.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="919"/>
-        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarlinkAi.</source>
-        <translation>Na telefonie w NectarlinkAi włącz opcję przeglądania pamięci tego telefonu w Eksploratorze plików.</translation>
+        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in Weavela.</source>
+        <translation>Na telefonie w Weavela włącz opcję przeglądania pamięci tego telefonu w Eksploratorze plików.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="920"/>
@@ -21003,8 +21003,8 @@ Wymagania
     <name>Transfers</name>
     <message>
         <location filename="rust_strings.h" line="955"/>
-        <source>Accept in NectarlinkAi to save to %1</source>
-        <translation>Zaakceptuj w NectarlinkAi, aby zapisać w %1</translation>
+        <source>Accept in Weavela to save to %1</source>
+        <translation>Zaakceptuj w Weavela, aby zapisać w %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="957"/>
@@ -21052,16 +21052,16 @@ Wymagania
         <translation>Folder wybrany na odebrane pliki jest niedostępny, więc trafiają do %1. Sprawdź Ustawienia › Pliki i synchronizacja.</translation>
     </message>
     <message>
-        <source>Accept in NectarlinkAi to save to Downloads\Nectarlink</source>
-        <translation type="vanished">Zaakceptuj w NectarlinkAi, aby zapisać w Downloads\Nectarlink</translation>
+        <source>Accept in Weavela to save to Downloads\Weavela</source>
+        <translation type="vanished">Zaakceptuj w Weavela, aby zapisać w Downloads\Weavela</translation>
     </message>
     <message>
-        <source>From %1, opened from Downloads\Nectarlink</source>
-        <translation type="vanished">Od %1, otwarto z Downloads\Nectarlink</translation>
+        <source>From %1, opened from Downloads\Weavela</source>
+        <translation type="vanished">Od %1, otwarto z Downloads\Weavela</translation>
     </message>
     <message>
-        <source>From %1, saved in Downloads\Nectarlink</source>
-        <translation type="vanished">Od %1, zapisano w Downloads\Nectarlink</translation>
+        <source>From %1, saved in Downloads\Weavela</source>
+        <translation type="vanished">Od %1, zapisano w Downloads\Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="951"/>
@@ -21101,8 +21101,8 @@ Wymagania
     <name>TrayClickRows</name>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="32"/>
-        <source>Open NectarlinkAi</source>
-        <translation>Otwórz NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>Otwórz Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="33"/>
@@ -21283,28 +21283,28 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="969"/>
-        <source>NectarlinkAi %1 is available</source>
-        <translation>Dostępna jest wersja NectarlinkAi %1</translation>
+        <source>Weavela %1 is available</source>
+        <translation>Dostępna jest wersja Weavela %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="970"/>
-        <source>NectarlinkAi %1 is available.</source>
-        <translation>Dostępna jest wersja NectarlinkAi %1.</translation>
+        <source>Weavela %1 is available.</source>
+        <translation>Dostępna jest wersja Weavela %1.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="971"/>
-        <source>NectarlinkAi is still on the version you had. Try again from Settings.</source>
-        <translation>Wersja NectarlinkAi nie uległa zmianie. Spróbuj ponownie w ustawieniach.</translation>
+        <source>Weavela is still on the version you had. Try again from Settings.</source>
+        <translation>Wersja Weavela nie uległa zmianie. Spróbuj ponownie w ustawieniach.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="972"/>
-        <source>NectarlinkAi is up to date.</source>
-        <translation>NectarlinkAi jest w najnowszej wersji.</translation>
+        <source>Weavela is up to date.</source>
+        <translation>Weavela jest w najnowszej wersji.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="973"/>
-        <source>NectarlinkAi is updated to %1</source>
-        <translation>Zaktualizowano NectarlinkAi do wersji %1</translation>
+        <source>Weavela is updated to %1</source>
+        <translation>Zaktualizowano Weavela do wersji %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="974"/>
@@ -21343,8 +21343,8 @@ Wymagania
     </message>
     <message>
         <location filename="rust_strings.h" line="981"/>
-        <source>The update is installed. Restart NectarlinkAi to use it.</source>
-        <translation>Aktualizacja została zainstalowana. Uruchom ponownie NectarlinkAi, aby z niej korzystać.</translation>
+        <source>The update is installed. Restart Weavela to use it.</source>
+        <translation>Aktualizacja została zainstalowana. Uruchom ponownie Weavela, aby z niej korzystać.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="984"/>
@@ -21553,8 +21553,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1558"/>
-        <source>Keep NectarlinkAi ready in the system tray when you sign in.</source>
-        <translation>Po zalogowaniu NectarlinkAi będzie gotowy do działania w tacy systemowej.</translation>
+        <source>Keep Weavela ready in the system tray when you sign in.</source>
+        <translation>Po zalogowaniu Weavela będzie gotowy do działania w tacy systemowej.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1617"/>
@@ -21598,8 +21598,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
-        <source>Welcome to NectarlinkAi</source>
-        <translation>Witaj w NectarlinkAi</translation>
+        <source>Welcome to Weavela</source>
+        <translation>Witaj w Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -21608,8 +21608,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
-        <source>Install NectarlinkAi on your phone</source>
-        <translation>Zainstaluj NectarlinkAi na telefonie</translation>
+        <source>Install Weavela on your phone</source>
+        <translation>Zainstaluj Weavela na telefonie</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -21648,8 +21648,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
-        <source>Scan the QR code from the NectarlinkAi Android app, or pick your phone from nearby devices.</source>
-        <translation>Zeskanuj kod QR w aplikacji NectarlinkAi na Android lub wybierz telefon z listy urządzeń w pobliżu.</translation>
+        <source>Scan the QR code from the Weavela Android app, or pick your phone from nearby devices.</source>
+        <translation>Zeskanuj kod QR w aplikacji Weavela na Android lub wybierz telefon z listy urządzeń w pobliżu.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -21808,8 +21808,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1474"/>
-        <source>macOS asks the first time NectarlinkAi shows one. Change it any time in System Settings › Notifications.</source>
-        <translation>macOS zapyta, gdy NectarlinkAi pokaże pierwsze powiadomienie. Możesz to zmienić w Ustawieniach systemowych › Powiadomienia.</translation>
+        <source>macOS asks the first time Weavela shows one. Change it any time in System Settings › Notifications.</source>
+        <translation>macOS zapyta, gdy Weavela pokaże pierwsze powiadomienie. Możesz to zmienić w Ustawieniach systemowych › Powiadomienia.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1477"/>
@@ -21828,8 +21828,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1481"/>
-        <source>Notifications are off for NectarlinkAi in Windows Settings.</source>
-        <translation>Powiadomienia NectarlinkAi są wyłączone w ustawieniach Windows.</translation>
+        <source>Notifications are off for Weavela in Windows Settings.</source>
+        <translation>Powiadomienia Weavela są wyłączone w ustawieniach Windows.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1496"/>
@@ -21843,8 +21843,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1557"/>
-        <source>Keep NectarlinkAi ready in the menu bar when you log in.</source>
-        <translation>Po zalogowaniu NectarlinkAi będzie gotowy do działania na pasku menu.</translation>
+        <source>Keep Weavela ready in the menu bar when you log in.</source>
+        <translation>Po zalogowaniu Weavela będzie gotowy do działania na pasku menu.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1616"/>
@@ -21873,8 +21873,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1659"/>
-        <source>Open the NectarlinkAi Android app whenever you are ready to scan the QR code.</source>
-        <translation>Otwórz aplikację NectarlinkAi na Android, gdy zechcesz zeskanować kod QR.</translation>
+        <source>Open the Weavela Android app whenever you are ready to scan the QR code.</source>
+        <translation>Otwórz aplikację Weavela na Android, gdy zechcesz zeskanować kod QR.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1664"/>
@@ -21883,8 +21883,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1669"/>
-        <source>Browse every feature in NectarlinkAi, see what permissions it needs, and jump straight to it.</source>
-        <translation>Przejrzyj wszystkie funkcje NectarlinkAi, sprawdź wymagane uprawnienia i przejdź bezpośrednio do wybranej funkcji.</translation>
+        <source>Browse every feature in Weavela, see what permissions it needs, and jump straight to it.</source>
+        <translation>Przejrzyj wszystkie funkcje Weavela, sprawdź wymagane uprawnienia i przejdź bezpośrednio do wybranej funkcji.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1745"/>
@@ -21944,13 +21944,13 @@ Wymagania
     <name>WelcomePage</name>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
-        <source>Welcome to NectarlinkAi</source>
-        <translation>Witaj w NectarlinkAi</translation>
+        <source>Welcome to Weavela</source>
+        <translation>Witaj w Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
-        <source>NectarlinkAi couldn&apos;t start.</source>
-        <translation>Nie udało się uruchomić NectarlinkAi.</translation>
+        <source>Weavela couldn&apos;t start.</source>
+        <translation>Nie udało się uruchomić Weavela.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>
@@ -22031,8 +22031,8 @@ Wymagania
     <name>YourReportsSheet</name>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="27"/>
-        <source>NectarlinkAi</source>
-        <translation>NectarlinkAi</translation>
+        <source>Weavela</source>
+        <translation>Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="28"/>
@@ -22056,8 +22056,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="77"/>
-        <source>Reports sent from NectarlinkAi stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
-        <translation>Zgłoszenia wysłane z NectarlinkAi zostają tu przez 30 dni, razem z odpowiedziami. Możesz odpowiadać stąd bez konta GitHub. Odpowiedzi są publiczne na GitHubie, tak jak zgłoszenie.</translation>
+        <source>Reports sent from Weavela stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
+        <translation>Zgłoszenia wysłane z Weavela zostają tu przez 30 dni, razem z odpowiedziami. Możesz odpowiadać stąd bez konta GitHub. Odpowiedzi są publiczne na GitHubie, tak jak zgłoszenie.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="84"/>
@@ -22101,8 +22101,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="201"/>
-        <source>This report was sent before replies from NectarlinkAi, so answer it on GitHub.</source>
-        <translation>To zgłoszenie wysłano, zanim można było odpowiadać z NectarlinkAi, więc odpowiedz na GitHubie.</translation>
+        <source>This report was sent before replies from Weavela, so answer it on GitHub.</source>
+        <translation>To zgłoszenie wysłano, zanim można było odpowiadać z Weavela, więc odpowiedz na GitHubie.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="226"/>

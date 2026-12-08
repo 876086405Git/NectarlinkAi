@@ -1,6 +1,6 @@
 [package]
 name = "nectarlink-feed-signature"
-description = "NectarLink update feeds, signed with Ed25519 and ML-DSA-65 and checked against pinned keys"
+description = "Weavela update feeds, signed with Ed25519 and ML-DSA-65 and checked against pinned keys"
 license = "MPL-2.0"
 version.workspace = true
 edition.workspace = true

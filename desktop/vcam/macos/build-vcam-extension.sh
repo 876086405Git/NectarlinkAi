@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds NectarLinkCamera.systemextension and the optional activation helper.
+# Builds WeavelaCamera.systemextension and the optional activation helper.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,16 +21,16 @@ swiftc \
     -framework CoreVideo \
     -framework Foundation \
     -framework IOKit \
-    "${SCRIPT_DIR}/NectarLinkCamera/SharedFrameReader.swift" \
-    "${SCRIPT_DIR}/NectarLinkCamera/CameraProvider.swift" \
-    "${SCRIPT_DIR}/NectarLinkCamera/main.swift" \
+    "${SCRIPT_DIR}/WeavelaCamera/SharedFrameReader.swift" \
+    "${SCRIPT_DIR}/WeavelaCamera/CameraProvider.swift" \
+    "${SCRIPT_DIR}/WeavelaCamera/main.swift" \
     -o "${EXT_MACOS}/${EXT_ID}"
 
-cp "${SCRIPT_DIR}/NectarLinkCamera/Info.plist" "${EXT_CONTENTS}/Info.plist"
+cp "${SCRIPT_DIR}/WeavelaCamera/Info.plist" "${EXT_CONTENTS}/Info.plist"
 
 if [ -n "${CODESIGN_IDENTITY:-}" ]; then
     codesign --force --options runtime --timestamp \
-        --entitlements "${SCRIPT_DIR}/NectarLinkCamera/NectarLinkCamera.entitlements" \
+        --entitlements "${SCRIPT_DIR}/WeavelaCamera/WeavelaCamera.entitlements" \
         --sign "${CODESIGN_IDENTITY}" \
         "${EXT_BUNDLE}"
 fi

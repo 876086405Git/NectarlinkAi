@@ -7,17 +7,17 @@ import QtQuick
 // nothing can repoint one. Open them by key with open(); a test pins each
 // address (src/app_links.rs).
 //
-// NectarlinkAi points at its own fork. The upstream project's community
+// Weavela points at its own fork. The upstream project's community
 // links (Discord, X, donations) are deliberately not here: this build is
 // not the upstream author's, so sending people to their pages would be
 // wrong. A fork that has its own community adds them back here.
 QtObject {
     id: links
 
-    readonly property string repo: "https://github.com/876086405Git/NectarlinkAi"
-    readonly property string releases: "https://github.com/876086405Git/NectarlinkAi/releases"
-    readonly property string latestRelease: "https://github.com/876086405Git/NectarlinkAi/releases/latest"
-    readonly property string privacy: "https://github.com/876086405Git/NectarlinkAi/blob/main/docs/guide/privacy-and-security.md"
+    readonly property string repo: "https://github.com/876086405Git/Weavela"
+    readonly property string releases: "https://github.com/876086405Git/Weavela/releases"
+    readonly property string latestRelease: "https://github.com/876086405Git/Weavela/releases/latest"
+    readonly property string privacy: "https://github.com/876086405Git/Weavela/blob/main/docs/guide/privacy-and-security.md"
     readonly property string androidSdkTerms: "https://developer.android.com/studio/terms"
     readonly property string oemUsb: "https://developer.android.com/studio/run/oem-usb"
 

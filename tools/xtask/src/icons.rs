@@ -9,7 +9,7 @@
 //! - writes `desktop/app/qml/Icons.qml`: each glyph's code point, the glyphs
 //!   that flip in right-to-left layouts, the stroke drawings the glyphs had
 //!   before Material Symbols (which Icon draws instead), and the vector marks
-//!   (the NectarLink mark from `desktop/app/src/mark.rs`, the brands from
+//!   (the Weavela mark from `desktop/app/src/mark.rs`, the brands from
 //!   `icons.json`);
 //! - writes the Linux symbolic icon from the same mark geometry.
 //!
@@ -393,7 +393,7 @@ fn render_qml(spec: &Spec) -> Result<String> {
         )?;
     }
     writeln!(out)?;
-    writeln!(out, "    // The NectarLink mark in one colour (desktop/app/src/mark.rs). PathIcon")?;
+    writeln!(out, "    // The Weavela mark in one colour (desktop/app/src/mark.rs). PathIcon")?;
     writeln!(out, "    // draws `markLarge` from 32 device pixels up: a gap sets the drop apart")?;
     writeln!(out, "    // from the loops where there are enough pixels for it.")?;
     writeln!(

@@ -1,12 +1,12 @@
 # macOS Virtual Camera (CoreMediaIO Camera Extension)
 
-`NectarLinkCamera` is a macOS 12.3+ CoreMediaIO Camera Extension
-(`com.apple.cmio.camera-extension`) that exposes `"NectarLink Webcam"` to
+`WeavelaCamera` is a macOS 12.3+ CoreMediaIO Camera Extension
+(`com.apple.cmio.camera-extension`) that exposes `"Weavela Webcam"` to
 video conferencing apps (Zoom, Microsoft Teams, Google Meet, FaceTime, Photo Booth).
 
 ## Architecture
 
-- **`NectarLinkCamera/`**: Swift `CMIOExtensionProviderSource` / `CMIOExtensionDeviceSource` /
+- **`WeavelaCamera/`**: Swift `CMIOExtensionProviderSource` / `CMIOExtensionDeviceSource` /
   `CMIOExtensionStreamSource` reading seqlock-synchronized `BGRX` (`kCVPixelFormatType_32BGRA`)
   frames from `SharedFrameMapping` (`NLVC` v1, defined in `desktop/vcam/src/shm.rs`).
 - **`ActivateExtension.swift`**: `OSSystemExtensionManager` activation/deactivation helper.
@@ -16,7 +16,7 @@ video conferencing apps (Zoom, Microsoft Teams, Google Meet, FaceTime, Photo Boo
 ## Apple Developer Signing & Notarization Caveats
 
 1. **Bundle structure**: macOS only loads a `.systemextension` when embedded inside a signed `.app`
-   bundle at `NectarLink.app/Contents/Library/SystemExtensions/com.nectarlink.desktop.camera-extension.systemextension`.
+   bundle at `Weavela.app/Contents/Library/SystemExtensions/com.nectarlink.desktop.camera-extension.systemextension`.
 2. **Restricted entitlements**: Activating a Camera Extension via `OSSystemExtensionManager` requires:
    - An Apple Developer Team ID and provisioning profiles for both the host `.app` and the extension.
    - `com.apple.developer.system-extension.install` on the host `.app` (`HostApp.entitlements`).

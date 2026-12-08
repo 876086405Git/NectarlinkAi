@@ -40,7 +40,7 @@ const NEVER_FILES: [&str; 7] =
 const NEVER_EXTENSIONS: [&str; 5] = ["kdbx", "kdb", "pem", "p12", "pfx"];
 
 /// Folder pairs for browser profiles, apps' logins and data (GitHub's CLI,
-/// Signal, Thunderbird) and NectarLink's own data (its keys and tokens).
+/// Signal, Thunderbird) and Weavela's own data (its keys and tokens).
 const NEVER_PAIRS: [(&str, &str); 19] = [
     (".config", "gh"),
     ("roaming", "signal"),
@@ -188,7 +188,7 @@ mod tests {
         // Backslashes only separate folders on Windows.
         #[cfg(windows)]
         for p in [
-            r"C:\Users\bee\AppData\Roaming\Nectarlink\api-token.json",
+            r"C:\Users\bee\AppData\Roaming\Weavela\api-token.json",
             r"C:\Users\bee\AppData\Local\Google\Chrome\User Data\Default\Login Data",
         ] {
             assert!(is_private(Path::new(p)), "{p}");

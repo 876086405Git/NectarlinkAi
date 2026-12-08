@@ -130,7 +130,7 @@ object ReportNotices {
 
     /** Who wrote an answer, as the app says it. */
     fun who(context: Context, answer: ReportAnswer): String = when (answer.who) {
-        "team" -> "NectarLink"
+        "team" -> "Weavela"
         "you" -> context.getString(R.string.report_who_you)
         "other" -> context.getString(R.string.report_who_other)
         else -> answer.login

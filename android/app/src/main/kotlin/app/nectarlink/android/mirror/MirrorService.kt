@@ -25,11 +25,11 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.elevated.AppDisplay
 import app.nectarlink.android.elevated.ElevatedDisplayStream
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -102,7 +102,7 @@ class MirrorService : Service() {
             }
             return START_NOT_STICKY
         }
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val name = core.state.value.nameOf(pc).orEmpty()
         createChannel(this)
         val maxSize = intent.getIntExtra(EXTRA_MAX_SIZE, 1920)
@@ -456,7 +456,7 @@ class MirrorService : Service() {
         main.post {
             val running = projection
             if ((running == null &&
-                    !app.nectarlink.android.elevated.Elevated.hasCapability(NectarlinkServiceContract.CAP_DEVICE_AUDIO)) ||
+                    !app.nectarlink.android.elevated.Elevated.hasCapability(WeavelaServiceContract.CAP_DEVICE_AUDIO)) ||
                 pcId != pc
             ) {
                 stream.end()
@@ -641,7 +641,7 @@ class MirrorService : Service() {
          * the Elevated shell helper, without a `MediaProjection` consent prompt.
          */
         fun startElevated(context: Context, request: MirrorRequest): Boolean {
-            if (!app.nectarlink.android.elevated.Elevated.hasCapability(NectarlinkServiceContract.CAP_SCREEN_MIRROR)) {
+            if (!app.nectarlink.android.elevated.Elevated.hasCapability(WeavelaServiceContract.CAP_SCREEN_MIRROR)) {
                 return false
             }
             val running = current
@@ -755,7 +755,7 @@ class MirrorService : Service() {
                 if (service.pcId != pcId || service.soundOnly) return@post
                 if (on) {
                     if (service.sound == null) {
-                        val core = (service.application as NectarlinkApplication).core
+                        val core = (service.application as WeavelaApplication).core
                         service.scope.launch { service.startSound(core, pcId) }
                     }
                 } else {

@@ -102,7 +102,7 @@ impl Update {
 }
 
 /// The scheduled task the installer registers (see the module docs).
-pub const TASK: &str = "Nectarlink Update";
+pub const TASK: &str = "Weavela Update";
 /// What the task runs: `nectarlink-desktop.exe --update-service`.
 pub const SERVICE_ARG: &str = "--update-service";
 /// What the administrator prompt runs when there's no task (Windows):
@@ -383,7 +383,7 @@ pub fn can_update() -> bool {
 }
 
 /// Explanation shown in Settings when this Linux copy is owned by a package
-/// manager NectarlinkAi doesn't update itself (such as AUR/pacman, Nix or Flatpak).
+/// manager Weavela doesn't update itself (such as AUR/pacman, Nix or Flatpak).
 pub fn external_update_note() -> Option<String> {
     #[cfg(target_os = "linux")]
     if detect_linux_install_kind() == LinuxInstallKind::ExternallyManaged {
@@ -472,7 +472,7 @@ pub fn check_now(told: bool) -> Option<String> {
             if new {
                 announce(&update);
             }
-            Some(tr!("Updater", "NectarlinkAi %1 is available.", update.title()))
+            Some(tr!("Updater", "Weavela %1 is available.", update.title()))
         }
         Ok(None) => {
             mark_checked();
@@ -481,7 +481,7 @@ pub fn check_now(told: bool) -> Option<String> {
             if found().take().is_some() {
                 core_host::host().hub.update(|_| Changes::UPDATE);
             }
-            told.then(|| tr!("Updater", "NectarlinkAi is up to date."))
+            told.then(|| tr!("Updater", "Weavela is up to date."))
         }
         Err(e) => {
             tracing::info!(error = %e, "couldn't check for updates");
@@ -517,9 +517,9 @@ fn announce(update: &Update) {
     toast::show(toast::Toast {
         device: TOAST_GROUP.into(),
         key: update.version.clone(),
-        title: tr!("Updater", "NectarlinkAi %1 is available", update.title()),
+        title: tr!("Updater", "Weavela %1 is available", update.title()),
         body: tr!("Updater", "Update now, or later from Settings."),
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: None,
         image: None,
         actions: vec![(ACTION_UPDATE.into(), tr!("Updater", "Update"))],
@@ -623,7 +623,7 @@ fn is_old_installer(name: &str) -> bool {
 /// a file name under %TEMP%: a plain name only, never a path.
 fn is_installer_name(name: &str, suffix: &str) -> bool {
     name.ends_with(suffix)
-        && (name.starts_with("Nectarlink-")
+        && (name.starts_with("Weavela-")
             || name.starts_with("nectarlink_")
             || name.starts_with("nectarlink-"))
         && feed::is_plain_name(name)
@@ -879,7 +879,7 @@ impl std::fmt::Display for StageError {
 }
 
 /// Where the app leaves a downloaded installer for the task:
-/// `%ProgramData%\Nectarlink\updates`. Anyone may write here; the task only
+/// `%ProgramData%\Weavela\updates`. Anyone may write here; the task only
 /// runs a copy that matches the release's own sums.
 #[cfg(windows)]
 fn staging_dir() -> PathBuf {
@@ -887,7 +887,7 @@ fn staging_dir() -> PathBuf {
         .map(PathBuf::from)
         .filter(|p| p.is_absolute())
         .unwrap_or_else(|| PathBuf::from(r"C:\ProgramData"))
-        .join("Nectarlink")
+        .join("Weavela")
         .join("updates")
 }
 
@@ -1067,14 +1067,14 @@ fn relauncher_script(exe: &str, version: &str, arguments: &str) -> String {
         format!("Start-Process -FilePath '{exe}' -ArgumentList '{arguments}'")
     };
     format!(
-        "$key = 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Nectarlink'\n\
+        "$key = 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Weavela'\n\
          $log = Join-Path (Split-Path -Parent '{exe}') 'update.log'\n\
          $since = Get-Date\n\
          $deadline = $since.AddMinutes(10)\n\
          Start-Sleep -Seconds 3\n\
          while ((Get-Date) -lt $deadline) {{\n\
            $installed = (Get-ItemProperty -Path $key -Name DisplayVersion -ErrorAction SilentlyContinue).DisplayVersion\n\
-           $running = Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'Nectarlink-*-setup' }}\n\
+           $running = Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'Weavela-*-setup' }}\n\
            if ($installed -and $installed -ne '{version}' -and -not $running) {{ break }}\n\
            $logged = Get-Item -LiteralPath $log -ErrorAction SilentlyContinue\n\
            if ($logged -and $logged.LastWriteTime -gt $since -and -not $running) {{\n\
@@ -1118,7 +1118,7 @@ pub fn run_service() -> ExitCode {
 /// After the administrator prompt, when there's no update task (Windows):
 /// does what the task does, on the channel the user follows, and opens the
 /// new version once it's installed. The app only asks; this copy of
-/// NectarlinkAi, installed where only administrators can write, finds the
+/// Weavela, installed where only administrators can write, finds the
 /// release, and checks and runs a copy that only administrators can change.
 pub fn run_elevated(channel: Option<&str>) -> ExitCode {
     if let Some(channel) = channel.and_then(Channel::parse) {
@@ -1247,7 +1247,7 @@ fn install_latest(log: &dyn Fn(&str), open_after: bool) -> ExitCode {
                 .args([
                     "-e",
                     "-c",
-                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/Nectarlink-*/install.sh && [ -x \"$1\" ] && \"$1\"",
+                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/Weavela-*/install.sh && [ -x \"$1\" ] && \"$1\"",
                     "sh",
                 ])
                 .arg(path)
@@ -1617,7 +1617,7 @@ dst=\"$dir/nectarlink-update.tar.gz\"\n\
 install -m 0600 -o 0 -g 0 \"$1\" \"$dst\"\n\
 printf '%s  %s\\n' \"$2\" \"$dst\" | sha256sum -c --status -\n\
 tar -C \"$dir\" -xzf \"$dst\"\n\
-set -- \"$dir\"/Nectarlink-*/install.sh\n\
+set -- \"$dir\"/Weavela-*/install.sh\n\
 [ -x \"$1\" ] && \"$1\"\n";
 
 /// Starts the new version once this one has quit. If that can't be arranged
@@ -1646,7 +1646,7 @@ fn strip_deleted(exe: std::path::PathBuf) -> std::path::PathBuf {
 fn relaunch_after_install(exe: &Path, version: &str) -> Result<(), String> {
     spawn_relauncher(exe, version, true).map_err(|e| {
         tracing::warn!(error = e, "installed, but can't start the new version");
-        tr!("Updater", "The update is installed. Restart NectarlinkAi to use it.")
+        tr!("Updater", "The update is installed. Restart Weavela to use it.")
     })
 }
 
@@ -1750,7 +1750,7 @@ fn install_with_prompt(update: &Update, staged: &Path) -> Result<(), String> {
                 .args([
                     "-e",
                     "-c",
-                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/Nectarlink-*/install.sh && [ -x \"$1\" ] && \"$1\"",
+                    "tar -C \"$2\" -xzf \"$1\" && set -- \"$2\"/Weavela-*/install.sh && [ -x \"$1\" ] && \"$1\"",
                     "sh",
                 ])
                 .arg(staged)
@@ -1822,7 +1822,7 @@ pub fn announce_update(previous: String, shown: bool) {
     tracing::info!(from = previous, to = current, "updated");
     after_start(
         shown,
-        tr!("Updater", "NectarlinkAi is updated to %1", current),
+        tr!("Updater", "Weavela is updated to %1", current),
         tr!("Updater", "Your phone reconnects on its own."),
     );
 }
@@ -1834,7 +1834,7 @@ pub fn announce_update_failed(shown: bool) {
     after_start(
         shown,
         tr!("Updater", "The update didn't install"),
-        tr!("Updater", "NectarlinkAi is still on the version you had. Try again from Settings."),
+        tr!("Updater", "Weavela is still on the version you had. Try again from Settings."),
     );
 }
 
@@ -1850,7 +1850,7 @@ fn after_start(shown: bool, title: String, body: String) {
             key: "updated".into(),
             title,
             body,
-            attribution: "NectarlinkAi".into(),
+            attribution: "Weavela".into(),
             icon: None,
             image: None,
             actions: Vec::new(),
@@ -1909,16 +1909,16 @@ mod tests {
     /// A feed for 9.0.0 with every kind of file, as feed.rs leaves it.
     fn feed9() -> feed::Feed {
         let files = [
-            ("Nectarlink-9.0.0-x64-setup.exe", "setup"),
-            ("Nectarlink-9.0.0-arm64-setup.exe", "setup-arm64"),
-            ("Nectarlink-9.0.0-x86_64.AppImage", "appimage-x64"),
+            ("Weavela-9.0.0-x64-setup.exe", "setup"),
+            ("Weavela-9.0.0-arm64-setup.exe", "setup-arm64"),
+            ("Weavela-9.0.0-x86_64.AppImage", "appimage-x64"),
             ("nectarlink_9.0.0_amd64.deb", "deb-amd64"),
             ("nectarlink-9.0.0-1.x86_64.rpm", "rpm-x86_64"),
-            ("Nectarlink-9.0.0-aarch64.AppImage", "appimage-arm64"),
+            ("Weavela-9.0.0-aarch64.AppImage", "appimage-arm64"),
             ("nectarlink_9.0.0_arm64.deb", "deb-arm64"),
             ("nectarlink-9.0.0-1.aarch64.rpm", "rpm-aarch64"),
-            ("Nectarlink-9.0.0-linux-x86_64.tar.gz", "tarball-x64"),
-            ("Nectarlink-9.0.0-linux-aarch64.tar.gz", "tarball-arm64"),
+            ("Weavela-9.0.0-linux-x86_64.tar.gz", "tarball-x64"),
+            ("Weavela-9.0.0-linux-aarch64.tar.gz", "tarball-arm64"),
         ];
         feed::Feed {
             schema: 1,
@@ -1954,17 +1954,17 @@ mod tests {
     #[test]
     fn the_relauncher_waits_for_another_version_then_opens_the_app() {
         let script = relauncher_script(
-            r"C:\Program Files\Nectarlink\nectarlink-desktop.exe",
+            r"C:\Program Files\Weavela\nectarlink-desktop.exe",
             "0.2.0",
             "--minimized --updated",
         );
         // Any other version counts: the task installs the latest, not the one asked for.
         assert!(script.contains("$installed -and $installed -ne '0.2.0'"));
-        assert!(script.contains("Nectarlink-*-setup"));
+        assert!(script.contains("Weavela-*-setup"));
         assert!(script.contains(
-            r"Start-Process -FilePath 'C:\Program Files\Nectarlink\nectarlink-desktop.exe' -ArgumentList '--minimized --updated'"
+            r"Start-Process -FilePath 'C:\Program Files\Weavela\nectarlink-desktop.exe' -ArgumentList '--minimized --updated'"
         ));
-        let shown = relauncher_script(r"C:\Program Files\Nectarlink\nectarlink-desktop.exe", "0.2.0", "");
+        let shown = relauncher_script(r"C:\Program Files\Weavela\nectarlink-desktop.exe", "0.2.0", "");
         assert!(!shown.contains("-ArgumentList"));
     }
 
@@ -1989,13 +1989,13 @@ mod tests {
     fn the_relauncher_refuses_paths_and_versions_that_could_break_its_quotes() {
         let odd = Path::new(r"C:\Program Files\it's\nectarlink-desktop.exe");
         assert!(spawn_relauncher(odd, "0.2.0", false).is_err());
-        let fine = Path::new(r"C:\Program Files\Nectarlink\nectarlink-desktop.exe");
+        let fine = Path::new(r"C:\Program Files\Weavela\nectarlink-desktop.exe");
         assert!(spawn_relauncher(fine, "0.2.0'; Remove-Item x; '", false).is_err());
     }
 
     #[test]
     fn installer_names_that_are_not_plain_file_names_are_refused() {
-        for name in [r"..\..\evil-x64-setup.exe", "Nectarlink-9/../x-x64-setup.exe", "evil-x64-setup.exe"] {
+        for name in [r"..\..\evil-x64-setup.exe", "Weavela-9/../x-x64-setup.exe", "evil-x64-setup.exe"] {
             let mut found = feed9();
             found.files[0].name = name.into();
             assert!(feed_update_for(&found, "0.0.1", &["-x64-setup.exe"]).is_none(), "{name}");
@@ -2017,7 +2017,7 @@ mod tests {
         assert_eq!(
             (arm64.installer_name.as_str(), arm64.installer_url.as_str()),
             (
-                "Nectarlink-9.0.0-arm64-setup.exe",
+                "Weavela-9.0.0-arm64-setup.exe",
                 "https://github.com/thtbee/nectarlink/releases/download/v9/setup-arm64"
             )
         );
@@ -2031,7 +2031,7 @@ mod tests {
         assert_eq!(
             (appimage.installer_name.as_str(), appimage.installer_url.as_str()),
             (
-                "Nectarlink-9.0.0-x86_64.AppImage",
+                "Weavela-9.0.0-x86_64.AppImage",
                 "https://github.com/thtbee/nectarlink/releases/download/v9/appimage-x64"
             )
         );
@@ -2047,17 +2047,17 @@ mod tests {
         {
             let (appimage_name, deb_name, rpm_name, tarball_name) = if cfg!(target_arch = "aarch64") {
                 (
-                    "Nectarlink-9.0.0-aarch64.AppImage",
+                    "Weavela-9.0.0-aarch64.AppImage",
                     "nectarlink_9.0.0_arm64.deb",
                     "nectarlink-9.0.0-1.aarch64.rpm",
-                    "Nectarlink-9.0.0-linux-aarch64.tar.gz",
+                    "Weavela-9.0.0-linux-aarch64.tar.gz",
                 )
             } else {
                 (
-                    "Nectarlink-9.0.0-x86_64.AppImage",
+                    "Weavela-9.0.0-x86_64.AppImage",
                     "nectarlink_9.0.0_amd64.deb",
                     "nectarlink-9.0.0-1.x86_64.rpm",
-                    "Nectarlink-9.0.0-linux-x86_64.tar.gz",
+                    "Weavela-9.0.0-linux-x86_64.tar.gz",
                 )
             };
             let pick = |found: &feed::Feed, kind| feed_update_for(found, "0.0.1", linux_suffixes(kind));
@@ -2203,11 +2203,11 @@ mod tests {
 
     #[test]
     fn staging_clears_only_our_installers() {
-        assert!(is_old_installer("Nectarlink-0.1.5-x64-setup.exe"));
-        assert!(is_old_installer("Nectarlink-0.1.6-nightly.13-x64-setup.exe.part"));
+        assert!(is_old_installer("Weavela-0.1.5-x64-setup.exe"));
+        assert!(is_old_installer("Weavela-0.1.6-nightly.13-x64-setup.exe.part"));
         assert!(is_old_installer("nectarlink_0.1.5_amd64.deb"));
         for name in
-            ["identity.key", "settings.json", "api-token.json", "notes.txt", "Nectarlink", "update-channel"]
+            ["identity.key", "settings.json", "api-token.json", "notes.txt", "Weavela", "update-channel"]
         {
             assert!(!is_old_installer(name), "{name}");
         }
@@ -2228,8 +2228,8 @@ mod tests {
             version: version.into(),
             name: None,
             notes_url: String::new(),
-            installer_url: format!("{RELEASE_DOWNLOADS}v{version}/Nectarlink-{version}-x64-setup.exe"),
-            installer_name: format!("Nectarlink-{version}-x64-setup.exe"),
+            installer_url: format!("{RELEASE_DOWNLOADS}v{version}/Weavela-{version}-x64-setup.exe"),
+            installer_name: format!("Weavela-{version}-x64-setup.exe"),
             sha256: "a".repeat(64),
             size: 0,
         }
@@ -2255,18 +2255,18 @@ mod tests {
     fn the_service_needs_our_download_and_a_checksum() {
         let ok = |u: &Update| service_accepts_for(u, Channel::Stable, "0.1.5", SETUP);
         for url in [
-            "https://example.com/Nectarlink-0.1.6-x64-setup.exe".to_owned(),
-            "https://github.com/someone/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-x64-setup.exe"
+            "https://example.com/Weavela-0.1.6-x64-setup.exe".to_owned(),
+            "https://github.com/someone/nectarlink/releases/download/v0.1.6/Weavela-0.1.6-x64-setup.exe"
                 .to_owned(),
             format!(
-                "{RELEASE_DOWNLOADS}../../../someone/x/releases/download/v1/Nectarlink-0.1.6-x64-setup.exe"
+                "{RELEASE_DOWNLOADS}../../../someone/x/releases/download/v1/Weavela-0.1.6-x64-setup.exe"
             ),
         ] {
             let mut moved = service_update("0.1.6");
             moved.installer_url = url.clone();
             assert!(ok(&moved).is_err(), "{url}");
         }
-        for name in ["setup.exe", "Nectarlink-0.1.6.msi", r"..\Nectarlink-0.1.6-x64-setup.exe"] {
+        for name in ["setup.exe", "Weavela-0.1.6.msi", r"..\Weavela-0.1.6-x64-setup.exe"] {
             let mut renamed = service_update("0.1.6");
             renamed.installer_name = name.into();
             assert!(ok(&renamed).is_err(), "{name}");
@@ -2363,7 +2363,7 @@ mod tests {
     #[test]
     fn only_a_file_with_the_releases_checksum_is_held_for_running() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("Nectarlink-0.1.6-x64-setup.exe");
+        let path = dir.path().join("Weavela-0.1.6-x64-setup.exe");
         std::fs::write(&path, "hello").unwrap();
         assert!(open_checked(&path, HELLO_SHA256).is_ok());
         assert_eq!(open_checked(&path, &"0".repeat(64)).unwrap_err(), "checksum mismatch");
@@ -2375,7 +2375,7 @@ mod tests {
     #[test]
     fn a_held_installer_cannot_be_changed_renamed_or_deleted() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("Nectarlink-0.1.6-x64-setup.exe");
+        let path = dir.path().join("Weavela-0.1.6-x64-setup.exe");
         std::fs::write(&path, "hello").unwrap();
         let held = open_checked(&path, HELLO_SHA256).unwrap();
         assert!(std::fs::OpenOptions::new().write(true).open(&path).is_err());

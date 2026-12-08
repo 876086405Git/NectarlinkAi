@@ -24,7 +24,7 @@ exclude = ["third_party", "spikes"]
 version = "0.1.6"
 edition = "2024"
 rust-version = "1.97"
-authors = ["The NectarLink contributors"]
+authors = ["The Weavela contributors"]
 repository = "https://github.com/thtbee/nectarlink"
 
 # Each release's name, from a bee's life (0.1 Pollen, …); the release

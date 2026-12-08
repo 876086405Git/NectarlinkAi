@@ -110,7 +110,7 @@ with one of these messages saying which check failed:
 | `from-phone: off` | Unlocking is off on the PC for this phone |
 | `from-phone: away` | The PC doesn't see the connection as local |
 | `from-phone: not locked` | The session isn't locked |
-| `from-phone: password first` | Nobody has typed the password since NectarLink started on the PC |
+| `from-phone: password first` | Nobody has typed the password since Weavela started on the PC |
 | `from-phone: not enrolled` | The signed-in user isn't set up to unlock with this phone |
 | `from-phone: not ready` | The PC can't unlock with a phone right now (its unlock service isn't running) |
 | `from-phone: busy` | A request from a phone is already waiting |

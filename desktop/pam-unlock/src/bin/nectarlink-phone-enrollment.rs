@@ -58,6 +58,6 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
 
 #[cfg(not(target_os = "linux"))]
 fn main() -> std::process::ExitCode {
-    eprintln!("NectarLink phone unlock enrollment requires Linux-PAM.");
+    eprintln!("Weavela phone unlock enrollment requires Linux-PAM.");
     std::process::ExitCode::FAILURE
 }

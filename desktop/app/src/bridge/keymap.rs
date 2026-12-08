@@ -218,7 +218,7 @@ impl qobject::Keymap {
         if !done {
             crate::bridge::app::show_message(tr!(
                 "Keymap",
-                "This isn't a key mapping NectarlinkAi can read."
+                "This isn't a key mapping Weavela can read."
             ));
         }
         self.changed();

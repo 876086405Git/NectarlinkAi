@@ -40,7 +40,7 @@ import java.util.Locale
  * Security invariants:
  * - Paths are relative to the shared root; `..`, `.`, leading/trailing `/`,
  *   `\`, NUL, and control characters are rejected.
- * - Never exposes `/data`, `Android/data`, `Android/obb`, or NectarLink's own
+ * - Never exposes `/data`, `Android/data`, `Android/obb`, or Weavela's own
  *   private directories.
  * - Symlinks resolving outside the canonical storage root (or into a blocked
  *   directory) are rejected.
@@ -674,7 +674,7 @@ class PhoneStorage(
             if (hasAnyAccess(context)) listOf("storage.read", "storage.write") else emptyList()
 
         /**
-         * Intent to open Android's "All files access" settings screen for NectarLink. The
+         * Intent to open Android's "All files access" settings screen for Weavela. The
          * Play build can't have All files access (Play keeps it for file managers), so
          * there it opens the folder picker instead (src/play: `PickFolderActivity`).
          */

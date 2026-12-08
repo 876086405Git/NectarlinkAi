@@ -3,10 +3,10 @@
 <!-- The GitHub build only: it updates itself from GitHub releases. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Updates of NectarLink itself without a prompt (Android 12+), when turned on in Settings. -->
+    <!-- Updates of Weavela itself without a prompt (Android 12+), when turned on in Settings. -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
-    <!-- Nectarlink Services, the privileged add-on some custom ROMs ship
+    <!-- Weavela Services, the privileged add-on some custom ROMs ship
          (Elevated without Wireless debugging), and what app management asks
          Android about. -->
     <queries>

@@ -184,8 +184,8 @@ mod tests {
 
     #[test]
     fn splits_quoted_and_unquoted_params() {
-        let args = split_params("--install-to \"/opt/NectarlinkAi App\" --quiet");
-        assert_eq!(args, vec!["--install-to", "/opt/NectarlinkAi App", "--quiet"]);
+        let args = split_params("--install-to \"/opt/Weavela App\" --quiet");
+        assert_eq!(args, vec!["--install-to", "/opt/Weavela App", "--quiet"]);
     }
 
     #[test]

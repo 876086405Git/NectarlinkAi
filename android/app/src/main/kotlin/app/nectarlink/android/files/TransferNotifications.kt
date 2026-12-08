@@ -15,7 +15,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import app.nectarlink.android.BuildConfig
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.core.Transfer
 import app.nectarlink.core.TransferDirection
@@ -310,7 +310,7 @@ internal object TransferNotifications {
     class CancelReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val id = intent.getStringExtra(EXTRA_ID) ?: return
-            (context.applicationContext as NectarlinkApplication).core.cancelTransfer(id)
+            (context.applicationContext as WeavelaApplication).core.cancelTransfer(id)
         }
     }
 }

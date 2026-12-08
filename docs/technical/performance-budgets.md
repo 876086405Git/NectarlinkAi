@@ -1,6 +1,6 @@
 # Performance Budgets
 
-NectarLink treats startup latency, idle resource consumption, UI frame pacing, and bulk transfer throughput as regression-tested engineering budgets. Every metric below is taken from [`docs/PERFORMANCE.md`](../PERFORMANCE.md) and verified on hardware (`Windows 11 desktop + Samsung SM-S908E Android 14`).
+Weavela treats startup latency, idle resource consumption, UI frame pacing, and bulk transfer throughput as regression-tested engineering budgets. Every metric below is taken from [`docs/PERFORMANCE.md`](../PERFORMANCE.md) and verified on hardware (`Windows 11 desktop + Samsung SM-S908E Android 14`).
 
 ## Target Budgets vs Measured Results
 
@@ -74,5 +74,5 @@ To keep tray idle CPU at **`0.00%`**:
 
 ### 5. Off-UI-Thread Android Service Startup (`MainActivity.kt` & `ConnectionService.kt`)
 
-- `NectarlinkNode` creation, Android Keystore AES-GCM unsealing, and SQLite initialization run on `Dispatchers.IO` inside `ConnectionService`.
+- `WeavelaNode` creation, Android Keystore AES-GCM unsealing, and SQLite initialization run on `Dispatchers.IO` inside `ConnectionService`.
 - Compose lists (`HomeTab`, `SettingsTab`, `SendQueueSection`) pre-compute formatted timestamps and strings outside `LazyColumn` item scopes and supply stable `key` lambdas to avoid layout recomposition jank during flings.

@@ -22,7 +22,7 @@ import java.util.concurrent.Executor
  *
  * Needs a CDM association with the app streaming profile for the shell.
  * [create] makes it for the first window and [close] removes it with the
- * last, so none is left on the phone when Elevated is off or NectarLink is
+ * last, so none is left on the phone when Elevated is off or Weavela is
  * gone; [forget] clears one a helper that was killed left behind.
  *
  * Adapted from the VirtualDevice wrapper its author (rus152) wrote for the
@@ -82,7 +82,7 @@ internal class VirtualDevice private constructor(private val device: Any) {
         private const val APP_STREAMING = "android.app.role.COMPANION_DEVICE_APP_STREAMING"
         /**
          * Any address will do; CDM only needs one. Locally administered, and
-         * NectarLink's own ("NL"), so removing its association never takes
+         * Weavela's own ("NL"), so removing its association never takes
          * another tool's.
          */
         private const val ADDRESS = "02:00:00:4e:4c:01"
@@ -100,7 +100,7 @@ internal class VirtualDevice private constructor(private val device: Any) {
             make()?.also { open++ } ?: null.also { if (open == 0) forget() }
         }
 
-        /** Removes NectarLink's association for the shell, if there is one. */
+        /** Removes Weavela's association for the shell, if there is one. */
         fun forget() {
             runCatching {
                 Runtime.getRuntime().exec(arrayOf("cmd", "companiondevice", "disassociate", "0", SHELL, ADDRESS)).waitFor()
@@ -118,7 +118,7 @@ internal class VirtualDevice private constructor(private val device: Any) {
             val paramsType = Class.forName("android.companion.virtual.VirtualDeviceParams")
             val builderType = Class.forName("android.companion.virtual.VirtualDeviceParams\$Builder")
             val builder = builderType.getConstructor().newInstance()
-            builderType.getMethod("setName", String::class.java).invoke(builder, "Nectarlink")
+            builderType.getMethod("setName", String::class.java).invoke(builder, "Weavela")
             builderType.getMethod("setLockState", Int::class.javaPrimitiveType).invoke(builder, LOCK_STATE_ALWAYS_UNLOCKED)
             val params = builderType.getMethod("build").invoke(builder)
             val device = managerType.getMethod("createVirtualDevice", Int::class.javaPrimitiveType, paramsType)

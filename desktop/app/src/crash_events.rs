@@ -284,7 +284,7 @@ mod tests {
              <Data Name='ModuleVersion'>6.8.3.0</Data><Data Name='ModuleTimeStamp'>67d0a000</Data>\
              <Data Name='ExceptionCode'>c0000005</Data><Data Name='FaultingOffset'>00000000000a1b2c</Data>\
              <Data Name='ProcessId'>0x1f34</Data><Data Name='ProcessCreationTime'>0x1db65f0a8e7c2b1</Data>\
-             <Data Name='AppPath'>C:\\Users\\Alice\\AppData\\Local\\Programs\\NectarlinkAi\\{app}</Data>\
+             <Data Name='AppPath'>C:\\Users\\Alice\\AppData\\Local\\Programs\\Weavela\\{app}</Data>\
              <Data Name='ModulePath'>C:\\Users\\Alice\\{module}</Data></EventData></Event>"
         )
     }
@@ -295,7 +295,7 @@ mod tests {
             + &event("2026-11-20T10:00:03.0000000Z", "nectarlink-desktop.exe", "Qt6Gui.dll")
             + &event("2026-11-19T09:00:00.0000000Z", "nectarlink-desktop.exe", "old.dll");
         let started = parse_time("2026-11-20T09:59:00Z").unwrap();
-        let record = newest_crash(&xml, "Nectarlink-Desktop.exe", started, "0.1.6").unwrap();
+        let record = newest_crash(&xml, "Weavela-Desktop.exe", started, "0.1.6").unwrap();
         assert_eq!(record.kind, "native");
         assert_eq!(record.location, "Qt6Gui.dll+0xa1b2c");
         assert_eq!(record.message, "exception c0000005");

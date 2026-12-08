@@ -26,8 +26,8 @@ import app.nectarlink.android.notifications.NotificationListener
 import app.nectarlink.core.MirrorInputEvent
 import app.nectarlink.core.TouchPhase
 import app.nectarlink.services.ServiceStatus
-import app.nectarlink.services.client.NectarlinkServiceClient
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceClient
+import app.nectarlink.services.client.WeavelaServiceContract
 import io.github.muntashirakon.adb.AbsAdbConnectionManager
 import io.github.muntashirakon.adb.AdbPairingRequiredException
 import io.github.muntashirakon.adb.AdbStream
@@ -57,13 +57,13 @@ import java.security.SecureRandom
 
 /**
  * The Elevated level (docs/PLAN.md §4.6) through the phone's own wireless
- * debugging, with nothing else to install: the user pairs NectarLink once
- * with a pairing code, and from then on NectarLink connects to the phone's
+ * debugging, with nothing else to install: the user pairs Weavela once
+ * with a pairing code, and from then on Weavela connects to the phone's
  * debugging service and runs [InputServer] with the shell's permissions,
  * for real touch and keys on the mirrored screen.
  *
  * Wireless debugging turns itself off on a reboot or a new Wi-Fi network;
- * after the first pairing NectarLink may turn it back on itself
+ * after the first pairing Weavela may turn it back on itself
  * (WRITE_SECURE_SETTINGS, which it grants itself through the shell).
  */
 object Elevated {
@@ -108,7 +108,7 @@ object Elevated {
     private const val INET_GROUP = "3003"
     /** The version [compileIfUpdated] last asked Android to compile. */
     private const val COMPILED_VERSION = "compiled_version"
-    /** Whether NectarLink turns Wireless debugging back on by itself (on unless turned off). */
+    /** Whether Weavela turns Wireless debugging back on by itself (on unless turned off). */
     private const val TURN_ON_WIRELESS = "turn_on_wireless_debugging"
     /** Networks where Elevated started over Wireless debugging, oldest first ([WirelessDebuggingGuard]). */
     private const val WIRELESS_NETWORKS = "wireless_debugging_networks"
@@ -140,7 +140,7 @@ object Elevated {
      * this phone's copies by itself (#655). It's on until the app says.
      */
     @Volatile private var clipboardWatchWanted = true
-    @Volatile private var serviceClient: NectarlinkServiceClient? = null
+    @Volatile private var serviceClient: WeavelaServiceClient? = null
     @Volatile private var serviceStatus: ServiceStatus? = null
 
     /** True when the running helper was started through root (`su`), not Wireless debugging. */
@@ -152,17 +152,17 @@ object Elevated {
         private set
 
     /**
-     * True when the custom ROM's privileged Nectarlink Services package is available on this
+     * True when the custom ROM's privileged Weavela Services package is available on this
      * device. Never in the Play build, which doesn't look for that separate app
      * (`BuildConfig.SERVICES_ADDON`; its manifest doesn't ask to see it either).
      */
     fun hasSystemService(context: Context): Boolean =
-        BuildConfig.SERVICES_ADDON && NectarlinkServiceClient.isAvailable(context, requireSystemApp = true)
+        BuildConfig.SERVICES_ADDON && WeavelaServiceClient.isAvailable(context, requireSystemApp = true)
 
     fun hasSystemService(): Boolean =
         ::context.isInitialized && hasSystemService(context)
 
-    /** True when connected to the custom ROM's Nectarlink Services binder after a verified handshake. */
+    /** True when connected to the custom ROM's Weavela Services binder after a verified handshake. */
     val romServiceActive: Boolean
         get() = serviceClient?.isConnected == true
 
@@ -177,14 +177,14 @@ object Elevated {
     /** True when the connected system service provides all core Elevated capabilities for this API level. */
     fun romServiceHasAllCapabilities(): Boolean =
         romServiceActive &&
-            NectarlinkServiceContract.hasAllRequiredCapabilities(romServiceCapabilities, Build.VERSION.SDK_INT)
+            WeavelaServiceContract.hasAllRequiredCapabilities(romServiceCapabilities, Build.VERSION.SDK_INT)
 
     val running: Boolean get() = input != null || romServiceActive
 
-    /** Whether [flag] (one of [NectarlinkServiceContract].CAP_*) is active right now. */
+    /** Whether [flag] (one of [WeavelaServiceContract].CAP_*) is active right now. */
     fun hasCapability(flag: Long): Boolean {
         if (input != null) {
-            return flag != NectarlinkServiceContract.CAP_CALL_AUDIO || callAudioSupported
+            return flag != WeavelaServiceContract.CAP_CALL_AUDIO || callAudioSupported
         }
         val client = serviceClient
         if (client != null && client.isConnected) {
@@ -193,7 +193,7 @@ object Elevated {
         return false
     }
 
-    private fun activeService(requiredCapability: Long? = null): NectarlinkServiceClient? {
+    private fun activeService(requiredCapability: Long? = null): WeavelaServiceClient? {
         val client = serviceClient?.takeIf { it.isConnected } ?: return null
         if (requiredCapability != null && serviceStatus?.hasCapability(requiredCapability) != true) return null
         return client
@@ -213,7 +213,7 @@ object Elevated {
      * offer root as a way to start. Only looks: nothing asks for root until the
      * user picks it. KernelSU and APatch show `su` only to apps they already
      * allow, so their manager apps count too (#291). Not cached: allowing
-     * NectarLink there and coming back shows it at once.
+     * Weavela there and coming back shows it at once.
      */
     fun isRootAvailable(): Boolean =
         suPaths.any { runCatching { java.io.File(it).exists() }.getOrDefault(false) } ||
@@ -276,7 +276,7 @@ object Elevated {
 
     /**
      * Sets Elevated up through Shizuku, as the user asked: Shizuku asks once
-     * whether NectarLink may use it, and from then on Elevated starts through
+     * whether Weavela may use it, and from then on Elevated starts through
      * it whenever Shizuku runs. The helper runs as the shell user, as through
      * Wireless debugging; a Shizuku running as root isn't used.
      */
@@ -330,7 +330,7 @@ object Elevated {
     }
 
     private fun initSystemService() {
-        val client = NectarlinkServiceClient(context, requireSystemApp = true)
+        val client = WeavelaServiceClient(context, requireSystemApp = true)
         serviceClient = client
         scope.launch {
             client.clipboardEvents.collect { event ->
@@ -349,7 +349,7 @@ object Elevated {
         scope.launch {
             client.state.collect { conn ->
                 when (conn) {
-                    is NectarlinkServiceClient.ConnectionState.Connected -> {
+                    is WeavelaServiceClient.ConnectionState.Connected -> {
                         serviceStatus = conn.status
                         callAudioSupported = conn.status.callAudioSupported || input != null
                         _state.value = if (input != null || romServiceHasAllCapabilities()) {
@@ -364,14 +364,14 @@ object Elevated {
                         scope.launch(Dispatchers.IO) {
                             client.provisionAppPermissions(context.packageName)
                             if (screenOffRequested &&
-                                conn.status.hasCapability(NectarlinkServiceContract.CAP_DISPLAY_POWER)
+                                conn.status.hasCapability(WeavelaServiceContract.CAP_DISPLAY_POWER)
                             ) {
                                 client.setScreenOff(true)
                             }
                             notifyChange()
                         }
                     }
-                    is NectarlinkServiceClient.ConnectionState.Rejected -> {
+                    is WeavelaServiceClient.ConnectionState.Rejected -> {
                         serviceStatus = null
                         callAudioSupported = false
                         if (input == null) {
@@ -379,8 +379,8 @@ object Elevated {
                         }
                         notifyChange()
                     }
-                    NectarlinkServiceClient.ConnectionState.Disconnected,
-                    NectarlinkServiceClient.ConnectionState.Unavailable -> {
+                    WeavelaServiceClient.ConnectionState.Disconnected,
+                    WeavelaServiceClient.ConnectionState.Unavailable -> {
                         val wasRunning = _state.value == State.Running
                         serviceStatus = null
                         callAudioSupported = false
@@ -390,7 +390,7 @@ object Elevated {
                         notifyChange()
                         if (!held && hasSystemService() && !running) scheduleRetry()
                     }
-                    NectarlinkServiceClient.ConnectionState.Connecting -> Unit
+                    WeavelaServiceClient.ConnectionState.Connecting -> Unit
                 }
             }
         }
@@ -399,7 +399,7 @@ object Elevated {
     // ---- Staying in sync ----
     //
     // Wireless debugging turns itself off when Wi-Fi drops or changes, and
-    // comes back (NectarLink turns it on, or the user does) a moment after
+    // comes back (Weavela turns it on, or the user does) a moment after
     // the new network is up. A single attempt on the network change is
     // usually too early, so Elevated retries with a backoff while the phone
     // is on Wi-Fi, and starts right away when wireless debugging turns on.
@@ -517,7 +517,7 @@ object Elevated {
     /**
      * The Wi-Fi network the phone is on, or null when it isn't on one: its
      * [ReconnectPolicy.fingerprint], and its access point when Android gives
-     * the BSSID (only with location access since Android 9, which NectarLink
+     * the BSSID (only with location access since Android 9, which Weavela
      * doesn't ask for). A VPN on top doesn't hide it: Wireless debugging
      * follows the Wi-Fi.
      */
@@ -558,7 +558,7 @@ object Elevated {
 
     private fun paired() = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(PAIRED, false)
 
-    /** The phone's own adbd, as NectarLink. */
+    /** The phone's own adbd, as Weavela. */
     private class Connection(context: Context) : AbsAdbConnectionManager() {
         private val key = AdbKey.load(context.noBackupFilesDir.resolve("adb"))
 
@@ -569,7 +569,7 @@ object Elevated {
 
         override fun getPrivateKey() = key.privateKey
         override fun getCertificate() = key.certificate
-        override fun getDeviceName() = "Nectarlink"
+        override fun getDeviceName() = "Weavela"
     }
 
     // ---- Pairing ----
@@ -700,7 +700,7 @@ object Elevated {
                 } else {
                     lock.withLock {
                         if (client.isConnected) return@withLock true
-                        if (client.state.value is NectarlinkServiceClient.ConnectionState.Rejected) {
+                        if (client.state.value is WeavelaServiceClient.ConnectionState.Rejected) {
                             client.disconnect()
                         }
                         _state.value = State.Starting
@@ -720,7 +720,7 @@ object Elevated {
                         cancelRetry()
                         return@withContext true
                     }
-                    if (client.state.value !is NectarlinkServiceClient.ConnectionState.Rejected) {
+                    if (client.state.value !is WeavelaServiceClient.ConnectionState.Rejected) {
                         _state.value = State.NotSetUp
                         scheduleRetry()
                     } else {
@@ -940,7 +940,7 @@ object Elevated {
     }
 
     /**
-     * Whether NectarLink needs WRITE_SECURE_SETTINGS: always outside Play; in the Play
+     * Whether Weavela needs WRITE_SECURE_SETTINGS: always outside Play; in the Play
      * build only for what the user turned on that writes them (Wireless debugging back
      * on, Assist on demand, Pause for banking apps).
      */
@@ -949,7 +949,7 @@ object Elevated {
             AssistOnDemand.isEnabled(context) || BankingPause.apps(context).isNotEmpty()
 
     /**
-     * Gives NectarLink WRITE_SECURE_SETTINGS now, through the running helper, after the
+     * Gives Weavela WRITE_SECURE_SETTINGS now, through the running helper, after the
      * user turned on something that needs it. Only the Play build waits for that (the
      * others get it when Elevated starts, [grants]); without the helper running it
      * comes at its next start.
@@ -989,7 +989,7 @@ object Elevated {
             network = network,
         )
 
-    /** Wireless debugging back on, when NectarLink may (granted at the first start, and allowed here). */
+    /** Wireless debugging back on, when Weavela may (granted at the first start, and allowed here). */
     private fun turnOnWirelessDebugging() {
         runCatching {
             if (Settings.Global.getInt(context.contentResolver, ADB_WIFI, 0) == 1) return
@@ -1010,10 +1010,10 @@ object Elevated {
         return start()
     }
 
-    /** What the shell grants NectarLink once, before the helper starts (however it starts). */
+    /** What the shell grants Weavela once, before the helper starts (however it starts). */
     private fun grants(): List<String> = buildList {
         val pkg = context.packageName
-        // Turning wireless debugging back on later is NectarLink's to do (in the Play build,
+        // Turning wireless debugging back on later is Weavela's to do (in the Play build,
         // only once the user turned on something that writes secure settings).
         if (needsSecureSettings() &&
             context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED
@@ -1215,7 +1215,7 @@ object Elevated {
      */
     private suspend fun startOverUsbLocked(): Boolean {
         if (!consented()) return false
-        val app = context.applicationContext as? app.nectarlink.android.NectarlinkApplication ?: return false
+        val app = context.applicationContext as? app.nectarlink.android.WeavelaApplication ?: return false
         val token = ByteArray(24).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
         val port = app.core.elevatedUsbStart(context.applicationInfo.sourceDir, token, grants()) ?: return false
         return runCatching {
@@ -1333,7 +1333,7 @@ object Elevated {
 
     /** The PC's input as real events; false if Elevated isn't running. */
     fun handle(event: MirrorInputEvent): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_INPUT_INJECTION)
+        val client = activeService(WeavelaServiceContract.CAP_INPUT_INJECTION)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) {
                 val (w, h) = screen()
@@ -1362,7 +1362,7 @@ object Elevated {
      * pixels), or the screen when null.
      */
     fun handleOn(display: Int?, w: Float, h: Float, event: MirrorInputEvent): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_INPUT_INJECTION)
+        val client = activeService(WeavelaServiceContract.CAP_INPUT_INJECTION)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) {
                 return handleOnWithService(client, display, w, h, event)
@@ -1412,7 +1412,7 @@ object Elevated {
     }
 
     private fun handleOnWithService(
-        client: NectarlinkServiceClient,
+        client: WeavelaServiceClient,
         display: Int?,
         w: Float,
         h: Float,
@@ -1424,9 +1424,9 @@ object Elevated {
                 // The system service holds one finger; this phone doesn't offer more (#739).
                 if (event.pointer.toInt() != 0) return true
                 val action = when (event.action) {
-                    TouchPhase.DOWN -> NectarlinkServiceContract.TOUCH_DOWN
-                    TouchPhase.MOVE -> NectarlinkServiceContract.TOUCH_MOVE
-                    TouchPhase.UP -> NectarlinkServiceContract.TOUCH_UP
+                    TouchPhase.DOWN -> WeavelaServiceContract.TOUCH_DOWN
+                    TouchPhase.MOVE -> WeavelaServiceContract.TOUCH_MOVE
+                    TouchPhase.UP -> WeavelaServiceContract.TOUCH_UP
                 }
                 client.injectTouch(targetDisplay, action, event.x * w, event.y * h)
             }
@@ -1467,7 +1467,7 @@ object Elevated {
 
     /** Moves the music volume to this index through the helper, false if it isn't running. */
     fun setMusicVolume(index: Int): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_SYSTEM_TOGGLES)
+        val client = activeService(WeavelaServiceContract.CAP_SYSTEM_TOGGLES)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) return client.setMusicVolume(index)
             offMain.execute { client.setMusicVolume(index) }
@@ -1491,7 +1491,7 @@ object Elevated {
      * when it couldn't start. Takes about a second; not on the main thread.
      */
     fun pointerStart(edge: String, y: Float): PointerInfo? {
-        val client = activeService(NectarlinkServiceContract.CAP_POINTER_FLOW)
+        val client = activeService(WeavelaServiceContract.CAP_POINTER_FLOW)
         if (client != null) {
             val info = client.pointerStart(edge, y) ?: return null
             return PointerInfo(info.width, info.height, info.scale).takeIf { it.width > 0 && it.height > 0 && it.scale > 0f }
@@ -1507,7 +1507,7 @@ object Elevated {
 
     /** Moves the PC's mouse here by counts, with [buttons] held (bits: left, right, middle). */
     fun pointerMove(dx: Int, dy: Int, buttons: Int, wheel: Int): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_POINTER_FLOW)
+        val client = activeService(WeavelaServiceContract.CAP_POINTER_FLOW)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) return client.pointerMove(dx, dy, buttons, wheel)
             offMain.execute { client.pointerMove(dx, dy, buttons, wheel) }
@@ -1519,7 +1519,7 @@ object Elevated {
 
     /** Where the pointer is, in pixels; null when unknown. Not on the main thread. */
     fun pointerWhere(): Pair<Float, Float>? {
-        val client = activeService(NectarlinkServiceContract.CAP_POINTER_FLOW)
+        val client = activeService(WeavelaServiceContract.CAP_POINTER_FLOW)
         if (client != null) {
             return client.pointerWhere()
         }
@@ -1534,7 +1534,7 @@ object Elevated {
 
     /** Presses [code] with [meta] held, on the phone's own screen (#651). */
     fun keyCode(code: Int, meta: Int): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_INPUT_INJECTION)
+        val client = activeService(WeavelaServiceContract.CAP_INPUT_INJECTION)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) return client.injectKey(-1, code, meta)
             offMain.execute { client.injectKey(-1, code, meta) }
@@ -1546,7 +1546,7 @@ object Elevated {
 
     /** The PC's mouse went back to the PC. */
     fun pointerStop() {
-        val client = activeService(NectarlinkServiceContract.CAP_POINTER_FLOW)
+        val client = activeService(WeavelaServiceContract.CAP_POINTER_FLOW)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) {
                 client.pointerStop()
@@ -1561,7 +1561,7 @@ object Elevated {
 
     /** Sends a gamepad state directly through the Elevated helper. */
     fun sendGamepad(buttons: Int, lx: Int, ly: Int, rx: Int, ry: Int, lt: Int, rt: Int): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_INPUT_INJECTION)
+        val client = activeService(WeavelaServiceContract.CAP_INPUT_INJECTION)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) {
                 return client.injectGamepad(-1, buttons, lx, ly, rx, ry, lt, rt)
@@ -1578,7 +1578,7 @@ object Elevated {
      * (`InputServer` command `"A"`) or the system service. Returns null if Elevated isn't running.
      */
     fun openAudioStream(): ElevatedAudioStream? {
-        val client = activeService(NectarlinkServiceContract.CAP_DEVICE_AUDIO)
+        val client = activeService(WeavelaServiceContract.CAP_DEVICE_AUDIO)
         if (client != null) {
             return client.openDeviceAudio()?.let(::PfdAudioStream)
         }
@@ -1595,7 +1595,7 @@ object Elevated {
      * call. Null, with the helper's reason logged, if it can't.
      */
     fun openCallAudio(): ElevatedCallAudioStream? {
-        val client = activeService(NectarlinkServiceContract.CAP_CALL_AUDIO)
+        val client = activeService(WeavelaServiceContract.CAP_CALL_AUDIO)
         if (client != null) {
             val pfd = client.openCallAudio() ?: return null
             val stream = PfdCallAudioStream(pfd)
@@ -1657,7 +1657,7 @@ object Elevated {
         return socket
     }
 
-    /** Lets NectarLink see which app is in front (for Pause for banking apps); false if Elevated isn't running. */
+    /** Lets Weavela see which app is in front (for Pause for banking apps); false if Elevated isn't running. */
     fun grantUsageAccess(): Boolean {
         val client = activeService()
         if (client != null) {
@@ -1792,7 +1792,7 @@ object Elevated {
      */
     /** Has the helper empty the clipboard if `text` is still on it; false if it isn't running. */
     fun clearClipboard(text: String): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_CLIPBOARD_SYNC)
+        val client = activeService(WeavelaServiceContract.CAP_CLIPBOARD_SYNC)
         if (client != null) {
             return client.clearClipboard(text)
         }
@@ -1810,7 +1810,7 @@ object Elevated {
      * or on the main thread, which doesn't wait. The app writes it itself then (#1049).
      */
     fun setClipboard(text: String, html: String?, sensitive: Boolean = false, display: Int? = null): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_CLIPBOARD_SYNC)
+        val client = activeService(WeavelaServiceContract.CAP_CLIPBOARD_SYNC)
         if (client != null && display == null) {
             return client.setClipboard(text, html, sensitive)
         }
@@ -1835,7 +1835,7 @@ object Elevated {
      * turn the screen on by hand (#82).
      */
     fun wakeScreen(): Boolean {
-        val client = activeService(NectarlinkServiceContract.CAP_DISPLAY_POWER)
+        val client = activeService(WeavelaServiceContract.CAP_DISPLAY_POWER)
         if (client != null) {
             val power = context.getSystemService(android.os.PowerManager::class.java)
             if (power?.isInteractive != false) return true
@@ -1862,7 +1862,7 @@ object Elevated {
     /** Turns the physical screen panel off or back on while mirroring. */
     fun setScreenOff(off: Boolean): Boolean {
         screenOffRequested = off
-        val client = activeService(NectarlinkServiceContract.CAP_DISPLAY_POWER)
+        val client = activeService(WeavelaServiceContract.CAP_DISPLAY_POWER)
         if (client != null) {
             if (Thread.currentThread() === offMainThread) return client.setScreenOff(off)
             offMain.execute { client.setScreenOff(off) }
@@ -1878,7 +1878,7 @@ object Elevated {
      * finger at a time, so not while it injects input.
      */
     val supportsMultiTouch: Boolean
-        get() = input != null && activeService(NectarlinkServiceContract.CAP_INPUT_INJECTION) == null
+        get() = input != null && activeService(WeavelaServiceContract.CAP_INPUT_INJECTION) == null
 
     /**
      * Lifts the PC's fingers still down on [display] (null: the phone's own
@@ -1895,7 +1895,7 @@ object Elevated {
 
     /**
      * True when a PC may look after this phone's apps through the shell
-     * helper (#762): it runs, and NectarLink runs for the phone's main user,
+     * helper (#762): it runs, and Weavela runs for the phone's main user,
      * whose apps the helper's commands act on. The system service has no
      * such calls. Never in the Play build, where a PC doesn't stop, clear or
      * turn off other apps (not offered, and the helper refuses it too).
@@ -1918,12 +1918,12 @@ object Elevated {
     enum class ManageReply { DONE, REFUSED, FAILED, UNAVAILABLE }
 
     /**
-     * Has the helper do [action] (one of [NectarlinkServiceContract.APP_ACTIONS])
+     * Has the helper do [action] (one of [WeavelaServiceContract.APP_ACTIONS])
      * to [pkg] and check it worked. Blocks until it answers, at most
      * [MANAGE_APP_TIMEOUT_MS]: call it off the main thread.
      */
     fun manageApp(action: String, pkg: String): ManageReply {
-        if (!PACKAGE.matches(pkg) || action !in NectarlinkServiceContract.APP_ACTIONS) return ManageReply.REFUSED
+        if (!PACKAGE.matches(pkg) || action !in WeavelaServiceContract.APP_ACTIONS) return ManageReply.REFUSED
         val (port, token) = helper ?: return ManageReply.UNAVAILABLE
         return runCatching {
             HelperProof.open(port, token, "MANAGE $action $pkg", PROOF_MS)
@@ -1994,7 +1994,7 @@ object Elevated {
     ): ElevatedDisplayStream? {
         if (!PACKAGE.matches(pkg) || userId !in 0..MAX_APP_USER) return null
         if (userId == 0) {
-            val client = activeService(NectarlinkServiceContract.CAP_APP_VIRTUAL_DISPLAY)
+            val client = activeService(WeavelaServiceContract.CAP_APP_VIRTUAL_DISPLAY)
             if (client != null) {
                 val session = client.openAppDisplay(pkg, width, height, dpi, bitrate, fps, codec) ?: return null
                 val pfd = runCatching { session.videoReadFd }.getOrNull()
@@ -2028,7 +2028,7 @@ object Elevated {
         fps: Int,
         codec: String = "h264",
     ): ElevatedDisplayStream? {
-        val client = activeService(NectarlinkServiceContract.CAP_SCREEN_MIRROR)
+        val client = activeService(WeavelaServiceContract.CAP_SCREEN_MIRROR)
         if (client != null) {
             val session = client.openScreenMirror(width, height, dpi, bitrate, fps, codec) ?: return null
             val pfd = runCatching { session.videoReadFd }.getOrNull()

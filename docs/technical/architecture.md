@@ -1,6 +1,6 @@
 # Architecture
 
-NectarLink is built around a shared Rust core library (`nectarlink-core`) that implements peer discovery, cryptographic identity, QUIC session management, capability negotiation, persistent storage, and media/file framing. Native platform shells on Windows (`desktop/app`) and Android (`android/app`) bind directly to this core and provide OS integration and UI rendering.
+Weavela is built around a shared Rust core library (`nectarlink-core`) that implements peer discovery, cryptographic identity, QUIC session management, capability negotiation, persistent storage, and media/file framing. Native platform shells on Windows (`desktop/app`) and Android (`android/app`) bind directly to this core and provide OS integration and UI rendering.
 
 ## System Topology
 
@@ -77,7 +77,7 @@ The central networking, USB/ADB transport, persistence, and feature runtime.
 
 UniFFI `0.32` bridge (`src/lib.rs`) compiled via `cargo-ndk` into `libnectarlink_ffi.so` for `arm64-v8a` and `x86_64`.
 
-- Wraps `nectarlink_core::Node` in an FFI-safe `NectarlinkNode` handle.
+- Wraps `nectarlink_core::Node` in an FFI-safe `WeavelaNode` handle.
 - Marshals async Rust events into Kotlin `EventCallback` interfaces (`NodeEvent`) and exposes synchronous/asynchronous methods for pairing, messaging, file transfers, send queue inspection, media sessions, and stream creation.
 - Accepts a Kotlin-implemented `ForeignKeyProtector` so Android's `KeystoreKeyProtector` (AES-256-GCM inside `AndroidKeyStore`, hardware-backed when supported by the device) seals `identity.key` and `clipboard_history.enc` inside Rust.
 
@@ -106,7 +106,7 @@ The desktop client for Windows, Linux and macOS, combining a Rust service host w
 
 A standalone Windows Media Foundation virtual camera COM DLL (`nectarlink_vcam.dll`) registered via `IMFVirtualCamera` or DirectShow/Media Foundation class factories.
 
-- Communicates with `nectarlink-desktop` across a lock-free sequence-numbered shared memory region (`Global\NectarlinkVcamFrame_v2`, `Local\NectarlinkVcamFrame_v2`, or `Local\NectarlinkVirtualCamera_v2` defined in `desktop/vcam/src/shm.rs`).
+- Communicates with `nectarlink-desktop` across a lock-free sequence-numbered shared memory region (`Global\WeavelaVcamFrame_v2`, `Local\WeavelaVcamFrame_v2`, or `Local\WeavelaVirtualCamera_v2` defined in `desktop/vcam/src/shm.rs`).
 - Supports `RGB32` (`PIXEL_FORMAT_RGB32 = 0`) and `NV12` (`PIXEL_FORMAT_NV12 = 1`) frames up to `3840x2160` (`MAX_WIDTH = 3840`, `MAX_HEIGHT = 2160`, `MAX_FRAME_BYTES = 33,177,600`) with a 64-byte `SharedHeader` (signature `0x4E4C5643` / `"NLVC"`, `VERSION = 1`).
 - Writers update payload bytes between odd and even sequence numbers (`seq`), allowing camera consumers (Zoom, Teams, Meet, OBS) to read frames without cross-process mutexes.
 
@@ -114,13 +114,13 @@ A standalone Windows Media Foundation virtual camera COM DLL (`nectarlink_vcam.d
 
 The Android application written in Kotlin with Jetpack Compose (`compileSdk = 37.1`, `targetSdk = 37`, `minSdk = 26`).
 
-- **Foreground Service (`service/ConnectionService.kt`)**: Hosts the `NectarlinkNode` singleton, maintains wake/Wi-Fi locks as needed, and coordinates the feature handlers, one package per area (`sms`, `calls`, `contacts`, `media`, `photos`, `storage`, `recorder`, `toggles`, `webcam`, `mirror`).
+- **Foreground Service (`service/ConnectionService.kt`)**: Hosts the `WeavelaNode` singleton, maintains wake/Wi-Fi locks as needed, and coordinates the feature handlers, one package per area (`sms`, `calls`, `contacts`, `media`, `photos`, `storage`, `recorder`, `toggles`, `webcam`, `mirror`).
 - **Notification Listener (`notifications/NotificationListener.kt`)**: Implements `NotificationListenerService` to stream active notifications, `MessagingStyle` conversation threads, inline replies, and action invocations.
 - **Elevated Helper (`elevated/Elevated.kt`, `elevated/InputServer.kt`, `elevated/AppDisplay.kt`, `elevated/LoopbackAdb.kt`, `elevated/ShizukuShell.kt`)**: An optional privileged helper process launched via `app_process` (`app.nectarlink.android.elevated.InputServer <token>`) under `shell` (`UID 2000` via on-device Wireless Debugging TLS pairing or USB ADB). It binds a loopback TCP socket (`127.0.0.1:<ephemeral_port>`) and requires a 24-byte (48-hex-char) per-session `SecureRandom` token on the first line (verified in constant time with `MessageDigest.isEqual`), injects touch/key/scroll events through `android.hardware.input.IInputManager` and `/dev/uhid`, and creates virtual displays (`DisplayManager.createVirtualDisplay` in `AppDisplay.kt`) for per-app window streaming (`mirror.apps.v0`).
 
 ## Discovery and Transport Architecture
 
-NectarLink uses `iroh` (`1.3`) to run a single QUIC + TLS 1.3 endpoint per device. Every paired connection is classified into one of three `ConnectionPath` variants (`core/nectarlink-core/src/node.rs`):
+Weavela uses `iroh` (`1.3`) to run a single QUIC + TLS 1.3 endpoint per device. Every paired connection is classified into one of three `ConnectionPath` variants (`core/nectarlink-core/src/node.rs`):
 
 | Path | Discovery Mechanism | Transport Path | Latency & Bandwidth Profile |
 |---|---|---|---|

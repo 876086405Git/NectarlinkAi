@@ -109,7 +109,7 @@ import app.nectarlink.android.sms.PhoneSms
 import app.nectarlink.android.storage.PhoneStorage
 import app.nectarlink.android.ui.Disclosures
 import app.nectarlink.android.ui.launchDisclosed
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 import app.nectarlink.android.ui.icons.NectarIconSize
 import app.nectarlink.android.ui.icons.NectarIcons
 import app.nectarlink.android.ui.pairing.PairingActions
@@ -202,7 +202,7 @@ fun WalkthroughScreen(
             state.storageAllFilesAccess || state.storageSafFolders.isNotEmpty(),
             // Nothing to grant where the system won't run it (#541).
             state.inputAccess || state.assistBlocked ||
-                state.hasElevatedCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION),
+                state.hasElevatedCapability(WeavelaServiceContract.CAP_INPUT_INJECTION),
         )
     }
 
@@ -1163,7 +1163,7 @@ private fun PermissionsStepContent(
             whatItDoesRes = R.string.walkthrough_perm_access_does,
             whatAndroidRequiresRes = R.string.walkthrough_perm_access_requires,
             optional = true,
-            granted = state.inputAccess || state.hasElevatedCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION),
+            granted = state.inputAccess || state.hasElevatedCapability(WeavelaServiceContract.CAP_INPUT_INJECTION),
             onGrant = {
                 Disclosures.before(context, Disclosures.Kind.Control) { InputService.openSettings(context) }
             },

@@ -1,9 +1,9 @@
 # Desktop Surfaces and Automation
 
-Beyond the main window, NectarLink integrates into Windows 11 with fast, low-overhead desktop surfaces and automation tools: the slide-out **`Shelf`** edge panel, **`Nectar Island`** at the top or bottom of your screen, the searchable cross-device **`Timeline`**, the global **`Command Palette`** (`Ctrl+Alt+Space`), rich **`Handoff`** for links, maps, videos, and documents, **`notify-when`** process completion alerts, a trigger-action **Rules Engine**, a local authenticated **HTTP API**, a **PowerToys Command Palette** extension, and the `nectarlink` command-line client.
+Beyond the main window, Weavela integrates into Windows 11 with fast, low-overhead desktop surfaces and automation tools: the slide-out **`Shelf`** edge panel, **`Nectar Island`** at the top or bottom of your screen, the searchable cross-device **`Timeline`**, the global **`Command Palette`** (`Ctrl+Alt+Space`), rich **`Handoff`** for links, maps, videos, and documents, **`notify-when`** process completion alerts, a trigger-action **Rules Engine**, a local authenticated **HTTP API**, a **PowerToys Command Palette** extension, and the `nectarlink` command-line client.
 
 <p align="center">
-  <img src="images/command-palette.png" alt="Global Command Palette open over the NectarLink window on Windows 11" width="760">
+  <img src="images/command-palette.png" alt="Global Command Palette open over the Weavela window on Windows 11" width="760">
 </p>
 
 ## What You Need
@@ -44,7 +44,7 @@ The `Shelf` is a lightweight edge panel on your PC that gives you instant drag-a
 
 `Nectar Island` is an optional compact pill at the top or bottom of your primary monitor (top center by default) that surfaces live phone activity without covering your workspace in notification popups. On Linux with Wayland, the desktop decides where it opens, which on GNOME may not be the top of the screen; drag the pill to move it, and the `Shelf` by its header. On Niri the Island hides as soon as it's idle, and a window rule keeps it in one place: see [Niri and Noctalia](niri-and-noctalia.md). On a Mac it lives in the menu bar unless you pick the pill (see [On a Mac](#on-a-mac-in-the-menu-bar)).
 
-On a Mac, with **Floating** picked under **Island style**, the pill sits just below the menu bar (or just above the Dock when set to **Bottom**), on every Space, and stays there when another app is in front and when NectarLink has no window open. It never covers the menu bar, a menu or the camera housing, even with the menu bar set to hide, and it doesn't show over a full-screen app. With **Alerts** on, a new phone notification shows in the pill instead of as a banner, so it never shows twice; while a call, a transfer or a song is on the pill, notifications come as banners as usual.
+On a Mac, with **Floating** picked under **Island style**, the pill sits just below the menu bar (or just above the Dock when set to **Bottom**), on every Space, and stays there when another app is in front and when Weavela has no window open. It never covers the menu bar, a menu or the camera housing, even with the menu bar set to hide, and it doesn't show over a full-screen app. With **Alerts** on, a new phone notification shows in the pill instead of as a banner, so it never shows twice; while a call, a transfer or a song is on the pill, notifications come as banners as usual.
 
 To set it up:
 
@@ -65,9 +65,9 @@ Clicking **×** on an expanded transfer pill opens a menu to either **Hide from 
 
 #### On a Mac: in the menu bar
 
-On a Mac, `Nectar Island` lives in the menu bar, the way macOS shows its own Live Activities, and it's on by default. NectarLink's menu bar icon shows what's live: a phone and the call's time (with the caller's name when there's room), a transfer's percentage, or a small note while something plays. Nothing more; with nothing live it's the usual icon.
+On a Mac, `Nectar Island` lives in the menu bar, the way macOS shows its own Live Activities, and it's on by default. Weavela's menu bar icon shows what's live: a phone and the call's time (with the caller's name when there's room), a transfer's percentage, or a small note while something plays. Nothing more; with nothing live it's the usual icon.
 
-- Click the icon while something is live to open the Island's card under it, with **Answer** and **Hang up**, the transfer's progress, or the player's controls. Click the icon again, or anywhere outside NectarLink, to close it. Opening it doesn't bring NectarLink to the front.
+- Click the icon while something is live to open the Island's card under it, with **Answer** and **Hang up**, the transfer's progress, or the player's controls. Click the icon again, or anywhere outside Weavela, to close it. Opening it doesn't bring Weavela to the front.
 - A ringing call opens the card by itself. When the icon can't be seen (behind the camera housing on a full menu bar, hidden in the menu bar settings, behind a full-screen app, or with the menu bar set to hide), the call rings as a notification instead.
 - Notifications stay notifications; the menu bar icon doesn't show them.
 - Right-click or Control-click the icon for its menu, which also has **Now playing**. With nothing live, a click opens the menu too.
@@ -95,7 +95,7 @@ The `Timeline` gives you one searchable local log of everything that has moved b
 
 ### 4. Global `Command Palette` (`Ctrl+Alt+Space`)
 
-Press **`Ctrl+Alt+Space`** from anywhere in Windows to open NectarLink's `Command Palette` over your current window:
+Press **`Ctrl+Alt+Space`** from anywhere in Windows to open Weavela's `Command Palette` over your current window:
 
 1. Start typing to fuzzy-search every action, paired device, recent file, or setting:
    - **Mirror phone screen**
@@ -117,8 +117,8 @@ Press **`Ctrl+Alt+Space`** from anywhere in Windows to open NectarLink's `Comman
 
 - **Web links**: Share any URL from your phone's browser to your PC via the Android share sheet (or send a URL from your PC via the `Command Palette` or `nectarlink send <url>`). The phone shows the link and the PC it goes to; after you tap **Open**, it opens in the default browser on the receiving device. Each device can turn off opening links from the other, in PC **Settings › Files** and in the phone's **Settings › Devices**.
 - **Maps and street addresses**: Share a Google Maps link or `geo:` location URI between devices to open that location directly in Maps.
-- **Video links with playback timestamp**: When you share a YouTube, Vimeo, or Twitch link (or run `nectarlink send <url> --at-seconds 142`), NectarLink attaches the current playback position so the receiving device offers a **Continue watching** action that resumes the video at the exact second you left off.
-- **Documents (`--open` / `Shift+Drop`)**: Hold **`Shift`** while dropping a document onto NectarLink (or run `nectarlink send report.pdf --open`) to transfer the file and open it automatically in the default viewer on the receiving device as soon as the transfer finishes.
+- **Video links with playback timestamp**: When you share a YouTube, Vimeo, or Twitch link (or run `nectarlink send <url> --at-seconds 142`), Weavela attaches the current playback position so the receiving device offers a **Continue watching** action that resumes the video at the exact second you left off.
+- **Documents (`--open` / `Shift+Drop`)**: Hold **`Shift`** while dropping a document onto Weavela (or run `nectarlink send report.pdf --open`) to transfer the file and open it automatically in the default viewer on the receiving device as soon as the transfer finishes.
 
 ### 6. Task Completion Alerts (`nectarlink notify-when`)
 
@@ -147,10 +147,10 @@ You can automate routine actions between your phone and PC without writing scrip
 
 ### 8. Local Authenticated HTTP API and PowerToys Extension
 
-For power users who use **PowerToys Command Palette**, **AutoHotkey**, **Raycast**, **Flow Launcher**, or custom PowerShell/Python scripts, NectarLink includes an opt-in local HTTP/JSON API:
+For power users who use **PowerToys Command Palette**, **AutoHotkey**, **Raycast**, **Flow Launcher**, or custom PowerShell/Python scripts, Weavela includes an opt-in local HTTP/JSON API:
 
 1. Open PC **Settings › Connection** and turn on **Local automation API** (default port `53320`).
-2. NectarLink binds strictly to loopback (`127.0.0.1:53320`, never exposed on LAN) and writes a random 256-bit Bearer token to `%LOCALAPPDATA%\Nectarlink\api-token.json`.
+2. Weavela binds strictly to loopback (`127.0.0.1:53320`, never exposed on LAN) and writes a random 256-bit Bearer token to `%LOCALAPPDATA%\Weavela\api-token.json`.
 3. Every request must include `Authorization: Bearer <token>`, and any request carrying a browser `Origin` header is rejected with `403 Forbidden` to prevent cross-site browser attacks.
 4. Available endpoints (see [`docs/api.md`](../api.md) for full request/response schemas and PowerShell/`curl` examples):
    - `GET /v1/devices`: List paired devices, connection status, and battery level.
@@ -161,7 +161,7 @@ For power users who use **PowerToys Command Palette**, **AutoHotkey**, **Raycast
    - `POST /v1/play-on-phone`: Play what this PC plays on the phone.
    - `POST /v1/camera`: Trigger Continuity Camera (`"photo"` or `"scan"`).
    - `GET /v1/timeline`: Query recent cross-device `Timeline` entries.
-5. A companion **PowerToys Command Palette** extension in `tools/powertoys-cmdpal/` connects to this API so you can invoke NectarLink actions directly from PowerToys.
+5. A companion **PowerToys Command Palette** extension in `tools/powertoys-cmdpal/` connects to this API so you can invoke Weavela actions directly from PowerToys.
 
 ### 9. Now Playing from the Tray Icon
 
@@ -172,13 +172,13 @@ Control what plays on your phone or this PC without opening the main window.
 3. On Windows, for something playing on this PC, click the artwork, the title or the open button to bring the app that plays it to the front (Spotify, a browser, a media player), or open it when it isn't running. The flyout closes. The card's own expand button shows more controls.
 4. Click outside it, switch to another window or press **Esc** to close it. Opened by hovering, or while a full-screen app runs, it doesn't take focus until you click it.
 5. In PC **Settings › General**, pick what the tray icon does:
-   - **Tray left-click**, **Tray double-click**, **Tray middle-click** and **Tray middle double-click**: open NectarLink, show or hide its window, the Command palette, a page (Messages, Calls, Notifications, Photos, Apps or Deck), Now playing, play or pause, the previous or next track, the player's app, the Shelf, Send files, the phone's screen, or nothing, and on Windows the tray menu. By default a left-click and a double-click open NectarLink and the middle clicks do nothing. One click only waits to see if a second follows when the double-click does something different.
+   - **Tray left-click**, **Tray double-click**, **Tray middle-click** and **Tray middle double-click**: open Weavela, show or hide its window, the Command palette, a page (Messages, Calls, Notifications, Photos, Apps or Deck), Now playing, play or pause, the previous or next track, the player's app, the Shelf, Send files, the phone's screen, or nothing, and on Windows the tray menu. By default a left-click and a double-click open Weavela and the middle clicks do nothing. One click only waits to see if a second follows when the double-click does something different.
    - **Tray hover** (Windows): off (default) or Now playing after a short pause. It takes the place of the icon's tooltip.
    - **Tray mouse wheel** (Windows): nothing (default) or the volume of what's playing, the phone first when both play.
 
 ### 10. A Tray Icon Just for What's Playing
 
-On Windows and Linux, a second tray icon can sit beside NectarLink's own, just for media. It's off until you turn it on.
+On Windows and Linux, a second tray icon can sit beside Weavela's own, just for media. It's off until you turn it on.
 
 1. In PC **Settings › General**, turn on **Media tray icon**.
 2. The icon shows the Pause sign while something plays and the Play sign while it's paused.
@@ -186,10 +186,10 @@ On Windows and Linux, a second tray icon can sit beside NectarLink's own, just f
 4. Click it to play or pause. Middle-click it for the next track, or double middle-click it for the one before; a middle-click waits a moment to see if a second follows. With **Now playing** open from a hover, a click keeps it open to show the change until you click elsewhere.
    - To change what a click does, pick it under **Media icon left-click**, **Media icon double-click**, **Media icon middle-click** or **Media icon middle double-click**, below **Media tray icon**. The choices are the main tray icon's. **Open the player's app** brings the app playing on this PC to the front, or opens it, on Windows; for a phone's player, and on Linux, it opens **Now playing**.
 5. Right-click it for **Previous**, **Play** or **Pause**, **Next** and **Open Now playing**. Items the player can't do are grayed out. On Linux, **Open Now playing** is how you open the flyout from this icon.
-6. It acts on the same player as the main tray icon's middle-click and wheel, and **Now playing** shows that player too. It remembers the player you last played, paused or skipped from NectarLink (or picked in **Now playing**), so with nothing playing, Play resumes that one and not another paused app. A player that starts playing takes over, whether you started it in NectarLink or in its own app. Otherwise it's something playing on the phone first, then on this PC, then whatever is paused.
+6. It acts on the same player as the main tray icon's middle-click and wheel, and **Now playing** shows that player too. It remembers the player you last played, paused or skipped from Weavela (or picked in **Now playing**), so with nothing playing, Play resumes that one and not another paused app. A player that starts playing takes over, whether you started it in Weavela or in its own app. Otherwise it's something playing on the phone first, then on this PC, then whatever is paused.
 7. When nothing plays, it goes away and comes back with the next song. Turn on **Keep it when nothing plays** to keep it, faint, in the tray; its menu still opens **Now playing**.
 8. On Windows 11, a new tray icon may start with the hidden icons. Drag it onto the taskbar, or turn it on under **Windows Settings › Personalization › Taskbar › Other system tray icons**. It turns white or black to match the taskbar.
-9. On Linux it's a second tray icon next to NectarLink's (a StatusNotifierItem on most desktops). Desktops that recolor tray icons, such as KDE Plasma, show it in the panel's colors.
+9. On Linux it's a second tray icon next to Weavela's (a StatusNotifierItem on most desktops). Desktops that recolor tray icons, such as KDE Plasma, show it in the panel's colors.
 
 The main tray icon keeps its own ways to open **Now playing**: its menu, a click you set, and **Tray hover**.
 
@@ -200,7 +200,7 @@ The main tray icon keeps its own ways to open **Now playing**: its menu, a click
 - **Command palette / File shelf / Take photo / Scan document shortcuts** (`Settings › Shortcuts and rules` on PC): Customizes the global Windows hotkeys (`Ctrl+Alt+Space`, `Ctrl+Alt+S`, `Ctrl+Alt+C`, `Ctrl+Alt+D`), with a **Reset** button next to each.
 - **Trigger-action rules** (`Settings › Shortcuts and rules` on PC): Manages "When X, Do Y" automation rules.
 - **Cross-device timeline** (`Settings › Storage and privacy` on PC and `Settings › Features & Data › Data & storage` on Android, default: **90d**): Sets auto-purge retention (**30d**, **90d**, **1y**, or **All** up to 5,000 items) and provides a **Clear** button.
-- **Tray left-click / double-click / middle-click / middle double-click / hover / mouse wheel** (`Settings › General` on PC, defaults: **Open NectarLink**, **Open NectarLink**, **Nothing**, **Nothing**, **Off**, **Nothing**): What the tray icon does besides its right-click menu.
+- **Tray left-click / double-click / middle-click / middle double-click / hover / mouse wheel** (`Settings › General` on PC, defaults: **Open Weavela**, **Open Weavela**, **Nothing**, **Nothing**, **Off**, **Nothing**): What the tray icon does besides its right-click menu.
 - **Media tray icon** and **Keep it when nothing plays** (`Settings › General` on PC, Windows and Linux, default: **Off** for both): A second tray icon for what's playing, and whether it stays when nothing plays.
 - **Media icon left-click / double-click / middle-click / middle double-click** (`Settings › General` on PC, shown when the media tray icon is on, defaults: **Play or pause**, **Play or pause**, **Next track**, **Previous track**): What each click on the media tray icon does.
 - **Local automation API** (`Settings › Connection` on PC, default: **Off**, port `53320`): Starts or stops the localhost HTTP server and configures its TCP port (`1024` to `65535`).
@@ -213,6 +213,6 @@ The main tray icon keeps its own ways to open **Now playing**: its menu, a click
 ## Limits
 
 - **Global Hotkey Conflicts**: If another Windows application has already registered `Ctrl+Alt+Space`, `Ctrl+Alt+S`, `Ctrl+Alt+C`, or `Ctrl+Alt+D` as a system-wide hotkey, you can assign any non-conflicting `Ctrl`/`Alt`/`Shift`/`Win` key combination in **Settings › Shortcuts and rules**.
-- **No Windows Widgets board widget yet**: NectarLink doesn't offer a widget in the Windows 11 `Win+W` Widgets board. The taskbar **Jump List** works on all installs, and on Android the **PC at a glance**, **Now playing**, **Quick actions** and **From your PC** home-screen widgets work on all devices.
+- **No Windows Widgets board widget yet**: Weavela doesn't offer a widget in the Windows 11 `Win+W` Widgets board. The taskbar **Jump List** works on all installs, and on Android the **PC at a glance**, **Now playing**, **Quick actions** and **From your PC** home-screen widgets work on all devices.
 - **Tray hover and mouse wheel are Windows only**: On Linux the tray icon reports clicks but not hover or scrolling, so those two settings aren't shown. The tray settings aren't on macOS yet.
 - **The media tray icon has no wheel action yet**: Scrolling over it does nothing. Hovering opens **Now playing** only on Windows, since Linux tray icons don't report hover. **Open the player's app** can bring up the app only on Windows. It isn't on macOS, where the menu bar icon is changing.

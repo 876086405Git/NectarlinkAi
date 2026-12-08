@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The credential provider's side of the unlock pipe: ask the signed-in user's
-//! NectarLink for the password, and wait at most [`wire::ANSWER_TIMEOUT_MS`]
+//! Weavela for the password, and wait at most [`wire::ANSWER_TIMEOUT_MS`]
 //! so the lock screen never hangs.
 //!
-//! It only talks to the NectarLink installed next to this DLL (checked by the
+//! It only talks to the Weavela installed next to this DLL (checked by the
 //! pipe server's process image), run by the account signed in to this session
 //! in this session (pipe names are machine-wide, so another account could
 //! otherwise serve this session's pipe), and connects at identification level,
@@ -49,7 +49,7 @@ use crate::wire::{self, Status};
 /// Why asking didn't get an answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AskError {
-    /// NectarLink isn't running in this session (or isn't ours).
+    /// Weavela isn't running in this session (or isn't ours).
     NotRunning,
     /// It didn't answer in time.
     Timeout,
@@ -130,7 +130,7 @@ fn process_user(pid: u32) -> Option<String> {
     sid
 }
 
-/// Whether the pipe's server, process `pid`, is the NectarLink next to this DLL,
+/// Whether the pipe's server, process `pid`, is the Weavela next to this DLL,
 /// run by `user` in `session`.
 fn trusted_server(pid: u32, session: u32, user: &str) -> bool {
     let mut their_session = u32::MAX;
@@ -183,7 +183,7 @@ fn overlapped(
     Ok(n)
 }
 
-/// Whether this session's NectarLink is serving the unlock pipe (busy counts).
+/// Whether this session's Weavela is serving the unlock pipe (busy counts).
 pub fn server_present() -> bool {
     let mut session = 0u32;
     // SAFETY: valid out pointer.
@@ -200,7 +200,7 @@ pub fn server_present() -> bool {
     error.code() != windows::Win32::Foundation::ERROR_FILE_NOT_FOUND.to_hresult()
 }
 
-/// Asks this session's NectarLink to unlock `user` (a security identifier). The
+/// Asks this session's Weavela to unlock `user` (a security identifier). The
 /// returned password is UTF-8: wipe it after use.
 pub fn ask(user: &str, from_phone: bool) -> Result<(Status, Vec<u8>), AskError> {
     let request = if from_phone { wire::phone_request(user) } else { wire::request(user) };
@@ -230,7 +230,7 @@ fn exchange(request: &[u8], timeout: u32, connect_timeout: u32) -> Result<(Statu
     result
 }
 
-/// Tells this session's NectarLink that Windows refused `user`'s password from
+/// Tells this session's Weavela that Windows refused `user`'s password from
 /// the phone, so it stops offering one that no longer works.
 pub fn tell_rejected(user: &str) -> Result<(), AskError> {
     let notice = wire::rejected(user).ok_or(AskError::Broken)?;
@@ -240,7 +240,7 @@ pub fn tell_rejected(user: &str) -> Result<(), AskError> {
     Ok(())
 }
 
-/// Opens this session's unlock pipe, served by the NectarLink installed next to
+/// Opens this session's unlock pipe, served by the Weavela installed next to
 /// this DLL and nothing else.
 fn connect(wait: u32) -> Result<Handle, AskError> {
     let mut session = 0u32;
@@ -270,7 +270,7 @@ fn connect(wait: u32) -> Result<Handle, AskError> {
         }
         .map_err(|_| AskError::NotRunning)?,
     );
-    // Only NectarLink, installed next to this DLL and run by this session's
+    // Only Weavela, installed next to this DLL and run by this session's
     // account in this session, gets asked.
     let mut server = 0u32;
     // SAFETY: `pipe` is a connected pipe client handle.

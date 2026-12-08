@@ -59,7 +59,7 @@ pub fn read() -> (Option<bool>, Option<bool>) {
     (state_of(&radios, RadioKind::WiFi), state_of(&radios, RadioKind::Bluetooth))
 }
 
-/// Whether this PC has a radio NectarlinkAi can report.
+/// Whether this PC has a radio Weavela can report.
 pub fn available() -> bool {
     let (wifi, bluetooth) = read();
     wifi.is_some() || bluetooth.is_some()

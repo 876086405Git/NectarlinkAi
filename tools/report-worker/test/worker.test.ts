@@ -50,7 +50,7 @@ function report(over: Record<string, unknown> = {}): Record<string, unknown> {
     summary: "The phone drops off every few minutes",
     versions: ["0.1.6"],
     platforms: ["windows", "android"],
-    body: `NectarLink problem report (format 1, id ${rids})\nArea: Connection\n`,
+    body: `Weavela problem report (format 1, id ${rids})\nArea: Connection\n`,
     ...over,
   };
 }
@@ -128,7 +128,7 @@ describe("reports", () => {
     const [issue] = github.issues;
     expect(issue.title).toBe("[Connection] The phone drops off every few minutes");
     expect(issue.labels).toEqual(["from-app", "needs-triage", "area:connection"]);
-    expect(issue.body).toContain("```text\nNectarLink problem report");
+    expect(issue.body).toContain("```text\nWeavela problem report");
   });
 
   it("rejects what doesn't match the schema", async () => {

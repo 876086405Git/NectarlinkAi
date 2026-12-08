@@ -5,7 +5,7 @@ import android.content.pm.PackageManager
 
 /**
  * Root managers that show `su` only to apps on their Superuser list, so before
- * NectarLink is allowed there, finding the manager is the only sign of root.
+ * Weavela is allowed there, finding the manager is the only sign of root.
  * Magisk shows `su` to every app, so it isn't needed here.
  */
 object RootManagers {

@@ -27,7 +27,7 @@ const FILE_NAME: &str = "nectarlink.db";
 
 /// Maximum active (`Waiting` + `Sending`) items in `send_queue` across all peers.
 pub const MAX_QUEUE_ACTIVE_ITEMS: usize = 200;
-/// Maximum bytes NectarLink holds copies of for active (`Waiting` + `Sending`) queue items (10 GiB):
+/// Maximum bytes Weavela holds copies of for active (`Waiting` + `Sending`) queue items (10 GiB):
 /// files copied into `queue_staging` (shared from a content URI or file descriptor) and clipboard
 /// images. A file sent from its path is read from where it is, takes no space, and isn't counted,
 /// so one file can be any size.
@@ -253,7 +253,7 @@ pub enum QueuePayload {
 }
 
 impl QueuePayload {
-    /// The bytes NectarLink holds a copy of for this item, the only ones the
+    /// The bytes Weavela holds a copy of for this item, the only ones the
     /// queue's 10 GiB cap counts: files copied into `queue_staging` and a
     /// clipboard image's data. Files sent from their own path take no space.
     #[must_use]
@@ -676,7 +676,7 @@ const MIGRATIONS: &[&str] = &[
     // v10: chat messages deleted on the PC stay as hidden rows, so the
     // notification that repeats them doesn't bring them back.
     "ALTER TABLE chat_messages ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0;",
-    // v11: the bytes NectarLink holds copies of for each queued item, the only bytes
+    // v11: the bytes Weavela holds copies of for each queued item, the only bytes
     // the 10 GiB cap counts. Items queued before this count in full until they finish.
     "ALTER TABLE send_queue ADD COLUMN staged_bytes INTEGER NOT NULL DEFAULT 0;
      UPDATE send_queue SET staged_bytes = bytes_total
@@ -804,7 +804,7 @@ pub(crate) struct Store {
     timeline_retention: Mutex<Option<TimelineRetention>>,
 }
 
-/// On Unix, takes the group's and others' access off NectarLink's data folder
+/// On Unix, takes the group's and others' access off Weavela's data folder
 /// (`dir`), so other accounts on the computer can't read chats, codes or the
 /// timeline whatever the umask was. Never the home folder itself. Elsewhere the
 /// folder already belongs to the user alone.
@@ -3509,7 +3509,7 @@ fn migrate(conn: &Connection) -> Result<()> {
     let current = usize::try_from(current).unwrap_or(usize::MAX);
     if current > MIGRATIONS.len() {
         return Err(Error::Storage(format!(
-            "the database was created by a newer NectarLink (schema {current}); please update"
+            "the database was created by a newer Weavela (schema {current}); please update"
         )));
     }
     for (index, sql) in MIGRATIONS.iter().enumerate().skip(current) {
@@ -5100,7 +5100,7 @@ mod tests {
         let from_path = store.enqueue_send_item("huge-file", &peer_b, &huge(false), None, now_ms);
         assert!(from_path.is_ok(), "a path-referenced file over 10 GiB must queue: {from_path:?}");
         assert!(store.remove_queue_item("huge-file").unwrap().is_some());
-        // A copy NectarLink would hold counts against the 10 GiB.
+        // A copy Weavela would hold counts against the 10 GiB.
         let copied = store.enqueue_send_item("huge-copy", &peer_b, &huge(true), None, now_ms);
         assert!(
             matches!(copied, Err(Error::QueueFull(_))),
@@ -5369,7 +5369,7 @@ mod tests {
                         folder: None,
                         size: MAX_QUEUE_ACTIVE_BYTES - 10,
                         mtime_ms: now_ms,
-                        // A copy NectarLink holds: only copies count toward the cap.
+                        // A copy Weavela holds: only copies count toward the cap.
                         staged: true,
                         blake3: None,
                     }],

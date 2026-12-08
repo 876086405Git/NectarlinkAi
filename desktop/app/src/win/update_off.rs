@@ -5,7 +5,7 @@
 //! turning automatic installs off keeps the task from installing for all of
 //! them, until that account turns them on again or an administrator lifts
 //! it. Each account says so with a subkey of its own under
-//! `HKLM\Software\Nectarlink\UpdateOff`: a marker named `off-<random>`,
+//! `HKLM\Software\Weavela\UpdateOff`: a marker named `off-<random>`,
 //! owned by that account, which only it, SYSTEM and administrators may
 //! delete. The task installs nothing while any marker is there.
 //!
@@ -13,7 +13,7 @@
 //! administrators, and everyone else may only read it and add subkeys.
 //! Deleting or renaming a subkey takes rights on that subkey itself, which
 //! only its maker (and SYSTEM and administrators) get. Only administrators
-//! can create keys under `HKLM\Software\Nectarlink`, so nobody can make this
+//! can create keys under `HKLM\Software\Weavela`, so nobody can make this
 //! one first. A key that isn't set up this way isn't trusted: markers
 //! aren't written to it, and the task installs nothing (updates then ask for
 //! an administrator, as they do without the task).
@@ -42,7 +42,7 @@ use windows::{
 use super::install_dir::{Ace, sid_string};
 
 /// The key, under `HKEY_LOCAL_MACHINE`.
-pub const KEY: &str = r"Software\Nectarlink\UpdateOff";
+pub const KEY: &str = r"Software\Weavela\UpdateOff";
 /// What the installer runs, with administrator rights, to set up [`KEY`].
 pub const SET_UP_ARG: &str = "--set-up-update-choices";
 
@@ -477,7 +477,7 @@ mod tests {
 
     impl TestKey {
         fn new(test: &str) -> TestKey {
-            let key = TestKey(format!(r"Software\NectarlinkTest_UpdateOff_{test}_{}", std::process::id()));
+            let key = TestKey(format!(r"Software\WeavelaTest_UpdateOff_{test}_{}", std::process::id()));
             key.delete();
             key
         }

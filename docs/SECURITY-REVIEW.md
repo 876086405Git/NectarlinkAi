@@ -1,4 +1,4 @@
-# NectarLink Security Review
+# Weavela Security Review
 
 **First reviewed:** 2026-10-10. **Checked against the code and corrected:** 2026-11-05, for 0.1.5.
 **Scope:** every network, local IPC, elevated privilege, shared-memory and filesystem surface in `nectarlink-protocol`, `nectarlink-core`, `nectarlink-adb`, `nectarlink-desktop`, `nectarlink-vcam` and the Android app.
@@ -20,7 +20,7 @@ This is a review by the project, not an independent audit. It says what the code
 - **Windows DPAPI and the macOS Keychain protect against other accounts and offline disks, not against programs running as you.** The same goes for anything else a program running as you can read.
 - **Release binaries aren't code-signed (Authenticode).** Trust in downloads rests on HTTPS to GitHub and the published checksums. Android APKs are signed, and updates must carry the same signature.
 - **LocalSend is an open LAN protocol.** Any device on the network can offer a file. It's off by default, and nothing is written until you accept.
-- **Elevated gives NectarLink shell-level control of the phone.** That's what it's for. Its limits are in Surface 5.
+- **Elevated gives Weavela shell-level control of the phone.** That's what it's for. Its limits are in Surface 5.
 
 ---
 
@@ -88,7 +88,7 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 
 **Controls:**
 
-1. **Windows.** The mutex and wake event are `Local\Nectarlink.Desktop.<hash>` and `Local\Nectarlink.Desktop.Activate.<hash>`: per logon session and per data folder.
+1. **Windows.** The mutex and wake event are `Local\Weavela.Desktop.<hash>` and `Local\Weavela.Desktop.Activate.<hash>`: per logon session and per data folder.
 2. **Linux.** `flock` on `<data_dir>/instance.lock`, and a Unix socket at `<data_dir>/instance.sock`, inside your private data folder.
 3. **Requests are files in the data folder,** which only you can write to. A malformed one is removed and ignored.
 
@@ -98,7 +98,7 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 
 **Code:** `android/app/src/main/kotlin/app/nectarlink/android/elevated/{InputServer,Elevated,ShizukuShell}.kt`, `core/nectarlink-core/src/elevated_usb.rs`, `docs/protocol/elevated-usb.md`
 
-**What it is:** `InputServer`, from NectarLink's own APK, run through `app_process` as Android's `shell` user (UID 2000), started over Wireless Debugging, USB `adb` or Shizuku.
+**What it is:** `InputServer`, from Weavela's own APK, run through `app_process` as Android's `shell` user (UID 2000), started over Wireless Debugging, USB `adb` or Shizuku.
 
 **Threats:** another app on the phone connecting to the helper, or commands doing more than they should.
 
@@ -106,8 +106,8 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 
 1. **Loopback and a token.** Android's SELinux blocks regular apps from `shell`'s Unix sockets, so the helper listens on `127.0.0.1:<ephemeral port>`. Every connection must send a 24-byte (48 hex characters) `SecureRandom` token as its first line, compared with `MessageDigest.isEqual`, or it's closed before any command is read. The helper ends when the shell that started it goes.
 2. **Fixed commands.** Lines are parsed as fixed verbs dispatched to Android APIs: finger and wheel events, keys, text, clipboard, gamepad, display power, app windows and device audio.
-3. **A short list of shell commands.** The `C` verb runs only what's in `allowed`: expanding the notification shade, Wi-Fi, Bluetooth, hotspot, brightness `0..255`, and the grants NectarLink needs for itself, each named exactly. Anything else is rejected.
-4. **Shizuku.** `ShizukuShell` answers only NectarLink's UID and Shizuku's, and runs only its checked grants and `InputServer`. It isn't used when Shizuku runs as root.
+3. **A short list of shell commands.** The `C` verb runs only what's in `allowed`: expanding the notification shade, Wi-Fi, Bluetooth, hotspot, brightness `0..255`, and the grants Weavela needs for itself, each named exactly. Anything else is rejected.
+4. **Shizuku.** `ShizukuShell` answers only Weavela's UID and Shizuku's, and runs only its checked grants and `InputServer`. It isn't used when Shizuku runs as root.
 5. **Sensitive clips stay.** A clip marked `EXTRA_IS_SENSITIVE`, as password managers do, isn't read or sent.
 
 **Limit:** the token is what separates other apps from shell-level input. It isn't written where other apps can read it, but anyone who already has `shell` or root on the phone can do these things anyway.
@@ -122,7 +122,7 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 
 **Controls:**
 
-1. **Who can open it.** The mapping is `Global\NectarlinkVcamFrame_v2`, created by the service, because the Frame Server runs in another session. Its security descriptor (`GLOBAL_SDDL`) gives the system, LocalService and administrators full access, and signed-in interactive users read and write. A signed-in user on the same PC can therefore write frames to the camera. `Local\` names are used only when the media source runs in-process.
+1. **Who can open it.** The mapping is `Global\WeavelaVcamFrame_v2`, created by the service, because the Frame Server runs in another session. Its security descriptor (`GLOBAL_SDDL`) gives the system, LocalService and administrators full access, and signed-in interactive users read and write. A signed-in user on the same PC can therefore write frames to the camera. `Local\` names are used only when the media source runs in-process.
 2. **Bounds.** Frames are limited to `MAX_WIDTH` × `MAX_HEIGHT` (3840 × 2160) and `MAX_FRAME_BYTES`. Control messages are at most 256 bytes.
 3. **No torn reads.** Readers check a sequence counter around each copy and discard the read if it changed.
 
@@ -139,9 +139,9 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 **Controls:**
 
 1. **Path validation.** `is_valid_storage_path` accepts relative paths only: at most 1,024 bytes and 32 segments, each at most 255 bytes, with no leading `/`, `.` or `..` segments, `\`, or control characters.
-2. **Canonical paths on the phone.** `PhoneStorage` resolves paths canonically, so symlinks can't leave the storage root. It never exposes `/data`, `Android/data`, `Android/obb` or NectarLink's own folders.
+2. **Canonical paths on the phone.** `PhoneStorage` resolves paths canonically, so symlinks can't leave the storage root. It never exposes `/data`, `Android/data`, `Android/obb` or Weavela's own folders.
 3. **Names on the PC.** A phone entry whose name Windows couldn't store safely isn't surfaced as it is (`storable_name` in `storage.rs`).
-4. **Linux mount.** The FUSE mount at `~/Nectarlink/<Phone name>` uses `nosuid,nodev,default_permissions` and only your user can reach it.
+4. **Linux mount.** The FUSE mount at `~/Weavela/<Phone name>` uses `nosuid,nodev,default_permissions` and only your user can reach it.
 5. **Toggles.** Storage needs the `storage` toggle (off by default). Over a relay it also needs `remote_files` (off by default).
 6. **Photos.** A paired PC with the `photos` toggle on can move photos to the phone's trash (`photos.delete`), without a prompt on the phone, when the phone has All files access. It can't delete anything for good.
 7. **PC folders on the phone.** `pc_storage.rs` exposes only `Downloads`, `Documents`, `Desktop` and `Pictures`, only when **share_pc_storage** is turned on, and rejects `.` and `..` segments.

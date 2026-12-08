@@ -4977,7 +4977,7 @@ async fn remote_input_needs_toggle_and_delivers_motion_keys_and_slides() {
         RemoteInput::Button { button: MouseButton::Left, action: ButtonAction::Down },
         RemoteInput::Button { button: MouseButton::Left, action: ButtonAction::Up },
         RemoteInput::Scroll { dx: 0.0, dy: -3.0 },
-        RemoteInput::Text { text: "Hello NectarLink 🐝".into() },
+        RemoteInput::Text { text: "Hello Weavela 🐝".into() },
         RemoteInput::Key { key: remote_keys::ENTER.into(), mods: vec![] },
         RemoteInput::Key { key: "c".into(), mods: vec![KeyMod::Ctrl] },
         RemoteInput::Key { key: remote_keys::COPY.into(), mods: vec![] },
@@ -8434,14 +8434,14 @@ async fn localsend_coexists_when_port_is_already_bound() {
     assert!(dev.node.localsend_enabled());
     assert!(
         !dev.node.localsend_receiving(),
-        "when port is occupied by standalone LocalSend, NectarLink must leave receiving to it without failing"
+        "when port is occupied by standalone LocalSend, Weavela must leave receiving to it without failing"
     );
 
     dev.node.shutdown().await;
     drop(occupied);
 }
 
-/// A paired phone also answers LocalSend (NectarLink does). It isn't listed
+/// A paired phone also answers LocalSend (Weavela does). It isn't listed
 /// as a LocalSend device nearby too, until it's unpaired.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_paired_device_is_left_out_of_localsend_nearby() {

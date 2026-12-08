@@ -345,7 +345,7 @@ mod tests {
     fn roots() -> Roots {
         let home = if cfg!(windows) { r"C:\Users\Alice" } else { "/home/alice" };
         let data = if cfg!(windows) {
-            r"C:\Users\Alice\AppData\Local\Nectarlink"
+            r"C:\Users\Alice\AppData\Local\Weavela"
         } else {
             "/home/alice/.local/share/nectarlink"
         };
@@ -360,7 +360,7 @@ mod tests {
                 r.replace(r"adb=C:\Users\Alice\AppData\Local\Android\Sdk\platform-tools\adb.exe"),
                 r"adb=<home>\AppData\Local\Android\Sdk\platform-tools\adb.exe"
             );
-            assert_eq!(r.replace(r"c:\users\alice\AppData\Local\Nectarlink\logs"), r"<data>\logs");
+            assert_eq!(r.replace(r"c:\users\alice\AppData\Local\Weavela\logs"), r"<data>\logs");
             assert_eq!(r.replace("C:/Users/Alice/Pictures"), "<home>/Pictures");
         } else {
             assert_eq!(r.replace("/home/alice/.local/share/nectarlink/logs"), "<data>/logs");

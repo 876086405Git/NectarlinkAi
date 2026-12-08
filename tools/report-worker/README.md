@@ -3,7 +3,7 @@
 Takes a problem report from the app's **Report a problem › Send** and files
 it as an issue here, so people without a GitHub account can report too. It
 runs as a Cloudflare Worker with a D1 database, and files issues as the
-**NectarLink Reports** GitHub App.
+**Weavela Reports** GitHub App.
 
 | Endpoint | Answer |
 |---|---|
@@ -35,7 +35,7 @@ sending device keeps. With that key the reporter can answer on the issue
 from the app, without a GitHub account: `POST /v1/report/<rid>/reply` with
 `{ key, text }` (text up to 2000 characters) and the same proof of work as a
 report. The service checks the key against the hash and posts the text as a
-comment from **NectarLink Reports**, quoted, with mentions and issue links
+comment from **Weavela Reports**, quoted, with mentions and issue links
 defused so it can't ping anyone. A wrong key and an unknown report get the
 same `404`. Ten replies a day per report. The report ID alone isn't enough:
 it's printed in the issue.
@@ -92,7 +92,7 @@ minutes files what's waiting.
 
 Once, as the repository owner:
 
-1. **GitHub App** (done: NectarLink Reports, App ID 5845100, installed on
+1. **GitHub App** (done: Weavela Reports, App ID 5845100, installed on
    this repository only as installation 183952957). Its only permission is
    Repository › Issues: Read and write, and its webhook is off. Generate a
    private key on the app's page.

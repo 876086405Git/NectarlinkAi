@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! What the credential provider (in LogonUI, as SYSTEM) and the signed-in user's
-//! NectarLink say over the unlock pipe (docs/adr/0009-unlock-with-phone.md).
+//! Weavela say over the unlock pipe (docs/adr/0009-unlock-with-phone.md).
 //!
 //! One exchange per connection: the provider sends a request naming the Windows
-//! user; NectarLink asks the enrolled phone and answers with a status and, when
+//! user; Weavela asks the enrolled phone and answers with a status and, when
 //! the phone's owner confirmed, the password. Pure code, so it's tested on every
 //! platform. The desktop app includes this file as its own module (it doesn't
 //! link the DLL's crate), so it depends on nothing but `std`.
 
-/// CLSID of the NectarLink unlock credential provider.
+/// CLSID of the Weavela unlock credential provider.
 pub const CLSID_TEXT: &str = "{BC7B4BCF-B24C-4C5B-9E55-CB09E19A8799}";
 
 /// The pipe for Windows session `session`: one per session, since each has
-/// its own LogonUI and its own signed-in NectarLink.
+/// its own LogonUI and its own signed-in Weavela.
 pub fn pipe_name(session: u32) -> String {
-    format!(r"\\.\pipe\NectarLink.Unlock.{session}")
+    format!(r"\\.\pipe\Weavela.Unlock.{session}")
 }
 
 /// Starts every request, so a stray connection isn't read as one.
@@ -238,7 +238,7 @@ mod tests {
 
     #[test]
     fn pipe_names_are_per_session() {
-        assert_eq!(pipe_name(1), r"\\.\pipe\NectarLink.Unlock.1");
+        assert_eq!(pipe_name(1), r"\\.\pipe\Weavela.Unlock.1");
         assert_ne!(pipe_name(1), pipe_name(2));
     }
 }

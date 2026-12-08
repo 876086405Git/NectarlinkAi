@@ -176,7 +176,7 @@ export async function statsPage(env: Env, now: number): Promise<Response> {
     }</section>`;
 
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>NectarLink stats</title><style>
+<meta name="robots" content="noindex"><title>Weavela stats</title><style>
 :root{--bg:#fbf8f2;--fg:#1d1b16;--muted:#6b665b;--line:#e4dfd3;--accent:#c27c0e}
 @media (prefers-color-scheme:dark){:root{--bg:#161512;--fg:#ece7dc;--muted:#a49e91;--line:#2e2b25;--accent:#f0a93a}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
@@ -193,7 +193,7 @@ h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}
 td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 24px}
 </style></head><body><main>
-<h1>NectarLink stats</h1>
+<h1>Weavela stats</h1>
 <p class="sub">Installs that sent their daily count. There's no ID, so a device counts once a day, and a week's numbers are a daily average.</p>
 <div class="tiles">
   <div class="tile"><em>${esc(String(latest))}</em><b>${total(String(latest)).toLocaleString("en")}</b>devices</div>

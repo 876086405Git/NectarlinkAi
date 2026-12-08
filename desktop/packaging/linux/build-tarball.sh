@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds a portable Linux tarball for NectarLink Desktop:
-#   dist/Nectarlink-<version>-linux-<arch>.tar.gz
+# Builds a portable Linux tarball for Weavela Desktop:
+#   dist/Weavela-<version>-linux-<arch>.tar.gz
 # including install.sh and uninstall.sh helper scripts.
 
 set -euo pipefail
@@ -38,7 +38,7 @@ trap 'rm -rf "${STAGE_DIR}"' EXIT
 
 bash "${SCRIPT_DIR}/build-translations.sh" "${STAGE_DIR}/translations"
 
-BUNDLE_NAME="Nectarlink-${VERSION}-linux-${ARCH}"
+BUNDLE_NAME="Weavela-${VERSION}-linux-${ARCH}"
 BUNDLE_DIR="${STAGE_DIR}/${BUNDLE_NAME}"
 mkdir -p "${BUNDLE_DIR}/share/applications" "${BUNDLE_DIR}/share/metainfo" "${BUNDLE_DIR}/share/nectarlink"
 
@@ -209,7 +209,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -q -t -f "${ICON_ROOT}" || true
 fi
-echo "Installed NectarlinkAi to ${PREFIX} (${BIN_LINK})"
+echo "Installed Weavela to ${PREFIX} (${BIN_LINK})"
 EOF
 chmod 0755 "${BUNDLE_DIR}/install.sh"
 
@@ -238,7 +238,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -q -t -f "${ICON_ROOT}" >/dev/null 2>&1 || true
 fi
-echo "Uninstalled NectarlinkAi."
+echo "Uninstalled Weavela."
 EOF
 chmod 0755 "${BUNDLE_DIR}/uninstall.sh"
 

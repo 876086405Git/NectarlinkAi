@@ -2,7 +2,7 @@
 package app.nectarlink.android.elevated
 
 import app.nectarlink.services.ServiceStatus
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -60,21 +60,21 @@ class SystemServiceBridgeTest {
     @Test
     fun serviceStatusCapabilityBitmaskMatchesContractFlags() {
         val status = ServiceStatus(
-            apiVersion = NectarlinkServiceContract.API_VERSION,
+            apiVersion = WeavelaServiceContract.API_VERSION,
             serviceEnabled = true,
             callerAuthorized = true,
             privilegedApp = true,
-            capabilities = NectarlinkServiceContract.CAP_INPUT_INJECTION or
-                NectarlinkServiceContract.CAP_SCREEN_MIRROR or
-                NectarlinkServiceContract.CAP_CLIPBOARD_SYNC,
+            capabilities = WeavelaServiceContract.CAP_INPUT_INJECTION or
+                WeavelaServiceContract.CAP_SCREEN_MIRROR or
+                WeavelaServiceContract.CAP_CLIPBOARD_SYNC,
             callAudioSupported = false,
             uhidAvailable = true,
             virtualDeviceSupported = true,
         )
-        assertTrue(status.hasCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION))
-        assertTrue(status.hasCapability(NectarlinkServiceContract.CAP_SCREEN_MIRROR))
-        assertTrue(status.hasCapability(NectarlinkServiceContract.CAP_CLIPBOARD_SYNC))
-        assertFalse(status.hasCapability(NectarlinkServiceContract.CAP_CALL_AUDIO))
-        assertFalse(status.hasCapability(NectarlinkServiceContract.CAP_SYSTEM_TOGGLES))
+        assertTrue(status.hasCapability(WeavelaServiceContract.CAP_INPUT_INJECTION))
+        assertTrue(status.hasCapability(WeavelaServiceContract.CAP_SCREEN_MIRROR))
+        assertTrue(status.hasCapability(WeavelaServiceContract.CAP_CLIPBOARD_SYNC))
+        assertFalse(status.hasCapability(WeavelaServiceContract.CAP_CALL_AUDIO))
+        assertFalse(status.hasCapability(WeavelaServiceContract.CAP_SYSTEM_TOGGLES))
     }
 }

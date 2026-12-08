@@ -33,7 +33,7 @@ use windows::{
 };
 
 /// The machine key's name in the Microsoft Software Key Storage Provider.
-pub const KEY_NAME: &str = "NectarLink Unlock";
+pub const KEY_NAME: &str = "Weavela Unlock";
 /// The key's size, in bits.
 pub const KEY_BITS: u32 = 3072;
 /// One RSA chunk: the key's size in bytes.
@@ -49,7 +49,7 @@ pub const MAX_SEALED: usize = SEAL_MAGIC.len() + 1 + MAX_CHUNKS * CHUNK;
 
 /// The OAEP label for chunk `index` of `count`, for `user`.
 fn label(user: &str, index: usize, count: usize) -> Vec<u8> {
-    let mut label = b"NectarLink unlock\0".to_vec();
+    let mut label = b"Weavela unlock\0".to_vec();
     label.extend_from_slice(user.as_bytes());
     label.extend_from_slice(&[0, index as u8, count as u8]);
     label

@@ -15,7 +15,7 @@ import android.util.Log
 import androidx.core.content.edit
 import app.nectarlink.android.elevated.Elevated
 import app.nectarlink.core.AppManageResult
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.asStateFlow
  *
  * Clearing and turning off or on also need Manage apps from this PC, off for
  * every PC until the user turns it on. Some apps are never stopped, cleared or
- * turned off ([NectarlinkServiceContract.isProtectedApp], and the phone's home
+ * turned off ([WeavelaServiceContract.isProtectedApp], and the phone's home
  * screen, keyboard, texts and phone apps as they are right now).
  *
  * Package names never go in logs: which apps a phone has is the user's business.
@@ -35,7 +35,7 @@ object AppManage {
     private const val TAG = "AppManage"
     private const val PREFS = "app_manage"
     private const val KEY = "pcs"
-    /** How long an app turned off or on gets to show its new state to NectarLink. */
+    /** How long an app turned off or on gets to show its new state to Weavela. */
     private const val SETTLE_MS = 2_000L
     private const val SETTLE_POLL_MS = 100L
 
@@ -79,11 +79,11 @@ object AppManage {
         switchOn: Boolean,
         protectedNow: Set<String>,
     ): AppManageResult? = when {
-        action !in NectarlinkServiceContract.APP_ACTIONS -> AppManageResult.UNSUPPORTED
-        !NectarlinkServiceContract.isValidPackageName(pkg) -> AppManageResult.FAILED
-        action != NectarlinkServiceContract.APP_INFO &&
-            NectarlinkServiceContract.isProtectedApp(pkg, protectedNow) -> AppManageResult.PROTECTED
-        NectarlinkServiceContract.appActionNeedsSwitch(action) && !switchOn -> AppManageResult.SWITCH_OFF
+        action !in WeavelaServiceContract.APP_ACTIONS -> AppManageResult.UNSUPPORTED
+        !WeavelaServiceContract.isValidPackageName(pkg) -> AppManageResult.FAILED
+        action != WeavelaServiceContract.APP_INFO &&
+            WeavelaServiceContract.isProtectedApp(pkg, protectedNow) -> AppManageResult.PROTECTED
+        WeavelaServiceContract.appActionNeedsSwitch(action) && !switchOn -> AppManageResult.SWITCH_OFF
         else -> null
     }
 
@@ -103,14 +103,14 @@ object AppManage {
     }
 
     /**
-     * Whether NectarLink sees the app in the state [action] left it in: off
+     * Whether Weavela sees the app in the state [action] left it in: off
      * or on. Other actions leave nothing to see (the helper checked them), and
-     * an app NectarLink can't see goes by the helper's word.
+     * an app Weavela can't see goes by the helper's word.
      */
     private fun settled(context: Context, pkg: String, action: String): Boolean {
         val wanted: (Int) -> Boolean = when (action) {
-            NectarlinkServiceContract.APP_OFF -> { state -> state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER || state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED }
-            NectarlinkServiceContract.APP_ON -> { state -> state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT }
+            WeavelaServiceContract.APP_OFF -> { state -> state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER || state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED }
+            WeavelaServiceContract.APP_ON -> { state -> state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT }
             else -> return true
         }
         val until = SystemClock.elapsedRealtime() + SETTLE_MS

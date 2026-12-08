@@ -160,7 +160,7 @@ Item {
         ],
         camera: [
             { toggle: "webcam", feature: "camera.webcam", icon: StrokeIcons.video, kinds: ["phone", "tablet"],
-              title: qsTr("Webcam"), description: qsTr("Use it as this PC's camera, as NectarlinkAi Webcam.") }
+              title: qsTr("Webcam"), description: qsTr("Use it as this PC's camera, as Weavela Webcam.") }
         ],
         sound: [
             { toggle: "media", feature: "media.phone_control", icon: StrokeIcons.music, kinds: ["phone", "tablet"],
@@ -241,8 +241,8 @@ Item {
         // Sections by name too, so "camera" finds Camera.
         for (let i = 0; i < categories.length; i++)
             rows.push({ section: categories[i].id, title: categories[i].title, description: categories[i].subtitle, item: null })
-        // Quit NectarLink, at the foot of General.
-        rows.push({ section: "general", title: qsTr("Quit NectarlinkAi"),
+        // Quit Weavela, at the foot of General.
+        rows.push({ section: "general", title: qsTr("Quit Weavela"),
                     description: qsTr("Stop running on this PC until you open it again"), item: quitFooter,
                     keywords: "quit exit close stop shut down " + qsTr("quit exit close stop shut down") })
         const matches = (row) => {
@@ -289,7 +289,7 @@ Item {
     function openTarget(target) {
         const parts = String(target || "").split(":")
         if (parts[0] !== "settings" || parts.length < 2) return
-        // settings:quit points at Quit NectarLink, not at a section.
+        // settings:quit points at Quit Weavela, not at a section.
         if (parts[1] === "quit") {
             Qt.callLater(page.focusQuit)
             return
@@ -786,7 +786,7 @@ Item {
         }
     }
 
-    // Search and the settings:quit link find Quit NectarLink in General:
+    // Search and the settings:quit link find Quit Weavela in General:
     // scrolled into view, focused and flashed, never quit.
     function focusQuit() {
         showSection("general", quitFooter)
@@ -1589,7 +1589,7 @@ Item {
                                     title: qsTr("Don't receive while your phone is away")
                                     description: [
                                         awayRow.awayNotify ? qsTr("Set on %1: On").arg(awayRow.name) : qsTr("Set on %1: Off").arg(awayRow.name),
-                                        awayRow.canAsk ? "" : qsTr("Change this in NectarlinkAi on %1").arg(awayRow.name),
+                                        awayRow.canAsk ? "" : qsTr("Change this in Weavela on %1").arg(awayRow.name),
                                         awayRow.measuring && awayRow.proximityRssi > -999 ? qsTr("Signal from %1 now: %2 dBm").arg(awayRow.name).arg(awayRow.proximityRssi) : "",
                                         awayRow.noSignal ? qsTr("This PC can't send a Bluetooth signal, so your phone can only check that it's on the same network.") : ""
                                     ].filter(line => line.length > 0).join("\n")
@@ -1609,7 +1609,7 @@ Item {
                             iconPath: StrokeIcons.pause
                             title: qsTr("Keep pop-ups paused after a restart")
                             newKey: "keep-popups-paused"
-                            description: qsTr("Pause pop-ups on Home stays on until you resume them, even when NectarlinkAi or the PC restarts.")
+                            description: qsTr("Pause pop-ups on Home stays on until you resume them, even when Weavela or the PC restarts.")
                             Toggle {
                                 label: qsTr("Keep pop-ups paused after a restart")
                                 checked: Preferences.keepPopupsPaused
@@ -2819,13 +2819,13 @@ Item {
                             }
                         }
                         Divider { width: parent.width }
-                        // Play in NectarLink pauses the other players (#867).
+                        // Play in Weavela pauses the other players (#867).
                         ListRow {
                             width: parent.width
                             iconPath: StrokeIcons.pause
                             title: qsTr("Play one at a time")
                             newKey: "play-one-at-a-time"
-                            description: qsTr("Pressing Play in NectarlinkAi pauses whatever else is playing on this PC and your phones.")
+                            description: qsTr("Pressing Play in Weavela pauses whatever else is playing on this PC and your phones.")
                             Toggle {
                                 label: qsTr("Play one at a time")
                                 checked: Preferences.exclusivePlayback
@@ -3331,7 +3331,7 @@ Item {
                             iconPath: Icons.palette
                             lightIcon: true
                             title: qsTr("App size")
-                            description: qsTr("Makes everything bigger, text included. Applies when you restart NectarlinkAi.")
+                            description: qsTr("Makes everything bigger, text included. Applies when you restart Weavela.")
                             Segmented {
                                 options: [
                                     { value: 100, label: "100%" },
@@ -3894,8 +3894,8 @@ Item {
                             iconPath: StrokeIcons.globe
                             title: qsTr("Language")
                             description: Qt.platform.os === "windows"
-                                ? qsTr("NectarlinkAi follows Windows unless you pick one.")
-                                : qsTr("NectarlinkAi follows the system unless you pick one.")
+                                ? qsTr("Weavela follows Windows unless you pick one.")
+                                : qsTr("Weavela follows the system unless you pick one.")
                             Segmented {
                                 readonly property var other: page.languages.find(
                                     (l) => l.code === Preferences.language && l.code !== "en")
@@ -4307,7 +4307,7 @@ Item {
                     }
                 }
 
-                // Quit NectarLink lives at the foot of General rather than
+                // Quit Weavela lives at the foot of General rather than
                 // pinned under the sidebar categories, so scrolling or
                 // clicking near the bottom of the rail cannot quit by mistake.
                 Card {
@@ -4830,7 +4830,7 @@ Item {
                             visible: Preferences.hideFromScreenCaptureSupported
                             iconPath: StrokeIcons.eyeOff
                             title: qsTr("Hide from screen sharing")
-                            description: qsTr("Keep NectarlinkAi windows, mirrored screens, and popups out of screen shares and screenshots.")
+                            description: qsTr("Keep Weavela windows, mirrored screens, and popups out of screen shares and screenshots.")
                             Toggle {
                                 label: qsTr("Hide from screen sharing")
                                 checked: Preferences.hideFromScreenCapture
@@ -5217,17 +5217,17 @@ Item {
                             }
                         }
                         Divider { width: parent.width }
-                        // #439: off, NectarLink never asks a phone on a cable for USB debugging.
+                        // #439: off, Weavela never asks a phone on a cable for USB debugging.
                         ListRow {
                             width: parent.width
                             iconPath: StrokeIcons.usb
                             title: qsTr("Use USB debugging")
                             newKey: "usb-debugging"
                             description: Preferences.usbDebugging !== Preferences.usbDebuggingAtStart()
-                                ? qsTr("Applies when NectarlinkAi restarts.")
+                                ? qsTr("Applies when Weavela restarts.")
                                 : Preferences.usbDebugging
                                     ? qsTr("Connect, pair, install the app and start Elevated over a USB cable. Your phone asks once to allow USB debugging.")
-                                    : qsTr("Off: NectarlinkAi never asks a phone on a cable for USB debugging. Wi-Fi works as usual.")
+                                    : qsTr("Off: Weavela never asks a phone on a cable for USB debugging. Wi-Fi works as usual.")
                             Toggle {
                                 label: qsTr("Use USB debugging")
                                 checked: Preferences.usbDebugging
@@ -5394,7 +5394,7 @@ Item {
                         ListRow {
                             width: parent.width
                             iconPath: StrokeIcons.download
-                            title: qsTr("NectarlinkAi %1").arg(AppController.version)
+                            title: qsTr("Weavela %1").arg(AppController.version)
                             description: AppController.updateStatus.length > 0
                                          ? AppController.updateStatus
                                          : !AppController.canUpdate
@@ -5478,7 +5478,7 @@ Item {
                                           ? qsTr("The newest build from every couple of hours, with the latest fixes and features, and sometimes new bugs. Back on Stable, this PC keeps its build until the next release is newer.")
                                           : qsTr("Releases, tested and less often."))
                                          + (Preferences.updateChannelShared
-                                            ? " " + qsTr("It's the same for everyone who uses NectarlinkAi on this PC.")
+                                            ? " " + qsTr("It's the same for everyone who uses Weavela on this PC.")
                                             : "")
                             Segmented {
                                 options: [
@@ -5580,7 +5580,7 @@ Item {
                         ListRow {
                             width: parent.width
                             iconPath: StrokeIcons.desktop
-                            title: qsTr("NectarlinkAi %1").arg(AppController.version)
+                            title: qsTr("Weavela %1").arg(AppController.version)
                             description: qsTr("This PC: %1").arg(AppController.deviceName)
                             Button {
                                 variant: "outline"
@@ -5849,7 +5849,7 @@ Item {
                 wrapMode: Text.WordWrap
                 role: "body"
                 muted: true
-                text: qsTr("The phone asks once to let this PC in. NectarlinkAi there also needs All files access, or this folder under Selected folders only.")
+                text: qsTr("The phone asks once to let this PC in. Weavela there also needs All files access, or this folder under Selected folders only.")
             }
 
             Txt { text: qsTr("Folder on the phone"); role: "label" }
@@ -6092,10 +6092,10 @@ Item {
                 muted: true
                 text: Qt.platform.os === "linux"
                     ? (hotspotSheet.networks.length > 0
-                        ? qsTr("Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarlinkAi never sees them.")
+                        ? qsTr("Wi-Fi networks this PC has joined before. Your system keeps their passwords; Weavela never sees them.")
                         : qsTr("This PC hasn't saved any Wi-Fi networks yet. Join the phone's hotspot once from your system Wi-Fi list first."))
                     : (hotspotSheet.networks.length > 0
-                        ? qsTr("Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarlinkAi never sees them.")
+                        ? qsTr("Wi-Fi networks this PC has joined before. Windows keeps their passwords; Weavela never sees them.")
                         : qsTr("This PC hasn't saved any Wi-Fi networks yet. Join the phone's hotspot once from Windows' Wi-Fi list first."))
             }
             // A PC can have saved dozens of networks: the list scrolls.

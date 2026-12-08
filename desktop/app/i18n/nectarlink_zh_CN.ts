@@ -168,8 +168,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="8"/>
-        <source>%1. Open NectarlinkAi to allow or deny it.</source>
-        <translation>%1。打开 NectarlinkAi 来允许或拒绝。</translation>
+        <source>%1. Open Weavela to allow or deny it.</source>
+        <translation>%1。打开 Weavela 来允许或拒绝。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="9"/>
@@ -206,8 +206,8 @@
         <translation type="vanished">此电脑上没有安装 Claude Code。</translation>
     </message>
     <message>
-        <source>Its settings file has comments or something NectarlinkAi can&apos;t safely change. Paste the lines below into it instead.</source>
-        <translation type="vanished">它的设置文件含有注释或 NectarlinkAi 无法安全修改的内容。请改为把下面几行粘贴进去。</translation>
+        <source>Its settings file has comments or something Weavela can&apos;t safely change. Paste the lines below into it instead.</source>
+        <translation type="vanished">它的设置文件含有注释或 Weavela 无法安全修改的内容。请改为把下面几行粘贴进去。</translation>
     </message>
     <message>
         <source>The app doesn&apos;t seem to be installed on this PC.</source>
@@ -368,8 +368,8 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../qml/components/AgentsSection.qml" line="110"/>
-        <source>Let AI agents use NectarlinkAi</source>
-        <translation>允许 AI 智能体使用 NectarlinkAi</translation>
+        <source>Let AI agents use Weavela</source>
+        <translation>允许 AI 智能体使用 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="107"/>
@@ -378,8 +378,8 @@
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="108"/>
-        <source>AI assistants on this PC can read and act through NectarlinkAi, with your approval.</source>
-        <translation>这台电脑上的 AI 助手可以在你同意后，通过 NectarlinkAi 读取和操作。</translation>
+        <source>AI assistants on this PC can read and act through Weavela, with your approval.</source>
+        <translation>这台电脑上的 AI 助手可以在你同意后，通过 Weavela 读取和操作。</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="196"/>
@@ -442,8 +442,8 @@
         <translation>把这段添加到智能体的 MCP 设置中。</translation>
     </message>
     <message>
-        <source>Claude Code, Codex, Cursor and other AI assistants on this PC can read and act through NectarlinkAi, with your approval.</source>
-        <translation type="vanished">这台电脑上的 Claude Code、Codex、Cursor 等 AI 助手可以在你批准后通过 NectarlinkAi 读取和操作。</translation>
+        <source>Claude Code, Codex, Cursor and other AI assistants on this PC can read and act through Weavela, with your approval.</source>
+        <translation type="vanished">这台电脑上的 Claude Code、Codex、Cursor 等 AI 助手可以在你批准后通过 Weavela 读取和操作。</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="120"/>
@@ -509,8 +509,8 @@
         <translation type="vanished">添加到 %1</translation>
     </message>
     <message>
-        <source>Done. Restart %1 so it picks up NectarlinkAi.</source>
-        <translation type="vanished">完成。重新启动 %1，让它加载 NectarlinkAi。</translation>
+        <source>Done. Restart %1 so it picks up Weavela.</source>
+        <translation type="vanished">完成。重新启动 %1，让它加载 Weavela。</translation>
     </message>
     <message>
         <source>Or add it yourself:</source>
@@ -684,28 +684,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="30"/>
-        <source>NectarlinkAi · %1</source>
-        <translation>NectarlinkAi · %1</translation>
+        <source>Weavela · %1</source>
+        <translation>Weavela · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="31"/>
-        <source>NectarlinkAi · %1 devices connected</source>
-        <translation>NectarlinkAi · 已连接 %1 台设备</translation>
+        <source>Weavela · %1 devices connected</source>
+        <translation>Weavela · 已连接 %1 台设备</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="32"/>
-        <source>NectarlinkAi · 1 device connected</source>
-        <translation>NectarlinkAi · 已连接 1 台设备</translation>
+        <source>Weavela · 1 device connected</source>
+        <translation>Weavela · 已连接 1 台设备</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="33"/>
-        <source>NectarlinkAi · no devices paired</source>
-        <translation>NectarlinkAi · 未配对设备</translation>
+        <source>Weavela · no devices paired</source>
+        <translation>Weavela · 未配对设备</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="34"/>
-        <source>NectarlinkAi · not connected</source>
-        <translation>NectarlinkAi · 未连接</translation>
+        <source>Weavela · not connected</source>
+        <translation>Weavela · 未连接</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="36"/>
@@ -714,8 +714,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="38"/>
-        <source>Open NectarlinkAi</source>
-        <translation>打开 NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>打开 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="39"/>
@@ -729,8 +729,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="41"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>退出 NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>退出 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="42"/>
@@ -829,8 +829,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="26"/>
-        <source>Installing. NectarlinkAi reopens by itself.</source>
-        <translation>正在安装。NectarlinkAi 会自动重新打开。</translation>
+        <source>Installing. Weavela reopens by itself.</source>
+        <translation>正在安装。Weavela 会自动重新打开。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="35"/>
@@ -962,8 +962,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="80"/>
-        <source>The phone needs %1, so NectarlinkAi leaves it as it is.</source>
-        <translation>手机需要 %1，因此 NectarlinkAi 不会更改它。</translation>
+        <source>The phone needs %1, so Weavela leaves it as it is.</source>
+        <translation>手机需要 %1，因此 Weavela 不会更改它。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="81"/>
@@ -1030,8 +1030,8 @@
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
-        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
-        <translation>在手机上的 NectarlinkAi 中设置无线调试，即可在此打开其应用。</translation>
+        <source>Set up Wireless debugging in Weavela on the phone to open its apps here.</source>
+        <translation>在手机上的 Weavela 中设置无线调试，即可在此打开其应用。</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="256"/>
@@ -1435,8 +1435,8 @@
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="179"/>
-        <source>This PC only: the phone&apos;s NectarlinkAi doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
-        <translation>仅此电脑：手机上的 NectarlinkAi 不支持此测试（请更新，或检查是否已为它开启通过此电脑通话）。录制 5 秒，然后回放。</translation>
+        <source>This PC only: the phone&apos;s Weavela doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
+        <translation>仅此电脑：手机上的 Weavela 不支持此测试（请更新，或检查是否已为它开启通过此电脑通话）。录制 5 秒，然后回放。</translation>
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="188"/>
@@ -1769,8 +1769,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="112"/>
-        <source>This phone doesn&apos;t let NectarlinkAi reach its calls&apos; sound.</source>
-        <translation>此手机不允许 NectarlinkAi 获取通话声音。</translation>
+        <source>This phone doesn&apos;t let Weavela reach its calls&apos; sound.</source>
+        <translation>此手机不允许 Weavela 获取通话声音。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="113"/>
@@ -1779,13 +1779,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="115"/>
-        <source>Windows keeps NectarlinkAi off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
-        <translation>Windows 不允许 NectarlinkAi 使用麦克风。请打开 设置 › 隐私和安全性 › 麦克风 › 允许桌面应用访问你的麦克风，然后再试一次。</translation>
+        <source>Windows keeps Weavela off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
+        <translation>Windows 不允许 Weavela 使用麦克风。请打开 设置 › 隐私和安全性 › 麦克风 › 允许桌面应用访问你的麦克风，然后再试一次。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="116"/>
-        <source>macOS keeps NectarlinkAi off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarlinkAi, then try again.</source>
-        <translation>macOS 不允许 NectarlinkAi 使用麦克风。请打开 系统设置 › 隐私与安全性 › 麦克风 › NectarlinkAi，然后再试一次。</translation>
+        <source>macOS keeps Weavela off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › Weavela, then try again.</source>
+        <translation>macOS 不允许 Weavela 使用麦克风。请打开 系统设置 › 隐私与安全性 › 麦克风 › Weavela，然后再试一次。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="107"/>
@@ -1859,8 +1859,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="110"/>
-        <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarlinkAi app on the phone.</source>
-        <translation>手机不允许此电脑拨打电话。请在手机上的 NectarlinkAi 应用中允许。</translation>
+        <source>The phone doesn&apos;t place calls for this PC. Allow it in the Weavela app on the phone.</source>
+        <translation>手机不允许此电脑拨打电话。请在手机上的 Weavela 应用中允许。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="111"/>
@@ -2171,8 +2171,8 @@
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="32"/>
-        <source>Phone camera · NectarlinkAi</source>
-        <translation>手机摄像头 · NectarlinkAi</translation>
+        <source>Phone camera · Weavela</source>
+        <translation>手机摄像头 · Weavela</translation>
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="286"/>
@@ -2272,8 +2272,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="123"/>
-        <source>Update NectarlinkAi on the device to chat.</source>
-        <translation>请更新设备上的 NectarlinkAi 以使用聊天。</translation>
+        <source>Update Weavela on the device to chat.</source>
+        <translation>请更新设备上的 Weavela 以使用聊天。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="119"/>
@@ -2356,8 +2356,8 @@
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="22"/>
-        <source>Update NectarlinkAi on %1 to chat</source>
-        <translation>请更新 %1 上的 NectarlinkAi 以使用聊天</translation>
+        <source>Update Weavela on %1 to chat</source>
+        <translation>请更新 %1 上的 Weavela 以使用聊天</translation>
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="90"/>
@@ -2511,8 +2511,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="135"/>
-        <source>Update NectarlinkAi on %1 to send it images.</source>
-        <translation>请更新 %1 上的 NectarlinkAi 以向其发送图片。</translation>
+        <source>Update Weavela on %1 to send it images.</source>
+        <translation>请更新 %1 上的 Weavela 以向其发送图片。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="136"/>
@@ -2534,18 +2534,18 @@
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="21"/>
-        <source>Your desktop has no system tray, so closing the window quits NectarlinkAi.</source>
-        <translation>你的桌面没有系统托盘，因此关闭窗口会退出 NectarlinkAi。</translation>
+        <source>Your desktop has no system tray, so closing the window quits Weavela.</source>
+        <translation>你的桌面没有系统托盘，因此关闭窗口会退出 Weavela。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="22"/>
-        <source>Keep NectarlinkAi running in the menu bar, or quit it.</source>
-        <translation>让 NectarlinkAi 在菜单栏中继续运行，或退出。</translation>
+        <source>Keep Weavela running in the menu bar, or quit it.</source>
+        <translation>让 Weavela 在菜单栏中继续运行，或退出。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="23"/>
-        <source>Keep NectarlinkAi running in the tray, or quit it.</source>
-        <translation>让 NectarlinkAi 在托盘中继续运行，或退出。</translation>
+        <source>Keep Weavela running in the tray, or quit it.</source>
+        <translation>让 Weavela 在托盘中继续运行，或退出。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="37"/>
@@ -2822,8 +2822,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="222"/>
-        <source>Opened Recordings folder. Start a voice note in NectarlinkAi on %1 to send it here.</source>
-        <translation>已打开录音文件夹。在 %1 上的 NectarlinkAi 中开始语音备忘，即可发送到这里。</translation>
+        <source>Opened Recordings folder. Start a voice note in Weavela on %1 to send it here.</source>
+        <translation>已打开录音文件夹。在 %1 上的 Weavela 中开始语音备忘，即可发送到这里。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="224"/>
@@ -2997,8 +2997,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="272"/>
-        <source>Stream %1&apos;s camera into the NectarlinkAi virtual webcam</source>
-        <translation>将 %1 的摄像头画面传入 NectarlinkAi 虚拟摄像头</translation>
+        <source>Stream %1&apos;s camera into the Weavela virtual webcam</source>
+        <translation>将 %1 的摄像头画面传入 Weavela 虚拟摄像头</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="273"/>
@@ -3407,8 +3407,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>退出 NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>退出 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="269"/>
@@ -3543,13 +3543,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="321"/>
-        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>“%1”已关闭，所以 NectarlinkAi 没有自动粘贴。请切换到要放入来自 %2 的照片的窗口，然后点击“粘贴到当前窗口”，或在任意位置按 Ctrl+V。</translation>
+        <source>“%1” is no longer open, so Weavela didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>“%1”已关闭，所以 Weavela 没有自动粘贴。请切换到要放入来自 %2 的照片的窗口，然后点击“粘贴到当前窗口”，或在任意位置按 Ctrl+V。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="322"/>
-        <source>“%1” is no longer open, so NectarlinkAi didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>“%1”已关闭，所以 NectarlinkAi 没有自动粘贴。请切换到要放入来自 %2 的扫描文档的窗口，然后点击“粘贴到当前窗口”，或在任意位置按 Ctrl+V。</translation>
+        <source>“%1” is no longer open, so Weavela didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
+        <translation>“%1”已关闭，所以 Weavela 没有自动粘贴。请切换到要放入来自 %2 的扫描文档的窗口，然后点击“粘贴到当前窗口”，或在任意位置按 Ctrl+V。</translation>
     </message>
 </context>
 <context>
@@ -3569,13 +3569,13 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="53"/>
-        <source>NectarlinkAi closed unexpectedly</source>
-        <translation>NectarlinkAi 意外关闭</translation>
+        <source>Weavela closed unexpectedly</source>
+        <translation>Weavela 意外关闭</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="62"/>
-        <source>This crash is fixed in NectarlinkAi %1. Update to get the fix.</source>
-        <translation>此崩溃已在 NectarlinkAi %1 中修复。请更新以获取修复。</translation>
+        <source>This crash is fixed in Weavela %1. Update to get the fix.</source>
+        <translation>此崩溃已在 Weavela %1 中修复。请更新以获取修复。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="64"/>
@@ -3584,8 +3584,8 @@
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="65"/>
-        <source>A crash report helps fix it. It says where in NectarlinkAi it happened and which versions you run, nothing personal.</source>
-        <translation>崩溃报告有助于修复问题。它只说明在 NectarlinkAi 的哪个位置发生以及你使用的版本，不含任何个人信息。</translation>
+        <source>A crash report helps fix it. It says where in Weavela it happened and which versions you run, nothing personal.</source>
+        <translation>崩溃报告有助于修复问题。它只说明在 Weavela 的哪个位置发生以及你使用的版本，不含任何个人信息。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="73"/>
@@ -4460,8 +4460,8 @@
     <name>DiscordPresence</name>
     <message>
         <location filename="rust_strings.h" line="363"/>
-        <source>via NectarlinkAi</source>
-        <translation>通过 NectarlinkAi</translation>
+        <source>via Weavela</source>
+        <translation>通过 Weavela</translation>
     </message>
 </context>
 <context>
@@ -4504,13 +4504,13 @@
     <name>Doctor</name>
     <message>
         <location filename="rust_strings.h" line="365"/>
-        <source>%1 Open NectarlinkAi on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 在手机上打开 NectarlinkAi，并让两台设备处于同一网络。如果手机询问是否允许在后台运行，请允许。</translation>
+        <source>%1 Open Weavela on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
+        <translation>%1 在手机上打开 Weavela，并让两台设备处于同一网络。如果手机询问是否允许在后台运行，请允许。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="366"/>
-        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarlinkAi connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 在 %2 上广播自己，该地址不在 192.168.x.x 这样的私有范围内。两端的应用都更新到最新后，NectarlinkAi 就能在这种网络上连接。在此之前，请在两端都打开“通过移动数据连接”，或用 USB 数据线连接。</translation>
+        <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. Weavela connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
+        <translation>%1 在 %2 上广播自己，该地址不在 192.168.x.x 这样的私有范围内。两端的应用都更新到最新后，Weavela 就能在这种网络上连接。在此之前，请在两端都打开“通过移动数据连接”，或用 USB 数据线连接。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="367"/>
@@ -4579,8 +4579,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="381"/>
-        <source>A firewall rule blocks incoming NectarlinkAi connections. Allow it, and your phone can connect.</source>
-        <translation>一条防火墙规则阻止了传入的 NectarlinkAi 连接。允许后，手机即可连接。</translation>
+        <source>A firewall rule blocks incoming Weavela connections. Allow it, and your phone can connect.</source>
+        <translation>一条防火墙规则阻止了传入的 Weavela 连接。允许后，手机即可连接。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="382"/>
@@ -4659,23 +4659,23 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="398"/>
-        <source>NectarlinkAi can&apos;t show its icon in the top bar</source>
-        <translation>NectarlinkAi 无法在顶栏中显示图标</translation>
+        <source>Weavela can&apos;t show its icon in the top bar</source>
+        <translation>Weavela 无法在顶栏中显示图标</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="399"/>
-        <source>NectarlinkAi is in the top bar</source>
-        <translation>NectarlinkAi 已显示在顶栏中</translation>
+        <source>Weavela is in the top bar</source>
+        <translation>Weavela 已显示在顶栏中</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="400"/>
-        <source>NectarlinkAi isn&apos;t allowed through Windows Firewall</source>
-        <translation>Windows 防火墙未允许 NectarlinkAi</translation>
+        <source>Weavela isn&apos;t allowed through Windows Firewall</source>
+        <translation>Windows 防火墙未允许 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="401"/>
-        <source>NectarlinkAi isn&apos;t allowed through the firewall</source>
-        <translation>防火墙未允许 NectarlinkAi</translation>
+        <source>Weavela isn&apos;t allowed through the firewall</source>
+        <translation>防火墙未允许 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="402"/>
@@ -4699,28 +4699,28 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="406"/>
-        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarlinkAi, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>华为 / 荣耀：打开 设置 → 电池 → 应用启动管理，为 NectarlinkAi 关闭“自动管理”，并保持“允许自启动”“允许关联启动”和“允许后台活动”开启。</translation>
+        <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for Weavela, and keep Auto-launch, Secondary launch, and Run in background on.</source>
+        <translation>华为 / 荣耀：打开 设置 → 电池 → 应用启动管理，为 Weavela 关闭“自动管理”，并保持“允许自启动”“允许关联启动”和“允许后台活动”开启。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="407"/>
-        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>一加 / OxygenOS：打开 设置 → 应用 → 应用管理 → NectarlinkAi → 耗电管理，开启“允许后台活动”和“允许自启动”。</translation>
+        <source>On OnePlus / OxygenOS: open Settings → Apps → App management → Weavela → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>一加 / OxygenOS：打开 设置 → 应用 → 应用管理 → Weavela → 耗电管理，开启“允许后台活动”和“允许自启动”。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="408"/>
-        <source>On Oppo / Realme: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>OPPO / 真我：打开 设置 → 应用 → 应用管理 → NectarlinkAi → 耗电管理，开启“允许后台活动”和“允许自启动”。</translation>
+        <source>On Oppo / Realme: open Settings → Apps → App management → Weavela → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
+        <translation>OPPO / 真我：打开 设置 → 应用 → 应用管理 → Weavela → 耗电管理，开启“允许后台活动”和“允许自启动”。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
-        <source>On Pixel: open Settings → Apps → See all apps → NectarlinkAi → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>Pixel：打开 设置 → 应用 → 查看所有应用 → NectarlinkAi → 应用的电池用量，点按“允许后台使用”，然后选择“无限制”。</translation>
+        <source>On Pixel: open Settings → Apps → See all apps → Weavela → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
+        <translation>Pixel：打开 设置 → 应用 → 查看所有应用 → Weavela → 应用的电池用量，点按“允许后台使用”，然后选择“无限制”。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
-        <source>On Samsung: open Settings → Apps → NectarlinkAi → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarlinkAi is never put to sleep.</source>
-        <translation>三星：打开 设置 → 应用程序 → NectarlinkAi → 电池，选择“不受限制”，然后在 设备维护 → 电池 → 后台使用限制 中确保 NectarlinkAi 不会被设为休眠。</translation>
+        <source>On Samsung: open Settings → Apps → Weavela → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure Weavela is never put to sleep.</source>
+        <translation>三星：打开 设置 → 应用程序 → Weavela → 电池，选择“不受限制”，然后在 设备维护 → 电池 → 后台使用限制 中确保 Weavela 不会被设为休眠。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="411"/>
@@ -4729,13 +4729,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="412"/>
-        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarlinkAi and choose Unrestricted, and allow Autostart.</source>
-        <translation>vivo / OriginOS / Funtouch：打开 设置 → 电池 → 后台耗电管理 → NectarlinkAi，选择“允许后台高耗电”，并允许自启动。</translation>
+        <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → Weavela and choose Unrestricted, and allow Autostart.</source>
+        <translation>vivo / OriginOS / Funtouch：打开 设置 → 电池 → 后台耗电管理 → Weavela，选择“允许后台高耗电”，并允许自启动。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="413"/>
-        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarlinkAi, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>小米 / HyperOS / MIUI：打开 设置 → 应用设置 → 应用管理 → NectarlinkAi，开启“自启动”，并将省电策略设为“无限制”。</translation>
+        <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → Weavela, turn on Autostart, and set Battery saver to No restrictions.</source>
+        <translation>小米 / HyperOS / MIUI：打开 设置 → 应用设置 → 应用管理 → Weavela，开启“自启动”，并将省电策略设为“无限制”。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="414"/>
@@ -4779,8 +4779,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="424"/>
-        <source>Phones on a USB cable connect through adb. NectarlinkAi starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>通过 USB 数据线连接的手机需要 adb。NectarlinkAi 大约每分钟会启动一次；如果连着数据线的手机没有出现，可以现在启动。</translation>
+        <source>Phones on a USB cable connect through adb. Weavela starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
+        <translation>通过 USB 数据线连接的手机需要 adb。Weavela 大约每分钟会启动一次；如果连着数据线的手机没有出现，可以现在启动。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="425"/>
@@ -4819,13 +4819,13 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="432"/>
-        <source>Testing the speed needs a newer NectarlinkAi on %1</source>
-        <translation>测试速度需要 %1 上安装更新版本的 NectarlinkAi</translation>
+        <source>Testing the speed needs a newer Weavela on %1</source>
+        <translation>测试速度需要 %1 上安装更新版本的 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="433"/>
-        <source>The firewall blocks NectarlinkAi</source>
-        <translation>防火墙阻止了 NectarlinkAi</translation>
+        <source>The firewall blocks Weavela</source>
+        <translation>防火墙阻止了 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
@@ -4864,8 +4864,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="441"/>
-        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarlinkAi and tap Reconnect for this PC.</source>
-        <translation>这台电脑能连到 %1，但它那边关闭了对这台电脑的自动重连。请在手机上打开 NectarlinkAi，为这台电脑点“重新连接”。</translation>
+        <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open Weavela and tap Reconnect for this PC.</source>
+        <translation>这台电脑能连到 %1，但它那边关闭了对这台电脑的自动重连。请在手机上打开 Weavela，为这台电脑点“重新连接”。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="442"/>
@@ -4879,9 +4879,9 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="444"/>
-        <source>To connect over a cable, NectarlinkAi can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
+        <source>To connect over a cable, Weavela can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
         <oldsource>To connect over a cable, install Android&apos;s platform-tools or Android Studio, and turn on USB debugging on the phone. Wi-Fi works without it.</oldsource>
-        <translation>要通过数据线连接，NectarlinkAi 可以为你从 Google 下载 Android 的 USB 工具，手机也需要开启 USB 调试。Wi-Fi 连接不需要它们。</translation>
+        <translation>要通过数据线连接，Weavela 可以为你从 Google 下载 Android 的 USB 工具，手机也需要开启 USB 调试。Wi-Fi 连接不需要它们。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="445"/>
@@ -4895,8 +4895,8 @@
     </message>
     <message>
         <location filename="rust_strings.h" line="447"/>
-        <source>Windows Firewall blocks NectarlinkAi</source>
-        <translation>Windows 防火墙阻止了 NectarlinkAi</translation>
+        <source>Windows Firewall blocks Weavela</source>
+        <translation>Windows 防火墙阻止了 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="448"/>
@@ -5076,8 +5076,8 @@
     <name>EdgeDropWindow</name>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="13"/>
-        <source>NectarlinkAi Drop</source>
-        <translation>NectarlinkAi Drop</translation>
+        <source>Weavela Drop</source>
+        <translation>Weavela Drop</translation>
     </message>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="49"/>
@@ -5167,8 +5167,8 @@
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="133"/>
-        <source>Open NectarlinkAi on %1 to allow it.</source>
-        <translation>在 %1 上打开 NectarlinkAi 以允许。</translation>
+        <source>Open Weavela on %1 to allow it.</source>
+        <translation>在 %1 上打开 Weavela 以允许。</translation>
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="169"/>
@@ -5333,8 +5333,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="598"/>
-        <source>Every feature in NectarlinkAi, what it needs, and where to find it.</source>
-        <translation>NectarlinkAi 的每一项功能、所需条件，以及在哪里找到它。</translation>
+        <source>Every feature in Weavela, what it needs, and where to find it.</source>
+        <translation>Weavela 的每一项功能、所需条件，以及在哪里找到它。</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="636"/>
@@ -5628,8 +5628,8 @@
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="262"/>
-        <source>Use your phone camera as the NectarlinkAi Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>在 Zoom、Teams、Meet 和 OBS 中将手机摄像头用作 NectarlinkAi 虚拟摄像头。</translation>
+        <source>Use your phone camera as the Weavela Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
+        <translation>在 Zoom、Teams、Meet 和 OBS 中将手机摄像头用作 Weavela 虚拟摄像头。</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="263"/>
@@ -5981,8 +5981,8 @@
     <name>FirstCloseSheet</name>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="38"/>
-        <source>Keep NectarlinkAi running in the tray?</source>
-        <translation>让 NectarlinkAi 在托盘中继续运行？</translation>
+        <source>Keep Weavela running in the tray?</source>
+        <translation>让 Weavela 在托盘中继续运行？</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="46"/>
@@ -6047,15 +6047,15 @@
     <name>Guide</name>
     <message>
         <location filename="rust_strings.h" line="474"/>
-        <source>1. Install NectarlinkAi on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
+        <source>1. Install Weavela on your PC (Windows, Mac or Linux) and your Android phone (Android 8.0 or newer).
 2. Connect both devices to the same Wi-Fi network, or plug your phone into your PC with a USB cable.
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
-4. Scan the QR code from the NectarlinkAi Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
+4. Scan the QR code from the Weavela Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. 在电脑（Windows、Mac 或 Linux）和 Android 手机（Android 8.0 或更高版本）上安装 NectarlinkAi。
+        <translation>1. 在电脑（Windows、Mac 或 Linux）和 Android 手机（Android 8.0 或更高版本）上安装 Weavela。
 2. 让两台设备连接到同一个 Wi‑Fi 网络，或用 USB 数据线将手机连接到电脑。
 3. 在设置向导中打开“配对”步骤，或点击左侧栏底部的 +（配对新设备）。
-4. 用 NectarlinkAi 安卓应用扫描二维码，或在附近设备列表中选择你的手机，并确认两边屏幕上的 6 位验证码一致。
+4. 用 Weavela 安卓应用扫描二维码，或在附近设备列表中选择你的手机，并确认两边屏幕上的 6 位验证码一致。
 5. 选择要为这部手机共享的功能，只授予你想使用的 Android 权限。</translation>
     </message>
     <message>
@@ -6128,15 +6128,15 @@
         <source>If your phone and PC do not see each other:
 
 1. Open Connection Doctor from Settings › Connection &amp; About or the Command Palette.
-2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow NectarlinkAi through Windows Firewall.
+2. Check that your Wi-Fi network profile in Windows is set to Private rather than Public, or click Fix in Connection Doctor to allow Weavela through Windows Firewall.
 3. Verify that both devices are on the same subnet and that guest Wi-Fi client isolation is turned off on your router.
-4. You can also connect over a USB cable with USB debugging enabled; NectarlinkAi automatically sets up a local tunnel.</source>
+4. You can also connect over a USB cable with USB debugging enabled; Weavela automatically sets up a local tunnel.</source>
         <translation>如果手机和电脑找不到彼此：
 
 1. 从 设置 › 连接与关于 或命令面板打开连接诊断。
-2. 检查 Windows 中 Wi‑Fi 网络的配置文件是否设为“专用”而不是“公用”，或在连接诊断中点击“修复”，允许 NectarlinkAi 通过 Windows 防火墙。
+2. 检查 Windows 中 Wi‑Fi 网络的配置文件是否设为“专用”而不是“公用”，或在连接诊断中点击“修复”，允许 Weavela 通过 Windows 防火墙。
 3. 确认两台设备在同一子网中，并且路由器已关闭访客 Wi‑Fi 的客户端隔离。
-4. 你也可以在开启 USB 调试后用 USB 数据线连接；NectarlinkAi 会自动建立本地隧道。</translation>
+4. 你也可以在开启 USB 调试后用 USB 数据线连接；Weavela 会自动建立本地隧道。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="489"/>
@@ -6179,7 +6179,7 @@ Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC sc
     </message>
     <message>
         <location filename="rust_strings.h" line="494"/>
-        <source>Most NectarlinkAi features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
+        <source>Most Weavela features work in Standard mode with regular Android permissions. Two optional modes unlock deeper system integration:
 
 Elevated mode (Wireless debugging or root)
 - Captures the phone screen without showing the Android cast confirmation prompt every time.
@@ -6188,8 +6188,8 @@ Elevated mode (Wireless debugging or root)
 
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
-- NectarlinkAi never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>NectarlinkAi 的大多数功能在标准模式下使用常规 Android 权限即可运行。两个可选模式可解锁更深的系统集成：
+- Weavela never reads screen text or logs keystrokes through the Accessibility service.</source>
+        <translation>Weavela 的大多数功能在标准模式下使用常规 Android 权限即可运行。两个可选模式可解锁更深的系统集成：
 
 Elevated 模式（无线调试或 root）
 - 捕获手机屏幕时无需每次显示 Android 的投屏确认提示。
@@ -6198,7 +6198,7 @@ Elevated 模式（无线调试或 root）
 
 Assist 模式（Android 无障碍服务）
 - 在你用电脑控制手机时注入鼠标点击、滚动和触摸手势。
-- NectarlinkAi 绝不会通过无障碍服务读取屏幕文字或记录按键。</translation>
+- Weavela 绝不会通过无障碍服务读取屏幕文字或记录按键。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="495"/>
@@ -6207,7 +6207,7 @@ Assist 模式（Android 无障碍服务）
     </message>
     <message>
         <location filename="rust_strings.h" line="496"/>
-        <source>NectarlinkAi links your Android phone and your PC directly on your local network or over a USB cable.
+        <source>Weavela links your Android phone and your PC directly on your local network or over a USB cable.
 
 How it works
 - Devices discover each other over local Wi-Fi (mDNS) or USB (ADB reverse tunnel) and connect over QUIC (TLS 1.3).
@@ -6218,7 +6218,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarlinkAi 通过本地网络或 USB 数据线直接连接你的 Android 手机和电脑。
+        <translation>Weavela 通过本地网络或 USB 数据线直接连接你的 Android 手机和电脑。
 
 工作原理
 - 设备通过本地 Wi‑Fi（mDNS）或 USB（ADB 反向隧道）互相发现，并通过 QUIC（TLS 1.3）连接。
@@ -6232,14 +6232,14 @@ Android 上的功能层级
     </message>
     <message>
         <location filename="rust_strings.h" line="497"/>
-        <source>NectarlinkAi never asks for every permission up front. Each feature works independently:
+        <source>Weavela never asks for every permission up front. Each feature works independently:
 
 - Notification Access: Required only if you want phone notifications, inline replies, and notification-backed chat threads on your PC.
 - SMS and Contacts: Required only if you want to read and send SMS/MMS messages or look up contact names on your PC.
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarlinkAi 从不一次性请求所有权限。每项功能都独立工作：
+        <translation>Weavela 从不一次性请求所有权限。每项功能都独立工作：
 
 - 通知使用权：仅当你想在电脑上看到手机通知、直接回复以及基于通知的聊天对话时才需要。
 - 短信和通讯录：仅当你想在电脑上读取和发送短信/彩信或查找联系人姓名时才需要。
@@ -6249,8 +6249,8 @@ Android 上的功能层级
     </message>
     <message>
         <location filename="rust_strings.h" line="498"/>
-        <source>NectarlinkAi overview</source>
-        <translation>NectarlinkAi 概览</translation>
+        <source>Weavela overview</source>
+        <translation>Weavela 概览</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="499"/>
@@ -6422,7 +6422,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="520"/>
         <source>What it does
-Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger NectarlinkAi actions.
+Exposes an opt-in localhost HTTP/JSON and Server-Sent Events API on 127.0.0.1 (default port 53320) protected by a bearer token so scripts, CLI tools, and Stream Deck plugins can trigger Weavela actions.
 
 Where to find it
 - Settings › Connection &amp; About › Local automation API.
@@ -6430,7 +6430,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>功能
-在 127.0.0.1（默认端口 53320）上提供一个需手动开启的本地 HTTP/JSON 与服务器发送事件（SSE）API，由持有者令牌保护，供脚本、命令行工具和 Stream Deck 插件触发 NectarlinkAi 的操作。
+在 127.0.0.1（默认端口 53320）上提供一个需手动开启的本地 HTTP/JSON 与服务器发送事件（SSE）API，由持有者令牌保护，供脚本、命令行工具和 Stream Deck 插件触发 Weavela 的操作。
 
 位置
 - 设置 › 连接与关于 › 本地自动化 API。
@@ -6448,7 +6448,7 @@ Where to find it
 - Command Palette › Type on phone with PC keyboard.
 
 What it needs
-- Assist mode (Accessibility service), the NectarlinkAi input method, or Elevated mode on your phone.</source>
+- Assist mode (Accessibility service), the Weavela input method, or Elevated mode on your phone.</source>
         <translation>功能
 将电脑键盘的按键和粘贴的文本直接发送到手机，无需镜像手机屏幕。
 
@@ -6457,7 +6457,7 @@ What it needs
 - 命令面板 › 用电脑键盘在手机上输入。
 
 需要
-- 手机上的 Assist 模式（无障碍服务）、NectarlinkAi 输入法或 Elevated 模式。</translation>
+- 手机上的 Assist 模式（无障碍服务）、Weavela 输入法或 Elevated 模式。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="522"/>
@@ -6577,7 +6577,7 @@ Where to find it
 - Settings › General › Copy one-time codes.
 
 What it needs
-- Notification Access permission enabled for NectarlinkAi on your Android phone.
+- Notification Access permission enabled for Weavela on your Android phone.
 - The per-device Notifications toggle enabled on your PC.</source>
         <translation>功能
 将手机通知同步到首页动态和 Windows 通知弹窗。你可以直接回复消息、点击操作按钮、清除单条或整组通知，并撤销最近一次清除。
@@ -6588,7 +6588,7 @@ What it needs
 - 设置 › 通用 › 复制一次性验证码。
 
 需要
-- 在 Android 手机上为 NectarlinkAi 开启通知使用权。
+- 在 Android 手机上为 Weavela 开启通知使用权。
 - 在电脑上为该设备开启“通知”开关。</translation>
     </message>
     <message>
@@ -6597,7 +6597,7 @@ What it needs
 Opens a keyboard-first search bar over actions, contacts, message threads, mirrorable apps, phone quick toggles, clipboard history, and navigation pages.
 
 Where to find it
-- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the NectarlinkAi window).
+- Global hotkey Ctrl+Alt+Space (or Ctrl+K inside the Weavela window).
 - Commands in the top bar.
 
 What it needs
@@ -6606,7 +6606,7 @@ What it needs
 打开一个以键盘为主的搜索栏，覆盖操作、联系人、消息对话、可镜像的应用、手机快捷开关、剪贴板历史和导航页面。
 
 位置
-- 全局快捷键 Ctrl+Alt+Space（在 NectarlinkAi 窗口内也可用 Ctrl+K）。
+- 全局快捷键 Ctrl+Alt+Space（在 Weavela 窗口内也可用 Ctrl+K）。
 - 顶栏中的“命令”。
 
 需要
@@ -6699,7 +6699,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="533"/>
         <source>What it does
-Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, NectarlinkAi places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
+Sends files, folders, links, and text between your phone and PC at local network speed. If your phone is offline when you send, Weavela places the item in the Waiting to send queue and delivers it automatically as soon as your phone reconnects.
 
 Where to find it
 - Home › Send files button, drag-and-drop anywhere on the window, Waiting to send card, and Transfers list.
@@ -6708,7 +6708,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>功能
-以本地网络的速度在手机和电脑之间发送文件、文件夹、链接和文本。如果发送时手机离线，NectarlinkAi 会把它放入“等待发送”队列，并在手机重新连接后自动送达。
+以本地网络的速度在手机和电脑之间发送文件、文件夹、链接和文本。如果发送时手机离线，Weavela 会把它放入“等待发送”队列，并在手机重新连接后自动送达。
 
 位置
 - 首页 › “发送文件”按钮、在窗口任意位置拖放、“等待发送”卡片以及传输列表。
@@ -6747,7 +6747,7 @@ Where to find it
 
 What it needs
 - Automatic PC-to-phone clipboard send works whenever your phone is connected.
-- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the NectarlinkAi quick tile, or Elevated mode.</source>
+- Background phone-to-PC clipboard sync on Android 10+ uses notifications, the Weavela quick tile, or Elevated mode.</source>
         <translation>功能
 在电脑和手机之间共享复制的文本、富文本（HTML/RTF）、图片和少量复制的文件。在本地加密保存最多 50 条历史记录，支持置顶，并为链接、电话号码、地址和快递单号提供智能上下文标签。
 
@@ -6757,7 +6757,7 @@ What it needs
 
 需要
 - 只要手机已连接，电脑到手机的剪贴板就会自动发送。
-- 在 Android 10 及以上版本上，手机到电脑的后台剪贴板同步通过通知、NectarlinkAi 快捷设置图块或 Elevated 模式实现。</translation>
+- 在 Android 10 及以上版本上，手机到电脑的后台剪贴板同步通过通知、Weavela 快捷设置图块或 Elevated 模式实现。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="536"/>
@@ -6809,7 +6809,7 @@ What it needs
 Streams your PC&apos;s screen to your phone so you can view your desktop from across the room and use your phone as a trackpad or laser pointer.
 
 Where to find it
-- Started from the NectarlinkAi app on your phone.
+- Started from the Weavela app on your phone.
 - Settings › Devices › Share PC screen to phone.
 
 What it needs
@@ -6818,7 +6818,7 @@ What it needs
 将电脑屏幕串流到手机，让你在房间另一头查看桌面，并把手机用作触控板或激光笔。
 
 位置
-- 从手机上的 NectarlinkAi 应用开始。
+- 从手机上的 Weavela 应用开始。
 - 设置 › 设备 › 将电脑屏幕共享到手机。
 
 需要
@@ -6827,7 +6827,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="539"/>
         <source>What it does
-Streams your phone camera into the NectarlinkAi Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
+Streams your phone camera into the Weavela Virtual Camera on Windows so Zoom, Teams, Meet, Discord, and OBS can use your phone&apos;s rear or front camera at up to 4K.
 
 Where to find it
 - Home › Phone as webcam.
@@ -6837,7 +6837,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>功能
-将手机摄像头的画面传入 Windows 上的 NectarlinkAi 虚拟摄像头，让 Zoom、Teams、Meet、Discord 和 OBS 使用手机的后置或前置摄像头，最高可达 4K。
+将手机摄像头的画面传入 Windows 上的 Weavela 虚拟摄像头，让 Zoom、Teams、Meet、Discord 和 OBS 使用手机的后置或前置摄像头，最高可达 4K。
 
 位置
 - 首页 › 手机作为摄像头。
@@ -9006,8 +9006,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="969"/>
-        <source>Click to view in NectarlinkAi</source>
-        <translation>点击在 NectarlinkAi 中查看</translation>
+        <source>Click to view in Weavela</source>
+        <translation>点击在 Weavela 中查看</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="976"/>
@@ -9069,8 +9069,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="552"/>
-        <source>Open the chronological activity feed in NectarlinkAi</source>
-        <translation>在 NectarlinkAi 中打开按时间排列的活动记录</translation>
+        <source>Open the chronological activity feed in Weavela</source>
+        <translation>在 Weavela 中打开按时间排列的活动记录</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="553"/>
@@ -9302,8 +9302,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="598"/>
-        <source>This isn&apos;t a key mapping NectarlinkAi can read.</source>
-        <translation>这不是 NectarlinkAi 能读取的按键映射。</translation>
+        <source>This isn&apos;t a key mapping Weavela can read.</source>
+        <translation>这不是 Weavela 能读取的按键映射。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="599"/>
@@ -9488,8 +9488,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="612"/>
-        <source>Update NectarlinkAi on %1.</source>
-        <translation>请更新 %1 上的 NectarlinkAi。</translation>
+        <source>Update Weavela on %1.</source>
+        <translation>请更新 %1 上的 Weavela。</translation>
     </message>
 </context>
 <context>
@@ -9561,18 +9561,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
-        <source>On your phone, open NectarlinkAi › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation>在手机上打开 NectarlinkAi › 设置 › 权限 › 从电脑控制，然后开启无障碍服务。</translation>
+        <source>On your phone, open Weavela › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
+        <translation>在手机上打开 Weavela › 设置 › 权限 › 从电脑控制，然后开启无障碍服务。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
-        <source>Needs Elevated: set it up in NectarlinkAi › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>需要 Elevated：请在 NectarlinkAi › 设置 › 权限 › 从电脑控制 中设置，或用 USB 连接手机并允许 USB 调试。</translation>
+        <source>Needs Elevated: set it up in Weavela › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <translation>需要 Elevated：请在 Weavela › 设置 › 权限 › 从电脑控制 中设置，或用 USB 连接手机并允许 USB 调试。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
-        <source>Open Settings › Camera to set up the NectarlinkAi virtual camera add-on.</source>
-        <translation>打开设置 › 摄像头，设置 NectarlinkAi 虚拟摄像头插件。</translation>
+        <source>Open Settings › Camera to set up the Weavela virtual camera add-on.</source>
+        <translation>打开设置 › 摄像头，设置 Weavela 虚拟摄像头插件。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
@@ -9590,12 +9590,12 @@ What it needs
         <translation>手机尚未允许这台电脑使用此功能。可在设置 › 权限中请求。</translation>
     </message>
     <message>
-        <source>On your phone, open NectarlinkAi › Settings › Control from your PC and turn on the Accessibility service.</source>
-        <translation type="vanished">请在手机上打开 NectarlinkAi › 设置 › 从电脑控制，并开启无障碍服务。</translation>
+        <source>On your phone, open Weavela › Settings › Control from your PC and turn on the Accessibility service.</source>
+        <translation type="vanished">请在手机上打开 Weavela › 设置 › 从电脑控制，并开启无障碍服务。</translation>
     </message>
     <message>
-        <source>Needs Elevated: set up Wireless debugging in NectarlinkAi › Settings › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation type="vanished">需要高级权限：请在 NectarlinkAi › 设置 › 从电脑控制 中设置无线调试，或通过 USB 连接手机并启用 USB 调试。</translation>
+        <source>Needs Elevated: set up Wireless debugging in Weavela › Settings › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
+        <translation type="vanished">需要高级权限：请在 Weavela › 设置 › 从电脑控制 中设置无线调试，或通过 USB 连接手机并启用 USB 调试。</translation>
     </message>
     <message>
         <source>Needs Elevated: set up Wireless debugging or connect over USB.</source>
@@ -9603,32 +9603,32 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
-        <source>On your phone, set NectarlinkAi as the default SMS/Caller ID app when prompted.</source>
-        <translation>请在手机上按提示将 NectarlinkAi 设为默认短信/来电显示应用。</translation>
+        <source>On your phone, set Weavela as the default SMS/Caller ID app when prompted.</source>
+        <translation>请在手机上按提示将 Weavela 设为默认短信/来电显示应用。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="65"/>
-        <source>On your phone, open NectarlinkAi and allow Notification access.</source>
-        <translation>请在手机上打开 NectarlinkAi 并允许通知使用权。</translation>
+        <source>On your phone, open Weavela and allow Notification access.</source>
+        <translation>请在手机上打开 Weavela 并允许通知使用权。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="67"/>
-        <source>On your phone, open NectarlinkAi and allow Do Not Disturb access.</source>
-        <translation>请在手机上打开 NectarlinkAi 并允许免打扰权限。</translation>
+        <source>On your phone, open Weavela and allow Do Not Disturb access.</source>
+        <translation>请在手机上打开 Weavela 并允许免打扰权限。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="69"/>
-        <source>On your phone, open NectarlinkAi and allow Modify system settings.</source>
-        <translation>请在手机上打开 NectarlinkAi 并允许修改系统设置。</translation>
+        <source>On your phone, open Weavela and allow Modify system settings.</source>
+        <translation>请在手机上打开 Weavela 并允许修改系统设置。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="70"/>
-        <source>Open NectarlinkAi on your phone and grant this permission in Settings.</source>
-        <translation>请在手机上打开 NectarlinkAi，并在设置中授予此权限。</translation>
+        <source>Open Weavela on your phone and grant this permission in Settings.</source>
+        <translation>请在手机上打开 Weavela，并在设置中授予此权限。</translation>
     </message>
     <message>
-        <source>Open Settings › Camera &amp; Audio to set up the NectarlinkAi virtual camera add-on.</source>
-        <translation type="vanished">请打开设置 › 摄像头与音频，设置 NectarlinkAi 虚拟摄像头附加组件。</translation>
+        <source>Open Settings › Camera &amp; Audio to set up the Weavela virtual camera add-on.</source>
+        <translation type="vanished">请打开设置 › 摄像头与音频，设置 Weavela 虚拟摄像头附加组件。</translation>
     </message>
     <message>
         <source>Open Settings › Connection &amp; About and turn on Connect over mobile data.</source>
@@ -9915,8 +9915,8 @@ What it needs
     <name>MediaFlyoutWindow</name>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="15"/>
-        <source>NectarlinkAi Now playing</source>
-        <translation>NectarlinkAi 正在播放</translation>
+        <source>Weavela Now playing</source>
+        <translation>Weavela 正在播放</translation>
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="151"/>
@@ -9936,8 +9936,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="285"/>
-        <source>Open NectarlinkAi</source>
-        <translation>打开 NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>打开 Weavela</translation>
     </message>
 </context>
 <context>
@@ -10196,8 +10196,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="640"/>
-        <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarlinkAi app on the phone.</source>
-        <translation>手机不允许此电脑发送短信。请在手机上的 NectarlinkAi 应用中允许。</translation>
+        <source>The phone doesn&apos;t send texts for this PC. Allow it in the Weavela app on the phone.</source>
+        <translation>手机不允许此电脑发送短信。请在手机上的 Weavela 应用中允许。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="641"/>
@@ -10206,13 +10206,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="645"/>
-        <source>To reply to a group, update NectarlinkAi on the phone.</source>
-        <translation>要回复群组，请更新手机上的 NectarlinkAi。</translation>
+        <source>To reply to a group, update Weavela on the phone.</source>
+        <translation>要回复群组，请更新手机上的 Weavela。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="646"/>
-        <source>To text a group, update NectarlinkAi on the phone.</source>
-        <translation>要给群组发短信，请更新手机上的 NectarlinkAi。</translation>
+        <source>To text a group, update Weavela on the phone.</source>
+        <translation>要给群组发短信，请更新手机上的 Weavela。</translation>
     </message>
 </context>
 <context>
@@ -10678,13 +10678,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1265"/>
-        <source>Update NectarlinkAi on the phone to text a group</source>
-        <translation>更新手机上的 NectarlinkAi 即可给群组发短信</translation>
+        <source>Update Weavela on the phone to text a group</source>
+        <translation>更新手机上的 Weavela 即可给群组发短信</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1675"/>
-        <source>Update NectarlinkAi on the phone to reply to a group</source>
-        <translation>更新手机上的 NectarlinkAi 即可回复群组</translation>
+        <source>Update Weavela on the phone to reply to a group</source>
+        <translation>更新手机上的 Weavela 即可回复群组</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1679"/>
@@ -10810,13 +10810,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="663"/>
-        <source>Recording from %1, saved in Downloads/Nectarlink</source>
-        <translation>来自 %1 的录制，已保存到 Downloads/Nectarlink</translation>
+        <source>Recording from %1, saved in Downloads/Weavela</source>
+        <translation>来自 %1 的录制，已保存到 Downloads/Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="664"/>
-        <source>Recording from %1, saved in Downloads\Nectarlink</source>
-        <translation>来自 %1 的录制，已保存到 Downloads\Nectarlink</translation>
+        <source>Recording from %1, saved in Downloads\Weavela</source>
+        <translation>来自 %1 的录制，已保存到 Downloads\Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="666"/>
@@ -10825,13 +10825,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="667"/>
-        <source>Saved %1 to Downloads/Nectarlink.</source>
-        <translation>已将 %1 保存到 Downloads/Nectarlink。</translation>
+        <source>Saved %1 to Downloads/Weavela.</source>
+        <translation>已将 %1 保存到 Downloads/Weavela。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="668"/>
-        <source>Saved %1 to Downloads\Nectarlink.</source>
-        <translation>已将 %1 保存到 Downloads\Nectarlink。</translation>
+        <source>Saved %1 to Downloads\Weavela.</source>
+        <translation>已将 %1 保存到 Downloads\Weavela。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="670"/>
@@ -10840,13 +10840,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="671"/>
-        <source>Screenshot from %1, saved in Downloads/Nectarlink</source>
-        <translation>来自 %1 的截图，已保存到 Downloads/Nectarlink</translation>
+        <source>Screenshot from %1, saved in Downloads/Weavela</source>
+        <translation>来自 %1 的截图，已保存到 Downloads/Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="672"/>
-        <source>Screenshot from %1, saved in Downloads\Nectarlink</source>
-        <translation>来自 %1 的截图，已保存到 Downloads\Nectarlink</translation>
+        <source>Screenshot from %1, saved in Downloads\Weavela</source>
+        <translation>来自 %1 的截图，已保存到 Downloads\Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="673"/>
@@ -10860,8 +10860,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="675"/>
-        <source>Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.</source>
-        <translation>在手机上的 NectarlinkAi 中设置无线调试，即可在这里打开其应用。</translation>
+        <source>Set up Wireless debugging in Weavela on the phone to open its apps here.</source>
+        <translation>在手机上的 Weavela 中设置无线调试，即可在这里打开其应用。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="676"/>
@@ -10870,8 +10870,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="678"/>
-        <source>The app didn&apos;t open on the phone. Try again, or open NectarlinkAi on the phone to check Wireless debugging.</source>
-        <translation>应用未在手机上打开。请重试，或在手机上打开 NectarlinkAi 检查无线调试。</translation>
+        <source>The app didn&apos;t open on the phone. Try again, or open Weavela on the phone to check Wireless debugging.</source>
+        <translation>应用未在手机上打开。请重试，或在手机上打开 Weavela 检查无线调试。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="680"/>
@@ -10910,8 +10910,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="687"/>
-        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarlinkAi on the phone.</source>
-        <translation>此手机上的应用尚不能共享屏幕。请更新手机上的 NectarlinkAi。</translation>
+        <source>This phone&apos;s app doesn&apos;t share its screen yet. Update Weavela on the phone.</source>
+        <translation>此手机上的应用尚不能共享屏幕。请更新手机上的 Weavela。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="688"/>
@@ -10960,8 +10960,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="658"/>
-        <source>On your phone, tap Allow / turn on Control from your PC in NectarlinkAi</source>
-        <translation>请在手机上点按“允许”，或在 NectarlinkAi 中开启“从电脑控制”</translation>
+        <source>On your phone, tap Allow / turn on Control from your PC in Weavela</source>
+        <translation>请在手机上点按“允许”，或在 Weavela 中开启“从电脑控制”</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="660"/>
@@ -11028,8 +11028,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="695"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in NectarlinkAi on the phone.</source>
-        <translation>手机未与这台电脑共享该内容。请在手机上的 NectarlinkAi 中允许。</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in Weavela on the phone.</source>
+        <translation>手机未与这台电脑共享该内容。请在手机上的 Weavela 中允许。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="696"/>
@@ -11106,8 +11106,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="557"/>
-        <source>Share a file with NectarlinkAi from any app on the phone. It shows up here, ready to drag onto your PC.</source>
-        <translation>在手机上的任意应用中将文件分享到 NectarlinkAi，文件会显示在这里，可以直接拖到电脑上。</translation>
+        <source>Share a file with Weavela from any app on the phone. It shows up here, ready to drag onto your PC.</source>
+        <translation>在手机上的任意应用中将文件分享到 Weavela，文件会显示在这里，可以直接拖到电脑上。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="558"/>
@@ -11121,13 +11121,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="559"/>
-        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarlinkAi on the phone.</source>
-        <translation>照片未与这台电脑共享。请在设置中为这部手机开启照片，并在手机上的 NectarlinkAi 中允许。</translation>
+        <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in Weavela on the phone.</source>
+        <translation>照片未与这台电脑共享。请在设置中为这部手机开启照片，并在手机上的 Weavela 中允许。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="560"/>
-        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
-        <translation>请在手机上的 NectarlinkAi 应用中允许此电脑浏览文件，然后重试。</translation>
+        <source>Allow this PC to browse files in the Weavela app on the phone, then try again.</source>
+        <translation>请在手机上的 Weavela 应用中允许此电脑浏览文件，然后重试。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="561"/>
@@ -11164,13 +11164,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>%1 · NectarlinkAi</source>
-        <translation>%1 · NectarlinkAi</translation>
+        <source>%1 · Weavela</source>
+        <translation>%1 · Weavela</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="109"/>
-        <source>Phone screen · NectarlinkAi</source>
-        <translation>手机屏幕 · NectarlinkAi</translation>
+        <source>Phone screen · Weavela</source>
+        <translation>手机屏幕 · Weavela</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="110"/>
@@ -11411,18 +11411,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1991"/>
-        <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
-        <translation>%1 运行的是 HarmonyOS，它不允许 NectarlinkAi 控制屏幕。你仍然可以查看。</translation>
+        <source>%1 runs on HarmonyOS, which doesn&apos;t let Weavela control its screen. You can still view it.</source>
+        <translation>%1 运行的是 HarmonyOS，它不允许 Weavela 控制屏幕。你仍然可以查看。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1992"/>
-        <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarlinkAi control its screen. You can still view it.</source>
-        <translation>这部手机运行的是 HarmonyOS，它不允许 NectarlinkAi 控制屏幕。你仍然可以查看。</translation>
+        <source>This phone runs on HarmonyOS, which doesn&apos;t let Weavela control its screen. You can still view it.</source>
+        <translation>这部手机运行的是 HarmonyOS，它不允许 Weavela 控制屏幕。你仍然可以查看。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1993"/>
-        <source>To control the phone, turn on Control from your PC in NectarlinkAi&apos;s settings on the phone.</source>
-        <translation>要控制手机，请在手机上的 NectarlinkAi 设置中开启“从电脑控制”。</translation>
+        <source>To control the phone, turn on Control from your PC in Weavela&apos;s settings on the phone.</source>
+        <translation>要控制手机，请在手机上的 Weavela 设置中开启“从电脑控制”。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2005"/>
@@ -11989,8 +11989,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="531"/>
-        <source>Turn on Notification access in NectarlinkAi on your phone to see alerts here.</source>
-        <translation>在手机上的 NectarlinkAi 中开启通知使用权即可在此查看通知。</translation>
+        <source>Turn on Notification access in Weavela on your phone to see alerts here.</source>
+        <translation>在手机上的 Weavela 中开启通知使用权即可在此查看通知。</translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="533"/>
@@ -12333,8 +12333,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
-        <source>Install NectarlinkAi</source>
-        <translation>安装 NectarlinkAi</translation>
+        <source>Install Weavela</source>
+        <translation>安装 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
@@ -12366,8 +12366,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
-        <source>Open NectarlinkAi on your phone</source>
-        <translation>在手机上打开 NectarlinkAi</translation>
+        <source>Open Weavela on your phone</source>
+        <translation>在手机上打开 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
@@ -12375,13 +12375,13 @@ What it needs
         <translation>扫描此二维码</translation>
     </message>
     <message>
-        <source>On your phone, open NectarlinkAi and choose “Pair nearby”. It shows up here.</source>
-        <translation type="vanished">请在手机上打开 NectarlinkAi 并选择“就近配对”，本机会显示该设备。</translation>
+        <source>On your phone, open Weavela and choose “Pair nearby”. It shows up here.</source>
+        <translation type="vanished">请在手机上打开 Weavela 并选择“就近配对”，本机会显示该设备。</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="248"/>
-        <source>On your phone, open NectarlinkAi and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
-        <translation>在手机上打开 NectarlinkAi 并选择“就近配对”，它会显示在这里。要配对另一台电脑，也在那台电脑上打开此界面。</translation>
+        <source>On your phone, open Weavela and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
+        <translation>在手机上打开 Weavela 并选择“就近配对”，它会显示在这里。要配对另一台电脑，也在那台电脑上打开此界面。</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="278"/>
@@ -12491,8 +12491,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="53"/>
-        <source>Open NectarlinkAi on %1 to allow it.</source>
-        <translation>在 %1 上打开 NectarlinkAi 以允许。</translation>
+        <source>Open Weavela on %1 to allow it.</source>
+        <translation>在 %1 上打开 Weavela 以允许。</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="82"/>
@@ -12596,8 +12596,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="285"/>
-        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>需要将 NectarlinkAi 安装在默认文件夹 Program Files 中。请重新安装到该位置后再使用；你的设置和配对会保留。</translation>
+        <source>Needs Weavela in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>需要将 Weavela 安装在默认文件夹 Program Files 中。请重新安装到该位置后再使用；你的设置和配对会保留。</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="295"/>
@@ -13335,8 +13335,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="754"/>
-        <source>Another build of NectarlinkAi is on this phone</source>
-        <translation>这部手机上有另一个版本的 NectarlinkAi</translation>
+        <source>Another build of Weavela is on this phone</source>
+        <translation>这部手机上有另一个版本的 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="755"/>
@@ -13375,8 +13375,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="762"/>
-        <source>NectarlinkAi needs Android 8.0 or newer.</source>
-        <translation>NectarlinkAi 需要 Android 8.0 或更高版本。</translation>
+        <source>Weavela needs Android 8.0 or newer.</source>
+        <translation>Weavela 需要 Android 8.0 或更高版本。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="763"/>
@@ -13420,8 +13420,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="771"/>
-        <source>There&apos;s nothing to install. Open NectarlinkAi on the phone to pair it.</source>
-        <translation>没有需要安装的内容。在手机上打开 NectarlinkAi 进行配对。</translation>
+        <source>There&apos;s nothing to install. Open Weavela on the phone to pair it.</source>
+        <translation>没有需要安装的内容。在手机上打开 Weavela 进行配对。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="772"/>
@@ -13433,13 +13433,13 @@ What it needs
     <name>PhoneInstallPane</name>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="146"/>
-        <source>Put NectarlinkAi on a phone over USB</source>
-        <translation>通过 USB 把 NectarlinkAi 装到手机上</translation>
+        <source>Put Weavela on a phone over USB</source>
+        <translation>通过 USB 把 Weavela 装到手机上</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="154"/>
-        <source>For phones that block installing from a browser, or when a cable is simply easier. NectarlinkAi checks what&apos;s needed and walks you through the rest.</source>
-        <translation>适用于禁止从浏览器安装应用的手机，或者用数据线更方便的时候。NectarlinkAi 会检查所需条件，并引导你完成其余步骤。</translation>
+        <source>For phones that block installing from a browser, or when a cable is simply easier. Weavela checks what&apos;s needed and walks you through the rest.</source>
+        <translation>适用于禁止从浏览器安装应用的手机，或者用数据线更方便的时候。Weavela 会检查所需条件，并引导你完成其余步骤。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="172"/>
@@ -13448,8 +13448,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="182"/>
-        <source>USB is turned off for this copy of NectarlinkAi.</source>
-        <translation>这个 NectarlinkAi 副本已关闭 USB。</translation>
+        <source>USB is turned off for this copy of Weavela.</source>
+        <translation>这个 Weavela 副本已关闭 USB。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="183"/>
@@ -13463,18 +13463,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="194"/>
-        <source>Ready. NectarlinkAi uses the copy it downloaded from Google.</source>
-        <translation>已就绪。NectarlinkAi 使用从 Google 下载的副本。</translation>
+        <source>Ready. Weavela uses the copy it downloaded from Google.</source>
+        <translation>已就绪。Weavela 使用从 Google 下载的副本。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="195"/>
-        <source>Ready. NectarlinkAi uses the ones already on this PC.</source>
-        <translation>已就绪。NectarlinkAi 使用这台电脑上已有的工具。</translation>
+        <source>Ready. Weavela uses the ones already on this PC.</source>
+        <translation>已就绪。Weavela 使用这台电脑上已有的工具。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="206"/>
-        <source>This PC doesn&apos;t have them yet. NectarlinkAi can get them from Google: about 8 MB, kept in NectarlinkAi&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>这台电脑还没有。NectarlinkAi 可以从 Google 下载：约 8 MB，保存在 NectarlinkAi 自己的文件夹中，也用于通过数据线连接手机。</translation>
+        <source>This PC doesn&apos;t have them yet. Weavela can get them from Google: about 8 MB, kept in Weavela&apos;s own folder, and also used to connect phones over a cable.</source>
+        <translation>这台电脑还没有。Weavela 可以从 Google 下载：约 8 MB，保存在 Weavela 自己的文件夹中，也用于通过数据线连接手机。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="214"/>
@@ -13583,18 +13583,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="334"/>
-        <source>Install NectarlinkAi</source>
-        <translation>安装 NectarlinkAi</translation>
+        <source>Install Weavela</source>
+        <translation>安装 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="344"/>
-        <source>NectarlinkAi %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarlinkAi %1 来自它在 GitHub 上的官方发布版本，发送到手机前会经过校验。</translation>
+        <source>Weavela %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>Weavela %1 来自它在 GitHub 上的官方发布版本，发送到手机前会经过校验。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="345"/>
-        <source>NectarlinkAi comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarlinkAi 来自它在 GitHub 上的官方发布版本，发送到手机前会经过校验。</translation>
+        <source>Weavela comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
+        <translation>Weavela 来自它在 GitHub 上的官方发布版本，发送到手机前会经过校验。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="615"/>
@@ -13608,18 +13608,18 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="620"/>
-        <source>NectarlinkAi isn&apos;t on it yet</source>
-        <translation>还没有安装 NectarlinkAi</translation>
+        <source>Weavela isn&apos;t on it yet</source>
+        <translation>还没有安装 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="622"/>
-        <source>has NectarlinkAi %1, %2 is newer</source>
-        <translation>已安装 NectarlinkAi %1，%2 更新</translation>
+        <source>has Weavela %1, %2 is newer</source>
+        <translation>已安装 Weavela %1，%2 更新</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="624"/>
-        <source>has NectarlinkAi %1</source>
-        <translation>已安装 NectarlinkAi %1</translation>
+        <source>has Weavela %1</source>
+        <translation>已安装 Weavela %1</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="639"/>
@@ -13639,13 +13639,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="660"/>
-        <source>Downloading NectarlinkAi… %1%</source>
-        <translation>正在下载 NectarlinkAi… %1%</translation>
+        <source>Downloading Weavela… %1%</source>
+        <translation>正在下载 Weavela… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="661"/>
-        <source>Getting NectarlinkAi…</source>
-        <translation>正在获取 NectarlinkAi…</translation>
+        <source>Getting Weavela…</source>
+        <translation>正在获取 Weavela…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="663"/>
@@ -13664,8 +13664,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="708"/>
-        <source>NectarlinkAi %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarlinkAi %1 已安装，正在手机上打开。请在那里完成设置，然后在首页与这台电脑配对。</translation>
+        <source>Weavela %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
+        <translation>Weavela %1 已安装，正在手机上打开。请在那里完成设置，然后在首页与这台电脑配对。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="721"/>
@@ -13684,8 +13684,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="770"/>
-        <source>Remove the NectarlinkAi on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>要删除 %1 上的 NectarlinkAi 及其保存的所有内容（包括已配对的电脑）吗？此操作无法撤销。</translation>
+        <source>Remove the Weavela on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
+        <translation>要删除 %1 上的 Weavela 及其保存的所有内容（包括已配对的电脑）吗？此操作无法撤销。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="776"/>
@@ -13712,8 +13712,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="775"/>
-        <source>Update NectarlinkAi on %1 to use its microphone.</source>
-        <translation>请更新 %1 上的 NectarlinkAi 以使用其麦克风。</translation>
+        <source>Update Weavela on %1 to use its microphone.</source>
+        <translation>请更新 %1 上的 Weavela 以使用其麦克风。</translation>
     </message>
 </context>
 <context>
@@ -13740,8 +13740,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="780"/>
-        <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarlinkAi app on the phone.</source>
-        <translation>手机未与此电脑共享该内容。请在手机上的 NectarlinkAi 应用中允许。</translation>
+        <source>The phone doesn&apos;t share that with this PC. Allow it in the Weavela app on the phone.</source>
+        <translation>手机未与此电脑共享该内容。请在手机上的 Weavela 应用中允许。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="781"/>
@@ -13879,13 +13879,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="425"/>
-        <source>Allow this PC to browse files in the NectarlinkAi app on the phone, then try again.</source>
-        <translation>请在手机上的 NectarlinkAi 应用中允许此电脑浏览文件，然后重试。</translation>
+        <source>Allow this PC to browse files in the Weavela app on the phone, then try again.</source>
+        <translation>请在手机上的 Weavela 应用中允许此电脑浏览文件，然后重试。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="426"/>
-        <source>Grant access to files in the NectarlinkAi app on %1.</source>
-        <translation>请在 %1 上的 NectarlinkAi 应用中授予文件访问权限。</translation>
+        <source>Grant access to files in the Weavela app on %1.</source>
+        <translation>请在 %1 上的 Weavela 应用中授予文件访问权限。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="427"/>
@@ -13922,8 +13922,8 @@ What it needs
     <name>PhonePictureRow</name>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="44"/>
-        <source>Needs NectarlinkAi 0.1.7 on the phone.</source>
-        <translation>需要手机上安装 NectarlinkAi 0.1.7。</translation>
+        <source>Needs Weavela 0.1.7 on the phone.</source>
+        <translation>需要手机上安装 Weavela 0.1.7。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="45"/>
@@ -14050,8 +14050,8 @@ What it needs
     <name>PhoneSound</name>
     <message>
         <location filename="rust_strings.h" line="782"/>
-        <source>%1 couldn&apos;t ask to share its sound. Check that NectarlinkAi can show notifications on the phone.</source>
-        <translation>%1 无法请求共享声音。请检查手机上的 NectarlinkAi 是否可以显示通知。</translation>
+        <source>%1 couldn&apos;t ask to share its sound. Check that Weavela can show notifications on the phone.</source>
+        <translation>%1 无法请求共享声音。请检查手机上的 Weavela 是否可以显示通知。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="783"/>
@@ -14065,8 +14065,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="785"/>
-        <source>Update NectarlinkAi on %1 to play its sound here.</source>
-        <translation>请在 %1 上更新 NectarlinkAi，以在此播放其声音。</translation>
+        <source>Update Weavela on %1 to play its sound here.</source>
+        <translation>请在 %1 上更新 Weavela，以在此播放其声音。</translation>
     </message>
 </context>
 <context>
@@ -14118,8 +14118,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="795"/>
-        <source>Update NectarlinkAi on %1 to back up its photos.</source>
-        <translation>请在 %1 上更新 NectarlinkAi 以备份其照片。</translation>
+        <source>Update Weavela on %1 to back up its photos.</source>
+        <translation>请在 %1 上更新 Weavela 以备份其照片。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="796"/>
@@ -14222,8 +14222,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="829"/>
-        <source>Update NectarlinkAi on the phone to move originals. You can still save a copy.</source>
-        <translation>请更新手机上的 NectarlinkAi 以移动原始文件。你仍然可以保存副本。</translation>
+        <source>Update Weavela on the phone to move originals. You can still save a copy.</source>
+        <translation>请更新手机上的 Weavela 以移动原始文件。你仍然可以保存副本。</translation>
     </message>
     <message>
         <source>Saved %1 to %2.</source>
@@ -14290,12 +14290,12 @@ What it needs
         <translation>无法复制照片。它在 %1 中。</translation>
     </message>
     <message>
-        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Nectarlink.</source>
-        <translation type="vanished">%2 项中有 %1 项无法移动到 %3。它们在 Downloads\Nectarlink 中。</translation>
+        <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Weavela.</source>
+        <translation type="vanished">%2 项中有 %1 项无法移动到 %3。它们在 Downloads\Weavela 中。</translation>
     </message>
     <message>
-        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
-        <translation type="vanished">无法复制照片。它在 Downloads\Nectarlink 中。</translation>
+        <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Weavela.</source>
+        <translation type="vanished">无法复制照片。它在 Downloads\Weavela 中。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="801"/>
@@ -14856,8 +14856,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="835"/>
-        <source>Update NectarlinkAi on %1 to play on it.</source>
-        <translation>请更新 %1 上的 NectarlinkAi 以在其上播放。</translation>
+        <source>Update Weavela on %1 to play on it.</source>
+        <translation>请更新 %1 上的 Weavela 以在其上播放。</translation>
     </message>
 </context>
 <context>
@@ -14948,8 +14948,8 @@ What it needs
     <message>
         <location filename="../qml/components/QuitRow.qml" line="31"/>
         <location filename="../qml/components/QuitRow.qml" line="59"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>退出 NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>退出 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitRow.qml" line="32"/>
@@ -14961,8 +14961,8 @@ What it needs
     <name>QuitSheet</name>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="23"/>
-        <source>Quit NectarlinkAi?</source>
-        <translation>退出 NectarlinkAi？</translation>
+        <source>Quit Weavela?</source>
+        <translation>退出 Weavela？</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="48"/>
@@ -15424,8 +15424,8 @@ What it needs
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../qml/components/ReportSheet.qml" line="120"/>
-        <source>What part of NectarlinkAi?</source>
-        <translation>NectarlinkAi 的哪个部分？</translation>
+        <source>What part of Weavela?</source>
+        <translation>Weavela 的哪个部分？</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="124"/>
@@ -15456,8 +15456,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="216"/>
-        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarlinkAi, only what you wrote above.</source>
-        <translation>这就是报告的全部内容。它会在 GitHub 上公开。其中没有来自 NectarlinkAi 的名称、消息、文件、号码或地址，只有你在上面写的内容。</translation>
+        <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from Weavela, only what you wrote above.</source>
+        <translation>这就是报告的全部内容。它会在 GitHub 上公开。其中没有来自 Weavela 的名称、消息、文件、号码或地址，只有你在上面写的内容。</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="224"/>
@@ -15516,8 +15516,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="315"/>
-        <source>NectarlinkAi couldn&apos;t reach the report service. It will send the report later by itself.</source>
-        <translation>NectarlinkAi 无法连接报告服务。稍后会自动发送报告。</translation>
+        <source>Weavela couldn&apos;t reach the report service. It will send the report later by itself.</source>
+        <translation>Weavela 无法连接报告服务。稍后会自动发送报告。</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="316"/>
@@ -15602,13 +15602,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="878"/>
-        <source>Send to %1 with NectarlinkAi</source>
-        <translation>用 NectarlinkAi 发送到 %1</translation>
+        <source>Send to %1 with Weavela</source>
+        <translation>用 Weavela 发送到 %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="879"/>
-        <source>Send with NectarlinkAi</source>
-        <translation>用 NectarlinkAi 发送</translation>
+        <source>Send with Weavela</source>
+        <translation>用 Weavela 发送</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="880"/>
@@ -15652,8 +15652,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="874"/>
-        <source>Files are turned off for this device. Turn them on in NectarlinkAi.</source>
-        <translation>已为此设备关闭文件。请在 NectarlinkAi 中开启。</translation>
+        <source>Files are turned off for this device. Turn them on in Weavela.</source>
+        <translation>已为此设备关闭文件。请在 Weavela 中开启。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="877"/>
@@ -15682,8 +15682,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="876"/>
-        <source>Pair your phone in NectarlinkAi to share with it.</source>
-        <translation>请先在 NectarlinkAi 中配对手机，才能分享到它。</translation>
+        <source>Pair your phone in Weavela to share with it.</source>
+        <translation>请先在 Weavela 中配对手机，才能分享到它。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="882"/>
@@ -15851,8 +15851,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="144"/>
-        <source>Needs a newer NectarlinkAi on %1</source>
-        <translation>需要 %1 上较新的 NectarlinkAi</translation>
+        <source>Needs a newer Weavela on %1</source>
+        <translation>需要 %1 上较新的 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="146"/>
@@ -15976,8 +15976,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4815"/>
-        <source>Keep NectarlinkAi windows, mirrored screens, and popups out of screen shares and screenshots.</source>
-        <translation>在屏幕共享和截图中不显示 NectarlinkAi 窗口、镜像画面和弹出窗口。</translation>
+        <source>Keep Weavela windows, mirrored screens, and popups out of screen shares and screenshots.</source>
+        <translation>在屏幕共享和截图中不显示 Weavela 窗口、镜像画面和弹出窗口。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5132"/>
@@ -16089,8 +16089,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5629"/>
-        <source>Support NectarlinkAi</source>
-        <translation>支持 NectarlinkAi</translation>
+        <source>Support Weavela</source>
+        <translation>支持 Weavela</translation>
     </message>
     <message>
         <source>Help keep it going</source>
@@ -16432,8 +16432,8 @@ What it needs
         <translation>界面大小</translation>
     </message>
     <message>
-        <source>Makes text and everything else bigger. Applies when you restart NectarlinkAi.</source>
-        <translation type="vanished">放大文字和其他所有内容。重启 NectarlinkAi 后生效。</translation>
+        <source>Makes text and everything else bigger. Applies when you restart Weavela.</source>
+        <translation type="vanished">放大文字和其他所有内容。重启 Weavela 后生效。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3412"/>
@@ -16519,8 +16519,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3879"/>
-        <source>NectarlinkAi follows Windows unless you pick one.</source>
-        <translation>除非你另行选择，NectarlinkAi 会跟随 Windows 的语言。</translation>
+        <source>Weavela follows Windows unless you pick one.</source>
+        <translation>除非你另行选择，Weavela 会跟随 Windows 的语言。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3369"/>
@@ -17345,8 +17345,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1595"/>
-        <source>Pause pop-ups on Home stays on until you resume them, even when NectarlinkAi or the PC restarts.</source>
-        <translation>主页上的“暂停弹窗”会一直有效，直到你恢复，即使 NectarlinkAi 或电脑重启。</translation>
+        <source>Pause pop-ups on Home stays on until you resume them, even when Weavela or the PC restarts.</source>
+        <translation>主页上的“暂停弹窗”会一直有效，直到你恢复，即使 Weavela 或电脑重启。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1606"/>
@@ -17962,8 +17962,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5209"/>
-        <source>Applies when NectarlinkAi restarts.</source>
-        <translation>NectarlinkAi 重启后生效。</translation>
+        <source>Applies when Weavela restarts.</source>
+        <translation>Weavela 重启后生效。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5211"/>
@@ -17972,8 +17972,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5212"/>
-        <source>Off: NectarlinkAi never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
-        <translation>关闭后：NectarlinkAi 不会向连接数据线的手机请求 USB 调试。Wi-Fi 照常可用。</translation>
+        <source>Off: Weavela never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
+        <translation>关闭后：Weavela 不会向连接数据线的手机请求 USB 调试。Wi-Fi 照常可用。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5239"/>
@@ -18093,8 +18093,8 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5379"/>
         <location filename="../qml/pages/SettingsPage.qml" line="5565"/>
-        <source>NectarlinkAi %1</source>
-        <translation>NectarlinkAi %1</translation>
+        <source>Weavela %1</source>
+        <translation>Weavela %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5566"/>
@@ -18194,8 +18194,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5603"/>
-        <source>Follow me. I post what&apos;s coming to NectarlinkAi and other things I make.</source>
-        <translation>关注我。我会在那里发布 NectarlinkAi 接下来的内容和我做的其他东西。</translation>
+        <source>Follow me. I post what&apos;s coming to Weavela and other things I make.</source>
+        <translation>关注我。我会在那里发布 Weavela 接下来的内容和我做的其他东西。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5616"/>
@@ -18209,8 +18209,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5630"/>
-        <source>NectarlinkAi is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarlinkAi 免费且开源。如果它让你的日子轻松了一点，可以支持它继续走下去。谢谢！</translation>
+        <source>Weavela is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
+        <translation>Weavela 免费且开源。如果它让你的日子轻松了一点，可以支持它继续走下去。谢谢！</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5635"/>
@@ -18336,8 +18336,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6117"/>
-        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarlinkAi never sees them.</source>
-        <translation>此电脑以前连接过的 Wi-Fi 网络。密码由系统保存，NectarlinkAi 不会看到。</translation>
+        <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; Weavela never sees them.</source>
+        <translation>此电脑以前连接过的 Wi-Fi 网络。密码由系统保存，Weavela 不会看到。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6118"/>
@@ -18346,8 +18346,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6120"/>
-        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarlinkAi never sees them.</source>
-        <translation>此电脑以前连接过的 Wi-Fi 网络。密码由 Windows 保存，NectarlinkAi 不会看到。</translation>
+        <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; Weavela never sees them.</source>
+        <translation>此电脑以前连接过的 Wi-Fi 网络。密码由 Windows 保存，Weavela 不会看到。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6121"/>
@@ -18388,8 +18388,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3880"/>
-        <source>NectarlinkAi follows the system unless you pick one.</source>
-        <translation>除非你另行选择，NectarlinkAi 会跟随系统语言。</translation>
+        <source>Weavela follows the system unless you pick one.</source>
+        <translation>除非你另行选择，Weavela 会跟随系统语言。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2092"/>
@@ -18633,8 +18633,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
-        <source>Use it as this PC&apos;s camera, as NectarlinkAi Webcam.</source>
-        <translation>用作这台电脑的摄像头，即 NectarlinkAi Webcam。</translation>
+        <source>Use it as this PC&apos;s camera, as Weavela Webcam.</source>
+        <translation>用作这台电脑的摄像头，即 Weavela Webcam。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -18968,8 +18968,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3317"/>
-        <source>Makes everything bigger, text included. Applies when you restart NectarlinkAi.</source>
-        <translation>放大所有内容，包括文字。重新启动 NectarlinkAi 后生效。</translation>
+        <source>Makes everything bigger, text included. Applies when you restart Weavela.</source>
+        <translation>放大所有内容，包括文字。重新启动 Weavela 后生效。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3335"/>
@@ -19256,8 +19256,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5463"/>
-        <source>It&apos;s the same for everyone who uses NectarlinkAi on this PC.</source>
-        <translation>此电脑上所有使用 NectarlinkAi 的人都使用同一渠道。</translation>
+        <source>It&apos;s the same for everyone who uses Weavela on this PC.</source>
+        <translation>此电脑上所有使用 Weavela 的人都使用同一渠道。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5467"/>
@@ -19306,8 +19306,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5874"/>
-        <source>The phone asks once to let this PC in. NectarlinkAi there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>手机会询问一次是否允许这台电脑访问。手机上的 NectarlinkAi 还需要“所有文件访问权限”，或在“仅选定的文件夹”中加入此文件夹。</translation>
+        <source>The phone asks once to let this PC in. Weavela there also needs All files access, or this folder under Selected folders only.</source>
+        <translation>手机会询问一次是否允许这台电脑访问。手机上的 Weavela 还需要“所有文件访问权限”，或在“仅选定的文件夹”中加入此文件夹。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6267"/>
@@ -19478,8 +19478,8 @@ What it needs
         <translation type="vanished">右键仍会打开菜单，其中也有“正在播放”。</translation>
     </message>
     <message>
-        <source>Open NectarlinkAi</source>
-        <translation type="vanished">打开 NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation type="vanished">打开 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4005"/>
@@ -19658,13 +19658,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="70"/>
-        <source>Needs NectarlinkAi in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>需要将 NectarlinkAi 安装在默认文件夹 Program Files 中。请重新安装到该位置后再使用；你的设置和配对会保留。</translation>
+        <source>Needs Weavela in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
+        <translation>需要将 Weavela 安装在默认文件夹 Program Files 中。请重新安装到该位置后再使用；你的设置和配对会保留。</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="143"/>
-        <source>Windows only loads this from NectarlinkAi in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
-        <translation>Windows 只会从 Program Files 中的 NectarlinkAi 加载此功能。请重新安装到默认文件夹，然后关闭再打开此开关。</translation>
+        <source>Windows only loads this from Weavela in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
+        <translation>Windows 只会从 Program Files 中的 Weavela 加载此功能。请重新安装到默认文件夹，然后关闭再打开此开关。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2809"/>
@@ -19674,8 +19674,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2811"/>
-        <source>Pressing Play in NectarlinkAi pauses whatever else is playing on this PC and your phones.</source>
-        <translation>在 NectarlinkAi 中按播放时，会暂停本机和手机上正在播放的其他内容。</translation>
+        <source>Pressing Play in Weavela pauses whatever else is playing on this PC and your phones.</source>
+        <translation>在 Weavela 中按播放时，会暂停本机和手机上正在播放的其他内容。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2823"/>
@@ -19757,8 +19757,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="245"/>
-        <source>Quit NectarlinkAi</source>
-        <translation>退出 NectarlinkAi</translation>
+        <source>Quit Weavela</source>
+        <translation>退出 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="246"/>
@@ -19813,8 +19813,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1575"/>
-        <source>Change this in NectarlinkAi on %1</source>
-        <translation>请在 %1 上的 NectarlinkAi 中更改</translation>
+        <source>Change this in Weavela on %1</source>
+        <translation>请在 %1 上的 Weavela 中更改</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1576"/>
@@ -19856,8 +19856,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="895"/>
-        <source>Couldn&apos;t uninstall NectarlinkAi: %1</source>
-        <translation>无法卸载 NectarlinkAi：%1</translation>
+        <source>Couldn&apos;t uninstall Weavela: %1</source>
+        <translation>无法卸载 Weavela：%1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="900"/>
@@ -19886,8 +19886,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="906"/>
-        <source>The uninstaller is missing. Reinstall NectarlinkAi, then uninstall it.</source>
-        <translation>缺少卸载程序。请重新安装 NectarlinkAi，然后再卸载。</translation>
+        <source>The uninstaller is missing. Reinstall Weavela, then uninstall it.</source>
+        <translation>缺少卸载程序。请重新安装 Weavela，然后再卸载。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="907"/>
@@ -19921,8 +19921,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="892"/>
-        <source>Closing NectarlinkAi</source>
-        <translation>正在关闭 NectarlinkAi</translation>
+        <source>Closing Weavela</source>
+        <translation>正在关闭 Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="893"/>
@@ -19969,18 +19969,18 @@ What it needs
     <name>SetupWindow</name>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>Uninstall NectarlinkAi</source>
-        <translation>卸载 NectarlinkAi</translation>
+        <source>Uninstall Weavela</source>
+        <translation>卸载 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="54"/>
-        <source>NectarlinkAi Setup</source>
-        <translation>NectarlinkAi 安装程序</translation>
+        <source>Weavela Setup</source>
+        <translation>Weavela 安装程序</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="70"/>
-        <source>Install NectarlinkAi in</source>
-        <translation>将 NectarlinkAi 安装到</translation>
+        <source>Install Weavela in</source>
+        <translation>将 Weavela 安装到</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="123"/>
@@ -19992,13 +19992,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="191"/>
-        <source>NectarlinkAi</source>
-        <translation>NectarlinkAi</translation>
+        <source>Weavela</source>
+        <translation>Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
-        <source>Couldn&apos;t uninstall NectarlinkAi</source>
-        <translation>无法卸载 NectarlinkAi</translation>
+        <source>Couldn&apos;t uninstall Weavela</source>
+        <translation>无法卸载 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="220"/>
@@ -20007,28 +20007,28 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="222"/>
-        <source>Uninstalling NectarlinkAi</source>
-        <translation>正在卸载 NectarlinkAi</translation>
+        <source>Uninstalling Weavela</source>
+        <translation>正在卸载 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
-        <source>Updating NectarlinkAi</source>
-        <translation>正在更新 NectarlinkAi</translation>
+        <source>Updating Weavela</source>
+        <translation>正在更新 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="224"/>
-        <source>Installing NectarlinkAi</source>
-        <translation>正在安装 NectarlinkAi</translation>
+        <source>Installing Weavela</source>
+        <translation>正在安装 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="225"/>
-        <source>Uninstall NectarlinkAi?</source>
-        <translation>要卸载 NectarlinkAi 吗？</translation>
+        <source>Uninstall Weavela?</source>
+        <translation>要卸载 Weavela 吗？</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="240"/>
-        <source>Sorry to see you go. This uninstalls NectarlinkAi and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>很遗憾你要离开。这会卸载 NectarlinkAi，并删除这台电脑上的设置和配对。你收到的文件仍保留在 %1。</translation>
+        <source>Sorry to see you go. This uninstalls Weavela and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
+        <translation>很遗憾你要离开。这会卸载 Weavela，并删除这台电脑上的设置和配对。你收到的文件仍保留在 %1。</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="242"/>
@@ -20077,8 +20077,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="302"/>
-        <source>Keep NectarlinkAi</source>
-        <translation>保留 NectarlinkAi</translation>
+        <source>Keep Weavela</source>
+        <translation>保留 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="360"/>
@@ -20108,13 +20108,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarlinkAi is uninstalled</source>
-        <translation>NectarlinkAi 已卸载</translation>
+        <source>Weavela is uninstalled</source>
+        <translation>Weavela 已卸载</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="473"/>
-        <source>NectarlinkAi is ready</source>
-        <translation>NectarlinkAi 已就绪</translation>
+        <source>Weavela is ready</source>
+        <translation>Weavela 已就绪</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="485"/>
@@ -20138,13 +20138,13 @@ What it needs
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="535"/>
-        <source>Open NectarlinkAi</source>
-        <translation>打开 NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>打开 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="595"/>
-        <source>NectarlinkAi goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarlinkAi 将安装到 Program Files 或你选择的文件夹，供本机所有用户使用。安装程序还会：</translation>
+        <source>Weavela goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
+        <translation>Weavela 将安装到 Program Files 或你选择的文件夹，供本机所有用户使用。安装程序还会：</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="597"/>
@@ -20152,8 +20152,8 @@ What it needs
         <translation>在只有管理员能更改该文件夹时，添加一个无需管理员提示即可安装更新的任务</translation>
     </message>
     <message>
-        <source>NectarlinkAi goes into Program Files for everyone on this PC. Setup also:</source>
-        <translation type="vanished">NectarlinkAi 将安装到 Program Files，供本机所有用户使用。安装程序还会：</translation>
+        <source>Weavela goes into Program Files for everyone on this PC. Setup also:</source>
+        <translation type="vanished">Weavela 将安装到 Program Files，供本机所有用户使用。安装程序还会：</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="596"/>
@@ -20193,8 +20193,8 @@ What it needs
     <name>ShelfWindow</name>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="16"/>
-        <source>NectarlinkAi Shelf</source>
-        <translation>NectarlinkAi Shelf</translation>
+        <source>Weavela Shelf</source>
+        <translation>Weavela Shelf</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="53"/>
@@ -20431,8 +20431,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="311"/>
-        <source>Enjoying NectarlinkAi?</source>
-        <translation>喜欢 NectarlinkAi 吗？</translation>
+        <source>Enjoying Weavela?</source>
+        <translation>喜欢 Weavela 吗？</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="321"/>
@@ -20459,13 +20459,13 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="918"/>
-        <source>On the phone, allow All files access for NectarlinkAi.</source>
-        <translation>请在手机上为 NectarlinkAi 开启“所有文件访问权限”。</translation>
+        <source>On the phone, allow All files access for Weavela.</source>
+        <translation>请在手机上为 Weavela 开启“所有文件访问权限”。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="919"/>
-        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarlinkAi.</source>
-        <translation>请在手机的 NectarlinkAi 中打开“在文件资源管理器中浏览此手机的存储”。</translation>
+        <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in Weavela.</source>
+        <translation>请在手机的 Weavela 中打开“在文件资源管理器中浏览此手机的存储”。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="920"/>
@@ -20953,8 +20953,8 @@ What it needs
     <name>Transfers</name>
     <message>
         <location filename="rust_strings.h" line="955"/>
-        <source>Accept in NectarlinkAi to save to %1</source>
-        <translation>在 NectarlinkAi 中接受即可保存到 %1</translation>
+        <source>Accept in Weavela to save to %1</source>
+        <translation>在 Weavela 中接受即可保存到 %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="957"/>
@@ -21002,16 +21002,16 @@ What it needs
         <translation>为接收文件选择的文件夹不可用，因此保存到 %1。请检查 设置 › 文件与同步。</translation>
     </message>
     <message>
-        <source>Accept in NectarlinkAi to save to Downloads\Nectarlink</source>
-        <translation type="vanished">在 NectarlinkAi 中接受即可保存到 Downloads\Nectarlink</translation>
+        <source>Accept in Weavela to save to Downloads\Weavela</source>
+        <translation type="vanished">在 Weavela 中接受即可保存到 Downloads\Weavela</translation>
     </message>
     <message>
-        <source>From %1, opened from Downloads\Nectarlink</source>
-        <translation type="vanished">来自 %1，已从 Downloads\Nectarlink 打开</translation>
+        <source>From %1, opened from Downloads\Weavela</source>
+        <translation type="vanished">来自 %1，已从 Downloads\Weavela 打开</translation>
     </message>
     <message>
-        <source>From %1, saved in Downloads\Nectarlink</source>
-        <translation type="vanished">来自 %1，已保存到 Downloads\Nectarlink</translation>
+        <source>From %1, saved in Downloads\Weavela</source>
+        <translation type="vanished">来自 %1，已保存到 Downloads\Weavela</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="951"/>
@@ -21051,8 +21051,8 @@ What it needs
     <name>TrayClickRows</name>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="32"/>
-        <source>Open NectarlinkAi</source>
-        <translation>打开 NectarlinkAi</translation>
+        <source>Open Weavela</source>
+        <translation>打开 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="33"/>
@@ -21233,28 +21233,28 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="969"/>
-        <source>NectarlinkAi %1 is available</source>
-        <translation>NectarlinkAi %1 已发布</translation>
+        <source>Weavela %1 is available</source>
+        <translation>Weavela %1 已发布</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="970"/>
-        <source>NectarlinkAi %1 is available.</source>
-        <translation>NectarlinkAi %1 已发布。</translation>
+        <source>Weavela %1 is available.</source>
+        <translation>Weavela %1 已发布。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="971"/>
-        <source>NectarlinkAi is still on the version you had. Try again from Settings.</source>
-        <translation>NectarlinkAi 仍是原来的版本。请在设置中重试。</translation>
+        <source>Weavela is still on the version you had. Try again from Settings.</source>
+        <translation>Weavela 仍是原来的版本。请在设置中重试。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="972"/>
-        <source>NectarlinkAi is up to date.</source>
-        <translation>NectarlinkAi 已是最新版本。</translation>
+        <source>Weavela is up to date.</source>
+        <translation>Weavela 已是最新版本。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="973"/>
-        <source>NectarlinkAi is updated to %1</source>
-        <translation>NectarlinkAi 已更新到 %1</translation>
+        <source>Weavela is updated to %1</source>
+        <translation>Weavela 已更新到 %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="974"/>
@@ -21293,8 +21293,8 @@ What it needs
     </message>
     <message>
         <location filename="rust_strings.h" line="981"/>
-        <source>The update is installed. Restart NectarlinkAi to use it.</source>
-        <translation>更新已安装。请重新启动 NectarlinkAi 以使用新版本。</translation>
+        <source>The update is installed. Restart Weavela to use it.</source>
+        <translation>更新已安装。请重新启动 Weavela 以使用新版本。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="984"/>
@@ -21503,8 +21503,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1558"/>
-        <source>Keep NectarlinkAi ready in the system tray when you sign in.</source>
-        <translation>登录后让 NectarlinkAi 常驻系统托盘待命。</translation>
+        <source>Keep Weavela ready in the system tray when you sign in.</source>
+        <translation>登录后让 Weavela 常驻系统托盘待命。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1617"/>
@@ -21548,8 +21548,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
-        <source>Welcome to NectarlinkAi</source>
-        <translation>欢迎使用 NectarlinkAi</translation>
+        <source>Welcome to Weavela</source>
+        <translation>欢迎使用 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -21558,8 +21558,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
-        <source>Install NectarlinkAi on your phone</source>
-        <translation>在手机上安装 NectarlinkAi</translation>
+        <source>Install Weavela on your phone</source>
+        <translation>在手机上安装 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -21598,8 +21598,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
-        <source>Scan the QR code from the NectarlinkAi Android app, or pick your phone from nearby devices.</source>
-        <translation>用 NectarlinkAi 安卓应用扫描二维码，或从附近设备中选择你的手机。</translation>
+        <source>Scan the QR code from the Weavela Android app, or pick your phone from nearby devices.</source>
+        <translation>用 Weavela 安卓应用扫描二维码，或从附近设备中选择你的手机。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -21758,8 +21758,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1474"/>
-        <source>macOS asks the first time NectarlinkAi shows one. Change it any time in System Settings › Notifications.</source>
-        <translation>NectarlinkAi 第一次显示通知时 macOS 会询问。可随时在“系统设置 › 通知”中更改。</translation>
+        <source>macOS asks the first time Weavela shows one. Change it any time in System Settings › Notifications.</source>
+        <translation>Weavela 第一次显示通知时 macOS 会询问。可随时在“系统设置 › 通知”中更改。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1477"/>
@@ -21778,8 +21778,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1481"/>
-        <source>Notifications are off for NectarlinkAi in Windows Settings.</source>
-        <translation>Windows 设置中已关闭 NectarlinkAi 的通知。</translation>
+        <source>Notifications are off for Weavela in Windows Settings.</source>
+        <translation>Windows 设置中已关闭 Weavela 的通知。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1496"/>
@@ -21793,8 +21793,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1557"/>
-        <source>Keep NectarlinkAi ready in the menu bar when you log in.</source>
-        <translation>登录后让 NectarlinkAi 在菜单栏中待命。</translation>
+        <source>Keep Weavela ready in the menu bar when you log in.</source>
+        <translation>登录后让 Weavela 在菜单栏中待命。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1616"/>
@@ -21823,8 +21823,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1659"/>
-        <source>Open the NectarlinkAi Android app whenever you are ready to scan the QR code.</source>
-        <translation>准备好扫描二维码时，打开 NectarlinkAi 安卓应用。</translation>
+        <source>Open the Weavela Android app whenever you are ready to scan the QR code.</source>
+        <translation>准备好扫描二维码时，打开 Weavela 安卓应用。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1664"/>
@@ -21833,8 +21833,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1669"/>
-        <source>Browse every feature in NectarlinkAi, see what permissions it needs, and jump straight to it.</source>
-        <translation>浏览 NectarlinkAi 的所有功能，查看所需权限，并直接跳转。</translation>
+        <source>Browse every feature in Weavela, see what permissions it needs, and jump straight to it.</source>
+        <translation>浏览 Weavela 的所有功能，查看所需权限，并直接跳转。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1745"/>
@@ -21894,13 +21894,13 @@ What it needs
     <name>WelcomePage</name>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
-        <source>Welcome to NectarlinkAi</source>
-        <translation>欢迎使用 NectarlinkAi</translation>
+        <source>Welcome to Weavela</source>
+        <translation>欢迎使用 Weavela</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
-        <source>NectarlinkAi couldn&apos;t start.</source>
-        <translation>NectarlinkAi 无法启动。</translation>
+        <source>Weavela couldn&apos;t start.</source>
+        <translation>Weavela 无法启动。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>
@@ -21981,8 +21981,8 @@ What it needs
     <name>YourReportsSheet</name>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="27"/>
-        <source>NectarlinkAi</source>
-        <translation>NectarlinkAi</translation>
+        <source>Weavela</source>
+        <translation>Weavela</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="28"/>
@@ -22006,8 +22006,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="77"/>
-        <source>Reports sent from NectarlinkAi stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
-        <translation>从 NectarlinkAi 发送的报告及其回复会在这里保留 30 天。你无需 GitHub 账号就能在这里回复。回复和报告一样会公开在 GitHub 上。</translation>
+        <source>Reports sent from Weavela stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
+        <translation>从 Weavela 发送的报告及其回复会在这里保留 30 天。你无需 GitHub 账号就能在这里回复。回复和报告一样会公开在 GitHub 上。</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="84"/>
@@ -22051,8 +22051,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="201"/>
-        <source>This report was sent before replies from NectarlinkAi, so answer it on GitHub.</source>
-        <translation>这份报告发送时还不能在 NectarlinkAi 中回复，请在 GitHub 上回复。</translation>
+        <source>This report was sent before replies from Weavela, so answer it on GitHub.</source>
+        <translation>这份报告发送时还不能在 Weavela 中回复，请在 GitHub 上回复。</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="226"/>

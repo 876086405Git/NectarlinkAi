@@ -9,7 +9,7 @@ import org.junit.Test
 
 /** What a PC may have the helper do to the phone's apps (#762), and what it may never touch. */
 class AppManageContractTest {
-    private val c = NectarlinkServiceContract
+    private val c = WeavelaServiceContract
 
     @Test
     fun eachActionIsOneFixedCommandForTheMainUser() {
@@ -41,7 +41,7 @@ class AppManageContractTest {
     }
 
     @Test
-    fun theAppsAndroidAndNectarLinkNeedAreNeverStoppedClearedOrTurnedOff() {
+    fun theAppsAndroidAndWeavelaNeedAreNeverStoppedClearedOrTurnedOff() {
         val mustStay = listOf(
             "com.android.systemui",
             "com.android.settings",

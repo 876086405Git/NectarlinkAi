@@ -1,6 +1,6 @@
 [package]
 name = "nectarlink-pam-unlock"
-description = "Linux-PAM verifier and enrollment tool for NectarLink phone unlock"
+description = "Linux-PAM verifier and enrollment tool for Weavela phone unlock"
 license = "GPL-3.0-or-later"
 version.workspace = true
 edition.workspace = true

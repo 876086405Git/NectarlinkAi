@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to NectarLink. Versions follow
+All notable changes to Weavela. Versions follow
 [semantic versioning](https://semver.org); before 1.0, a minor version may
 change things that need a step from you, and its notes say so.
 
@@ -38,7 +38,7 @@ change things that need a step from you, and its notes say so.
   keeps gyroscope aiming active without holding a finger down, so you can move the pointer and
   click **Left** and **Right** with one hand. Two-finger scrolling still pauses the pointer, and
   **Keep aiming** turns off on its own if you leave the app or lock the phone.
-- **NectarLink in Traditional Chinese.** The phone and the PC apps speak Traditional Chinese
+- **Weavela in Traditional Chinese.** The phone and the PC apps speak Traditional Chinese
   (繁體中文), with Taiwan's terms. It's picked for you on a phone or PC set to Traditional
   Chinese (Taiwan, Hong Kong or Macau), or under Settings › Appearance › Language. Thanks to
   [@GazCore](https://github.com/GazCore) for the whole translation
@@ -133,7 +133,7 @@ change things that need a step from you, and its notes say so.
   opens the setting. While Nectar Island shows a call where you can see it, it doesn't ring as a
   notification as well.
 - **Nectar Island in the Mac's menu bar.** On a Mac the Island lives in the menu bar, the way
-  macOS shows its own Live Activities: NectarLink's icon shows a call's time, a transfer's
+  macOS shows its own Live Activities: Weavela's icon shows a call's time, a transfer's
   percentage, or a small note while something plays, and a click opens the Island's card under
   it. A ringing call opens the card by itself, or rings as a notification when the icon can't be
   seen. It's on by default; switch off **Nectar Island** in **Settings › General** to turn it off,
@@ -153,7 +153,7 @@ change things that need a step from you, and its notes say so.
   typing from your PC** on the phone. Thanks to [@Marigo001](https://github.com/Marigo001) for
   asking ([#921](https://github.com/thtbee/nectarlink/issues/921)).
 - **A tray icon just for what's playing, on Windows and Linux.** Turn on **Media tray icon** in
-  **Settings › General** for a second tray icon beside NectarLink's own. Its tooltip says what's
+  **Settings › General** for a second tray icon beside Weavela's own. Its tooltip says what's
   playing and where, on the phone or this PC, and the icon shows Play or Pause. Click it to play
   or pause, middle-click for the next track, or right-click for **Previous**, **Play** or
   **Pause**, **Next** and **Open Now playing**. It goes away when nothing plays, unless you turn
@@ -167,7 +167,7 @@ change things that need a step from you, and its notes say so.
   ([#1067](https://github.com/thtbee/nectarlink/issues/1067)).
 - **The tray remembers the player you used last.** With nothing playing, Play on the media tray
   icon, a tray click set to play or pause, and **Now playing** resume the player you last played,
-  paused or skipped from NectarLink, or picked in **Now playing**, instead of another paused app.
+  paused or skipped from Weavela, or picked in **Now playing**, instead of another paused app.
   A player that starts playing still takes over. Thanks to [@jed84](https://github.com/jed84) for
   asking ([#1083](https://github.com/thtbee/nectarlink/issues/1083)).
 - **Choose what PC media does during a call.** **Media during calls** in **Settings › Calls**
@@ -189,7 +189,7 @@ change things that need a step from you, and its notes say so.
 - **The PC goes quiet while a phone plays its sound.** On Windows, while **Stream PC audio to
   phone**, **Play on phone** or **Sound on phone** sends the PC's sound to a phone, the PC's own
   speakers are muted so you don't hear it twice. They come back as they were when the sound
-  stops, the phone disconnects or NectarLink quits, and at the next start after a crash. Speakers
+  stops, the phone disconnects or Weavela quits, and at the next start after a crash. Speakers
   you had muted stay muted. Turn off **Mute this PC while a phone plays its sound**, now in
   **Settings › Sound and media**, to keep both playing. On Linux it covers Play on phone and Sound
   on phone, as before. Thanks to [@jed84](https://github.com/jed84) for asking
@@ -340,7 +340,7 @@ change things that need a step from you, and its notes say so.
   Ari Knight on Discord for asking.
 - **Photo thumbnails can go when the phone does.** Turn on **Clear photo thumbnails when
   disconnected** in Settings › Storage and privacy and the PC removes a phone's cached photo
-  thumbnails and previews as soon as it disconnects, and any left from last time when NectarLink
+  thumbnails and previews as soon as it disconnects, and any left from last time when Weavela
   starts, for a PC other people use. Off by default. Thanks to
   [@UnnamedPeople-Chin](https://github.com/UnnamedPeople-Chin) and
   [@NotOnepiecePlease](https://github.com/NotOnepiecePlease) ([#844](https://github.com/thtbee/nectarlink/pull/844),
@@ -383,8 +383,8 @@ change things that need a step from you, and its notes say so.
   from the last 2 minutes into the field you're in, without the clipboard. Thanks to
   [@aihehye](https://github.com/aihehye) for the idea
   ([Discussion #744](https://github.com/thtbee/nectarlink/discussions/744)).
-- **Quit NectarLink, on the phone and on the PC.** On the phone, **Quit** in the app's
-  **More options** menu stops NectarLink until you open it again, from its icon or by sharing
+- **Quit Weavela, on the phone and on the PC.** On the phone, **Quit** in the app's
+  **More options** menu stops Weavela until you open it again, from its icon or by sharing
   something to it, so your PCs stop getting its calls, messages and notifications. On the PC,
   quit from the foot of the Settings sidebar, the tray, a right-click on Nectar Island, the
   Command Palette, or Ctrl+Q (Cmd+Q on a Mac). It only asks first when quitting would stop
@@ -393,7 +393,7 @@ change things that need a step from you, and its notes say so.
   ([#815](https://github.com/thtbee/nectarlink/pull/815),
   [#814](https://github.com/thtbee/nectarlink/issues/814)).
 - **Choose what closing the window does.** **When closing the window** in Settings › General keeps
-  NectarLink in the tray or quits it, and takes the place of the Stay in system tray switch with
+  Weavela in the tray or quits it, and takes the place of the Stay in system tray switch with
   the same setting. On a new install, the first close after pairing a phone asks which you want
   ([#814](https://github.com/thtbee/nectarlink/issues/814)).
 - **Nectar Island keeps out of the way.** On Windows, when a window sits under the Island, the
@@ -417,7 +417,7 @@ change things that need a step from you, and its notes say so.
 - **Text a group from the PC.** New message in Messages takes up to 20 people: add each from
   the suggestions, or type a number and press Enter or a comma, and remove one with its chip's
   button. They get one group text (MMS), so everyone sees the replies, and group conversations
-  can be answered from the PC too. Needs NectarLink 0.1.7 on the phone. Thanks to
+  can be answered from the PC too. Needs Weavela 0.1.7 on the phone. Thanks to
   [@UnnamedPeople-Chin](https://github.com/UnnamedPeople-Chin) for the recipient chips and
   [@Nillkerson](https://github.com/Nillkerson) for the idea
   ([#720](https://github.com/thtbee/nectarlink/issues/720),
@@ -463,11 +463,11 @@ change things that need a step from you, and its notes say so.
   mirroring or the webcam, and type on the phone. Call history and photos need **Notifications
   and messages**, as messages do, and each action runs once, never again by itself. It's what
   [@vladikchi](https://github.com/vladikchi)'s
-  [NectarLink plugin for Noctalia](https://github.com/vladikchi/nectarlink-plugins) uses, so the
-  plugin no longer needs a modified NectarLink. The guide has a page for Niri and Noctalia.
+  [Weavela plugin for Noctalia](https://github.com/vladikchi/nectarlink-plugins) uses, so the
+  plugin no longer needs a modified Weavela. The guide has a page for Niri and Noctalia.
   Thanks to [@vladikchi](https://github.com/vladikchi) for the plugin and the write-ups
   ([D511](https://github.com/thtbee/nectarlink/discussions/511)).
-- **Browse the phone's files in NectarLink.** The Photos page has a **Files** view of the phone's
+- **Browse the phone's files in Weavela.** The Photos page has a **Files** view of the phone's
   storage: folders and files with their icons, sizes and dates, breadcrumbs, places for the usual
   folders, sort, and search in the folder. Open a file in the PC's app for it, save files and
   whole folders to the PC, drag files in (or click **Add files**) to send them to the folder shown,
@@ -489,7 +489,7 @@ change things that need a step from you, and its notes say so.
   onto the window still sends them to the phone. Thanks to [@aihehye](https://github.com/aihehye) for
   the idea ([Discussion #845](https://github.com/thtbee/nectarlink/discussions/845)).
 - **Choose what each click on the tray icon does.** Left-click, double-click, middle-click and
-  middle double-click can each open NectarLink, show or hide its window, open the Command
+  middle double-click can each open Weavela, show or hide its window, open the Command
   palette, jump to Messages, Calls, Notifications, Photos, Apps or Deck, show Now playing or the
   Shelf, play or pause, open Send files, show the phone's screen, or do nothing; on Windows a
   click can open the tray menu too. Set them in **Settings › General**. A double-click never runs
@@ -510,7 +510,7 @@ change things that need a step from you, and its notes say so.
   Photos, Deck, Refresh, Scan document, the Features guide and Shortcuts and rules have the
   same icons as everywhere else; the rest of Settings keeps the icons it has today.
 - **App icons and Remove in the per-app notification list.** In **Settings › Notifications**,
-  each phone app shows its own icon instead of its first letter, also after NectarLink restarts.
+  each phone app shows its own icon instead of its first letter, also after Weavela restarts.
   Right-click an app you no longer have, or press `Shift+F10` on it, and choose **Remove from
   list** to take it off with its rule; if it sends a notification again, it comes back as a new
   entry. The **Battery alerts** row now says what it always did: battery alerts still come when a
@@ -518,11 +518,11 @@ change things that need a step from you, and its notes say so.
   ([#1063](https://github.com/thtbee/nectarlink/issues/1063),
   [#1072](https://github.com/thtbee/nectarlink/issues/1072),
   [#1064](https://github.com/thtbee/nectarlink/issues/1064)).
-- **NectarLink as your texting app on Linux.** Pick NectarLink for SMS links in GNOME's
+- **Weavela as your texting app on Linux.** Pick Weavela for SMS links in GNOME's
   **Settings › Apps › Default Apps** (or with `xdg-mime`), and clicking an `sms:` link opens
   **Messages** with a new text to that number, or your conversation with it if you have one.
   Text the link carries is in the box, waiting for you to send it. It starts on the phone you
-  have open when that one can text from the PC, and if no phone can, NectarLink says so.
+  have open when that one can text from the PC, and if no phone can, Weavela says so.
   Thanks to [@xmha97](https://github.com/xmha97) for asking
   ([#1057](https://github.com/thtbee/nectarlink/issues/1057)).
 - **Quick actions with names at the Small size.** On the PC's Home, Small Quick actions show each
@@ -534,7 +534,7 @@ change things that need a step from you, and its notes say so.
 - **Your phone's wallpaper on the PC's Home.** In **Settings › Appearance › Phone picture**, the
   phone picture on Home can show the theme's look as before, each phone's own home-screen
   wallpaper, or a picture you pick on the PC. The phone sends a small copy only to a paired PC
-  that asks, and again when you change it. It needs NectarLink 0.1.7 on the phone and **Photos**
+  that asks, and again when you change it. It needs Weavela 0.1.7 on the phone and **Photos**
   on for it. On Android 13 and later the phone needs **All files access** to read its wallpaper,
   so the Google Play version can't send it there. The battery ring stays readable on any
   picture, and a new one fades in.
@@ -560,10 +560,10 @@ change things that need a step from you, and its notes say so.
   and Deck live-state refreshes only run when local media playback actually transitions instead of
   on every metadata or position update. Thanks to [@Konakonai](https://github.com/Konakonai)
   ([#1171](https://github.com/thtbee/nectarlink/pull/1171)).
-- **Opening Android's Accessibility settings from NectarLink now waits for Assist to be listed
+- **Opening Android's Accessibility settings from Weavela now waits for Assist to be listed
   first.** Re-enabling the hidden `InputService` component and launching Accessibility settings in
   the same instant could race Android's `AccessibilityManager` reloading the service list (leaving
-  NectarLink missing on Samsung One UI and other ROMs). NectarLink now waits briefly for
+  Weavela missing on Samsung One UI and other ROMs). Weavela now waits briefly for
   `AccessibilityManager` to report the service as installed before opening Settings
   ([#892](https://github.com/thtbee/nectarlink/issues/892)).
 - **Screen sharing and other Android prompts no longer leave a blank card in Recents.** Translucent
@@ -626,7 +626,7 @@ change things that need a step from you, and its notes say so.
   colors the Home phone mockup to match the PC theme instead of overriding it with the phone's
   accent, and turning off Wallpaper colors with Monochrome selected on Android now reports the
   monochrome seed instead of falling back to Honey amber.
-- **Linux startup no longer hangs when a media player has cover art ready.** On Linux, NectarLink
+- **Linux startup no longer hangs when a media player has cover art ready.** On Linux, Weavela
   now registers the main thread with Qt before starting background workers, so a worker decoding
   MPRIS cover art early can no longer claim Qt's main thread and leave the window stuck closed on
   Wayland. Thanks to [@vladikchi](https://github.com/vladikchi)
@@ -719,7 +719,7 @@ change things that need a step from you, and its notes say so.
   frameless window black, the transparent halo band around the pill showed as a thick black ring,
   especially in light mode. Windows now cuts the window tightly to the pill with an opaque backing
   behind it.
-- **Quit NectarLink moved out of the Settings sidebar.** **Quit NectarLink** now sits in its own
+- **Quit Weavela moved out of the Settings sidebar.** **Quit Weavela** now sits in its own
   card at the foot of **Settings › General** instead of pinned below the scrolling sidebar list,
   so clicking near the bottom of the sidebar can no longer quit the app by mistake.
 - **Smoother wheel scrolling across the desktop app.** Every scrollable page, sidebar and sheet
@@ -729,7 +729,7 @@ change things that need a step from you, and its notes say so.
 - **Static wallpapers on Samsung One UI show on Home.** Samsung's wallpaper picker wraps ordinary
   Gallery photos in `com.samsung.android.wallpaper.live` (`LayeredWallpaperService`) and serves the
   file over a non-seekable pipe, so the phone reported a live wallpaper and Home stayed on the
-  theme's look. NectarLink now reads the image from Samsung's wallpaper service and re-opens the
+  theme's look. Weavela now reads the image from Samsung's wallpaper service and re-opens the
   descriptor when it can't seek back to the start.
 - **Dialog buttons no longer clip their glow or shadow at the sheet edge.** Primary buttons along
   the right or bottom edge of a modal sheet (such as **Allow** on the PC control prompt) had their
@@ -738,7 +738,7 @@ change things that need a step from you, and its notes say so.
   [@UnnamedPeople-Chin](https://github.com/UnnamedPeople-Chin)
   ([#1115](https://github.com/thtbee/nectarlink/pull/1115)).
 - **Controlling a Windows PC comes back after a UAC prompt or lock screen.** While Windows shows
-  its secure desktop (a User Account Control prompt, Ctrl+Alt+Del or the lock screen), NectarLink
+  its secure desktop (a User Account Control prompt, Ctrl+Alt+Del or the lock screen), Weavela
   cannot view or control it, so the phone now holds the last picture with a note explaining why
   instead of dropping into a blank capture. Once you answer the prompt or unlock the PC, screen
   sharing restarts with a fresh frame and any held mouse button or app switcher state is released
@@ -796,7 +796,7 @@ change things that need a step from you, and its notes say so.
   Google Sans Flex were listed once for every face ("Black", "ExtraBold Italic" and so on), and
   picking the font could turn the whole app italic. The list now has one entry per font, without
   italic faces, and the picked font is drawn upright at the theme's weights. A face picked before
-  is read as its font. Thanks to the NectarLink community on Discord for reporting it.
+  is read as its font. Thanks to the Weavela community on Discord for reporting it.
 - **Settings' Color row fits every phone.** With several phones, or a long phone name, their
   color pills ran past the edge of Appearance. They now wrap onto more lines, and a very long name
   ends in "…". Thanks to [@jed84](https://github.com/jed84) for reporting it
@@ -823,12 +823,12 @@ change things that need a step from you, and its notes say so.
   typing, where another app asking Android's accessibility services to stop could bring it back.
   Thanks to [@Marigo001](https://github.com/Marigo001)
   ([#892](https://github.com/thtbee/nectarlink/issues/892)).
-- **Banking apps no longer see NectarLink's accessibility helper while Assist is off.** Android
+- **Banking apps no longer see Weavela's accessibility helper while Assist is off.** Android
   showed every app the helper as installed even when it was turned off, and some banking apps,
-  mBank among them, refuse to log in while an app from outside the Play Store has one. NectarLink
+  mBank among them, refuse to log in while an app from outside the Play Store has one. Weavela
   now hides it from Android whenever Assist is off, including while Pause or **Assist only while a
   PC uses the phone** keeps it off, and lists it again just before it's needed. To turn Assist on,
-  start from NectarLink: Android's Accessibility settings show it after NectarLink opens them.
+  start from Weavela: Android's Accessibility settings show it after Weavela opens them.
   Thanks to [@jed84](https://github.com/jed84) ([#931](https://github.com/thtbee/nectarlink/issues/931)).
 - **Calls follow the phone's Do Not Disturb on the PC.** With **Follow phone Do not disturb** on,
   notifications stayed quiet but phone calls and calls in apps like Telegram still popped up on the
@@ -841,7 +841,7 @@ change things that need a step from you, and its notes say so.
   device could stop working and the transfer stayed there for good. Cancel now always clears it and
   removes what had arrived, and Resume can be tried again
   ([#1055](https://github.com/thtbee/nectarlink/issues/1055)).
-- **A PC crash outside NectarLink's Rust code says where it happened.** Reports of those crashes
+- **A PC crash outside Weavela's Rust code says where it happened.** Reports of those crashes
   named only the module, always at offset 0, because the offset was read from the wrong field of
   Windows' crash record. They now carry the real offset, and the app notes as it crashes which
   thread it was on, the last calls that led there (as module and offset) and, for a bad memory
@@ -860,7 +860,7 @@ change things that need a step from you, and its notes say so.
   ([#1061](https://github.com/thtbee/nectarlink/issues/1061)).
 - **The laser pointer no longer opens a stray window on Linux with Wayland.** Wayland doesn't let
   an app put a window at a given spot, so the dot opened wherever the desktop placed it (tiled, on
-  Hyprland) and never followed the phone. It stays off on Wayland for now; starting NectarLink with
+  Hyprland) and never followed the phone. It stays off on Wayland for now; starting Weavela with
   `QT_QPA_PLATFORM=xcb` shows it. Thanks to [@fadlullah07](https://github.com/fadlullah07) for
   working out why and confirming the workaround
   ([#1051](https://github.com/thtbee/nectarlink/issues/1051)).
@@ -913,10 +913,10 @@ change things that need a step from you, and its notes say so.
   ([#1040](https://github.com/thtbee/nectarlink/issues/1040)).
 - **A crash report says which part of the PC app crashed when Qt called into it.** Those reports
   only said "panic in ffi function" and hid the rest, which is the name of the function in
-  NectarLink's code. They keep that name now. Thanks to whoever sent the report
+  Weavela's code. They keep that name now. Thanks to whoever sent the report
   ([#851](https://github.com/thtbee/nectarlink/issues/851)).
 - **A report of the phone app not responding says where it hung.** It said "not responding" and
-  nothing else. It now names the place in NectarLink's code the phone app was stuck in, and what
+  nothing else. It now names the place in Weavela's code the phone app was stuck in, and what
   Android was waiting for (a tap, a broadcast, a service). Thanks to whoever sent the report
   ([#946](https://github.com/thtbee/nectarlink/issues/946)).
 - **The Connection Doctor says when reconnecting is off.** After **Disconnect** or **Stop
@@ -954,8 +954,8 @@ change things that need a step from you, and its notes say so.
   ends with the approval window. Thanks to [@TheFootlessBird](https://github.com/TheFootlessBird)
   ([#1004](https://github.com/thtbee/nectarlink/pull/1004)).
 - **Saving to a Windows PC's shared folders works whatever the sending app calls the upload.** An
-  app talking to NectarLink directly could name an upload with characters Windows doesn't allow
-  in file names, like `:` or `?`, and the save failed. NectarLink's own apps weren't affected.
+  app talking to Weavela directly could name an upload with characters Windows doesn't allow
+  in file names, like `:` or `?`, and the save failed. Weavela's own apps weren't affected.
   Thanks to [@TheFootlessBird](https://github.com/TheFootlessBird)
   ([#1006](https://github.com/thtbee/nectarlink/pull/1006)).
 - **A big file cut off partway can still be resumed after the app restarts.** At start, the app
@@ -987,7 +987,7 @@ change things that need a step from you, and its notes say so.
   [@UnnamedPeople-Chin](https://github.com/UnnamedPeople-Chin) for the fix
   ([#980](https://github.com/thtbee/nectarlink/issues/980)).
 - **HarmonyOS phones say why the PC can't control them.** On HarmonyOS 5 and later the mirror
-  window now says HarmonyOS doesn't let NectarLink control the phone, instead of asking you to
+  window now says HarmonyOS doesn't let Weavela control the phone, instead of asking you to
   turn on **Control from your PC**. The phone's Settings say the same, and problem reports note
   which HarmonyOS the phone runs. Thanks to [@g1331](https://github.com/g1331) for the report
   ([#541](https://github.com/thtbee/nectarlink/issues/541)).
@@ -1059,7 +1059,7 @@ change things that need a step from you, and its notes say so.
 - **Start Elevated over wireless `adb connect` while keeping Wi-Fi.** A paired phone connected
   over Wi-Fi whose PC also reaches it with `adb connect` (such as `adb tcpip` on a home network)
   can have its Elevated helper started through that adb connection without moving mirroring,
-  audio or file transfers off NectarLink's Wi-Fi session. Thanks to
+  audio or file transfers off Weavela's Wi-Fi session. Thanks to
   [@UnnamedPeople-Chin](https://github.com/UnnamedPeople-Chin)
   ([#944](https://github.com/thtbee/nectarlink/pull/944), [#877](https://github.com/thtbee/nectarlink/issues/877)).
 - **Linux: no crash when screen sharing ends.** Stopping a share of the PC's screen to the phone
@@ -1123,7 +1123,7 @@ change things that need a step from you, and its notes say so.
   phone took the PC for another PC asking to control it, and wanted its remote input switch,
   which is for PCs. The phone goes by its mirroring switch for that PC again
   ([#895](https://github.com/thtbee/nectarlink/issues/895)).
-- **Unlock with phone keeps working after NectarLink updates or restarts while the PC is
+- **Unlock with phone keeps working after Weavela updates or restarts while the PC is
   locked.** The lock screen asked for the password first, as after a Windows restart. Now only
   a Windows restart, or signing in again, asks for your password once. The update from 0.1.6
   still asks once, because 0.1.6 doesn't know to remember it.
@@ -1137,7 +1137,7 @@ change things that need a step from you, and its notes say so.
 - **Unlock PC on the phone says why it didn't work.** Tapping **Unlock PC** always said to lock
   the PC and connect to the same network, whatever stopped it. Now the phone says what it was:
   unlocking is off, the phone isn't on the PC's network, the PC isn't locked, the PC needs your
-  password once since NectarLink started there, the account isn't set up for this phone, or an
+  password once since Weavela started there, the account isn't set up for this phone, or an
   unlock is already on its way. The PC's reasons need 0.1.7 on the PC too. Thanks to
   [@Vonarian](https://github.com/Vonarian)
   ([#981](https://github.com/thtbee/nectarlink/issues/981)).
@@ -1146,7 +1146,7 @@ change things that need a step from you, and its notes say so.
   the sign-in failed. In a password box that already holds text you didn't type from the PC,
   select all first.
 - **Pairing over a USB cable is hardened.** Before it pairs with a phone over the cable without
-  pairing mode, the PC now checks through adb that it is talking to the phone's NectarLink. A PC
+  pairing mode, the PC now checks through adb that it is talking to the phone's Weavela. A PC
   on 0.1.6 still pairs with the new phone over USB, with the phone's pairing screen open.
 - **A connected phone is left alone between real changes.** The PC took every small change in
   the connection's response time for the phone connecting again, so while a phone stayed
@@ -1156,19 +1156,19 @@ change things that need a step from you, and its notes say so.
   Wi-Fi, cable, Bluetooth and the internet. "When phone connects" no longer runs on such a move,
   so leaving home with the phone doesn't set it off. Related to the idle battery use reported
   in [#852](https://github.com/thtbee/nectarlink/issues/852).
-- **NectarLink installs and starts on Windows N editions.** Windows N and KN editions come
+- **Weavela installs and starts on Windows N editions.** Windows N and KN editions come
   without Windows' media components, and both the installer and the app stopped with
-  "mfplat.dll was not found". NectarLink now starts without them, and the mirror window says
+  "mfplat.dll was not found". Weavela now starts without them, and the mirror window says
   to add the **Media Feature Pack**, which mirroring, screen sharing, recordings and the phone
   webcam need ([#883](https://github.com/thtbee/nectarlink/issues/883)).
 - **Mirroring, the microphone and the webcam no longer crash the phone app when Android won't
-  start them.** Android 12 and later can refuse to start their service while NectarLink is in
+  start them.** Android 12 and later can refuse to start their service while Weavela is in
   the background. The phone now says when mirroring can't start, and the PC hears that the
   microphone or webcam didn't, instead of the app stopping. Thanks to
   [@aihehye](https://github.com/aihehye) ([#793](https://github.com/thtbee/nectarlink/pull/793)).
 - **Phone as speaker plays each sound once with FxSound and other mixers.** With **Phone as
   speaker** and **Phone sound on PC** both on, a program that plays every app's sound again,
-  like FxSound or Voicemeeter, made the phone get it twice. NectarLink now takes back out what
+  like FxSound or Voicemeeter, made the phone get it twice. Weavela now takes back out what
   such programs replay. An app playing to another output, a headset say, is left out of what
   the phone gets too. Thanks to [@UnnamedPeople-Chin](https://github.com/UnnamedPeople-Chin)
   ([#281](https://github.com/thtbee/nectarlink/issues/281), [#848](https://github.com/thtbee/nectarlink/pull/848)).
@@ -1177,7 +1177,7 @@ change things that need a step from you, and its notes say so.
   (and on X11 too). Holding Super and dragging still worked. Thanks to
   [@doodoobug-dot](https://github.com/doodoobug-dot) ([#757](https://github.com/thtbee/nectarlink/issues/757)).
 - **Files over 10 GB send from the PC.** A single file bigger than 10 GB was refused with
-  "Queue is full", although NectarLink reads a file sent from the PC from where it is and keeps
+  "Queue is full", although Weavela reads a file sent from the PC from where it is and keeps
   no copy. Only the copies it keeps while they wait (files shared from the phone, clipboard
   images) still count toward the 10 GB.
 - **Pause for banking apps says when it couldn't pause.** If Android refused to turn off one of
@@ -1185,7 +1185,7 @@ change things that need a step from you, and its notes say so.
   setting is now turned off on its own, so one refusal doesn't keep debugging on, and the
   settings card says when something stayed on. The card also says when **Run in the
   background** is off, which the pause needs, and what it can't switch off, such as root or apps
-  from outside the Play Store. Since many banking apps check as they start, before NectarLink
+  from outside the Play Store. Since many banking apps check as they start, before Weavela
   can see them, the card and the pause notification point to the app's shortcut, which pauses
   first. Thanks to [@jed84](https://github.com/jed84) ([#931](https://github.com/thtbee/nectarlink/issues/931)).
 - **Pause for banking apps offers Assist only while a PC uses the phone.** The first time you add a
@@ -1213,7 +1213,7 @@ change things that need a step from you, and its notes say so.
   local network, it now checks only against the relay it uses, which stays ready for when you
   leave. The "authentication failed" lines in the phone's log came from these checks and go
   away with them ([#852](https://github.com/thtbee/nectarlink/issues/852)).
-- **The phone notices when the PC's app restarts.** When NectarLink restarted on the PC, or was
+- **The phone notices when the PC's app restarts.** When Weavela restarted on the PC, or was
   updated, the PC connected again with no disconnect in between, and the phone took it for the
   same connection: voice recordings waiting for that PC stayed waiting, and a PC updated
   meanwhile wasn't offered notes, until the PC disconnected for real. The phone now counts a
@@ -1261,8 +1261,8 @@ change things that need a step from you, and its notes say so.
   call in another app now needs real signs of a call, such as ringing on the lock screen, call
   buttons or a call timer, and one that never rang isn't logged as missed. Thanks to
   [@boussaidii](https://github.com/boussaidii) ([#930](https://github.com/thtbee/nectarlink/issues/930)).
-- **Closing the window on a Linux desktop without a tray quits NectarLink.** On desktops that show
-  notifications but have no tray, closing the window used to leave NectarLink running with no
+- **Closing the window on a Linux desktop without a tray quits Weavela.** On desktops that show
+  notifications but have no tray, closing the window used to leave Weavela running with no
   icon to bring it back ([#814](https://github.com/thtbee/nectarlink/issues/814)).
 - **Cmd+Q on a Mac quits the way the menu bar's Quit does,** asking first when something would
   stop ([#814](https://github.com/thtbee/nectarlink/issues/814)).
@@ -1283,21 +1283,21 @@ and frame rate choices, uses much less CPU on Windows, and app windows keep runn
 sleeps. Calls can move to the PC's speakers and microphone (with a test for the sound), Messages on
 the PC can delete, mark unread and select, and notifications get a page of their own. The phone gets
 a Now playing card and new widgets, and Report a problem, AI agents and Bluetooth when there's no
-network arrive. NectarLink now also speaks Spanish, Russian, Japanese, Polish, Vietnamese, Ukrainian,
+network arrive. Weavela now also speaks Spanish, Russian, Japanese, Polish, Vietnamese, Ukrainian,
 Brazilian Portuguese and Indonesian.
 
 ### Downloads
 
 | Download | For | Needs |
 |---|---|---|
-| [Nectarlink-0.1.6-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-x64-setup.exe) | Windows | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
-| [Nectarlink-0.1.6-arm64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-arm64-setup.exe) | Windows on ARM | Windows 11 on ARM (Snapdragon) |
-| [Nectarlink-0.1.6-macos-arm64.dmg](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-macos-arm64.dmg) | Mac (preview) | macOS 14 or newer, Apple silicon |
+| [Weavela-0.1.6-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Weavela-0.1.6-x64-setup.exe) | Windows | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
+| [Weavela-0.1.6-arm64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Weavela-0.1.6-arm64-setup.exe) | Windows on ARM | Windows 11 on ARM (Snapdragon) |
+| [Weavela-0.1.6-macos-arm64.dmg](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Weavela-0.1.6-macos-arm64.dmg) | Mac (preview) | macOS 14 or newer, Apple silicon |
 | [nectarlink_0.1.6_amd64.deb](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/nectarlink_0.1.6_amd64.deb) | Ubuntu, Debian | Ubuntu 24.04 or newer, Debian 13, 64-bit Intel or AMD |
 | [nectarlink-0.1.6-1.x86_64.rpm](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/nectarlink-0.1.6-1.x86_64.rpm) | Fedora, openSUSE | Fedora 40 or newer, 64-bit Intel or AMD |
-| [Nectarlink-0.1.6-x86_64.AppImage](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-x86_64.AppImage) | Other Linux | A distribution from 2024 or newer, 64-bit Intel or AMD |
-| [Nectarlink-0.1.6-linux-x86_64.tar.gz](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-linux-x86_64.tar.gz) | Other Linux | As the AppImage |
-| [Nectarlink-0.1.6-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-android.apk) | Android | Android 8.0 or newer |
+| [Weavela-0.1.6-x86_64.AppImage](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Weavela-0.1.6-x86_64.AppImage) | Other Linux | A distribution from 2024 or newer, 64-bit Intel or AMD |
+| [Weavela-0.1.6-linux-x86_64.tar.gz](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Weavela-0.1.6-linux-x86_64.tar.gz) | Other Linux | As the AppImage |
+| [Weavela-0.1.6-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Weavela-0.1.6-android.apk) | Android | Android 8.0 or newer |
 
 All are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/thtbee/nectarlink/releases/download/v0.1.6/SHA256SUMS.txt).
 On Linux, `curl -fsSL https://github.com/thtbee/nectarlink/releases/latest/download/install.sh | sh`
@@ -1333,12 +1333,12 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   touchpad scrolls the phone smoothly. Windows, with Elevated on the phone, Android 13 and older
   included ([#107](https://github.com/thtbee/nectarlink/issues/107)).
 - **Unlock the PC with your phone's fingerprint (Windows, Android 11+).** On the lock
-  screen, pick NectarLink under Sign-in options, press the arrow and confirm with your
-  fingerprint on the phone; allow NectarLink to display over other apps and the fingerprint
+  screen, pick Weavela under Sign-in options, press the arrow and confirm with your
+  fingerprint on the phone; allow Weavela to display over other apps and the fingerprint
   prompt opens straight away instead of a notification to tap. Or tap **Unlock PC** on a
   Windows PC's card on the phone, or in the power menu of the PC at a glance widget
   ([#746](https://github.com/thtbee/nectarlink/issues/746)): it brings up the prompt for the
-  lock screen without picking NectarLink on the PC first, for a phone the PC unlocks with
+  lock screen without picking Weavela on the PC first, for a phone the PC unlocks with
   already, on the same network, while the PC is locked. Off by default on both sides; turning it on asks for an administrator
   once and for your Windows password once, and setup says what's wrong when it can't finish (off
   on the phone, no fingerprint Android counts as strong, or off the PC's network). On phones whose
@@ -1355,7 +1355,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   fingerprint, and the password still works as before. Set up and revoked by the
   administrator ([docs](https://github.com/thtbee/nectarlink/blob/main/docs/guide/linux-phone-unlock.md)).
   On KDE Plasma, the module can also answer in the lock screen's `kde-fingerprint` service: when
-  the screen locks while NectarLink runs, the phone asks for your fingerprint. The request lasts
+  the screen locks while Weavela runs, the phone asks for your fingerprint. The request lasts
   up to 30 seconds and Plasma doesn't ask again by itself, so wake the lock screen with a key or
   the mouse for a new one; your password always works. It's one line in the `kde-fingerprint` PAM
   file, see
@@ -1365,14 +1365,14 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   ([#629](https://github.com/thtbee/nectarlink/issues/629)).
 - **Talk through your PC.** During a call, **On PC** on the call card or in Nectar Island moves
   the call's sound to the PC: you hear the other person from its speakers or headphones and talk
-  into its microphone, over NectarLink's own connection, without Bluetooth. It works on Windows
-  and on the Mac, where macOS asks once to let NectarLink use the microphone. The phone shows a
+  into its microphone, over Weavela's own connection, without Bluetooth. It works on Windows
+  and on the Mac, where macOS asks once to let Weavela use the microphone. The phone shows a
   notification while the sound is on the PC, with **Back to phone** to move it back, and keeps
   its own call volume at the lowest until then. A call answered or dialed from the PC moves there
   on its own. Once moved, the sound stays on the PC until you hang up, also on phones that report
   the call differently after it moves (TECNO's, say). Settings › Camera & Audio › Microphone for
   calls picks the PC's microphone; on Windows, when the default communications microphone is off
-  or missing it uses the default microphone, and when Windows' privacy settings keep NectarLink
+  or missing it uses the default microphone, and when Windows' privacy settings keep Weavela
   off the microphone it says so and where to turn it on. Needs Elevated on Android 13 or newer, on a phone whose maker lets
   apps reach the call's sound (a Pixel 7 does; the PC only shows On PC where the phone can).
   Thanks to [@rus152](https://github.com/rus152) ([#418](https://github.com/thtbee/nectarlink/pull/418)),
@@ -1392,7 +1392,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   [Testing the sound without a call](https://github.com/thtbee/nectarlink/blob/main/docs/guide/calls.md#testing-the-sound-without-a-call).
   Thanks to [@farfromrefug](https://github.com/farfromrefug) ([#693](https://github.com/thtbee/nectarlink/pull/693)).
 - **The Mac preview does a lot more, and comes as a DMG.** Apple silicon Macs (macOS 14
-  or newer) get one with Nightlies and releases. On a Mac, NectarLink now mirrors the phone's
+  or newer) get one with Nightlies and releases. On a Mac, Weavela now mirrors the phone's
   screen, records it to MP4, plays the phone's sound and microphone, sends the Mac's sound to the
   phone (with Screen Recording permission), shows the phone's storage in Finder, sets the
   Mac's volume instantly, and opens received files and recordings. It talks like a Mac app:
@@ -1409,14 +1409,14 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   [@ManuZhu0728](https://github.com/ManuZhu0728) ([#431](https://github.com/thtbee/nectarlink/issues/431))
   and [@UnnamedPeople-Chin](https://github.com/UnnamedPeople-Chin) ([#809](https://github.com/thtbee/nectarlink/pull/809)).
 - **The Mac app lives in the menu bar when its window is closed.** With **Stay in system tray**
-  on, closing the window also takes NectarLink out of the Dock and Cmd+Tab, leaving the menu
+  on, closing the window also takes Weavela out of the Dock and Cmd+Tab, leaving the menu
   bar icon; opening it from there, or a ringing call, brings the Dock icon back. The menu bar
   icon is now one color, white or black to match the menu bar, as the Mac's own icons are;
   **Tray icon** in Settings › General turns the color tile back on (a Mac that already ran
-  NectarLink moves to the one-color icon once). Thanks to
+  Weavela moves to the one-color icon once). Thanks to
   [@farfromrefug](https://github.com/farfromrefug) ([#685](https://github.com/thtbee/nectarlink/pull/685)).
 - **Nectar Island on the Mac.** The pill for calls, transfers and new notifications sits just
-  below the menu bar, on every Space, and stays when another app is in front or NectarLink has no
+  below the menu bar, on every Space, and stays when another app is in front or Weavela has no
   window open. It doesn't show over full-screen apps. Thanks to
   [@farfromrefug](https://github.com/farfromrefug) ([#687](https://github.com/thtbee/nectarlink/pull/687)).
 - **The Mac's Contacts, next to the phone's.** A new **Also use the Mac's Contacts** setting
@@ -1540,7 +1540,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   says **Remove from desktop** or **Remove from app menu**. Thanks to
   [@unaibenidorm](https://github.com/unaibenidorm) ([#370](https://github.com/thtbee/nectarlink/issues/370)).
 - **Pin a phone app to the taskbar.** Pinning an app window's taskbar button now pins
-  that app: the icon opens it in a window, starting NectarLink first if needed. Thanks to
+  that app: the icon opens it in a window, starting Weavela first if needed. Thanks to
   [@ososuosos](https://github.com/ososuosos)
   ([#465](https://github.com/thtbee/nectarlink/discussions/465)).
 - **Pin apps to the top of Apps.** Right-click or long-press an app and choose **Pin to
@@ -1550,7 +1550,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   opens Android's installer. Thanks to [@w-rakeeb](https://github.com/w-rakeeb)
   ([#442](https://github.com/thtbee/nectarlink/issues/442)).
 - **Uninstall a phone app from the PC.** With Elevated, the same menu has Uninstall, which
-  asks once more before it removes the app from the phone. NectarLink can't uninstall
+  asks once more before it removes the app from the phone. Weavela can't uninstall
   itself this way. Thanks to [@twistkan](https://github.com/twistkan)
   ([#349](https://github.com/thtbee/nectarlink/discussions/349)).
 - **Install the phone app from the PC, over USB.** Settings › Install on a phone checks
@@ -1643,7 +1643,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   issue and copies the report to paste into it. The phone has its own **Report a problem** in
   Settings, and each app asks the other for its details; the other device's log is added only
   when you tap **Share** on it. Crashes from Android restarting itself, which say nothing about
-  NectarLink, are left out ([#788](https://github.com/thtbee/nectarlink/issues/788)). The
+  Weavela, are left out ([#788](https://github.com/thtbee/nectarlink/issues/788)). The
   phone's checks say whether Assist and Elevated are on, which decides whether the PC can tap
   and type on it ([#696](https://github.com/thtbee/nectarlink/issues/696)).
 - **Read and answer replies to your reports in the app.** When someone answers a problem report
@@ -1653,14 +1653,14 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   account. Crash reports from the crash card are followed too, and a closed report stays in the
   list.
 - **After a crash**, both apps show a small card offering to send a crash report (where in
-  NectarLink it happened and the versions, never the log), once per crash. When a newer version
+  Weavela it happened and the versions, never the log), once per crash. When a newer version
   already fixes it, the card offers the update instead. **Don't ask about crashes** turns it
   off.
 - **A detailed log and a log viewer, to find out why something doesn't connect.** In **Settings ›
   Connection & About**, **Detailed log** also logs what the USB cable, the connection and a
   call's sound do, step by step, and **View the log** shows the end of the log as it goes, with a
   filter box, **Copy** and **Open folder**. The log stays free of names, numbers, messages, files
-  and addresses. A phone on a cable that adb shows but NectarLink doesn't reconnect to can now be
+  and addresses. A phone on a cable that adb shows but Weavela doesn't reconnect to can now be
   followed from the plug to the tunnel's hello. Thanks to [@farfromrefug](https://github.com/farfromrefug)
   ([#710](https://github.com/thtbee/nectarlink/pull/710)).
 - **An anonymous daily count, which you can turn off.** Once a day each app sends its version,
@@ -1671,7 +1671,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   `NECTARLINK_NO_DAILY_COUNT=1` turns it off for packagers
   ([#534](https://github.com/thtbee/nectarlink/issues/534)). Crashes are recorded on both apps
   now, and the phone keeps its own small log.
-- **AI agents can use NectarLink.** Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI,
+- **AI agents can use Weavela.** Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI,
   VS Code and other AI assistants on the PC can read notifications and texts, send files and
   messages, control media, look at and copy photos, work with the phone's files, change its
   quick settings, open phone apps on the PC, press Deck tiles, wake or power off PCs, and
@@ -1679,18 +1679,18 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   builds it too, thanks to [@m-uvex](https://github.com/m-uvex),
   [#787](https://github.com/thtbee/nectarlink/pull/787)). Off by default: in
   **Settings › AI agents**, name the agent, choose what it may do, then copy the
-  prompt it shows into your agent, which adds NectarLink to its own settings and checks that it
+  prompt it shows into your agent, which adds Weavela to its own settings and checks that it
   works; the card says **Connected** once it has. **Set up by hand** has the MCP settings, the
-  commands and the HTTP request; NectarLink doesn't edit other apps' settings files itself.
+  commands and the HTTP request; Weavela doesn't edit other apps' settings files itself.
   **Permissions** changes what each agent may do, area by area. Sending a text, replying,
-  calling, deleting or shutting down always waits for your OK in NectarLink, and one OK allows
+  calling, deleting or shutting down always waits for your OK in Weavela, and one OK allows
   the action once. Agents can't send login files or password vaults, and every agent's activity
   is listed there ([docs](https://github.com/thtbee/nectarlink/blob/main/docs/guide/ai-agents.md)).
 - **Notifications and messages in the local API.** With **Notifications and messages** on
   under Local automation API in **Settings › Connection & About** (off by default),
   `GET /v1/notifications` and `GET /v1/messages` give tools the phone's notifications and
   conversations with their unread counts, so a Start menu panel or a Stream Deck button can show
-  them. Apps hidden in NectarLink stay hidden. Thanks to [@windcom-acd](https://github.com/windcom-acd)
+  them. Apps hidden in Weavela stay hidden. Thanks to [@windcom-acd](https://github.com/windcom-acd)
   ([#441](https://github.com/thtbee/nectarlink/issues/441)).
 - **Stay connected over Bluetooth when there's no network (Windows, Linux, Android).**
   Pair the phone and the PC in the system's Bluetooth settings once, then turn on
@@ -1710,16 +1710,16 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   [#481](https://github.com/thtbee/nectarlink/discussions/481). Thanks to
   [@farfromrefug](https://github.com/farfromrefug) ([#546](https://github.com/thtbee/nectarlink/pull/546)).
 - **A switch for USB debugging on the PC.** Settings › Connection & About › Use USB
-  debugging (on by default) can turn off everything NectarLink does over a USB cable, so a
+  debugging (on by default) can turn off everything Weavela does over a USB cable, so a
   phone plugged in for something else is never asked to allow USB debugging. Wi-Fi works as
-  usual; it applies when NectarLink restarts. Thanks to
+  usual; it applies when Weavela restarts. Thanks to
   [@unaibenidorm](https://github.com/unaibenidorm)
   ([#439](https://github.com/thtbee/nectarlink/issues/439)).
 - **Look for PCs only where they are, and stop after a while.** In the phone's Settings,
   under Connect over mobile data: **Only on networks where a PC was found** keeps the
   phone from looking for your PCs on other Wi-Fi, and **Stop looking after** 15 minutes, 1
   hour or 4 hours with no PC reachable stops it until the network changes or you open
-  NectarLink. A PC can still reach the phone either way. Thanks to
+  Weavela. A PC can still reach the phone either way. Thanks to
   [@ThePharaohArt](https://github.com/ThePharaohArt)
   ([#397](https://github.com/thtbee/nectarlink/issues/397)).
 - **Choose and check relay servers.** Settings on the PC and the phone lists the relay
@@ -1732,7 +1732,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   stop the IPv4 one. Thanks to [@krakotay](https://github.com/krakotay)
   ([#331](https://github.com/thtbee/nectarlink/pull/331)) and [@localzet](https://github.com/localzet)
   ([#396](https://github.com/thtbee/nectarlink/pull/396)).
-- **Keep NectarLink out of screen shares.** On Windows, **Hide from screen sharing** in Settings ›
+- **Keep Weavela out of screen shares.** On Windows, **Hide from screen sharing** in Settings ›
   Storage & Privacy keeps its windows, mirrored phone screens and pop-ups out of screen shares and
   screenshots, while you still see them. Thanks to [@aihehye](https://github.com/aihehye) ([#768](https://github.com/thtbee/nectarlink/pull/768)).
 - **Sharing the PC's screen to the phone is lighter on Windows.** The screen is captured,
@@ -1853,7 +1853,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **WhatsApp calls from the PC.** On the PC's Calls page, pick **WhatsApp** (or WhatsApp
   Business) under **Call with**, and the call to that contact starts in WhatsApp on the
   phone, straight away when Android allows it: with **Display over other apps** allowed for
-  NectarLink, or with the PC set up as the phone's companion device. On a locked phone, or if
+  Weavela, or with the PC set up as the phone's companion device. On a locked phone, or if
   Android still blocks it, a notification on the phone starts it with a tap. Thanks to
   [@kedar284](https://github.com/kedar284) ([#434](https://github.com/thtbee/nectarlink/issues/434)).
 - **Calls from WhatsApp and other apps show on the PC.** When a WhatsApp, Signal,
@@ -1863,9 +1863,9 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   set the call's volume; the sound stays on the phone. Needs notification access. Thanks
   to [@s-shahriar](https://github.com/s-shahriar)
   ([#434](https://github.com/thtbee/nectarlink/issues/434)).
-- **Phone number links open in NectarLink.** Click a phone number on the PC (a `tel:` link
-  in a browser, an email or another app) and pick NectarLink in the list Windows shows: the
-  Calls page opens with the number filled in, ready for you to press **Call**. NectarLink
+- **Phone number links open in Weavela.** Click a phone number on the PC (a `tel:` link
+  in a browser, an email or another app) and pick Weavela in the list Windows shows: the
+  Calls page opens with the number filled in, ready for you to press **Call**. Weavela
   doesn't make itself the default. Thanks to
   [@w-rakeeb](https://github.com/w-rakeeb)
   ([#509](https://github.com/thtbee/nectarlink/issues/509)).
@@ -1896,15 +1896,15 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   Apps, Deck) and sheets show a thin scrollbar while they scroll or when the pointer is near
   their edge; drag it, or click to jump. Thanks to [@Dipen425](https://github.com/Dipen425)
   ([#387](https://github.com/thtbee/nectarlink/issues/387)).
-- **Send with NectarLink in the first level of File Explorer's menu.** Right-click files or
-  folders and choose **Send to *your phone* with NectarLink**, or **Send with NectarLink** and
+- **Send with Weavela in the first level of File Explorer's menu.** Right-click files or
+  folders and choose **Send to *your phone* with Weavela**, or **Send with Weavela** and
   then a phone when you have more than one: on Windows 11 that's without **Show more options**.
-  Like the Share sheet, it needs NectarLink's package registered, which Windows allows with
+  Like the Share sheet, it needs Weavela's package registered, which Windows allows with
   Developer Mode on; **Send to** stays where it was. Thanks to
   [@FlootingDream](https://github.com/FlootingDream) ([#451](https://github.com/thtbee/nectarlink/issues/451)).
 - **Choose where the PC saves received files.** **Save received files in** under Settings › Files &
-  Sync picks the folder, `Downloads\Nectarlink` by default. If it isn't there when a file comes in,
-  the file goes to `Downloads\Nectarlink` and NectarLink says so once. Thanks to the reporter of
+  Sync picks the folder, `Downloads\Weavela` by default. If it isn't there when a file comes in,
+  the file goes to `Downloads\Weavela` and Weavela says so once. Thanks to the reporter of
   [#766](https://github.com/thtbee/nectarlink/issues/766).
 - **More ways to sync a folder.** A synced folder can now go one way from the PC to the
   phone. Phone to PC can also remove from the PC what you delete on the phone: only
@@ -1992,7 +1992,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   shows the phone, opens an app window or types on it, and turns it off again shortly after. For
   apps that crash or refuse to open while an accessibility service is on, like InstaPay.
   Thanks to [@Devhoss](https://github.com/Devhoss) ([#400](https://github.com/thtbee/nectarlink/issues/400)).
-- **Hide NectarLink from recent apps.** A switch in the phone's Settings › Permissions ›
+- **Hide Weavela from recent apps.** A switch in the phone's Settings › Permissions ›
   Background & battery keeps it off the recent apps screen, so clearing that screen can't close
   it by accident on phones where that stops apps. Thanks to [@FlootingDream](https://github.com/FlootingDream)
   ([#409](https://github.com/thtbee/nectarlink/issues/409)).
@@ -2002,14 +2002,14 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **Choose whether Elevated turns Wireless debugging on by itself.** It does by default, on
   any Wi-Fi, so Elevated keeps working; turn it off in Elevated's settings to switch it on
   yourself in Developer options.
-- **Nectarlink Services for rooted phones and custom ROMs (experimental).** A separate
+- **Weavela Services for rooted phones and custom ROMs (experimental).** A separate
   community add-on, [nectarlink-services](https://github.com/isaiahscape/nectarlink-services),
   installed as a system app through a
   [KernelSU or Magisk module](https://github.com/isaiahscape/nectarlink-module), gives the
   phone app what Elevated does without Wireless debugging, Shizuku or a root prompt each
-  time. NectarLink uses it only after checking its signature, version and what it offers;
+  time. Weavela uses it only after checking its signature, version and what it offers;
   phones without it are unchanged. It's built and looked after by
-  [@isaiahscape](https://github.com/isaiahscape), not by NectarLink
+  [@isaiahscape](https://github.com/isaiahscape), not by Weavela
   ([#517](https://github.com/thtbee/nectarlink/pull/517)).
 - **Give your PC and phone a name of their own.** In Settings › General on the PC (**This PC's
   name**) and Settings › Devices on the phone (**This phone's name**). Paired devices show it at once;
@@ -2036,7 +2036,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **App size.** Settings › Appearance makes the PC app bigger, up to 150%, after a
   restart ([#221](https://github.com/thtbee/nectarlink/issues/221),
   [#260](https://github.com/thtbee/nectarlink/issues/260)).
-- **A one-color tray icon.** **Settings › General › Tray icon** shows the NectarLink mark in
+- **A one-color tray icon.** **Settings › General › Tray icon** shows the Weavela mark in
   white or black to match the taskbar on Windows, and switches when the taskbar does. It works
   on Linux too, where desktops that recolor tray icons, like KDE Plasma, show it in the panel's
   colors. Thanks to [@jed84](https://github.com/jed84) ([#479](https://github.com/thtbee/nectarlink/issues/479),
@@ -2044,29 +2044,29 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **The AppImage tells AppImage managers where its updates are.** It carries update information
   for AppImageUpdate, and each release comes with a `.zsync` file, so tools like AppManager and
   AppImageUpdate find and download only what changed. Releases follow releases; Nightlies keep
-  updating through NectarLink itself. Thanks to [@xmha97](https://github.com/xmha97) and [@shuvashish76](https://github.com/shuvashish76)
+  updating through Weavela itself. Thanks to [@xmha97](https://github.com/xmha97) and [@shuvashish76](https://github.com/shuvashish76)
   ([#672](https://github.com/thtbee/nectarlink/issues/672)).
 - **A setup video.** The README shows the whole setup in 74 seconds: installing the phone app,
   pairing by QR code, Assist and Elevated. Thanks to [@aihehye](https://github.com/aihehye) ([#641](https://github.com/thtbee/nectarlink/discussions/641)).
 - **A Community section, with the Discord server.** **Settings › Community**, on the phone and the
   PC, has the [Discord server](https://discord.gg/AA2Dp8PYqf), news on X, the code on GitHub and
-  **Support NectarLink**, for helping to keep it going, side by side. The "Enjoying NectarLink?"
+  **Support Weavela**, for helping to keep it going, side by side. The "Enjoying Weavela?"
   prompt has a Support button next to Star on GitHub; it only opens the page when you tap it.
   Now and then after an update, a small ask to come chat on Discord appears too: at most once a
   month, three times in all, and never again after you join.
-- **Spanish.** NectarLink is available in Spanish on Android and Windows.
+- **Spanish.** Weavela is available in Spanish on Android and Windows.
   Thanks to José María Garcia Dominguez, and to
   [@KevinL50-sysadmin](https://github.com/KevinL50-sysadmin) for review passes on it
   ([#348](https://github.com/thtbee/nectarlink/pull/348), [#402](https://github.com/thtbee/nectarlink/pull/402),
   [#438](https://github.com/thtbee/nectarlink/pull/438), [#480](https://github.com/thtbee/nectarlink/pull/480),
   [#547](https://github.com/thtbee/nectarlink/pull/547), [#858](https://github.com/thtbee/nectarlink/pull/858)).
-- **Russian.** NectarLink speaks Русский on the phone and the PC. Language (Settings ›
+- **Russian.** Weavela speaks Русский on the phone and the PC. Language (Settings ›
   Appearance on the phone, Settings › General on the PC) picks it, or the system language does.
   Thanks to [@krakotay](https://github.com/krakotay) for reviewing it
   ([#343](https://github.com/thtbee/nectarlink/issues/343)), and to
   [@localzet](https://github.com/localzet) for more natural wording on the phone
   ([#361](https://github.com/thtbee/nectarlink/pull/361)).
-- **Japanese.** NectarLink speaks 日本語 on the phone and the PC. Language (Settings ›
+- **Japanese.** Weavela speaks 日本語 on the phone and the PC. Language (Settings ›
   Appearance on the phone, Settings › General on the PC) picks it, or the system language does.
   Thanks to [@sho9029](https://github.com/sho9029)
   ([#437](https://github.com/thtbee/nectarlink/pull/437)).
@@ -2078,11 +2078,11 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **Polish.** The Android and Windows apps can now run in Polish, offered by their
   language pickers or followed from the system language. Thanks to
   [@erykosky](https://github.com/erykosky) ([#253](https://github.com/thtbee/nectarlink/pull/253)).
-- **Vietnamese.** NectarLink speaks Tiếng Việt now: on the Android phone and
+- **Vietnamese.** Weavela speaks Tiếng Việt now: on the Android phone and
   the Windows PC, every screen is translated. Language (Settings › Appearance on the
   phone, Settings › General on the PC) picks it, or the system language does. Thanks to
   [@wuwenhou](https://github.com/wuwenhou).
-- **Ukrainian.** NectarLink speaks Українська on the phone and the PC. Language (Settings ›
+- **Ukrainian.** Weavela speaks Українська on the phone and the PC. Language (Settings ›
   Appearance on the phone, Settings › General on the PC) picks it, or the system language does.
   Thanks to [@Lik1ch](https://github.com/Lik1ch).
 - **Indonesian.** The app on the phone and on the PC now speak Indonesian (Bahasa Indonesia).
@@ -2106,7 +2106,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   and Copy on a new photo, Cancel on a send and Update on a new version
   ([#856](https://github.com/thtbee/nectarlink/issues/856)).
 - **A phone crash around calls on some phones.** On some phones (an Honor with Android 16 among
-  them) Android's list of calls could fail when NectarLink read it, and the app closed; it now
+  them) Android's list of calls could fail when Weavela read it, and the app closed; it now
   treats that as no call ([#861](https://github.com/thtbee/nectarlink/issues/861)).
 - **Typing on a mirrored phone stays in the field it's meant for.** Letters typed right after Tab
   or Enter could bring the last field's text along, so a user name landed in the password box or
@@ -2131,7 +2131,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   text dropped there were taken too. Now only files are taken, by an online window, with a
   highlight while you drag. Thanks to [@aihehye](https://github.com/aihehye)
   ([#847](https://github.com/thtbee/nectarlink/pull/847)).
-- **Unlock with phone says when NectarLink isn't in Program Files.** Windows loads its sign-in
+- **Unlock with phone says when Weavela isn't in Program Files.** Windows loads its sign-in
   part only from there, so on a copy installed in another folder the switch asked for an
   administrator and then failed with "Windows didn't allow it". The row now says it needs the
   default folder and its switch stays off, with no prompt
@@ -2189,7 +2189,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   find it there. With only mobile data, Known networks only doesn't hold it back.
 - **Pairing could fail over Tailscale on PCs with Hyper-V, WSL, Docker or VMware,** since their
   adapters could push the Tailscale address out of the pairing code.
-- **NectarLink starts even when the network isn't up yet at sign-in.** Starting with
+- **Weavela starts even when the network isn't up yet at sign-in.** Starting with
   Windows while the network was still coming up could stop it with "Service 'mdns'
   error" until it was started again. It now starts without finding phones on the network
   and turns that on as soon as it can. Thanks to [@AdamB2023](https://github.com/AdamB2023)
@@ -2205,7 +2205,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   closed with the dead session, and a new one opens within seconds. Thanks to
   [@farfromrefug](https://github.com/farfromrefug) ([#709](https://github.com/thtbee/nectarlink/pull/709)).
 - **USB connects after a restart without starting adb yourself.** When no adb server is
-  running, NectarLink starts one, using the adb from Android Studio's SDK folder or your
+  running, Weavela starts one, using the adb from Android Studio's SDK folder or your
   `PATH`, and tries again every minute until one answers. The Connection Doctor says whether
   adb is running, with a Start adb button, or missing. Thanks to
   [@Asofwar](https://github.com/Asofwar) ([#360](https://github.com/thtbee/nectarlink/pull/360), [#322](https://github.com/thtbee/nectarlink/issues/322)).
@@ -2289,7 +2289,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **App windows open with Elevated on ROMs that treat their display as screen sharing.**
   Some Android 13 ROMs refused the display an app window draws into, because the shell
   user only has the screen capture permission from Android 14, and fell back to the
-  screen sharing prompt. NectarLink now makes a private display there, which needs no
+  screen sharing prompt. Weavela now makes a private display there, which needs no
   such permission. Thanks to [@Rajdave69](https://github.com/Rajdave69) ([#136](https://github.com/thtbee/nectarlink/issues/136)).
 - **App windows aren't offered on phones that can't run apps on another display** (some Android
   Go phones), instead of opening the app on the phone's own screen
@@ -2326,8 +2326,8 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   NVIDIA, it's encoded there too, without coming through the CPU at all. If that can't start, the
   usual capture takes over. Thanks to [@vladikchi](https://github.com/vladikchi) ([#742](https://github.com/thtbee/nectarlink/pull/742)).
 - **A Linux PC that starts before its desktop portal can still share its screen.** On a session
-  where NectarLink started first (seen on COSMIC), phones were told sharing wasn't supported until
-  NectarLink restarted. Thanks to [@krakotay](https://github.com/krakotay) ([#743](https://github.com/thtbee/nectarlink/pull/743)).
+  where Weavela started first (seen on COSMIC), phones were told sharing wasn't supported until
+  Weavela restarted. Thanks to [@krakotay](https://github.com/krakotay) ([#743](https://github.com/thtbee/nectarlink/pull/743)).
 - **Showing the PC's screen no longer closes the app on Wayland.** Without GStreamer's
   PipeWire plugin, a Wayland session fell back to X11 capture, which some compositors
   answer with an error that ended the app. The phone now says sharing failed instead
@@ -2343,7 +2343,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   sharing failed and offers to reconnect. Thanks to [@krakotay](https://github.com/krakotay)
   ([#403](https://github.com/thtbee/nectarlink/pull/403)).
 - **On Linux with Wayland, the PC remembers which screen you picked to share,** so Control PC
-  doesn't ask again each time NectarLink restarts.
+  doesn't ask again each time Weavela restarts.
 - **Text from the phone types correctly in Windows apps such as Notepad.** It could come out as
   one letter repeated ("ttttt" for "great", "tttttt" for "or not"), most often with voice typing,
   or lose or double letters when voice typing rewrote a phrase. The PC now types letters your
@@ -2373,9 +2373,9 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **Documents the PC hands off no longer open by themselves on the phone.** Tap **Open** on the
   notification, or turn on **Open files shared from the PC** in Settings › Permissions › Photos and
   videos to have them open as they arrive, like the PC's own setting.
-- **Links from the PC open with the phone's notifications off.** With NectarLink open they
+- **Links from the PC open with the phone's notifications off.** With Weavela open they
   open at once; otherwise they come as a notification and never open over what you're doing.
-- **The share sheet says "Send with NectarLink".** It said "Send to PC", but it sends to
+- **The share sheet says "Send with Weavela".** It said "Send to PC", but it sends to
   whichever paired device is connected, another phone included. Each device still shows
   by name next to it. Thanks to [@FlootingDream](https://github.com/FlootingDream)
   ([#458](https://github.com/thtbee/nectarlink/issues/458)).
@@ -2403,23 +2403,23 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   the Recycle Bin and leaves the phone, and a file is only deleted on the phone once Windows
   has really deleted it ([#328](https://github.com/thtbee/nectarlink/issues/328)).
 - **Folders in the phone's folder in File Explorer can be deleted.** Explorer moves a folder to the
-  Recycle Bin, and NectarLink turned that down, so the folder stayed. Now it leaves the phone and
+  Recycle Bin, and Weavela turned that down, so the folder stayed. Now it leaves the phone and
   goes to the Recycle Bin as plain files you can open or restore, which go back to the phone.
   Files only on the phone are deleted for good, as before. Explorer's test before a move to the
   Recycle Bin no longer deletes a folder's files on the phone when the move then fails. Thanks to
   the reporter of [#786](https://github.com/thtbee/nectarlink/issues/786).
-- **File Explorer no longer waits on a phone folder with an odd file name, and NectarLink always
+- **File Explorer no longer waits on a phone folder with an odd file name, and Weavela always
   quits.** Android allows names Windows can't store, such as `aux.c` or `a:b.txt`; one of them made
   the whole folder's listing fail, and Explorer waited about a minute for an answer that never came.
   Those names are left out now, and a listing that still fails is answered at once. If quitting
-  hangs, NectarLink now ends after 10 seconds instead of staying open, which kept the next start
+  hangs, Weavela now ends after 10 seconds instead of staying open, which kept the next start
   out and could hold up Explorer, and the log says which step hung. Thanks to
   [@marceleno1717](https://github.com/marceleno1717) ([#463](https://github.com/thtbee/nectarlink/issues/463)).
 - **The PC app does less in the background while a phone is connected.** The phone's folder in
   File Explorer was set up again on every connection update, about every 15 seconds, and when
   that failed it was retried just as often. Now it's only when the phone connects or
   disconnects, and a failure waits a minute, then longer.
-- **NectarLink starts on Windows installs without `cldapi.dll`.** Some trimmed Windows
+- **Weavela starts on Windows installs without `cldapi.dll`.** Some trimmed Windows
   builds remove the Cloud Files API, and the app stopped with "cldapi.dll was not found".
   It now starts there, with the phone folders in File Explorer off. Thanks to
   [@Akbardaging](https://github.com/Akbardaging) ([#499](https://github.com/thtbee/nectarlink/issues/499)).
@@ -2478,7 +2478,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   keeps a Vimeo time right, even in a link that already had one. Thanks to
   [@localzet](https://github.com/localzet) ([#391](https://github.com/thtbee/nectarlink/pull/391),
   [#405](https://github.com/thtbee/nectarlink/pull/405)).
-- **NectarLink leaves the Windows clipboard alone when it isn't sending it.** It read every copy,
+- **Weavela leaves the Windows clipboard alone when it isn't sending it.** It read every copy,
   whole screenshots included, even with clipboard sharing off, and could keep Snipping Tool from
   saving a screenshot. With sharing on, it now waits for an app that writes in steps to finish,
   waits longer each time the clipboard is busy, never copies an image too big for the phone, and
@@ -2494,7 +2494,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **The phone's clipboard setting says Elevated is on however it was started,** and takes
   you to Elevated's settings ([#110](https://github.com/thtbee/nectarlink/issues/110)).
 - **On GNOME with Wayland, text copied on the phone is no longer replaced** by what was on the
-  PC's clipboard once NectarLink got focus.
+  PC's clipboard once Weavela got focus.
 - **A phone asks before it plays the PC's sound.** Use phone as speaker, turned on from a phone,
   sent everything the PC played, calls included, to that phone without a word on the PC. The first
   time a phone asks, the PC now asks you, and remembers a phone you allow.
@@ -2509,14 +2509,14 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **Phone as speaker no longer plays the PC's sound twice or loops into distortion.** Together
   with the phone's sound on the PC (or a mirror with sound), it could loop into loud distortion
   on Windows, and it could play the PC's sound twice on the phone. The PC's sound sent to the
-  phone now leaves out NectarLink's own while NectarLink is playing a phone's sound, and the
+  phone now leaves out Weavela's own while Weavela is playing a phone's sound, and the
   phone doesn't send the PC's sound back with its own
   ([#281](https://github.com/thtbee/nectarlink/issues/281)).
 - **Phone sound on this PC turned itself off after a second** on phones that refuse
   Elevated's sound capture. The phone now asks you instead, as it does without
   Elevated ([#228](https://github.com/thtbee/nectarlink/issues/228)).
 - **Phone sound through Elevated is no longer almost silent on the PC.** It has a volume of
-  its own that starts low, so NectarLink now turns it up
+  its own that starts low, so Weavela now turns it up
   ([#94](https://github.com/thtbee/nectarlink/issues/94)).
 - **Phone sound on this PC keeps the phone awake** and its Wi-Fi out of power saving, as
   mirroring already did. With only the sound going, neither was held
@@ -2574,7 +2574,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   so the flashlight button now switches the webcam's own torch, and shows it, instead of failing.
   The button also follows the webcam starting and stopping, so it never shows a torch that's off
   as on. Thanks to [@jerrywoo96](https://github.com/jerrywoo96) ([#353](https://github.com/thtbee/nectarlink/issues/353)).
-- **The virtual camera rests on Linux.** With the phone's camera off, NectarLink Webcam kept
+- **The virtual camera rests on Linux.** With the phone's camera off, Weavela Webcam kept
   redrawing its placeholder, using about a third of a CPU core; it now draws it once. Thanks
   to [@vladikchi](https://github.com/vladikchi)
   ([#566](https://github.com/thtbee/nectarlink/pull/566)).
@@ -2595,7 +2595,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **Pictures and files attach to texts on Linux and macOS.** Picking one turned its path
   into a relative one, so nothing was attached.
 - **A text's notification opens the conversation.** Clicking a text message's notification on
-  the PC brings up NectarLink on that phone's Messages page, with the conversation open at the
+  the PC brings up Weavela on that phone's Messages page, with the conversation open at the
   message, ringed for a moment. This works wherever a notification reports its click: Windows
   and Linux now, and macOS once its notifications do. Thanks to
   [@farfromrefug](https://github.com/farfromrefug) ([#551](https://github.com/thtbee/nectarlink/pull/551)).
@@ -2613,7 +2613,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **Copying a message or a phone number** from Messages or Calls says **Copied to clipboard.**
 - **A link in a text or a chat note only opens web pages.** A crafted message could make its link
   point somewhere else, such as a file on the PC, and open it with one click.
-- **Notifications you clear on the PC stay cleared** when NectarLink starts again. The phone sends
+- **Notifications you clear on the PC stay cleared** when Weavela starts again. The phone sends
   what it still shows on reconnect, and cleared ones came back. A new post from the same app shows
   as usual.
 - **The PC's notifications on the phone can be cleared.** One cleared on the phone came back, as
@@ -2629,7 +2629,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **The Open and Show in folder buttons on the PC's notifications are in your language** for
   received files, recordings and screenshots, not always in English. Thanks to
   [@yiriyangguang](https://github.com/yiriyangguang) ([#659](https://github.com/thtbee/nectarlink/issues/659)).
-- **The Island shows the first notification after NectarLink starts.** It only noticed
+- **The Island shows the first notification after Weavela starts.** It only noticed
   notifications from the second one on.
 - **Nectar Island's progress bar moves while music plays,** instead of only when the phone
   sends an update.
@@ -2682,7 +2682,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   ([#456](https://github.com/thtbee/nectarlink/discussions/456)).
 - **The PC's log keeps your details out and stays small.** It no longer writes your Windows
   user name inside folder paths, network addresses (only their kind, like "home network"),
-  or values it doesn't know are safe. It also keeps to about 2 MB while NectarLink runs,
+  or values it doesn't know are safe. It also keeps to about 2 MB while Weavela runs,
   where it used to grow until the next start. Logs from earlier versions are deleted once.
 - **A feature Windows 10 can't run says it needs Windows 11** instead of only *Unavailable*, such
   as Phone as webcam, and one that needs a newer Android says which version.
@@ -2701,11 +2701,11 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
 - **A second title bar no longer covers the top of the window on Windows 11 23H2**
   ([#227](https://github.com/thtbee/nectarlink/issues/227),
   [#209](https://github.com/thtbee/nectarlink/issues/209)).
-- **The taskbar shows the NectarLink icon from the moment the app opens,** not a generic one
+- **The taskbar shows the Weavela icon from the moment the app opens,** not a generic one
   ([#258](https://github.com/thtbee/nectarlink/issues/258)).
-- **One NectarLink in the Start menu.** The helper that puts NectarLink in Windows' Share
+- **One Weavela in the Start menu.** The helper that puts Weavela in Windows' Share
   menu no longer adds a second entry ([#544](https://github.com/thtbee/nectarlink/issues/544)).
-- **NectarLink stays in the Windows Share sheet after updating itself with Developer Mode on.**
+- **Weavela stays in the Windows Share sheet after updating itself with Developer Mode on.**
   It dropped out without a word; it now asks once for admin rights to register again, and logs
   why it isn't in the Share sheet otherwise ([#84](https://github.com/thtbee/nectarlink/issues/84)).
 - **Settings shows which Full charge target is selected**
@@ -2714,13 +2714,13 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   lost "Run as administrator" for programs. Setup then said it needed your permission as if
   you'd said no; it now shows Windows' real reason, and started from an administrator
   prompt it installs without asking again ([#364](https://github.com/thtbee/nectarlink/discussions/364)).
-- **On Windows, NectarLink opens again by itself after an automatic update.** It closed for the
+- **On Windows, Weavela opens again by itself after an automatic update.** It closed for the
   update and stayed closed until you opened it. This takes effect from the update after
   the one that has this fix.
 - **Updates keep your answers to Windows Firewall's prompt.** Setup replaced its own firewall rule by
-  the name Nectarlink, and the rules Windows makes when you answer its prompt are named NectarLink,
+  the name Weavela, and the rules Windows makes when you answer its prompt are named Weavela,
   so an update could take those with it and the prompt came back. Setup's rule now has a name of its
-  own, NectarLink phone connections, and only uninstalling removes the prompt's rules. Thanks to
+  own, Weavela phone connections, and only uninstalling removes the prompt's rules. Thanks to
   [@jed84](https://github.com/jed84) ([#782](https://github.com/thtbee/nectarlink/issues/782)).
 - **Windows shows the update channel that really applies.** Where updates install for
   every account on the PC, they all follow one channel, the last one picked; Settings
@@ -2731,13 +2731,13 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   the one installed.
 - **Windows updates that ask for administrator rights check the download more safely.**
 - **The shared update folder can't be turned against the PC.** On an install for all users, a
-  standard user could swap `C:\ProgramData\Nectarlink` for a link to another folder, and the next
+  standard user could swap `C:\ProgramData\Weavela` for a link to another folder, and the next
   update would give every user write access there. The folder, and the downloads folder in it, can
   no longer be replaced, and setup and uninstall never follow a link in their place.
-- **Security fixes from a review:** the shared Windows update folder is used only for NectarLink's
+- **Security fixes from a review:** the shared Windows update folder is used only for Weavela's
   own installers, crash records leave out text a panic quoted, a Deck command tile is checked
   against the phone's permission as it runs, and on Linux, sms: and mms: links are no longer sent
-  to the phone as copied text, and NectarLink no longer asks to open them.
+  to the phone as copied text, and Weavela no longer asks to open them.
 - **The PC's Bluetooth beacon is only on when a phone needs it, and no longer identifies the PC.**
   It's broadcast while a paired phone has **Wake when PC is nearby** set up, and what it carries
   changes every 15 minutes, so only your paired phones recognise it. Setting it up again needs this
@@ -2775,28 +2775,28 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   desktop portal when no Qt theme is set, so COSMIC, GNOME and others show their usual picker
   with sorting by date and size. Thanks to [@krakotay](https://github.com/krakotay)
   ([#545](https://github.com/thtbee/nectarlink/pull/545)).
-- **NectarLink starts quietly in KDE Plasma.** Plasma opened its shortcut settings at
-  every start, since NectarLink asked for its global shortcuts each time (twice); it now
+- **Weavela starts quietly in KDE Plasma.** Plasma opened its shortcut settings at
+  every start, since Weavela asked for its global shortcuts each time (twice); it now
   asks only when Plasma doesn't have them yet, or when you change one. And Plasma's
-  session restore no longer reopens NectarLink's window at login: Start at login starts
+  session restore no longer reopens Weavela's window at login: Start at login starts
   it, in the tray. Thanks to [@sbstn87](https://github.com/sbstn87) ([#383](https://github.com/thtbee/nectarlink/issues/383)).
 - **On Linux, starting at login opened the window.** The app is started minimized there, but
   the window never saw that. Thanks to [@c4g7-dev](https://github.com/c4g7-dev) for finding
   why ([#336](https://github.com/thtbee/nectarlink/issues/336)).
 - **On Wayland the dock showed a gear and "nectarlink-desktop"** instead of
-  NectarLink's icon and name.
+  Weavela's icon and name.
 - **Niri** (Linux): typing from the phone uses the keyboard layout that's active right now;
   the Nectar Island hides when it has nothing to show, rather than catching clicks; and the
   PC's screen on the phone falls back to OpenGL capture when the GPU's frames don't come
   through (NVIDIA). Thanks to [@vladikchi](https://github.com/vladikchi)
   ([D511](https://github.com/thtbee/nectarlink/discussions/511)).
 - **Mirroring and the webcam on NixOS.** The Nix package now keeps the video decoder and
-  the other libraries NectarLink loads at run time, and builds against the FFmpeg version
+  the other libraries Weavela loads at run time, and builds against the FFmpeg version
   it supports, so a phone's screen and camera show again instead of "This PC can't decode
   the phone camera's video". Thanks to [@Konakonai](https://github.com/Konakonai)
   ([#512](https://github.com/thtbee/nectarlink/pull/512),
   [#519](https://github.com/thtbee/nectarlink/issues/519)).
-- **NectarLink's data on Linux and macOS is readable by you only.** The data folder and
+- **Weavela's data on Linux and macOS is readable by you only.** The data folder and
   database took the system default, which on many Linux systems lets other accounts on
   the same computer read them.
 - **The phone app no longer crashes on start with battery saver on.** On some phones (Xiaomi
@@ -2821,7 +2821,7 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   of looking once more straight away after a recent unlock. Thanks to
   [@aihehye](https://github.com/aihehye) ([#592](https://github.com/thtbee/nectarlink/pull/592)).
 - **The phone's screen sleeps when nothing is happening.** After viewing a PC's screen,
-  the phone never slept again while NectarLink was open. The touchpad, Deck and Desk now
+  the phone never slept again while Weavela was open. The touchpad, Deck and Desk now
   keep it on for 10 minutes after the last touch (Deck and Desk stay on while charging),
   the PC's screen while it shows, and the webcam while it streams.
 - **A video from the PC lets the phone's screen sleep once paused or finished.**
@@ -2847,10 +2847,10 @@ picks the right one. Installed copies update themselves; the Mac app doesn't yet
   tried on the phone itself instead of waiting forever
   ([#147](https://github.com/thtbee/nectarlink/issues/147)).
 - **Elevated starts through root.** Magisk and KernelSU gave the shell user none of its
-  groups, so the helper couldn't open its connection. NectarLink now asks for them.
+  groups, so the helper couldn't open its connection. Weavela now asks for them.
   Thanks to [@SA-SUJON](https://github.com/SA-SUJON) ([#366](https://github.com/thtbee/nectarlink/issues/366)).
 - **Elevated offers Use root on phones rooted with KernelSU or APatch.** Those show root only to
-  apps they already allow; NectarLink now also looks for their manager app
+  apps they already allow; Weavela now also looks for their manager app
   ([#291](https://github.com/thtbee/nectarlink/issues/291)).
 - **Shizuku forks work for Elevated.** Elevated offered Shizuku only when Shizuku's own
   app was installed. It now also offers it when a fork under another name is running
@@ -2879,13 +2879,13 @@ what people reported since 0.1.4.
 
 | Download | For | Needs |
 |---|---|---|
-| [Nectarlink-0.1.5-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Nectarlink-0.1.5-x64-setup.exe) | Windows | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
-| [Nectarlink-0.1.5-arm64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Nectarlink-0.1.5-arm64-setup.exe) | Windows on ARM | Windows 11 on ARM (Snapdragon) |
+| [Weavela-0.1.5-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Weavela-0.1.5-x64-setup.exe) | Windows | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
+| [Weavela-0.1.5-arm64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Weavela-0.1.5-arm64-setup.exe) | Windows on ARM | Windows 11 on ARM (Snapdragon) |
 | [nectarlink_0.1.5_amd64.deb](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/nectarlink_0.1.5_amd64.deb) | Ubuntu, Debian | Ubuntu 24.04 or newer, Debian 13, 64-bit Intel or AMD |
 | [nectarlink-0.1.5-1.x86_64.rpm](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/nectarlink-0.1.5-1.x86_64.rpm) | Fedora, openSUSE | Fedora 40 or newer, 64-bit Intel or AMD |
-| [Nectarlink-0.1.5-x86_64.AppImage](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Nectarlink-0.1.5-x86_64.AppImage) | Other Linux | A distribution from 2024 or newer, 64-bit Intel or AMD |
-| [Nectarlink-0.1.5-linux-x86_64.tar.gz](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Nectarlink-0.1.5-linux-x86_64.tar.gz) | Other Linux | As the AppImage |
-| [Nectarlink-0.1.5-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Nectarlink-0.1.5-android.apk) | Android | Android 8.0 or newer |
+| [Weavela-0.1.5-x86_64.AppImage](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Weavela-0.1.5-x86_64.AppImage) | Other Linux | A distribution from 2024 or newer, 64-bit Intel or AMD |
+| [Weavela-0.1.5-linux-x86_64.tar.gz](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Weavela-0.1.5-linux-x86_64.tar.gz) | Other Linux | As the AppImage |
+| [Weavela-0.1.5-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Weavela-0.1.5-android.apk) | Android | Android 8.0 or newer |
 
 All are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/thtbee/nectarlink/releases/download/v0.1.5/SHA256SUMS.txt).
 On Linux, `curl -fsSL https://github.com/thtbee/nectarlink/releases/latest/download/install.sh | sh`
@@ -2925,7 +2925,7 @@ picks the right one. Installed copies update themselves.
 - **Elevated over USB.** Plug the phone into the PC with USB debugging
   allowed and Elevated starts by itself, without setting up Wireless
   debugging. It runs while the cable is in, and needs Android's `adb` running on the PC
-  (Google's platform-tools, then `adb start-server`). The PC only starts NectarLink's
+  (Google's platform-tools, then `adb start-server`). The PC only starts Weavela's
   own helper, on the phone that asked
   ([#70](https://github.com/thtbee/nectarlink/issues/70)).
 - **Mirroring wakes the phone's screen.** With Elevated, starting mirroring
@@ -2948,13 +2948,13 @@ picks the right one. Installed copies update themselves.
   [@waytoo-average](https://github.com/waytoo-average)
   ([#105](https://github.com/thtbee/nectarlink/pull/105)).
 - **A native installer for Windows on ARM** (Snapdragon PCs):
-  `Nectarlink-<version>-arm64-setup.exe`, next to the x64 one. Thanks to
+  `Weavela-<version>-arm64-setup.exe`, next to the x64 one. Thanks to
   [@HosseinDianati](https://github.com/HosseinDianati)
   ([#14](https://github.com/thtbee/nectarlink/pull/14)).
 - **Elevated through Shizuku.** If you use Shizuku, **Use Shizuku** in
-  Elevated's settings starts it through Shizuku instead of NectarLink's own
+  Elevated's settings starts it through Shizuku instead of Weavela's own
   Wireless debugging pairing, so it keeps working away from Wi-Fi while
-  Shizuku runs. Shizuku asks once whether NectarLink may use it. The helper
+  Shizuku runs. Shizuku asks once whether Weavela may use it. The helper
   still runs as the shell user, never as root
   ([#110](https://github.com/thtbee/nectarlink/issues/110)).
 - **Pick the SIM for a call from the PC.** On a phone with two SIMs, the
@@ -2980,7 +2980,7 @@ picks the right one. Installed copies update themselves.
   and KDE, on Wayland and X11, and updates itself. A few features need a
   package or a permission first; the Connection Doctor says which. GNOME on
   Wayland doesn't give background apps the clipboard, so there it syncs only
-  while NectarLink's window has focus. Thanks
+  while Weavela's window has focus. Thanks
   to Jochen Kirstätter for the port
   ([#34](https://github.com/thtbee/nectarlink/pull/34),
   [#38](https://github.com/thtbee/nectarlink/pull/38),
@@ -2988,7 +2988,7 @@ picks the right one. Installed copies update themselves.
   [#42](https://github.com/thtbee/nectarlink/pull/42),
   [#43](https://github.com/thtbee/nectarlink/pull/43),
   [#44](https://github.com/thtbee/nectarlink/pull/44)).
-- **One command installs NectarLink on Linux** with everything it needs,
+- **One command installs Weavela on Linux** with everything it needs,
   showing each step:
   `curl -fsSL https://github.com/thtbee/nectarlink/releases/latest/download/install.sh | sh`.
   It picks the package for your system, checks it against the release's
@@ -3022,10 +3022,10 @@ picks the right one. Installed copies update themselves.
 - **Phone as microphone.** In **Settings › Camera & Audio**, Start asks
   your phone for its microphone; tap Start there and the PC plays it into
   an output of your choice. With a virtual audio cable such as VB-CABLE
-  installed, NectarLink plays into it by itself, and its other end is a
+  installed, Weavela plays into it by itself, and its other end is a
   microphone Discord, Zoom, OBS or Teams can pick
   ([#7](https://github.com/thtbee/nectarlink/issues/7)). A microphone of
-  NectarLink's own, without the cable, needs an audio driver and comes
+  Weavela's own, without the cable, needs an audio driver and comes
   later. A volume slider sets how loud it plays, and the phone evens out a
   quiet voice where it can. The request also shows on the phone's Home,
   with Start and Not now, so it's seen with notifications off; Not now
@@ -3038,7 +3038,7 @@ has a Stop button. Choosing another
   for that PC. Thanks to Jochen Kirstätter for finding the gaps.
 - **Photo backup.** In **Settings › Files & Sync**, turn on Photo backup
   for a phone and new photos from every album are copied into a folder on
-  the PC (Pictures\NectarLink\<phone> unless you choose another), filed by
+  the PC (Pictures\Weavela\<phone> unless you choose another), filed by
   year and month, with videos if you want them. It only needs the phone's
   photos permission, copies one item at a time so a lost connection costs
   at most one file, and never deletes anything, on the PC or the phone.
@@ -3046,14 +3046,14 @@ has a Stop button. Choosing another
 - **Instant Hotspot joins the hotspot too.** In **Settings › Devices**,
   choose the phone's hotspot from the Wi-Fi networks this PC has saved.
   When Instant Hotspot on Home turns the phone's hotspot on, the PC joins
-  it by itself. Windows keeps the password; NectarLink never sees it.
+  it by itself. Windows keeps the password; Weavela never sees it.
 - **Turn off the background connection.** In the phone's **Settings ›
-  Background & battery**, or with **Turn off** on its notification. NectarLink
+  Background & battery**, or with **Turn off** on its notification. Weavela
   then connects only while the app is open, and the notification goes
   away. Mirroring, file transfers, the webcam and the mic still finish
   before it disconnects. Thanks to Abinanthan
   ([#22](https://github.com/thtbee/nectarlink/pull/22)).
-- **Pair a phone with a tablet (or another phone).** In NectarLink's
+- **Pair a phone with a tablet (or another phone).** In Weavela's
   pairing screen, **Pair a phone or tablet instead** shows a code to scan
   from the other device. Once paired, each shows the other on Home with its
   battery, Ring, Send files and Send clipboard, and a phone's notifications
@@ -3105,7 +3105,7 @@ has a Stop button. Choosing another
   fewer packets with the screen off. With the screen off, a PC that has just
   started can take up to two minutes to show the phone as connected.
 - **Windows 10 looks right.** The window no longer shows Windows 10's own
-  title bar over NectarLink's, Snap and resizing work, and the caption
+  title bar over Weavela's, Snap and resizing work, and the caption
   buttons show. Phone as webcam still needs Windows 11. Thanks to
   [@waytoo-average](https://github.com/waytoo-average)
   ([#103](https://github.com/thtbee/nectarlink/pull/103)).
@@ -3122,7 +3122,7 @@ has a Stop button. Choosing another
 - **Setup on Windows asks about the desktop shortcut and the folder.**
   Untick **Add a desktop shortcut** to skip it. Updates leave it as you
   had it, so one you deleted no longer comes back. **Change** next to
-  **Installs in** puts NectarLink on another drive or folder instead of
+  **Installs in** puts Weavela on another drive or folder instead of
   Program Files, and updates go there too. Setup locks the folder like
   Program Files. If a folder above it can be changed without
   administrator rights, updates there ask for your permission each time
@@ -3137,7 +3137,7 @@ has a Stop button. Choosing another
   ([#61](https://github.com/thtbee/nectarlink/pull/61)).
 - **The phone app starts about twice as fast right after an update.**
   Android compiles an app installed outside the Play Store only during
-  idle maintenance, often days later. With Elevated set up, NectarLink
+  idle maintenance, often days later. With Elevated set up, Weavela
   asks for that compile a couple of minutes after each update.
 - **Mirroring and control from the PC use less CPU.** Each mirrored frame
   takes about 14% less work to draw, and permission checks for every
@@ -3160,16 +3160,16 @@ has a Stop button. Choosing another
 
 - **A nightly install stays on Nightly after taking a release.** One that never had its channel picked would quietly move to Stable. The channel is now remembered from the first run.
 - **The Screen tab kept streaming the PC's screen after you left the app.** It carried on using data and the PC's CPU with the phone on something else or locked. It now stops when you leave and picks up when you come back.
-- **Files on a slow connection, such as over a relay, kept dropping the connection and could fail with "Transfer failed after 5 attempts".** The sender only waited 30 seconds for the other device to confirm a file, however much of it was still on its way, and NectarLink's regular check on the connection closed connections that were working but full. Both now wait while data is still moving, and a transfer that's making progress no longer runs out of attempts.
+- **Files on a slow connection, such as over a relay, kept dropping the connection and could fail with "Transfer failed after 5 attempts".** The sender only waited 30 seconds for the other device to confirm a file, however much of it was still on its way, and Weavela's regular check on the connection closed connections that were working but full. Both now wait while data is still moving, and a transfer that's making progress no longer runs out of attempts.
 - **The Screen tab lagged further and further behind on a slow connection, such as over a relay.** The PC sent more video than the link could carry and it queued on the way, so what you did showed up seconds later, and eventually the stream stopped. The phone now reports what has arrived, and the PC holds video back and lowers the bitrate to what the link carries. In a test at 700 kbit/s, frames that reached 16 seconds old now stay around half a second old. Mirroring your phone to the PC gets the same limit on delay. Both devices need this version.
 - **A file resumed over a shaky connection could fail its integrity check.** When a connection dropped and came straight back, the old and new attempts could both write to the same partial file. They now take turns, and a resumed file is checked as it is on disk before it's saved.
-- **Phone as webcam on phones whose encoder has no low latency mode.** The camera opened and closed again, because the encoder refused to start. NectarLink now starts it without that mode. Thanks to [@i5alidx](https://github.com/i5alidx) for finding the cause ([#202](https://github.com/thtbee/nectarlink/issues/202)).
-- **The Connection Doctor could say NectarLink isn't allowed through Windows Firewall** when it was. It couldn't read any firewall rule, so it never saw the one allowing NectarLink, and its **Allow** button seemed to fail too. Thanks to [@Codlight](https://github.com/Codlight) for sticking with this ([#160](https://github.com/thtbee/nectarlink/discussions/160)).
+- **Phone as webcam on phones whose encoder has no low latency mode.** The camera opened and closed again, because the encoder refused to start. Weavela now starts it without that mode. Thanks to [@i5alidx](https://github.com/i5alidx) for finding the cause ([#202](https://github.com/thtbee/nectarlink/issues/202)).
+- **The Connection Doctor could say Weavela isn't allowed through Windows Firewall** when it was. It couldn't read any firewall rule, so it never saw the one allowing Weavela, and its **Allow** button seemed to fail too. Thanks to [@Codlight](https://github.com/Codlight) for sticking with this ([#160](https://github.com/thtbee/nectarlink/discussions/160)).
 - **Clips waiting to send are protected.** Text, images and links waiting for a device to come online were readable in the app's database, and stayed after you cleared your history. They're now encrypted like clipboard history (on Windows and Android), removed when they expire, and removed when you clear clipboard history or everything.
 - **Connect over mobile data takes effect right away, both ways.** It used to need a restart: turned on, it did nothing until then, and turned off, it kept publishing your device's addresses until then. Your device's name is also no longer published. After turning it off, one idle connection to the relay, carrying nothing, stays until the next restart.
 - **Delete works on any number of photos.** More than 24 at once used to hide the button.
 - **Scrolling up in a conversation on the PC.** With messages of different lengths, the wheel pulled you back to the bottom.
-- **Pause for banking apps could leave NectarLink's accessibility service on.**
+- **Pause for banking apps could leave Weavela's accessibility service on.**
   Android can store the service's name in a short form, and Pause didn't
   recognise it, so it turned debugging off but not the service, and banking
   apps that check for it still refused to open
@@ -3187,7 +3187,7 @@ has a Stop button. Choosing another
 - **Messages on the PC.** A conversation opens at the latest message and stays
   there as pictures load and after you send, one you read lately opens at once,
   and one you've read here stops showing as unread. The phone keeps its own
-  count unless NectarLink is its default SMS app
+  count unless Weavela is its default SMS app
   ([#176](https://github.com/thtbee/nectarlink/issues/176)).
 - **Mirroring: lock the phone, and keep its sound on it.** A **Lock phone**
   button in the mirror window, and taps from the PC now reach the phone as
@@ -3210,7 +3210,7 @@ has a Stop button. Choosing another
 - **The Instant Hotspot button stayed on** when the phone couldn't turn its
   hotspot on.
 - **A custom install folder** that's a link to somewhere else is refused, and
-  sharing to NectarLink from other Windows apps keeps working after an update.
+  sharing to Weavela from other Windows apps keeps working after an update.
 
 - **Pairing said "Couldn't reach the PC" on PCs with Hyper-V, WSL or a
   VPN.** Their virtual network adapters could fill the pairing code and
@@ -3220,7 +3220,7 @@ has a Stop button. Choosing another
   phones on all of its networks. Thanks to
   [@samsarajr](https://github.com/samsarajr) for the packet capture that
   found it ([#148](https://github.com/thtbee/nectarlink/issues/148)).
-- **Your paired phone no longer shows twice on Home.** NectarLink on the
+- **Your paired phone no longer shows twice on Home.** Weavela on the
   phone also answers LocalSend, so it was listed under LocalSend nearby as
   well, with a second Send files. Paired devices are left out of that list,
   on the PC and on the phone.
@@ -3296,7 +3296,7 @@ has a Stop button. Choosing another
   notification on the PC says what to turn on ([#88](https://github.com/thtbee/nectarlink/issues/88)).
 - **The phone rang twice during a call** while Phone as speaker was on:
   the PC's ringtone was played on the phone as well.
-- **NectarLink never appeared in the Windows Share sheet,** even with
+- **Weavela never appeared in the Windows Share sheet,** even with
   Developer Mode on, because its package didn't register. It does now,
   and if Windows refuses it, `sparse-package.log` in the install folder
   says why ([#84](https://github.com/thtbee/nectarlink/issues/84)).
@@ -3346,8 +3346,8 @@ has a Stop button. Choosing another
 - **The Windows app could stay closed after updating itself** if a newer version
   had come out since it last checked, leaving the phone offline.
 - **Phone as webcam never showed up in other apps.** Windows couldn't
-  start NectarLink's camera, though Settings said it was ready. It now
-  appears as **NectarLink Webcam** in Zoom, Teams, OBS, the Camera app
+  start Weavela's camera, though Settings said it was ready. It now
+  appears as **Weavela Webcam** in Zoom, Teams, OBS, the Camera app
   and others. Frames also stay on the graphics card on the way, and the
   phone sends H.265 when the PC can decode it, with H.264 otherwise.
   Thanks to [@AS8148](https://github.com/AS8148)
@@ -3356,7 +3356,7 @@ has a Stop button. Choosing another
   Waiting to send with a bar that kept flickering, and again under
   Transfers. Each file now has one row with one smooth bar that shows
   the percent, sizes, speed and time left.
-- With NectarLink in two profiles on one phone (a work profile, or a
+- With Weavela in two profiles on one phone (a work profile, or a
   cloned app), only one of them could connect over USB, and the PC kept
   offering to pair the other. Each profile now connects over USB, and the
   phone's name says which one it is, such as "Pixel 9a (Work)"
@@ -3444,8 +3444,8 @@ and the fixes for what people ran into in the first days after launch.
 
 | Download | For | Needs |
 |---|---|---|
-| [Nectarlink-0.1.4-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.4/Nectarlink-0.1.4-x64-setup.exe) | Windows | Windows 11, 64-bit (Windows 10 works, without Phone as webcam) |
-| [Nectarlink-0.1.4-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.4/Nectarlink-0.1.4-android.apk) | Android | Android 8.0 or newer |
+| [Weavela-0.1.4-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.4/Weavela-0.1.4-x64-setup.exe) | Windows | Windows 11, 64-bit (Windows 10 works, without Phone as webcam) |
+| [Weavela-0.1.4-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.4/Weavela-0.1.4-android.apk) | Android | Android 8.0 or newer |
 
 Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/thtbee/nectarlink/releases/download/v0.1.4/SHA256SUMS.txt).
 Installed copies update themselves.
@@ -3454,7 +3454,7 @@ Installed copies update themselves.
 
 - **Pause for banking apps.** Many banking apps won't open while Developer
   options, debugging or an accessibility service is on. Choose them in
-  **Settings › Control from your PC**: while one is open, NectarLink turns
+  **Settings › Control from your PC**: while one is open, Weavela turns
   those off, and turns back on exactly what was on when you leave, even after
   a crash or a restart. A shortcut can pause first for apps that check as
   they open.
@@ -3479,7 +3479,7 @@ Installed copies update themselves.
 
 ### Changed
 
-- **Root is only used when you choose it.** On a rooted phone, NectarLink
+- **Root is only used when you choose it.** On a rooted phone, Weavela
   asked for root every time it started and ran its Elevated helper as root.
   Now nothing asks for root unless you pick **Use root**, and the helper runs
   as the shell user either way.
@@ -3492,7 +3492,7 @@ Installed copies update themselves.
   identity. The two took the PC from each other every few seconds: windows
   and mirroring dropped or couldn't start, and the PC showed the phone
   connecting over and over. It now starts once.
-- **Windows 10.** NectarLink and its installer start on Windows 10. They
+- **Windows 10.** Weavela and its installer start on Windows 10. They
   failed right away with "Entry Point Not Found" because the Windows 11-only
   virtual camera was required at startup. On Windows 10, everything works
   except Phone as webcam, which needs Windows 11.
@@ -3531,7 +3531,7 @@ Installed copies update themselves.
     languages work while you control the phone. Only plain key presses got
     through before.
   - **Win+V** pastes. Windows marks an item picked from clipboard history as
-    one for clipboard watchers to skip, and NectarLink skipped it even when
+    one for clipboard watchers to skip, and Weavela skipped it even when
     you asked to paste it.
   - Pasting is instant instead of typing out a letter at a time, and a pasted
     line break no longer presses Enter, which sent chat messages early.
@@ -3587,12 +3587,12 @@ slow or unsteady connections and show how far they are.
 
 | Download | For | Needs |
 |---|---|---|
-| [Nectarlink-0.1.3-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.3/Nectarlink-0.1.3-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Nectarlink-0.1.3-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.3/Nectarlink-0.1.3-android.apk) | Android | Android 8.0 or newer |
+| [Weavela-0.1.3-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.3/Weavela-0.1.3-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Weavela-0.1.3-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.3/Weavela-0.1.3-android.apk) | Android | Android 8.0 or newer |
 
 Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/thtbee/nectarlink/releases/download/v0.1.3/SHA256SUMS.txt).
 Installed copies update themselves. If **Update** in 0.1.2 or earlier closes
-NectarLink and nothing happens, install this version from the link above
+Weavela and nothing happens, install this version from the link above
 once; updates after it work from the app.
 
 ### New
@@ -3615,13 +3615,13 @@ once; updates after it work from the app.
 
 ### Fixed
 
-- **Updating the Windows app.** Clicking **Update** closed NectarLink right
+- **Updating the Windows app.** Clicking **Update** closed Weavela right
   away, and the download that followed in the background could time out on a
   slow connection to GitHub's download server. The update then failed with no
-  sign of it, and NectarLink reopened only minutes later. Now NectarLink stays
+  sign of it, and Weavela reopened only minutes later. Now Weavela stays
   open while it downloads, shows the progress in **Settings › Connection &
   About**, resumes a download that was cut off, and closes only once the
-  update is downloaded and checked. If an update doesn't install, NectarLink
+  update is downloaded and checked. If an update doesn't install, Weavela
   reopens and says so.
 - Slow responses from GitHub no longer fail update checks or downloads: the
   Windows app waits longer and tries again.
@@ -3643,8 +3643,8 @@ an update or a restart.
 
 | Download | For | Needs |
 |---|---|---|
-| [Nectarlink-0.1.2-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.2/Nectarlink-0.1.2-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Nectarlink-0.1.2-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.2/Nectarlink-0.1.2-android.apk) | Android | Android 8.0 or newer |
+| [Weavela-0.1.2-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.2/Weavela-0.1.2-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Weavela-0.1.2-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.2/Weavela-0.1.2-android.apk) | Android | Android 8.0 or newer |
 
 Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/thtbee/nectarlink/releases/download/v0.1.2/SHA256SUMS.txt).
 Installed copies update themselves.
@@ -3652,16 +3652,16 @@ Installed copies update themselves.
 ### Fixed
 
 - **The phone reconnects after an update or a restart.** Android closes an
-  app while it updates, and nothing brought NectarLink's connection back until
+  app while it updates, and nothing brought Weavela's connection back until
   the app was opened again, so the PC showed the phone as gone. The connection
   now comes back on its own, after an update and after the phone restarts. A
   notification says the update is done; tapping it opens the app.
 - **Check for updates in the phone's Settings shows what it found**: that
-  NectarLink is up to date, or the update with its **Update** button and
+  Weavela is up to date, or the update with its **Update** button and
   progress, or why it couldn't check. Before, the button greyed out and nothing
   appeared.
 - **Allowing installs continues the update.** When Android first asks to let
-  NectarLink install updates, coming back from that screen now carries on with
+  Weavela install updates, coming back from that screen now carries on with
   the update instead of staying on **Allow**.
 - **Phone downloads resume.** A dropped or changed connection no longer fails
   the update: the download waits for the network and continues where it
@@ -3671,7 +3671,7 @@ Installed copies update themselves.
   leaves the update ready to install instead of reporting an error.
 - **The PC app comes to the front after updating.** It reopened behind other
   windows; now it comes forward and a notification says it's updated. The same
-  fix brings the window forward when NectarLink is opened while already
+  fix brings the window forward when Weavela is opened while already
   running.
 
 ## 0.1.1 (2026-10-15)
@@ -3683,21 +3683,21 @@ back permissions, and Graphite as the phone's default look.
 
 | Download | For | Needs |
 |---|---|---|
-| [Nectarlink-0.1.1-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.1/Nectarlink-0.1.1-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Nectarlink-0.1.1-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.1/Nectarlink-0.1.1-android.apk) | Android | Android 8.0 or newer |
+| [Weavela-0.1.1-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.1/Weavela-0.1.1-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Weavela-0.1.1-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.1/Weavela-0.1.1-android.apk) | Android | Android 8.0 or newer |
 
 Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/thtbee/nectarlink/releases/download/v0.1.1/SHA256SUMS.txt).
 Installed copies update themselves.
 
 ### Changed
 
-- **Sharing from the phone sends right away.** Choosing NectarLink in the
+- **Sharing from the phone sends right away.** Choosing Weavela in the
   Android share sheet starts the transfer immediately, with no Flick to send
   card or Undo countdown. With more than one PC connected, you pick one first.
   Progress shows in a notification with a **Cancel** button, followed by a
   **Sent to** confirmation that clears itself.
 - **Files shared from the phone no longer open on the PC by themselves.** A
-  shared photo or document is saved to `Downloads\Nectarlink` and announced in
+  shared photo or document is saved to `Downloads\Weavela` and announced in
   a notification. To have it open in its default app as it arrives, turn on
   **Settings › Files & Sync › Open files shared from the phone** (off by
   default).
@@ -3721,8 +3721,8 @@ Installed copies update themselves.
 
 ## 0.1.0 "Pollen" (2026-10-14)
 
-The first public release of NectarLink: the Windows app, the Android app and
-the `nectarlink` command-line client. NectarLink connects an Android phone and
+The first public release of Weavela: the Windows app, the Android app and
+the `nectarlink` command-line client. Weavela connects an Android phone and
 a Windows 11 PC directly over your network or a USB cable, end-to-end
 encrypted, with no account and no cloud service.
 
@@ -3730,8 +3730,8 @@ encrypted, with no account and no cloud service.
 
 | Download | For | Needs |
 |---|---|---|
-| [Nectarlink-0.1.0-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.0/Nectarlink-0.1.0-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Nectarlink-0.1.0-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.0/Nectarlink-0.1.0-android.apk) | Android | Android 8.0 or newer |
+| [Weavela-0.1.0-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.0/Weavela-0.1.0-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Weavela-0.1.0-android.apk](https://github.com/thtbee/nectarlink/releases/download/v0.1.0/Weavela-0.1.0-android.apk) | Android | Android 8.0 or newer |
 
 Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/thtbee/nectarlink/releases/download/v0.1.0/SHA256SUMS.txt).
 
@@ -3744,7 +3744,7 @@ info**, then **Run anyway**.
 - **Installer.** A setup window of its own, light or dark to match Windows.
   One click installs, with one administrator prompt. Setup adds the Windows
   Firewall rule for local connections, Start menu and desktop shortcuts,
-  **Send to** in File Explorer and the update task, and starts NectarLink
+  **Send to** in File Explorer and the update task, and starts Weavela
   with Windows. **What this installs** on the
   first screen lists all of it. The last screen shows a QR code that opens the
   Android app's download page.
@@ -3758,7 +3758,7 @@ info**, then **Run anyway**.
 - **Features Guide** in both apps: every feature, whether it works with your
   paired phone right now, what would enable it, and a **Show me** button that
   goes to its control.
-- **Pairing** by QR code (from the NectarLink app or any camera app), by
+- **Pairing** by QR code (from the Weavela app or any camera app), by
   picking a nearby device and comparing a 6-digit code, or automatically over
   a USB cable. Pairing links opened from other apps ask before pairing.
 - **Power levels** on Android:
@@ -3856,7 +3856,7 @@ info**, then **Run anyway**.
 
 ### Camera and sound
 
-- **Phone as a webcam** through the NectarLink Webcam virtual camera, in
+- **Phone as a webcam** through the Weavela Webcam virtual camera, in
   Zoom, Teams, Meet, OBS and the Camera app, at up to 4K where the phone
   supports it, with lens and zoom controls.
 - **Continuity Camera**: take a photo or scan a document with the phone, with
@@ -3915,7 +3915,7 @@ testing. It builds on Windows and Linux.
 ### Privacy and security
 
 - Local-first: devices connect directly over the local network or USB.
-  Nothing passes through a NectarLink server, and there is no account.
+  Nothing passes through a Weavela server, and there is no account.
 - Every connection is QUIC with TLS 1.3, authenticated with Ed25519 device
   keys exchanged at pairing. Keys are protected by Windows DPAPI and the
   Android Keystore.

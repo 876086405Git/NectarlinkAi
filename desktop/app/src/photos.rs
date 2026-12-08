@@ -4,7 +4,7 @@
 //!   to open, save, or copy it.
 //! - The Photos gallery page: albums, paged items newest-first, on-demand
 //!   batched thumbnails cached on disk, in-app viewer, Save (to a chosen
-//!   folder or `Downloads\Nectarlink`), Copy to clipboard, and Open in the
+//!   folder or `Downloads\Weavela`), Copy to clipboard, and Open in the
 //!   Windows Photos app or default video player.
 
 use crate::i18n::tr;
@@ -54,7 +54,7 @@ enum Intent {
     /// Downloaded for the in-app viewer (moved into the gallery cache).
     /// `to_show`: asked only to show it, so it may come as a JPEG of it.
     View { device: DeviceId, item_id: String, to_show: bool },
-    /// Saved from the gallery to `Downloads\Nectarlink` or a user-chosen folder.
+    /// Saved from the gallery to `Downloads\Weavela` or a user-chosen folder.
     GallerySave(GalleryDownload),
     /// Handed to the system's share sheet; not kept in Downloads.
     Share,
@@ -215,7 +215,7 @@ fn show(device: DeviceId, photo: &Photo) {
         key: format!("{device} {}", photo.id),
         title: if photo.screenshot { tr!("Photos", "New screenshot") } else { tr!("Photos", "New photo") },
         body: tr!("Photos", "From %1", name),
-        attribution: "NectarlinkAi".into(),
+        attribution: "Weavela".into(),
         icon: None,
         image: preview,
         actions: vec![
@@ -2227,7 +2227,7 @@ pub fn copy_item(id: String) {
 }
 
 /// Sets the preferred destination folder for saving gallery items (`None`
-/// resets to `Downloads\Nectarlink`).
+/// resets to `Downloads\Weavela`).
 pub fn set_save_folder(folder: Option<PathBuf>) {
     gallery_state(|s| s.save_folder = folder);
     gallery_changed();
@@ -2293,7 +2293,7 @@ pub fn move_items(ids: Vec<String>, phone: DeviceId) -> bool {
     } else {
         show_message(tr!(
             "Photos",
-            "Update NectarlinkAi on the phone to move originals. You can still save a copy."
+            "Update Weavela on the phone to move originals. You can still save a copy."
         ));
         return false;
     }
@@ -2521,7 +2521,7 @@ pub fn share_items(ids: Vec<String>) {
 /// Where shared files wait for the app picked in the sheet to read them. Emptied
 /// by the next share and when the app quits.
 pub(crate) fn share_dir() -> PathBuf {
-    std::env::temp_dir().join("NectarlinkAi-share")
+    std::env::temp_dir().join("Weavela-share")
 }
 
 pub fn clear_shared_files() {

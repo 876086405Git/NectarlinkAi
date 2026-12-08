@@ -97,7 +97,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.ui.icons.NectarIconSize
 import app.nectarlink.android.ui.icons.NectarIcons
@@ -320,7 +320,7 @@ fun HomeScreen(
         onDispose { onEditingChange(false) }
     }
 
-    val core = remember(context) { (context.applicationContext as? NectarlinkApplication)?.core }
+    val core = remember(context) { (context.applicationContext as? WeavelaApplication)?.core }
     val emptyPcPlayers = remember { kotlinx.coroutines.flow.MutableStateFlow<List<app.nectarlink.android.media.PcMedia.Player>>(emptyList()) }
     val emptyPhonePlayers = remember {
         kotlinx.coroutines.flow.MutableStateFlow(app.nectarlink.android.media.PhoneMedia.Players(emptyList(), 0L))
@@ -1398,7 +1398,7 @@ internal fun PermissionsSetupCard(
                         Disclosures.before(context, Disclosures.Kind.Notifications) { runCatching { context.startActivity(NotificationListener.settingsIntent(context)) } }
                     }
                 }
-                if (!state.hasElevatedCapability(app.nectarlink.services.client.NectarlinkServiceContract.CAP_CLIPBOARD_SYNC)) {
+                if (!state.hasElevatedCapability(app.nectarlink.services.client.WeavelaServiceContract.CAP_CLIPBOARD_SYNC)) {
                     SetupCard(
                         title = stringResource(R.string.home_background_clipboard_title),
                         text = stringResource(R.string.home_background_clipboard_body),
@@ -1416,7 +1416,7 @@ internal fun PermissionsSetupCard(
                     }
                 }
                 if (!state.inputAccess && !state.assistBlocked &&
-                    !state.hasElevatedCapability(app.nectarlink.services.client.NectarlinkServiceContract.CAP_INPUT_INJECTION)
+                    !state.hasElevatedCapability(app.nectarlink.services.client.WeavelaServiceContract.CAP_INPUT_INJECTION)
                 ) {
                     SetupCard(
                         stringResource(R.string.control_title),
@@ -1742,7 +1742,7 @@ internal fun PcAudioCardSection(
                 pcName = pcName,
                 devices = hardwareOutputs,
                 onPick = { output ->
-                    (context.applicationContext as? NectarlinkApplication)?.core?.setPcAudioOutput(pcId, output)
+                    (context.applicationContext as? WeavelaApplication)?.core?.setPcAudioOutput(pcId, output)
                     showOutputs = false
                 },
                 onDismiss = { showOutputs = false },

@@ -52,7 +52,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.core.Core
 import app.nectarlink.android.media.WatchOffers
@@ -61,7 +61,7 @@ import app.nectarlink.android.ui.icons.NectarIconSize
 import app.nectarlink.android.ui.icons.NectarIcons
 import app.nectarlink.android.ui.remote.PcMirrorView
 import app.nectarlink.android.ui.theme.LocalReducedMotion
-import app.nectarlink.android.ui.theme.NectarlinkTheme
+import app.nectarlink.android.ui.theme.WeavelaTheme
 import app.nectarlink.core.MediaAction
 import app.nectarlink.core.WatchFileOffer
 import kotlinx.coroutines.delay
@@ -92,13 +92,13 @@ class WatchActivity : ComponentActivity() {
         }
         targetState.value = initial
         WatchOffers.dismiss(this, initial.pcId)
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val preferences = Preferences(this)
         setContent {
             val appearance by preferences.appearance.collectAsStateWithLifecycle()
             val target by targetState
             val current = target ?: return@setContent
-            NectarlinkTheme(appearance) {
+            WeavelaTheme(appearance) {
                 androidx.compose.runtime.key(current) {
                     WatchScreen(
                         core = core,

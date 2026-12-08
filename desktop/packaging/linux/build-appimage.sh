@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Builds an AppDir layout (including bundled Qt 6 runtime libraries, plugins,
 # and QML modules) and invokes appimagetool (if present in PATH) to produce
-# dist/Nectarlink-<version>-<arch>.AppImage.
+# dist/Weavela-<version>-<arch>.AppImage.
 
 set -euo pipefail
 
@@ -42,7 +42,7 @@ trap 'rm -rf "${STAGE_DIR}"' EXIT
 
 bash "${SCRIPT_DIR}/build-translations.sh" "${STAGE_DIR}/translations"
 
-APPDIR="${STAGE_DIR}/NectarLink.AppDir"
+APPDIR="${STAGE_DIR}/Weavela.AppDir"
 mkdir -p \
     "${APPDIR}/usr/bin" \
     "${APPDIR}/usr/lib" \
@@ -69,7 +69,7 @@ awk -v version="${VERSION}" -v arch="${ARCH}" '
     { print }
     /^\[Desktop Entry\]$/ { in_entry = 1; next }
     in_entry && /^StartupWMClass=/ {
-        print "X-AppImage-Name=NectarlinkAi"
+        print "X-AppImage-Name=Weavela"
         print "X-AppImage-Version=" version
         print "X-AppImage-Arch=" arch
         print "X-AppImage-Homepage=https://github.com/thtbee/nectarlink"
@@ -181,11 +181,11 @@ chmod 0755 "${APPDIR}/AppRun"
 
 OUT_DIR="${OUT_DIR:-${REPO_ROOT}/dist}"
 mkdir -p "${OUT_DIR}"
-# A canary is published as Nectarlink-canary-<arch>.AppImage: named so here
+# A canary is published as Weavela-canary-<arch>.AppImage: named so here
 # already, its .zsync points at the file the canary release has.
 case "${VERSION}" in
-    *+canary*) OUT_APPIMAGE="${OUT_DIR}/Nectarlink-canary-${ARCH}.AppImage" ;;
-    *) OUT_APPIMAGE="${OUT_DIR}/Nectarlink-${VERSION}-${ARCH}.AppImage" ;;
+    *+canary*) OUT_APPIMAGE="${OUT_DIR}/Weavela-canary-${ARCH}.AppImage" ;;
+    *) OUT_APPIMAGE="${OUT_DIR}/Weavela-${VERSION}-${ARCH}.AppImage" ;;
 esac
 
 if ! command -v appimagetool >/dev/null 2>&1; then
@@ -212,7 +212,7 @@ case "${VERSION}" in
 esac
 update_args=()
 if [[ -n "${update_tag}" ]]; then
-    UPDATE_INFO="gh-releases-zsync|${REPOSITORY%%/*}|${REPOSITORY#*/}|${update_tag}|Nectarlink-*-${ARCH}.AppImage.zsync"
+    UPDATE_INFO="gh-releases-zsync|${REPOSITORY%%/*}|${REPOSITORY#*/}|${update_tag}|Weavela-*-${ARCH}.AppImage.zsync"
     update_args=(-u "${UPDATE_INFO}")
 fi
 rm -f "${OUT_APPIMAGE}.zsync"

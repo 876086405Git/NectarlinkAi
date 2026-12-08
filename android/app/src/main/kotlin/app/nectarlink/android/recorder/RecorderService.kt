@@ -27,7 +27,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.ui.MainActivity
 import app.nectarlink.core.RecordingMarker
@@ -144,7 +144,7 @@ class RecorderService : Service() {
         }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(pcId, paused = false, elapsedMs = 0L), type)
 
-        val app = application as NectarlinkApplication
+        val app = application as WeavelaApplication
         encodeJob = scope.launch(Dispatchers.IO) {
             var savedId: String? = null
             try {
@@ -379,7 +379,7 @@ class RecorderService : Service() {
     }
 
     private fun buildNotification(pcId: String, paused: Boolean, elapsedMs: Long): Notification {
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val pcName = core.state.value.nameOf(pcId).orEmpty().ifEmpty { getString(R.string.your_pc) }
 
         val openIntent = Intent(this, MainActivity::class.java).apply {

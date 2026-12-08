@@ -12,7 +12,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.graphics.createBitmap
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.core.CoreState
 
@@ -31,7 +31,7 @@ class NowPlayingWidgetProvider : BloomWidget() {
             views.setContentDescription(R.id.np_source, context.getString(R.string.widget_choose_pc))
         }
         val media = if (pc?.online == true) {
-            (context.applicationContext as? NectarlinkApplication)?.core?.pcMedia?.summaries?.value?.get(pc.id)
+            (context.applicationContext as? WeavelaApplication)?.core?.pcMedia?.summaries?.value?.get(pc.id)
         } else {
             null
         }

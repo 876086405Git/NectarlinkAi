@@ -88,4 +88,4 @@ jobs:
           LINK: ${{ github.event.release.html_url }}
           NOTES: ${{ github.event.release.body }}
         run: |
-          printf '%s\n' "$NOTES" | python3 .github/scripts/discord-post.py "${TITLE:-NectarLink $TAG}" "$LINK"
+          printf '%s\n' "$NOTES" | python3 .github/scripts/discord-post.py "${TITLE:-Weavela $TAG}" "$LINK"

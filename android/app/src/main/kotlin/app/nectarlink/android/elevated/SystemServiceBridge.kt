@@ -3,8 +3,8 @@ package app.nectarlink.android.elevated
 
 import android.os.ParcelFileDescriptor
 import app.nectarlink.services.IDisplaySession
-import app.nectarlink.services.client.NectarlinkServiceClient
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceClient
+import app.nectarlink.services.client.WeavelaServiceContract
 import java.io.Closeable
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -118,7 +118,7 @@ internal class PfdCallAudioStream(private val pfd: ParcelFileDescriptor) : Eleva
     }
 }
 
-/** Shell commands translated to typed IPC calls on [NectarlinkServiceClient]. */
+/** Shell commands translated to typed IPC calls on [WeavelaServiceClient]. */
 internal sealed interface SystemServiceCommand {
     data object ExpandNotifications : SystemServiceCommand
     data class SetWifi(val enabled: Boolean) : SystemServiceCommand
@@ -147,11 +147,11 @@ internal object SystemServiceBridge {
         cmd == "hotspot on" || cmd == "cmd wifi start-softap" -> SystemServiceCommand.SetHotspot(true)
         cmd == "hotspot off" || cmd == "cmd wifi stop-softap" -> SystemServiceCommand.SetHotspot(false)
         cmd == "appops set $ownPackage GET_USAGE_STATS allow" -> SystemServiceCommand.ProvisionPermissions
-        cmd == "am start -n $ownPackage/${NectarlinkServiceContract.ALLOWED_BACKGROUND_ACTIVITY}" ->
+        cmd == "am start -n $ownPackage/${WeavelaServiceContract.ALLOWED_BACKGROUND_ACTIVITY}" ->
             SystemServiceCommand.LaunchPcStartActivity
         cmd.startsWith(BRIGHTNESS_PREFIX) -> {
             val v = cmd.removePrefix(BRIGHTNESS_PREFIX).toIntOrNull()
-            if (v != null && NectarlinkServiceContract.isAllowedBrightness(v)) {
+            if (v != null && WeavelaServiceContract.isAllowedBrightness(v)) {
                 SystemServiceCommand.SetBrightness(v)
             } else {
                 null
@@ -159,7 +159,7 @@ internal object SystemServiceBridge {
         }
         cmd.startsWith(UNINSTALL_PREFIX) -> {
             val pkg = cmd.removePrefix(UNINSTALL_PREFIX)
-            if (NectarlinkServiceContract.isAllowedUninstallPackage(pkg, ownPackage)) {
+            if (WeavelaServiceContract.isAllowedUninstallPackage(pkg, ownPackage)) {
                 SystemServiceCommand.UninstallPackage(pkg)
             } else {
                 null
@@ -174,15 +174,15 @@ internal object SystemServiceBridge {
         is SystemServiceCommand.SetBluetooth,
         is SystemServiceCommand.SetHotspot,
         is SystemServiceCommand.SetBrightness,
-        -> NectarlinkServiceContract.CAP_SYSTEM_TOGGLES
-        is SystemServiceCommand.UninstallPackage -> NectarlinkServiceContract.CAP_UNINSTALL_PACKAGES
-        SystemServiceCommand.LaunchPcStartActivity -> NectarlinkServiceContract.CAP_BACKGROUND_LAUNCH
+        -> WeavelaServiceContract.CAP_SYSTEM_TOGGLES
+        is SystemServiceCommand.UninstallPackage -> WeavelaServiceContract.CAP_UNINSTALL_PACKAGES
+        SystemServiceCommand.LaunchPcStartActivity -> WeavelaServiceContract.CAP_BACKGROUND_LAUNCH
         SystemServiceCommand.ProvisionPermissions,
         null,
         -> null
     }
 
-    fun executeCommand(client: NectarlinkServiceClient, cmd: String, ownPackage: String): Boolean {
+    fun executeCommand(client: WeavelaServiceClient, cmd: String, ownPackage: String): Boolean {
         return when (val parsed = parseCommand(cmd, ownPackage)) {
             SystemServiceCommand.ExpandNotifications -> client.expandNotifications()
             is SystemServiceCommand.SetWifi -> client.setWifiEnabled(parsed.enabled)
@@ -192,7 +192,7 @@ internal object SystemServiceBridge {
             is SystemServiceCommand.UninstallPackage -> client.uninstallPackage(parsed.pkg)
             SystemServiceCommand.ProvisionPermissions -> client.provisionAppPermissions(ownPackage)
             SystemServiceCommand.LaunchPcStartActivity ->
-                client.launchActivityFromBackground(ownPackage, NectarlinkServiceContract.ALLOWED_BACKGROUND_ACTIVITY)
+                client.launchActivityFromBackground(ownPackage, WeavelaServiceContract.ALLOWED_BACKGROUND_ACTIVITY)
             null -> false
         }
     }

@@ -77,7 +77,7 @@ Item {
             return qsTr("Opening apps in windows needs Android %1 or newer on the phone.").arg(f.reason.slice(8))
         if (f.action === "raisePower" && f.target === "elevated")
             return qsTr("Opening apps in windows needs Elevated running on the phone.")
-        return f.reason || qsTr("Set up Wireless debugging in NectarlinkAi on the phone to open its apps here.")
+        return f.reason || qsTr("Set up Wireless debugging in Weavela on the phone to open its apps here.")
     }
     // How many times a tap was turned away since the page opened: the note says why.
     property int windowsNoteNudges: 0

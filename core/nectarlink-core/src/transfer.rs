@@ -2468,7 +2468,7 @@ fn save_files(target: &Path, entries: &[FileEntry], parts: Vec<PathBuf>) -> std:
 
 #[cfg(any(target_os = "macos", test))]
 fn quarantine_value(unix_secs: u64) -> String {
-    format!("0081;{unix_secs:08x};NectarLink;")
+    format!("0081;{unix_secs:08x};Weavela;")
 }
 
 /// Marks a received file as coming from another device, the way a browser
@@ -2796,8 +2796,8 @@ mod tests {
 
     #[test]
     fn macos_quarantine_value_matches_os_format() {
-        assert_eq!(quarantine_value(0x6543_2100), "0081;65432100;NectarLink;");
-        assert_eq!(quarantine_value(0), "0081;00000000;NectarLink;");
+        assert_eq!(quarantine_value(0x6543_2100), "0081;65432100;Weavela;");
+        assert_eq!(quarantine_value(0), "0081;00000000;Weavela;");
     }
 
     #[cfg(target_os = "macos")]
@@ -2825,7 +2825,7 @@ mod tests {
         assert!(n > 0, "expected com.apple.quarantine xattr");
         let text = std::str::from_utf8(&buf[..n as usize]).unwrap();
         assert!(text.starts_with("0081;"), "got {text:?}");
-        assert!(text.ends_with(";NectarLink;"), "got {text:?}");
+        assert!(text.ends_with(";Weavela;"), "got {text:?}");
     }
 
     #[test]

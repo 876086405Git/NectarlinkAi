@@ -84,16 +84,16 @@ pub mod ffi {
         fn register_qml_app_engine(engine: Pin<&mut QQmlApplicationEngine>);
         /// Starts a native OS drag-and-drop operation for a local file or text.
         fn start_external_drag(file_path: &str, text_fallback: &str) -> bool;
-        /// Whether this OS build supports excluding NectarlinkAi windows from screen capture.
+        /// Whether this OS build supports excluding Weavela windows from screen capture.
         fn hide_from_screen_capture_supported() -> bool;
-        /// Excludes (or restores) all top-level NectarlinkAi windows from screen sharing and screenshots.
+        /// Excludes (or restores) all top-level Weavela windows from screen sharing and screenshots.
         fn set_hide_from_screen_capture(hide: bool);
 
-        /// Installs the NectarlinkAi and Qt translations for `language` (a
+        /// Installs the Weavela and Qt translations for `language` (a
         /// locale name, or "" for the system's), looking in `dir` for the
         /// .qm files and replacing those installed before. Run after the
         /// `QGuiApplication` exists; before any QML engine loads, or later to
-        /// retranslate the open windows. Returns true when NectarlinkAi's own
+        /// retranslate the open windows. Returns true when Weavela's own
         /// translation was installed.
         fn install_translator(dir: &str, language: &str) -> bool;
         /// The languages the user prefers, in order (`de-DE`, `en-US`).

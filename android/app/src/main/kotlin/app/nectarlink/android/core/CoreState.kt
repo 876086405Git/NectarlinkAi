@@ -203,15 +203,15 @@ data class CoreState(
     /** ID of the device making this phone ring, or null. */
     val ringingPeer: String? = null,
     val ringingDevices: Set<String> = emptySet(),
-    /** Whether the user let NectarLink read notifications (to mirror them). */
+    /** Whether the user let Weavela read notifications (to mirror them). */
     val notificationAccess: Boolean = false,
-    /** Whether Android lets NectarLink reach the local network (Android 17). */
+    /** Whether Android lets Weavela reach the local network (Android 17). */
     val localNetwork: Boolean = true,
     /** Whether the Elevated helper (`InputServer` via ADB, root, or Shizuku) runs. */
     val elevated: Boolean = false,
-    /** Whether Nectarlink Services completed a verified handshake and is currently connected. */
+    /** Whether Weavela Services completed a verified handshake and is currently connected. */
     val romServiceAvailable: Boolean = false,
-    /** Bitmask of [NectarlinkServiceContract].CAP_* reported by the connected system service. */
+    /** Bitmask of [WeavelaServiceContract].CAP_* reported by the connected system service. */
     val romServiceCapabilities: Long = 0L,
     /** Whether the user turned on control from the PC (the accessibility service). */
     val inputAccess: Boolean = false,
@@ -224,17 +224,17 @@ data class CoreState(
     val assistBlocked: Boolean = false,
     /** Whether the phone runs HarmonyOS 5 or later, where Elevated can't be set up either. */
     val harmonyNext: Boolean = false,
-    /** Whether the user let NectarLink read and send texts (for PCs). */
+    /** Whether the user let Weavela read and send texts (for PCs). */
     val smsAccess: Boolean = false,
-    /** Whether the user let NectarLink follow and answer calls (to show them on PCs). */
+    /** Whether the user let Weavela follow and answer calls (to show them on PCs). */
     val callAccess: Boolean = false,
-    /** Whether the user let NectarLink read contacts (for PCs). */
+    /** Whether the user let Weavela read contacts (for PCs). */
     val contactsAccess: Boolean = false,
-    /** Whether the user let NectarLink see the phone's photos (to show them on PCs). */
+    /** Whether the user let Weavela see the phone's photos (to show them on PCs). */
     val photoAccess: Boolean = false,
     /** Whether Android 14+ "Select photos and videos" partial access is active. */
     val photoPartialAccess: Boolean = false,
-    /** Whether Android lets NectarLink run unrestricted in the background. */
+    /** Whether Android lets Weavela run unrestricted in the background. */
     val backgroundUnrestricted: Boolean = true,
     /** Whether Companion Device Manager association is active for waking when a PC BLE beacon is nearby. */
     val companionAssociated: Boolean = false,
@@ -307,7 +307,7 @@ data class CoreState(
     /** Whether Elevated setup UI should be hidden because the verified system service covers all core capabilities. */
     val hideElevated: Boolean
         get() = romServiceAvailable &&
-            app.nectarlink.services.client.NectarlinkServiceContract.hasAllRequiredCapabilities(
+            app.nectarlink.services.client.WeavelaServiceContract.hasAllRequiredCapabilities(
                 romServiceCapabilities,
                 android.os.Build.VERSION.SDK_INT,
             )

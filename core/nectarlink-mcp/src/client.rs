@@ -32,13 +32,13 @@ impl std::fmt::Display for ClientError {
         match self {
             ClientError::AppNotRunning => write!(
                 f,
-                "NectarLink isn't running on this PC, or AI agent access is off (Settings > AI agents)."
+                "Weavela isn't running on this PC, or AI agent access is off (Settings > AI agents)."
             ),
             ClientError::UnknownAgent(a) => write!(
                 f,
-                "There's no agent named {a:?} in NectarLink. Add it in NectarLink: Settings > AI agents."
+                "There's no agent named {a:?} in Weavela. Add it in Weavela: Settings > AI agents."
             ),
-            ClientError::Io(e) => write!(f, "Couldn't reach NectarLink: {e}"),
+            ClientError::Io(e) => write!(f, "Couldn't reach Weavela: {e}"),
         }
     }
 }
@@ -61,7 +61,7 @@ impl ClientError {
 pub fn app_dir() -> Option<PathBuf> {
     std::env::var_os("NECTARLINK_APP_DIR")
         .map(PathBuf::from)
-        .or_else(|| dirs::data_local_dir().map(|d| d.join("Nectarlink")))
+        .or_else(|| dirs::data_local_dir().map(|d| d.join("Weavela")))
 }
 
 #[derive(Debug, Clone)]
@@ -137,7 +137,7 @@ impl AppClient {
             let mut stream = TcpStream::connect(("127.0.0.1", self.port)).await?;
             let body = body.map(|b| b.to_string()).unwrap_or_default();
             let head = format!(
-                "{method} {path} HTTP/1.1\r\nHost: 127.0.0.1:{}\r\nAuthorization: Bearer {}\r\nX-Nectarlink-Channel: {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                "{method} {path} HTTP/1.1\r\nHost: 127.0.0.1:{}\r\nAuthorization: Bearer {}\r\nX-Weavela-Channel: {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
                 self.port,
                 self.token,
                 self.channel,

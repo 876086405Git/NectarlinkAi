@@ -338,7 +338,7 @@ pub fn comments_api_url(issue: u64) -> String {
 /// Who wrote one answer on a report's issue.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Who {
-    /// Someone who works on NectarLink.
+    /// Someone who works on Weavela.
     Team,
     /// The person who sent the report, replying from the app.
     You,

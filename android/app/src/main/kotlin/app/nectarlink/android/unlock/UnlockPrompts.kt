@@ -373,7 +373,7 @@ internal class EnrollmentComparison : ViewModel() {
 class UnlockPromptActivity : ComponentActivity() {
     companion object {
         const val EXTRA_ID = "unlock_request"
-        private const val LOG_TAG = "NectarLinkUnlock"
+        private const val LOG_TAG = "WeavelaUnlock"
     }
 
     private val comparison by lazy { ViewModelProvider(this)[EnrollmentComparison::class.java] }

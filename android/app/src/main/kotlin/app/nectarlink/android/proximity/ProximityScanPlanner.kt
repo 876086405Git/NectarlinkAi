@@ -125,7 +125,7 @@ class ProximityScanPlanner(private val scanner: BleScanner, private val listener
 
         /**
          * Whether this phone can listen: Android 12 or newer (older ones need
-         * location to scan, which NectarLink never asks for), Nearby devices
+         * location to scan, which Weavela never asks for), Nearby devices
          * allowed, and Bluetooth on.
          */
         fun radio(sdk: Int, bluetoothOn: Boolean, scanAllowed: Boolean): ProximityRadio = when {

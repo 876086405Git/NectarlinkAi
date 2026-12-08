@@ -1,4 +1,4 @@
-<p>NectarLink connects your Android phone with your Windows, Linux or Mac computer. Install NectarLink on both, pair them once with a QR code, and they work as one: no account, no cloud, encrypted end to end.</p>
+<p>Weavela connects your Android phone with your Windows, Linux or Mac computer. Install Weavela on both, pair them once with a QR code, and they work as one: no account, no cloud, encrypted end to end.</p>
 
 <p><b>On your PC</b></p>
 <ul>
@@ -23,7 +23,7 @@
 
 <p>It works over your Wi-Fi, a USB cable or Bluetooth, and away from home over mobile data if you turn that on. Everything sent between your devices is encrypted end to end and never goes to us.</p>
 
-<p><b>Elevated</b> is optional: with the phone's own Wireless debugging, Shizuku or root, NectarLink can share the screen without asking each time, put apps in windows on the PC, carry call sound to the PC and more. You turn it on yourself.</p>
+<p><b>Elevated</b> is optional: with the phone's own Wireless debugging, Shizuku or root, Weavela can share the screen without asking each time, put apps in windows on the PC, carry call sound to the PC and more. You turn it on yourself.</p>
 
 <p>The F-Droid build is the same app as the one on GitHub, without its own updater: F-Droid updates it. The anonymous daily count (app version, Android version, phone model and which features worked) starts off in this build; you can turn it on under Settings, About.</p>
 

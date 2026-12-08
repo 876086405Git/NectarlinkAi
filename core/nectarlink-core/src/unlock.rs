@@ -334,7 +334,7 @@ pub enum FromPhoneRefusal {
     /// The session isn't locked, so there's nothing to unlock.
     #[error("not locked")]
     NotLocked,
-    /// Nobody has typed the password since NectarLink started here (ADR 0009:
+    /// Nobody has typed the password since Weavela started here (ADR 0009:
     /// a restart always asks for the real password first).
     #[error("password first")]
     PasswordFirst,
@@ -359,7 +359,7 @@ pub enum PcUnlockRefusal {
     /// The PC's session isn't locked.
     #[error("the PC isn't locked")]
     NotLocked,
-    /// The PC needs its password typed once since NectarLink started there.
+    /// The PC needs its password typed once since Weavela started there.
     #[error("the PC needs its password first")]
     PasswordFirst,
     /// The account on the PC isn't set up to unlock with this phone.

@@ -43,7 +43,7 @@ pub enum Decision {
 
 /// The app's side of the gateway.
 pub trait ActionHost: Send + Sync + std::fmt::Debug {
-    /// Shows the request in NectarLink's own window and resolves with the
+    /// Shows the request in Weavela's own window and resolves with the
     /// user's answer, or `Expired` after `expires_s`.
     fn confirm(&self, request: ConfirmRequest, expires_s: u64) -> BoxFuture<Decision>;
 

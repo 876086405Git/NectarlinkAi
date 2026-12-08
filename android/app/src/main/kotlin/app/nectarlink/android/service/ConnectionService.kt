@@ -23,7 +23,7 @@ import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import app.nectarlink.android.BuildConfig
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.banking.BankingPause
 import app.nectarlink.android.banking.PauseDecider
@@ -84,7 +84,7 @@ class ConnectionService : LifecycleService() {
 
         lifecycleScope.launch {
             val core = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                (application as NectarlinkApplication).core
+                (application as WeavelaApplication).core
             }
             setDiscoveryLock(getSystemService(PowerManager::class.java)?.isInteractive != false)
             // Posted again only when what it shows changes, and a PC that drops
@@ -121,7 +121,7 @@ class ConnectionService : LifecycleService() {
                         if (!idle) return@collectLatest
                         delay(USB_IDLE_GRACE_MS)
                         stopSelf()
-                        (application as NectarlinkApplication).onUsbIdle()
+                        (application as WeavelaApplication).onUsbIdle()
                     }
             }
             // USB only doesn't need Wi-Fi to stay awake for multicast.
@@ -145,7 +145,7 @@ class ConnectionService : LifecycleService() {
         // Updates while the app is in the background (they install by themselves when
         // allowed). AppUpdater checks at most once a day, so waking now and then is cheap.
         lifecycleScope.launch {
-            val updater = (application as NectarlinkApplication).updater
+            val updater = (application as WeavelaApplication).updater
             while (true) {
                 runCatching { updater.updateIfDue() }.onFailure { Log.i(TAG, "update check failed", it) }
                 delay(UPDATE_WAKE_MS)
@@ -219,7 +219,7 @@ class ConnectionService : LifecycleService() {
             Preferences.setBackgroundServiceEnabled(this, false)
             stopSelf(startId)
             getSystemService(NotificationManager::class.java)?.cancel(ONGOING_ID)
-            (application as? NectarlinkApplication)?.onBackgroundServiceDisabled()
+            (application as? WeavelaApplication)?.onBackgroundServiceDisabled()
             return START_NOT_STICKY
         }
         if (!foregroundStarted) {
@@ -232,10 +232,10 @@ class ConnectionService : LifecycleService() {
                 stopSelf(startId)
                 return START_NOT_STICKY
             }
-            (application as NectarlinkApplication).core.start()
+            (application as WeavelaApplication).core.start()
         }
         if (intent?.action == ACTION_STOP_RINGING) {
-            (application as NectarlinkApplication).core.stopRinging()
+            (application as WeavelaApplication).core.stopRinging()
         }
         return START_STICKY
     }
@@ -246,7 +246,7 @@ class ConnectionService : LifecycleService() {
         unregisterScreenWake()
         multicastLock?.runCatching { if (isHeld) release() }
         val interactive = getSystemService(PowerManager::class.java)?.isInteractive != false
-        (application as? NectarlinkApplication)?.coreIfInitialized()?.onScreenInteractiveChanged(interactive)
+        (application as? WeavelaApplication)?.coreIfInitialized()?.onScreenInteractiveChanged(interactive)
         getSystemService(NotificationManager::class.java)?.let {
             it.cancel(ONGOING_ID)
             it.cancel(RINGING_ID)
@@ -262,7 +262,7 @@ class ConnectionService : LifecycleService() {
      * screen holds a lock of its own.
      */
     private fun setDiscoveryLock(on: Boolean) {
-        val core = (application as? NectarlinkApplication)?.coreIfInitialized()
+        val core = (application as? WeavelaApplication)?.coreIfInitialized()
         val hold = on && core?.state?.value?.usbOnly != true
         multicastLock?.runCatching { if (hold) { if (!isHeld) acquire() } else if (isHeld) release() }
         core?.onScreenInteractiveChanged(on)
@@ -282,7 +282,7 @@ class ConnectionService : LifecycleService() {
                     screenWake.tryReceive()
                     return setDiscoveryLock(false)
                 }
-                val core = (application as NectarlinkApplication).core
+                val core = (application as WeavelaApplication).core
                 if (action == android.os.PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED) {
                     // Out of Doze: the network is back, so are the connections?
                     val power = getSystemService(android.os.PowerManager::class.java)
@@ -321,7 +321,7 @@ class ConnectionService : LifecycleService() {
     }
 
     private fun initialStatus(): Status =
-        (application as? NectarlinkApplication)?.coreIfInitialized()?.state?.value?.let(Status::of)
+        (application as? WeavelaApplication)?.coreIfInitialized()?.state?.value?.let(Status::of)
             ?: Status.starting(Preferences.isUsbOnlyEnabled(this))
 
     private fun startInForeground(status: Status): Boolean = runCatching {
@@ -483,7 +483,7 @@ class ConnectionService : LifecycleService() {
     }
 
     companion object {
-        private const val TAG = "Nectarlink"
+        private const val TAG = "Weavela"
         private const val UPDATE_WAKE_MS = 6L * 3600 * 1000
         /** How often to look at the app in front while the screen is on and Pause for banking apps is set up. */
         private const val BANKING_POLL_MS = 800L
@@ -565,7 +565,7 @@ class ConnectionService : LifecycleService() {
         }
 
         private fun usbConnected(context: Context): Boolean =
-            (context.applicationContext as? NectarlinkApplication)?.coreIfInitialized()?.state?.value
+            (context.applicationContext as? WeavelaApplication)?.coreIfInitialized()?.state?.value
                 ?.devices?.any { it.online } == true
 
         fun stop(context: Context) {

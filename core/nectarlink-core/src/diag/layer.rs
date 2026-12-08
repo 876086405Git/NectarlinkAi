@@ -96,7 +96,7 @@ impl<S: Subscriber> Layer<S> for RingLayer {
     }
 }
 
-/// Whether `target` is NectarLink's own code, whose field names follow
+/// Whether `target` is Weavela's own code, whose field names follow
 /// [`SAFE_FIELDS`].
 fn is_ours(target: &str) -> bool {
     target.starts_with("nectarlink")

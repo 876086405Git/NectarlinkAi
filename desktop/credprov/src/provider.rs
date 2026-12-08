@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The credential provider LogonUI loads (ADR 0009): a tile, "Unlock with
 //! phone", for the account signed in to the locked session, and only while its
-//! NectarLink is running (so never at the first sign-in after a restart). Its
-//! button asks the user's NectarLink over the unlock pipe; with the password
+//! Weavela is running (so never at the first sign-in after a restart). Its
+//! button asks the user's Weavela over the unlock pipe; with the password
 //! the phone's owner released, it hands Windows a Kerberos unlock credential.
 //! Every entry point catches panics: nothing may unwind into LogonUI.
 
@@ -81,7 +81,7 @@ const FIELD_SUBMIT: u32 = 2;
 const FIELD_TILE: u32 = 3;
 const FIELD_COUNT: u32 = 4;
 
-/// The tile's picture: NectarLink's icon, 128 px square, as top-down BGRA rows.
+/// The tile's picture: Weavela's icon, 128 px square, as top-down BGRA rows.
 const TILE: &[u8; 128 * 128 * 4] = include_bytes!("tile.bgra");
 
 /// A new bitmap of [`TILE`]; LogonUI deletes it.
@@ -317,13 +317,13 @@ impl ICredentialProvider_Impl for Provider_Impl {
             if pdwcount.is_null() || pdwdefault.is_null() || pbautologonwithdefault.is_null() {
                 return Err(E_POINTER.into());
             }
-            // Nothing to offer unless NectarLink is running in this session.
+            // Nothing to offer unless Weavela is running in this session.
             let scenario = self.scenario.load(Ordering::SeqCst);
             let served = scenario != 0 && pipe::server_present();
             let tiles = self.credentials.lock().map_err(|_| E_UNEXPECTED)?.len() as u32;
             let count = if served { tiles } else { 0 };
             note!(
-                "credential count: scenario {scenario}, NectarLink running {served}, tiles {tiles}, offering {count}"
+                "credential count: scenario {scenario}, Weavela running {served}, tiles {tiles}, offering {count}"
             );
             // SAFETY: checked non-null above; LogonUI owns them.
             unsafe {
@@ -425,7 +425,7 @@ impl Credential {
         }
     }
 
-    /// Asks the user's NectarLink and builds the serialization; `Err(text)`
+    /// Asks the user's Weavela and builds the serialization; `Err(text)`
     /// says why it didn't work.
     fn unlock(&self) -> Result<CREDENTIAL_PROVIDER_CREDENTIAL_SERIALIZATION, Text> {
         let from_phone = self.auto_unlock.swap(false, Ordering::AcqRel);
@@ -447,7 +447,7 @@ impl Credential {
             wire::wipe(&mut password);
             return Err(text);
         }
-        // NectarLink hands over the password sealed to the machine key, which only
+        // Weavela hands over the password sealed to the machine key, which only
         // SYSTEM (this process) can open; it never has the password itself.
         let opened = crate::system_seal::open_machine_key().and_then(|key| {
             let opened = crate::system_seal::open(key, &self.sid, &password);
@@ -656,11 +656,11 @@ impl ICredentialProviderCredential_Impl for Credential_Impl {
         guarded(|| {
             note!("result from Windows: {:#x}", ntsstatus.0);
             // The password from the phone is wrong: it was changed since setting up.
-            // NectarLink drops it, so this tile doesn't keep trying it (and lock
+            // Weavela drops it, so this tile doesn't keep trying it (and lock
             // the account under a lockout policy).
             if wrong_password(ntsstatus) {
                 let told = pipe::tell_rejected(&self.sid);
-                note!("told NectarLink the password is out of date: {}", told.is_ok());
+                note!("told Weavela the password is out of date: {}", told.is_ok());
             }
             let message = ntsstatus.is_err().then(|| say(Text::Rejected));
             set_status(ppszoptionalstatustext, pcpsioptionalstatusicon, message);

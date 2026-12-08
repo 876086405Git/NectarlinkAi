@@ -157,8 +157,8 @@ fn match_oem(raw: &str) -> Option<(&'static str, String)> {
             "Samsung",
             tr!(
                 "Doctor",
-                "On Samsung: open Settings → Apps → NectarlinkAi → Battery and choose Unrestricted, then in \
-             Device care → Battery → Background usage limits make sure NectarlinkAi is never put to sleep."
+                "On Samsung: open Settings → Apps → Weavela → Battery and choose Unrestricted, then in \
+             Device care → Battery → Background usage limits make sure Weavela is never put to sleep."
             ),
         ))
     } else if lower.contains("xiaomi") || lower.contains("redmi") || lower.contains("poco") {
@@ -166,7 +166,7 @@ fn match_oem(raw: &str) -> Option<(&'static str, String)> {
             "Xiaomi",
             tr!(
                 "Doctor",
-                "On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarlinkAi, turn on \
+                "On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → Weavela, turn on \
              Autostart, and set Battery saver to No restrictions."
             ),
         ))
@@ -175,7 +175,7 @@ fn match_oem(raw: &str) -> Option<(&'static str, String)> {
             "OnePlus",
             tr!(
                 "Doctor",
-                "On OnePlus / OxygenOS: open Settings → Apps → App management → NectarlinkAi → Battery usage and \
+                "On OnePlus / OxygenOS: open Settings → Apps → App management → Weavela → Battery usage and \
              turn on Allow background activity and Allow auto-launch."
             ),
         ))
@@ -184,7 +184,7 @@ fn match_oem(raw: &str) -> Option<(&'static str, String)> {
             "Oppo / Realme",
             tr!(
                 "Doctor",
-                "On Oppo / Realme: open Settings → Apps → App management → NectarlinkAi → Battery usage and turn \
+                "On Oppo / Realme: open Settings → Apps → App management → Weavela → Battery usage and turn \
              on Allow background activity and Allow auto-launch."
             ),
         ))
@@ -194,7 +194,7 @@ fn match_oem(raw: &str) -> Option<(&'static str, String)> {
             tr!(
                 "Doctor",
                 "On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption \
-             management → NectarlinkAi and choose Unrestricted, and allow Autostart."
+             management → Weavela and choose Unrestricted, and allow Autostart."
             ),
         ))
     } else if lower.contains("huawei") || lower.contains("honor") {
@@ -203,7 +203,7 @@ fn match_oem(raw: &str) -> Option<(&'static str, String)> {
             tr!(
                 "Doctor",
                 "On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for \
-             NectarlinkAi, and keep Auto-launch, Secondary launch, and Run in background on."
+             Weavela, and keep Auto-launch, Secondary launch, and Run in background on."
             ),
         ))
     } else if lower.contains("pixel") || lower.contains("google") {
@@ -211,7 +211,7 @@ fn match_oem(raw: &str) -> Option<(&'static str, String)> {
             "Pixel",
             tr!(
                 "Doctor",
-                "On Pixel: open Settings → Apps → See all apps → NectarlinkAi → App battery usage, tap Allow \
+                "On Pixel: open Settings → Apps → See all apps → Weavela → App battery usage, tap Allow \
              background usage, and choose Unrestricted."
             ),
         ))
@@ -282,15 +282,15 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
         Some(f) if f.blocked => {
             #[cfg(target_os = "linux")]
             let (title, detail) = (
-                tr!("Doctor", "The firewall blocks NectarlinkAi"),
+                tr!("Doctor", "The firewall blocks Weavela"),
                 tr!(
                     "Doctor",
-                    "A firewall rule blocks incoming NectarlinkAi connections. Allow it, and your phone can connect."
+                    "A firewall rule blocks incoming Weavela connections. Allow it, and your phone can connect."
                 ),
             );
             #[cfg(not(target_os = "linux"))]
             let (title, detail) = (
-                tr!("Doctor", "Windows Firewall blocks NectarlinkAi"),
+                tr!("Doctor", "Windows Firewall blocks Weavela"),
                 tr!(
                     "Doctor",
                     "Someone chose not to allow it when Windows asked. Allow it, and your phone can connect."
@@ -300,9 +300,9 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
         }
         Some(f) if !f.allowed => {
             #[cfg(target_os = "linux")]
-            let title = tr!("Doctor", "NectarlinkAi isn't allowed through the firewall");
+            let title = tr!("Doctor", "Weavela isn't allowed through the firewall");
             #[cfg(not(target_os = "linux"))]
-            let title = tr!("Doctor", "NectarlinkAi isn't allowed through Windows Firewall");
+            let title = tr!("Doctor", "Weavela isn't allowed through Windows Firewall");
             checks.push(check(
                 "firewall",
                 Outcome::Warn,
@@ -347,7 +347,7 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
             tr!("Doctor", "adb isn't running"),
             tr!(
                 "Doctor",
-                "Phones on a USB cable connect through adb. NectarlinkAi starts it every minute or so; \
+                "Phones on a USB cable connect through adb. Weavela starts it every minute or so; \
                  start it now if a phone on a cable isn't showing up."
             ),
             Some("start-adb"),
@@ -361,7 +361,7 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
                 tr!("Doctor", "A USB cable needs adb"),
                 tr!(
                     "Doctor",
-                    "To connect over a cable, NectarlinkAi can get Android's USB tools from Google \
+                    "To connect over a cable, Weavela can get Android's USB tools from Google \
                      for you, and the phone needs USB debugging on. Wi-Fi works without them."
                 ),
                 Some("get-adb"),
@@ -432,13 +432,13 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
                 tr!(
                     "Doctor",
                     "This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open \
-                     NectarlinkAi and tap Reconnect for this PC.",
+                     Weavela and tap Reconnect for this PC.",
                     name
                 ),
                 None,
             ));
         }
-        // A network numbered outside the private ranges (#131): NectarlinkAi
+        // A network numbered outside the private ranges (#131): Weavela
         // before 0.1.5 refused it without Connect over mobile data, which
         // looks the same from here as a router keeping devices apart.
         let direct = matches!(d.link, LinkState::Online { path, .. } if path == ConnectionPath::Lan || path.is_cable());
@@ -459,7 +459,7 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
                 tr!(
                     "Doctor",
                     "%1 announces itself at %2, which isn't in a private range such as 192.168.x.x. \
-                     NectarlinkAi connects on such a network once both apps are up to date. Until then, \
+                     Weavela connects on such a network once both apps are up to date. Until then, \
                      turn on Connect over mobile data on both, or connect with a USB cable.",
                     name,
                     d.mdns_addrs[0].ip()
@@ -517,7 +517,7 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
                     tr!("Doctor", "%1 isn't connected", name),
                     tr!(
                         "Doctor",
-                        "%1 Open NectarlinkAi on the phone and keep both on the same network. If the phone \
+                        "%1 Open Weavela on the phone and keep both on the same network. If the phone \
                          asks to run in the background, allow it.",
                         seen
                     ),
@@ -599,7 +599,7 @@ pub fn link_test_row(name: &str, result: &nectarlink_core::Result<LinkTest>) -> 
             parts.push(tr!("Doctor", "Speed not tested over Bluetooth"))
         }
         (_, _, Some(ThroughputSkipped::Unsupported)) => {
-            parts.push(tr!("Doctor", "Testing the speed needs a newer NectarlinkAi on %1", name))
+            parts.push(tr!("Doctor", "Testing the speed needs a newer Weavela on %1", name))
         }
         (_, _, Some(ThroughputSkipped::Busy)) => {
             parts.push(tr!("Doctor", "Speed not tested: a test is already running"))
@@ -984,7 +984,7 @@ mod tests {
         let row = link_test_row("Pixel", &Ok(old));
         assert_eq!(
             row.detail,
-            "On this network · round trip 1.2 ms · Testing the speed needs a newer NectarlinkAi on Pixel · \
+            "On this network · round trip 1.2 ms · Testing the speed needs a newer Weavela on Pixel · \
              2 of 50 pings lost"
         );
         assert!(!row.ok, "pings were lost");

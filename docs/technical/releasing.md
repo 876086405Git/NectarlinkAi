@@ -1,6 +1,6 @@
 # Releasing
 
-How a version of NectarLink gets from `main` to people's devices, and how the
+How a version of Weavela gets from `main` to people's devices, and how the
 apps update themselves afterwards.
 
 ## What a release is
@@ -10,16 +10,16 @@ by the `Release` workflow's draft job:
 
 | File | Built by |
 |---|---|
-| `Nectarlink-<version>-x64-setup.exe` | The `windows` job: `scripts/package.ps1`, then checks that it updates the last release and installs and uninstalls |
-| `Nectarlink-<version>-arm64-setup.exe` | The `windows-arm64` job: cross-compiled and packaged via `scripts/package.ps1 -Arch arm64` |
-| `Nectarlink-<version>-macos-arm64.dmg` | The `macos` job: `desktop/packaging/macos/build-dmg.sh`, for Apple silicon, then checks that it launches |
-| `nectarlink_<version>_amd64.deb`, `nectarlink-<version>-1.x86_64.rpm`, `Nectarlink-<version>-x86_64.AppImage`, its `.AppImage.zsync`, `Nectarlink-<version>-linux-x86_64.tar.gz` | The `linux` job, which checks that each package starts and that `install.sh` installs and removes it |
-| `Nectarlink-<version>-linux-aarch64-cli.tar.gz` | The `linux-arm64-cli` job runs `desktop/packaging/linux/build-cli-tarball.sh` on Ubuntu 24.04 ARM, checks the extracted binary, and includes its GPL-3.0-or-later license |
+| `Weavela-<version>-x64-setup.exe` | The `windows` job: `scripts/package.ps1`, then checks that it updates the last release and installs and uninstalls |
+| `Weavela-<version>-arm64-setup.exe` | The `windows-arm64` job: cross-compiled and packaged via `scripts/package.ps1 -Arch arm64` |
+| `Weavela-<version>-macos-arm64.dmg` | The `macos` job: `desktop/packaging/macos/build-dmg.sh`, for Apple silicon, then checks that it launches |
+| `nectarlink_<version>_amd64.deb`, `nectarlink-<version>-1.x86_64.rpm`, `Weavela-<version>-x86_64.AppImage`, its `.AppImage.zsync`, `Weavela-<version>-linux-x86_64.tar.gz` | The `linux` job, which checks that each package starts and that `install.sh` installs and removes it |
+| `Weavela-<version>-linux-aarch64-cli.tar.gz` | The `linux-arm64-cli` job runs `desktop/packaging/linux/build-cli-tarball.sh` on Ubuntu 24.04 ARM, checks the extracted binary, and includes its GPL-3.0-or-later license |
 | `install.sh` | The one-line Linux install, from `desktop/packaging/linux/install.sh` |
-| `Nectarlink-<version>-android.apk` | The `android` job: a release build for 64-bit and 32-bit ARM, signed with the release key and checked with `apksigner verify` |
+| `Weavela-<version>-android.apk` | The `android` job: a release build for 64-bit and 32-bit ARM, signed with the release key and checked with `apksigner verify` |
 | `SHA256SUMS.txt` | The draft job, over every file above |
 
-The Windows and Android jobs also make `Nectarlink-<version>-windows-x64-symbols.zip`,
+The Windows and Android jobs also make `Weavela-<version>-windows-x64-symbols.zip`,
 `-windows-arm64-symbols.zip` and `-android-symbols.zip`: debug symbols and the R8 mapping, so crash
 dumps and stack traces from that build can be read. They aren't on the release: they stay in
 the run's `windows`, `windows-arm64` and `android` artifacts for 90 days, so keep a copy of a
@@ -28,7 +28,7 @@ stable release's before then.
 A Windows crash outside Rust shows in a problem report as `native at <module>+0x<offset>`, with
 `frames:` (each `<module>+0x<offset>`, innermost first) when the app could note them as it
 crashed. `scripts/resolve-crash.ps1 -Run <run id> -Frames "<those lines>"` downloads that
-run's symbols and names the function and line of each place in NectarLink's own modules
+run's symbols and names the function and line of each place in Weavela's own modules
 (`-Symbols <zip or folder>` for symbols already at hand, `-Arm64` for the Arm build). The
 report's version says which run: the Nightly or release run that published it.
 
@@ -116,7 +116,7 @@ never pile up. Start one by hand with `gh workflow run Canary` (`-f force=true`
 builds even when nothing changed).
 
 A canary is the pre-release under the tag `canary`, replaced each time, with
-fixed file names (`Nectarlink-canary-x64-setup.exe`, the APK, the DMG and the
+fixed file names (`Weavela-canary-x64-setup.exe`, the APK, the DMG and the
 Linux packages), so a download link keeps working. Its release notes start
 with a warning that it's untested. No feed points at it and the apps never
 offer it: its version is the last nightly's with build metadata,
@@ -152,11 +152,11 @@ Signing. Either plugs in after `package.ps1` builds the installer, before
   seconds after start, then every 12 hours on Stable and every 2 hours on
   Nightly (twice as long on battery), and sooner when a phone tells it of a
   build (`update_relay.rs`, `event.update`); it tells its phones when it sees
-  one. The **Nectarlink Update** task reads the channel from
-  `%ProgramData%\Nectarlink\update-channel`, which the app writes; any user
+  one. The **Weavela Update** task reads the channel from
+  `%ProgramData%\Weavela\update-channel`, which the app writes; any user
   may change it, and it only picks between this repository's own builds. With **Install updates automatically** on,
   it waits until nobody has used the PC for 10 minutes and nothing is in
-  progress, then starts the **Nectarlink Update** task that the installer
+  progress, then starts the **Weavela Update** task that the installer
   registers (`desktop/installer/nectarlink.nsi`). The task runs as SYSTEM,
   downloads and checks the installer itself, and runs it silently; a hidden
   relauncher reopens the app afterwards. The task logs to `update.log` in the
@@ -165,7 +165,7 @@ Signing. Either plugs in after `package.ps1` builds the installer, before
 - **Android** (`update/AppUpdater.kt`): hears of new builds from its PC
   (`onHint`), and checks on its own daily on Stable or every six hours on
   Nightly, and when the app opens; installs through `PackageInstaller`.
-  Android 12 and later skip the confirmation once NectarLink installed the
+  Android 12 and later skip the confirmation once Weavela installed the
   running version itself; the first update after a manual install asks once.
 
 ## Testing an update before publishing

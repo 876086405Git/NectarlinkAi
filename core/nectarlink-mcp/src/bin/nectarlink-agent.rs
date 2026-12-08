@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! `nectarlink-agent`: what AI agents run to use NectarLink, shipped with the
+//! `nectarlink-agent`: what AI agents run to use Weavela, shipped with the
 //! app. `mcp` serves MCP over stdio, `do` runs one action, `actions` lists
 //! them, `events` follows what happens. Everything goes through the running app (Settings > AI agents).
 
@@ -9,7 +9,7 @@ use clap::{Parser, Subcommand};
 #[command(
     name = "nectarlink-agent",
     version,
-    about = "Lets AI agents use NectarLink, through the running app"
+    about = "Lets AI agents use Weavela, through the running app"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -18,9 +18,9 @@ struct Cli {
 
 #[derive(Subcommand, Debug)]
 enum Command {
-    /// Serve NectarLink over MCP on stdin and stdout.
+    /// Serve Weavela over MCP on stdin and stdout.
     Mcp {
-        /// The agent's name, as added in NectarLink.
+        /// The agent's name, as added in Weavela.
         #[arg(long, env = "NECTARLINK_AGENT")]
         agent: String,
         /// Only three tools (search, describe, run), for clients with a tool limit.

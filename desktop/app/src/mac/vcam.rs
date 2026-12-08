@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! macOS CoreMediaIO Camera Extension (`CMIOExtension`) discovery, registration,
-//! and shared-memory frame sink for `"NectarlinkAi Webcam"`.
+//! and shared-memory frame sink for `"Weavela Webcam"`.
 
 use std::{
     path::{Path, PathBuf},
@@ -31,7 +31,7 @@ pub fn parse_systemextensionsctl_list(output: &str) -> bool {
     })
 }
 
-/// Returns `true` if the NectarlinkAi CoreMediaIO Camera Extension is currently
+/// Returns `true` if the Weavela CoreMediaIO Camera Extension is currently
 /// activated and enabled in macOS (`systemextensionsctl list`).
 pub fn is_registered() -> bool {
     for bin in ["/usr/bin/systemextensionsctl", "systemextensionsctl"] {
@@ -55,9 +55,9 @@ pub fn extension_bundle_path() -> Option<PathBuf> {
 fn find_extension_bundle_near(exe_dir: &Path) -> Option<PathBuf> {
     let candidates = [
         exe_dir.join("../Library/SystemExtensions").join(EXTENSION_BUNDLE_NAME),
-        exe_dir.join("../Library/SystemExtensions/NectarlinkAiCamera.systemextension"),
+        exe_dir.join("../Library/SystemExtensions/WeavelaCamera.systemextension"),
         exe_dir.join(EXTENSION_BUNDLE_NAME),
-        exe_dir.join("NectarlinkAiCamera.systemextension"),
+        exe_dir.join("WeavelaCamera.systemextension"),
     ];
     candidates.into_iter().find(|p| p.is_dir())
 }
@@ -103,14 +103,14 @@ pub fn register_hklm() -> Result<(), String> {
     }
     let Some(_bundle) = extension_bundle_path() else {
         return Err(
-            "NectarlinkAiCamera.systemextension is not installed in Contents/Library/SystemExtensions/. \
+            "WeavelaCamera.systemextension is not installed in Contents/Library/SystemExtensions/. \
              macOS Camera Extensions require an Apple Developer-signed .app bundle."
                 .into(),
         );
     };
     let Some(helper) = activation_helper_path() else {
         return Err(
-            "Camera Extension activation helper is missing; activate from a signed NectarlinkAi.app bundle."
+            "Camera Extension activation helper is missing; activate from a signed Weavela.app bundle."
                 .into(),
         );
     };
@@ -141,7 +141,7 @@ pub fn unregister_hklm() -> Result<(), String> {
     }
     let Some(helper) = activation_helper_path() else {
         return Err(
-            "Camera Extension deactivation requires a signed NectarlinkAi.app bundle or System Settings -> Login Items & Extensions."
+            "Camera Extension deactivation requires a signed Weavela.app bundle or System Settings -> Login Items & Extensions."
                 .into(),
         );
     };
@@ -180,7 +180,7 @@ pub fn run_elevated(arg: &'static str, on_done: impl FnOnce(bool) + Send + 'stat
 }
 
 /// Active macOS virtual camera frame sink bridging `webcam.rs` decoded BGRX
-/// frames into the shared-memory mapping read by `NectarlinkAiCamera.systemextension`.
+/// frames into the shared-memory mapping read by `WeavelaCamera.systemextension`.
 #[derive(Debug, Default)]
 pub struct VirtualCameraHandle {
     app_group_mapping: Option<Arc<SharedFrameMapping>>,
@@ -242,7 +242,7 @@ mod tests {
 5 extension(s)
 --- com.apple.system_extension.cmio (Go to 'System Settings > General > Login Items & Extensions > Camera Extensions')
 enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
-*\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tNectarlinkAi Webcam\t[activated enabled]
+*\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tWeavela Webcam\t[activated enabled]
 ";
         assert!(parse_systemextensionsctl_list(sample));
     }
@@ -251,7 +251,7 @@ enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
     fn parse_systemextensionsctl_list_ignores_waiting_for_user_and_other_bundles() {
         let waiting = "\
 --- com.apple.system_extension.cmio
-\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tNectarlinkAi Webcam\t[activated waiting for user]
+\t*\tABC1234567\tcom.nectarlink.desktop.camera-extension (0.1.0/1)\tWeavela Webcam\t[activated waiting for user]
 ";
         assert!(!parse_systemextensionsctl_list(waiting));
 
@@ -266,9 +266,9 @@ enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
     fn find_extension_bundle_in_app_layout() {
         let root = std::env::temp_dir().join(format!("nl_vcam_bundle_test_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        let macos_dir = root.join("NectarlinkAi.app/Contents/MacOS");
+        let macos_dir = root.join("Weavela.app/Contents/MacOS");
         let sysx_dir =
-            root.join("NectarlinkAi.app/Contents/Library/SystemExtensions").join(EXTENSION_BUNDLE_NAME);
+            root.join("Weavela.app/Contents/Library/SystemExtensions").join(EXTENSION_BUNDLE_NAME);
         std::fs::create_dir_all(&macos_dir).unwrap();
         std::fs::create_dir_all(&sysx_dir).unwrap();
 

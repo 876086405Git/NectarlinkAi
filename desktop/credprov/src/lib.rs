@@ -4,7 +4,7 @@
 //! loads once the user turns the feature on, plus [`wire`], the unlock pipe's
 //! messages, which the desktop app shares.
 //!
-//! The DLL knows nothing about phones: it asks the signed-in user's NectarLink
+//! The DLL knows nothing about phones: it asks the signed-in user's Weavela
 //! over a pipe only SYSTEM can open, and turns the password it gets back into
 //! an unlock credential.
 
@@ -53,7 +53,7 @@ mod com {
 
     use crate::provider::{ACTIVE_OBJECTS, ObjectGuard};
 
-    /// CLSID of the NectarLink unlock credential provider.
+    /// CLSID of the Weavela unlock credential provider.
     pub const CLSID_NECTARLINK_UNLOCK: GUID = GUID::from_u128(0xbc7b4bcf_b24c_4c5b_9e55_cb09e19a8799);
 
     #[implement(IClassFactory)]
@@ -160,7 +160,7 @@ mod com {
                 assert_eq!(provider.GetFieldDescriptorCount().unwrap(), 4);
                 let (mut count, mut default, mut auto) = (9, 0, BOOL(1));
                 provider.GetCredentialCount(&mut count, &mut default, &mut auto).unwrap();
-                // No user array yet, and no NectarLink pipe in a test run: no tile.
+                // No user array yet, and no Weavela pipe in a test run: no tile.
                 assert_eq!((count, auto.as_bool()), (0, false));
             }
             drop(provider);

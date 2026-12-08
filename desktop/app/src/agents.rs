@@ -32,7 +32,7 @@ use crate::{
     state::Changes,
 };
 
-/// Where agents find NectarlinkAi on this PC, next to `local_api`'s 53320.
+/// Where agents find Weavela on this PC, next to `local_api`'s 53320.
 pub const DEFAULT_PORT: u16 = 53321;
 /// How long reading a request may take.
 const READ_TIMEOUT: Duration = Duration::from_secs(5);
@@ -553,8 +553,8 @@ fn notify_user(client: &str, title: &str) {
         device: String::new(),
         key: "agent-confirm".into(),
         title: crate::i18n::tr!("Agents", "%1 is asking", client),
-        body: crate::i18n::tr!("Agents", "%1. Open NectarlinkAi to allow or deny it.", title),
-        attribution: "NectarlinkAi".into(),
+        body: crate::i18n::tr!("Agents", "%1. Open Weavela to allow or deny it.", title),
+        attribution: "Weavela".into(),
         icon: None,
         image: None,
         actions: Vec::new(),

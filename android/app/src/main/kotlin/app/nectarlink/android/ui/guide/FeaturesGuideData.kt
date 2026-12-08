@@ -6,7 +6,7 @@ import androidx.annotation.StringRes
 import app.nectarlink.android.BuildConfig
 import app.nectarlink.android.R
 import app.nectarlink.android.core.CoreState
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 
 /**
  * High-level area filter tabs on the Features Guide screen.
@@ -119,7 +119,7 @@ data class FeatureGuideEntry(
 )
 
 /**
- * Full catalog of NectarLink features for the Android Features Guide.
+ * Full catalog of Weavela features for the Android Features Guide.
  */
 object FeaturesGuideCatalog {
     val entries: List<FeatureGuideEntry> = listOf(
@@ -708,7 +708,7 @@ object FeaturesGuideCatalog {
             dataAndPrivacyRes = R.string.guide_apps_privacy,
             limitsRes = R.string.guide_apps_limits,
             evaluateBadge = { state ->
-                if (!state.hasElevatedCapability(NectarlinkServiceContract.CAP_APP_VIRTUAL_DISPLAY)) {
+                if (!state.hasElevatedCapability(WeavelaServiceContract.CAP_APP_VIRTUAL_DISPLAY)) {
                     FeatureLiveBadge.NeedsPowerLevel(R.string.guide_req_elevated)
                 } else if (state.devices.none { it.online }) {
                     FeatureLiveBadge.ConnectPcToCheck
@@ -717,7 +717,7 @@ object FeaturesGuideCatalog {
                 }
             },
             evaluateFixAction = { state ->
-                if (!state.hasElevatedCapability(NectarlinkServiceContract.CAP_APP_VIRTUAL_DISPLAY)) {
+                if (!state.hasElevatedCapability(WeavelaServiceContract.CAP_APP_VIRTUAL_DISPLAY)) {
                     GuideFixAction.ENABLE_ELEVATED
                 } else {
                     null
@@ -889,7 +889,7 @@ object FeaturesGuideCatalog {
             // Play installs aren't held back like a downloaded APK's (restricted settings).
             limitsRes = if (BuildConfig.PLAY) R.string.guide_assist_limits_play else R.string.guide_assist_limits,
             evaluateBadge = { state ->
-                if (!state.inputAccess && !state.hasElevatedCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION)) {
+                if (!state.inputAccess && !state.hasElevatedCapability(WeavelaServiceContract.CAP_INPUT_INJECTION)) {
                     FeatureLiveBadge.NeedsPowerLevel(R.string.guide_req_assist_or_elevated)
                 } else if (state.devices.none { it.online }) {
                     FeatureLiveBadge.ConnectPcToCheck
@@ -900,7 +900,7 @@ object FeaturesGuideCatalog {
             evaluateFixAction = { state ->
                 // Nothing to open where the system won't run Assist (#541).
                 if (!state.inputAccess && !state.assistBlocked &&
-                    !state.hasElevatedCapability(NectarlinkServiceContract.CAP_INPUT_INJECTION)
+                    !state.hasElevatedCapability(WeavelaServiceContract.CAP_INPUT_INJECTION)
                 ) {
                     GuideFixAction.OPEN_ACCESSIBILITY
                 } else {
@@ -1078,7 +1078,7 @@ object FeaturesGuideCatalog {
             evaluateBadge = { state ->
                 if (!state.dndAccess) {
                     FeatureLiveBadge.NeedsPermission(R.string.guide_req_dnd)
-                } else if (!state.writeSettingsAccess && !state.hasElevatedCapability(NectarlinkServiceContract.CAP_SYSTEM_TOGGLES)) {
+                } else if (!state.writeSettingsAccess && !state.hasElevatedCapability(WeavelaServiceContract.CAP_SYSTEM_TOGGLES)) {
                     FeatureLiveBadge.NeedsPermission(R.string.guide_req_write_settings)
                 } else if (state.devices.none { it.online }) {
                     FeatureLiveBadge.ConnectPcToCheck
@@ -1089,7 +1089,7 @@ object FeaturesGuideCatalog {
             evaluateFixAction = { state ->
                 when {
                     !state.dndAccess -> GuideFixAction.ENABLE_DND
-                    !state.writeSettingsAccess && !state.hasElevatedCapability(NectarlinkServiceContract.CAP_SYSTEM_TOGGLES) ->
+                    !state.writeSettingsAccess && !state.hasElevatedCapability(WeavelaServiceContract.CAP_SYSTEM_TOGGLES) ->
                         GuideFixAction.ENABLE_WRITE_SETTINGS
                     else -> null
                 }

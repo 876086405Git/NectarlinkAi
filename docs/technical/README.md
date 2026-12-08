@@ -1,6 +1,6 @@
-# NectarLink Technical Documentation
+# Weavela Technical Documentation
 
-This directory contains engineering documentation for contributors, security reviewers, and systems engineers working on NectarLink. It covers the multi-crate Rust workspace, the Windows Qt 6 + `cxx-qt` desktop application, the Android Jetpack Compose + UniFFI client, the QUIC + TLS 1.3 protocol, the SQLite persistence layer, and the performance verification suite.
+This directory contains engineering documentation for contributors, security reviewers, and systems engineers working on Weavela. It covers the multi-crate Rust workspace, the Windows Qt 6 + `cxx-qt` desktop application, the Android Jetpack Compose + UniFFI client, the QUIC + TLS 1.3 protocol, the SQLite persistence layer, and the performance verification suite.
 
 For end-user setup and feature guides, see [docs/guide/README.md](../guide/README.md).
 

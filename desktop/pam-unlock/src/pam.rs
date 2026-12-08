@@ -83,7 +83,7 @@ fn pam_result(error: c_int, check: impl FnOnce() -> Result<(), ()> + std::panic:
 }
 
 enum Failure {
-    /// Nothing is enrolled for this account, or NectarLink isn't serving the session.
+    /// Nothing is enrolled for this account, or Weavela isn't serving the session.
     /// Only reported before the phone signs, so a failed security check never is.
     Unavailable,
     Denied,

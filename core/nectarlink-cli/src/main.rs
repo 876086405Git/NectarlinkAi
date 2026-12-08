@@ -20,7 +20,7 @@ use nectarlink_core::{
 use tokio::sync::broadcast::error::RecvError;
 
 #[derive(Parser, Debug)]
-#[command(name = "nectarlink", version, about = "NectarLink command-line client")]
+#[command(name = "nectarlink", version, about = "Weavela command-line client")]
 struct Cli {
     /// Where this client keeps its identity and paired devices.
     #[arg(long, global = true, env = "NECTARLINK_DATA_DIR")]
@@ -545,10 +545,10 @@ enum Command {
         #[arg(required = true, trailing_var_arg = true, allow_hyphen_values = true)]
         target: Vec<String>,
     },
-    /// For AI agents: serve NectarLink over MCP on stdin and stdout, through
+    /// For AI agents: serve Weavela over MCP on stdin and stdout, through
     /// the running app (Settings > AI agents).
     Mcp {
-        /// The agent's name, as added in NectarLink.
+        /// The agent's name, as added in Weavela.
         #[arg(long, env = "NECTARLINK_AGENT")]
         agent: String,
         /// Only three tools (search, describe, run), for clients with a tool limit.
@@ -563,7 +563,7 @@ enum Command {
     Do {
         /// The action, e.g. devices.list or sms.send.
         action: String,
-        /// The agent's name, as added in NectarLink.
+        /// The agent's name, as added in Weavela.
         #[arg(long, env = "NECTARLINK_AGENT")]
         agent: String,
         /// The arguments as a JSON object.
@@ -821,7 +821,7 @@ enum PhotosArg {
         #[arg(long)]
         out: Option<PathBuf>,
     },
-    /// Download one or more full-size photos or videos into Downloads\Nectarlink.
+    /// Download one or more full-size photos or videos into Downloads\Weavela.
     Get {
         #[arg(required = true)]
         ids: Vec<String>,
@@ -1864,11 +1864,11 @@ fn sample_storage_tree(root: &std::path::Path) {
         ("Documents/notes.txt", b"Shopping list:\n- Coffee beans\n- Oats\n- Sparkling water\n"),
         (
             "Documents/project-plan.md",
-            b"# NectarLink Storage\n\nBrowse phone files directly in File Explorer.\n",
+            b"# Weavela Storage\n\nBrowse phone files directly in File Explorer.\n",
         ),
         (
             "Download/guide.txt",
-            b"Welcome to NectarLink Phone Storage.\nOpen any file to stream it on demand.\n",
+            b"Welcome to Weavela Phone Storage.\nOpen any file to stream it on demand.\n",
         ),
         (
             "DCIM/Camera/IMG_20260406_184210.jpg",
@@ -2719,10 +2719,10 @@ fn main() -> Result<()> {
 async fn start_node(cli: &Cli) -> Result<Node> {
     let data_dir = match &cli.data_dir {
         Some(dir) => dir.clone(),
-        None => dirs::data_local_dir().context("no local data directory")?.join("Nectarlink").join("cli"),
+        None => dirs::data_local_dir().context("no local data directory")?.join("Weavela").join("cli"),
     };
     let name = cli.name.clone().unwrap_or_else(|| {
-        hostname::get().ok().and_then(|h| h.into_string().ok()).unwrap_or_else(|| "NectarLink CLI".into())
+        hostname::get().ok().and_then(|h| h.into_string().ok()).unwrap_or_else(|| "Weavela CLI".into())
     });
     let (kind, os, os_ver) = if cli.as_phone {
         (DeviceKind::Phone, "android".into(), "16".into())
@@ -4489,7 +4489,7 @@ async fn pair(node: &Node) -> Result<()> {
     let link = node.pairing_start_qr().await?;
     let uri = link.to_uri();
     print_qr(&uri);
-    println!("\nScan this code in the NectarLink app, or run on another machine:");
+    println!("\nScan this code in the Weavela app, or run on another machine:");
     println!("  nectarlink join \"{uri}\"\n");
     println!("Waiting for a device (pairing mode ends in 5 minutes)…");
     loop {
@@ -4877,7 +4877,7 @@ async fn play(
         app: app.into(),
         title: Some(if track == 1 { title.to_owned() } else { format!("{title} ({track})") }),
         artist: Some(artist.into()),
-        album: Some("NectarLink Test Album".into()),
+        album: Some("Weavela Test Album".into()),
         playing,
         duration: Some(length),
         position: Some(position),
@@ -5446,7 +5446,7 @@ fn resolve(node: &Node, query: &str) -> Result<DeviceId> {
     }
 }
 
-/// Resolves a target for `send`: a paired NectarLink device, a discovered
+/// Resolves a target for `send`: a paired Weavela device, a discovered
 /// LocalSend peer, or a `host[:port]` LocalSend address.
 async fn resolve_send_target(node: &Node, query: &str, default_port: u16) -> Result<(DeviceId, bool)> {
     if let Ok(id) = resolve(node, query)
@@ -5867,7 +5867,7 @@ async fn connect_task_transport(cli: &Cli, device_query: Option<&str>) -> Result
     {
         let desktop_dir = match &cli.data_dir {
             Some(dir) => Some(dir.clone()),
-            None => dirs::data_local_dir().map(|d| d.join("Nectarlink")),
+            None => dirs::data_local_dir().map(|d| d.join("Weavela")),
         };
         #[cfg(windows)]
         if let Some(dir) = desktop_dir
@@ -6144,7 +6144,7 @@ mod win_watch {
         let mut hasher = DefaultHasher::new();
         data_dir.to_string_lossy().to_lowercase().hash(&mut hasher);
         let tag = format!("{:016x}", hasher.finish());
-        HSTRING::from(format!(r"Local\Nectarlink.Desktop.Activate.{tag}"))
+        HSTRING::from(format!(r"Local\Weavela.Desktop.Activate.{tag}"))
     }
 
     pub fn is_desktop_running(data_dir: &Path) -> bool {

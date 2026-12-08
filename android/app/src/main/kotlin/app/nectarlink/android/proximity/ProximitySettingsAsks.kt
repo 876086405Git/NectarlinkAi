@@ -22,7 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * A PC's "Ask on phone" (#862): its Settings show this phone's away limits
  * read-only, since only the phone may change them. The phone opens Settings
- * at "When you're away from <PC>": at once while NectarLink is in front,
+ * at "When you're away from <PC>": at once while Weavela is in front,
  * else from a quiet notification.
  */
 object ProximitySettingsAsks {

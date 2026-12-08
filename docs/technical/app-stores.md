@@ -15,7 +15,7 @@ their store allows and in who updates them.
 | All files access for phone storage on the PC | Yes | No: picked folders only | Yes |
 | Ring and unlock prompts over the lock screen (full-screen intent, draw over apps) | Yes | No: a high-priority notification | Yes |
 | Asks to run unrestricted in the background | Yes | No: opens the battery settings list | Yes |
-| Nectarlink Services (custom ROM add-on) | Yes | No | Yes |
+| Weavela Services (custom ROM add-on) | Yes | No | Yes |
 | A PC stopping, clearing or turning off phone apps (Elevated, #762) | Yes | No | Yes |
 | Donation and GitHub links | Yes | No (a privacy page link instead) | Yes |
 | Disclosures before Android's permission prompts | No | Yes | No |
@@ -35,7 +35,7 @@ builds. `github` is the default, and the release workflow publishes it
   under "install").
 - `PLAY`: the Google Play build's rules.
 - `STORE_PAGE`: where the crash card's Update goes in the store builds.
-- `SERVICES_ADDON`: whether the app looks for Nectarlink Services.
+- `SERVICES_ADDON`: whether the app looks for Weavela Services.
 - `BANKING_PAUSE`: whether Assist on demand and Pause for banking apps are in.
 - `DAILY_COUNT_DEFAULT`: whether the daily count starts on.
 
@@ -85,7 +85,7 @@ Play's policies, and the review of this build (owner decisions of 2026-11-24 and
 2026-12-04), shape these:
 
 - **Disclosures.** Before Android's own prompt or settings page, a screen says
-  what NectarLink reads and where it goes, with Continue and Not now
+  what Weavela reads and where it goes, with Continue and Not now
   (`ui/Disclosures.kt`): texts, calls, contacts, photos, notifications, the
   installed apps list, control from the PC (named as the Accessibility service,
   on its own), Elevated (on its own), and usage access for Pause for banking

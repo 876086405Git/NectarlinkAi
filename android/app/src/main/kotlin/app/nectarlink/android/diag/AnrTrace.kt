@@ -9,7 +9,7 @@ import java.util.Locale
  * (`ApplicationExitInfo.getTraceInputStream()` for `REASON_ANR`, Android 11+):
  * only the main thread's frames, as class and method names, and what kind of
  * wait timed out. Locks, other threads, file names and the reason's own text
- * stay out, since they can name things outside NectarLink's code.
+ * stay out, since they can name things outside Weavela's code.
  */
 internal object AnrTrace {
     /** What a dump says: the main thread's frames, innermost first, and its `Subject:` line. */
@@ -39,7 +39,7 @@ internal object AnrTrace {
     }
 
     /**
-     * Where, as a crash record says it: the top three frames in NectarLink's
+     * Where, as a crash record says it: the top three frames in Weavela's
      * own code, or the top frame when none of them is ours (the main thread
      * idle, or stuck inside Android). Null without frames.
      */

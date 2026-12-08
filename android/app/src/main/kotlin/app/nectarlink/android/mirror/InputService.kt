@@ -20,7 +20,7 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.content.ContextCompat
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.core.MirrorInputEvent
 import app.nectarlink.core.TouchPhase
 import kotlin.math.abs
@@ -71,7 +71,7 @@ class InputService : AccessibilityService() {
         instance = this
         listenForScreenOff()
         SoftKeyboardHider.onServiceConnected()
-        (application as NectarlinkApplication).core.refreshNotificationAccess()
+        (application as WeavelaApplication).core.refreshNotificationAccess()
     }
 
     override fun onUnbind(intent: android.content.Intent?): Boolean {
@@ -82,7 +82,7 @@ class InputService : AccessibilityService() {
         restoreSoftKeyboard()
         if (instance === this) instance = null
         SoftKeyboardHider.onServiceDisconnected()
-        (application as NectarlinkApplication).core.refreshNotificationAccess()
+        (application as WeavelaApplication).core.refreshNotificationAccess()
         return super.onUnbind(intent)
     }
 
@@ -613,7 +613,7 @@ class InputService : AccessibilityService() {
             android.content.Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
 
         /**
-         * Opens [settingsIntent]. NectarLink keeps the service hidden from
+         * Opens [settingsIntent]. Weavela keeps the service hidden from
          * Android while it's off (#931), so it's listed first: Android's
          * settings only show a listed one. On HarmonyOS the visit is noted, so
          * coming back with it still off counts towards "the system won't run

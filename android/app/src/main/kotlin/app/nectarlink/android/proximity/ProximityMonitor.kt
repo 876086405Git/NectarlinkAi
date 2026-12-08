@@ -18,7 +18,7 @@ import android.os.Build
 import android.os.ParcelUuid
 import android.util.Log
 import androidx.core.content.ContextCompat
-import app.nectarlink.core.NectarlinkNode
+import app.nectarlink.core.WeavelaNode
 import app.nectarlink.core.ProximityRadio
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
@@ -38,7 +38,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 internal class ProximityMonitor(
     context: Context,
-    private val node: NectarlinkNode,
+    private val node: WeavelaNode,
     private val scanner: BleScanner = AndroidBleScanner(context),
 ) {
     private val context = context.applicationContext

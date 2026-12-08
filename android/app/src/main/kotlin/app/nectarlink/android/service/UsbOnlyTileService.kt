@@ -3,7 +3,7 @@ package app.nectarlink.android.service
 
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 
 /** The "USB only" Quick Settings tile: on, PCs are reached only through a cable. */
 class UsbOnlyTileService : TileService() {
-    private val core get() = (application as NectarlinkApplication).core
+    private val core get() = (application as WeavelaApplication).core
     private var scope: CoroutineScope? = null
 
     override fun onStartListening() {

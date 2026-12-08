@@ -1,6 +1,6 @@
 [package]
 name = "nectarlink-mcp"
-description = "NectarLink for AI agents over MCP: a stdio server that forwards to the running app's agent gateway"
+description = "Weavela for AI agents over MCP: a stdio server that forwards to the running app's agent gateway"
 license = "GPL-3.0-or-later"
 version.workspace = true
 edition.workspace = true

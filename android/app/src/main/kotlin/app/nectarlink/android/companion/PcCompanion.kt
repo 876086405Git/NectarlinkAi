@@ -14,7 +14,7 @@ import android.os.ParcelUuid
 import java.util.concurrent.Executor
 
 /**
- * Companion Device Manager (CDM) integration for waking NectarLink when a
+ * Companion Device Manager (CDM) integration for waking Weavela when a
  * paired PC's Bluetooth beacon is nearby, and granting OS-level background
  * execution / foreground-service start exemptions while associated.
  *
@@ -77,7 +77,7 @@ object PcCompanion {
     /**
      * Builds the scan filter mask matching [buildBeaconPayload]: 13 `0xFF`
      * bytes when a specific 8-byte device ID prefix is present, or 5 `0xFF`
-     * bytes to match any NectarLink PC beacon.
+     * bytes to match any Weavela PC beacon.
      */
     fun buildBeaconMask(hasDeviceId: Boolean): ByteArray =
         ByteArray(if (hasDeviceId) 13 else 5) { 0xFF.toByte() }

@@ -7,7 +7,7 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.os.Binder
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 
 /**
  * Answers a PC's adb probe before it opens a USB tunnel ([AdbProbe]). Exported with no
@@ -25,7 +25,7 @@ class AdbProbeProvider : ContentProvider() {
         sortOrder: String?,
     ): Cursor {
         val cursor = MatrixCursor(arrayOf(AdbProbe.COLUMN))
-        val app = context?.applicationContext as? NectarlinkApplication ?: return cursor
+        val app = context?.applicationContext as? WeavelaApplication ?: return cursor
         val phone = AdbProbe.answer(Binder.getCallingUid(), uri.pathSegments) { pc, nonce ->
             app.core.allowUsbPairing(pc, nonce)
         }

@@ -163,7 +163,7 @@ android {
             buildConfigField("String", "STORE", "\"play\"")
             buildConfigField("boolean", "PLAY", "true")
             buildConfigField("String", "STORE_PAGE", "\"market://details?id=app.nectarlink\"")
-            // Nectarlink Services is a separate app: the Play build doesn't look for it.
+            // Weavela Services is a separate app: the Play build doesn't look for it.
             buildConfigField("boolean", "SERVICES_ADDON", "false")
             buildConfigField("boolean", "BANKING_PAUSE", playBankingPause.toString())
             buildConfigField("boolean", "DAILY_COUNT_DEFAULT", "true")

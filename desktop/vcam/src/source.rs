@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Media Foundation custom media source (`IMFMediaSourceEx`, `IMFMediaStream2`,
-//! `IMFMediaEventGenerator`, `IMFGetService`, `IClassFactory`) for the NectarLink
+//! `IMFMediaEventGenerator`, `IMFGetService`, `IClassFactory`) for the Weavela
 //! virtual camera.
 
 #![allow(unsafe_code, clippy::not_unsafe_ptr_arg_deref)]
@@ -74,7 +74,7 @@ enum Transport {
 impl Transport {
     /// Sources made by the Media Foundation source tests offer fewer modes.
     fn is_source_test(&self) -> bool {
-        matches!(self, Self::Named(name) if name.starts_with("Local\\NectarlinkVcamSrcTest_"))
+        matches!(self, Self::Named(name) if name.starts_with("Local\\WeavelaVcamSrcTest_"))
     }
 
     fn open_frames(&self) -> Option<Arc<SharedFrameMapping>> {
@@ -1691,7 +1691,7 @@ mod tests {
         let _mf = MF_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         unsafe {
             MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET).unwrap();
-            let map_name = format!("Local\\NectarlinkVcam4kModes_{}", std::process::id());
+            let map_name = format!("Local\\WeavelaVcam4kModes_{}", std::process::id());
             let source_ex = VcamMediaSource::new_with_mapping(&map_name).unwrap();
             let source: IMFMediaSource = source_ex.cast().unwrap();
             let pd = source.CreatePresentationDescriptor().unwrap();

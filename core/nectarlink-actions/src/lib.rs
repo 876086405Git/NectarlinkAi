@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-//! Agent access to NectarLink: one list of actions, and one gateway every
+//! Agent access to Weavela: one list of actions, and one gateway every
 //! agent request passes through, whichever way it arrives (MCP, the CLI or
 //! the local HTTP API).
 //!
@@ -24,7 +24,7 @@ pub mod untrusted;
 
 pub use def::{Access, ActionDef, ConfirmRule, Grant, Risk, Scope, Toolset};
 
-/// The name NectarLink goes by in an agent's MCP settings.
+/// The name Weavela goes by in an agent's MCP settings.
 pub const SERVER: &str = "nectarlink";
 pub use error::{ActionError, Code};
 pub use gateway::{Caller, Ctx, Gateway, Switches};

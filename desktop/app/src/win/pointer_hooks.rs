@@ -450,7 +450,7 @@ struct Flow {
 }
 
 /// Gives the PC its mouse and keyboard back if the flow's thread panics:
-/// with `ON_PHONE` left set, the hooks would swallow them until NectarlinkAi quit.
+/// with `ON_PHONE` left set, the hooks would swallow them until Weavela quit.
 struct GiveBackOnPanic;
 
 impl Drop for GiveBackOnPanic {

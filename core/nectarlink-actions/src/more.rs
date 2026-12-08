@@ -533,7 +533,7 @@ handler!(storage_rename, StorageRenameArgs, |ctx, a| {
 
 handler!(storage_delete, StoragePathArgs, |ctx, a| {
     let path = phone_path(&a.path, false)?;
-    // The user already approved this exact path in NectarLink.
+    // The user already approved this exact path in Weavela.
     ctx.node()?.storage_delete(ctx.device()?, path, true).await?;
     Ok(ok())
 });
@@ -558,7 +558,7 @@ handler!(pc_wake, DeviceOnly, |ctx, _a| {
     let device = ctx.device()?;
     let node = ctx.node()?;
     if node.wake_info(device)?.is_none() {
-        return Err(ActionError::new(Code::Unsupported, "NectarLink doesn't know how to wake that PC yet.")
+        return Err(ActionError::new(Code::Unsupported, "Weavela doesn't know how to wake that PC yet.")
             .user_action(
                 "Connect the phone or PC to it once while it's awake, and turn on Wake-on-LAN on it.",
             ));
@@ -724,7 +724,7 @@ handler!(transfer_accept, TransferIdArgs, |ctx, a| {
 handler!(localsend_peers, NoArgs, |ctx, _a| {
     let node = ctx.node()?;
     if !node.localsend_enabled() {
-        return Ok(json!({ "peers": [], "note": "LocalSend is off in NectarLink." }));
+        return Ok(json!({ "peers": [], "note": "LocalSend is off in Weavela." }));
     }
     Ok(json!({ "peers": node.localsend_peers().iter().map(|p| json!({
         "name": clean(&p.alias, 80),

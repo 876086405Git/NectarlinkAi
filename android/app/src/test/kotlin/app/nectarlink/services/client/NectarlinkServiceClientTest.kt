@@ -10,12 +10,12 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class NectarlinkServiceClientTest {
+class WeavelaServiceClientTest {
     @Test
     fun pinnedServiceCertificatesAreValidSha256Digests() {
-        assertTrue(NectarlinkServiceContract.TRUSTED_SERVICE_CERT_SHA256.isNotEmpty())
-        for (digestHex in NectarlinkServiceContract.TRUSTED_SERVICE_CERT_SHA256) {
-            val bytes = NectarlinkServiceClient.decodeSha256Hex(digestHex)
+        assertTrue(WeavelaServiceContract.TRUSTED_SERVICE_CERT_SHA256.isNotEmpty())
+        for (digestHex in WeavelaServiceContract.TRUSTED_SERVICE_CERT_SHA256) {
+            val bytes = WeavelaServiceClient.decodeSha256Hex(digestHex)
             assertNotNull("Expected valid 32-byte SHA-256 hex digest for $digestHex", bytes)
             assertEquals(32, bytes!!.size)
         }
@@ -25,100 +25,100 @@ class NectarlinkServiceClientTest {
     fun decodeSha256HexNormalizesCaseAndColonsAndRejectsInvalid() {
         val raw = "E055B7E6A622168DA36E7B9F730369C8F140E5BA87DF1E16F31FD754434EEA0D"
         val colons = "e0:55:b7:e6:a6:22:16:8d:a3:6e:7b:9f:73:03:69:c8:f1:40:e5:ba:87:df:1e:16:f3:1f:d7:54:43:4e:ea:0d"
-        val decodedRaw = NectarlinkServiceClient.decodeSha256Hex(raw)
-        val decodedColons = NectarlinkServiceClient.decodeSha256Hex(colons)
+        val decodedRaw = WeavelaServiceClient.decodeSha256Hex(raw)
+        val decodedColons = WeavelaServiceClient.decodeSha256Hex(colons)
         assertNotNull(decodedRaw)
         assertArrayEquals(decodedRaw, decodedColons)
-        assertNull(NectarlinkServiceClient.decodeSha256Hex(""))
-        assertNull(NectarlinkServiceClient.decodeSha256Hex("abcd"))
-        assertNull(NectarlinkServiceClient.decodeSha256Hex("g".repeat(64)))
+        assertNull(WeavelaServiceClient.decodeSha256Hex(""))
+        assertNull(WeavelaServiceClient.decodeSha256Hex("abcd"))
+        assertNull(WeavelaServiceClient.decodeSha256Hex("g".repeat(64)))
     }
 
     @Test
     fun matchesAnyDigestRequiresExactMatch() {
-        val allowed = NectarlinkServiceContract.TRUSTED_SERVICE_CERT_SHA256.mapNotNull(NectarlinkServiceClient::decodeSha256Hex)
-        val matching = NectarlinkServiceClient.decodeSha256Hex("e055b7e6a622168da36e7b9f730369c8f140e5ba87df1e16f31fd754434eea0d")!!
+        val allowed = WeavelaServiceContract.TRUSTED_SERVICE_CERT_SHA256.mapNotNull(WeavelaServiceClient::decodeSha256Hex)
+        val matching = WeavelaServiceClient.decodeSha256Hex("e055b7e6a622168da36e7b9f730369c8f140e5ba87df1e16f31fd754434eea0d")!!
         val bogus = ByteArray(32) { 0x42 }
-        assertTrue(NectarlinkServiceClient.matchesAnyDigest(matching, allowed))
-        assertFalse(NectarlinkServiceClient.matchesAnyDigest(bogus, allowed))
-        assertFalse(NectarlinkServiceClient.matchesAnyDigest(matching, emptyList()))
+        assertTrue(WeavelaServiceClient.matchesAnyDigest(matching, allowed))
+        assertFalse(WeavelaServiceClient.matchesAnyDigest(bogus, allowed))
+        assertFalse(WeavelaServiceClient.matchesAnyDigest(matching, emptyList()))
     }
 
     @Test
-    fun uninstallPackageLimitsRejectNectarlinkAndMalformedPackages() {
-        assertEquals("sn.nectarlink.services", NectarlinkServiceContract.SERVICE_PACKAGE)
-        assertEquals("sn.nectarlink.services.ACTION_BIND", NectarlinkServiceContract.ACTION_BIND)
-        assertEquals("sn.nectarlink.services.ACTION_SETTINGS", NectarlinkServiceContract.ACTION_SETTINGS)
-        assertTrue(NectarlinkServiceContract.isAllowedUninstallPackage("com.example.app", "app.nectarlink"))
-        assertTrue(NectarlinkServiceContract.isAllowedUninstallPackage("org.Some_App.v2", "app.nectarlink"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("app.nectarlink", "app.nectarlink"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("app.nectarlink.dev", "app.nectarlink"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("app.nectarlink.services", "app.nectarlink"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("sn.nectarlink.services", "app.nectarlink"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("sn.nectarlink.services.dev", "app.nectarlink"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("com.custom.fork", "com.custom.fork"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("com.example.app; reboot"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("--user 0 com.example.app"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage("com"))
-        assertFalse(NectarlinkServiceContract.isAllowedUninstallPackage(""))
+    fun uninstallPackageLimitsRejectWeavelaAndMalformedPackages() {
+        assertEquals("sn.nectarlink.services", WeavelaServiceContract.SERVICE_PACKAGE)
+        assertEquals("sn.nectarlink.services.ACTION_BIND", WeavelaServiceContract.ACTION_BIND)
+        assertEquals("sn.nectarlink.services.ACTION_SETTINGS", WeavelaServiceContract.ACTION_SETTINGS)
+        assertTrue(WeavelaServiceContract.isAllowedUninstallPackage("com.example.app", "app.nectarlink"))
+        assertTrue(WeavelaServiceContract.isAllowedUninstallPackage("org.Some_App.v2", "app.nectarlink"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("app.nectarlink", "app.nectarlink"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("app.nectarlink.dev", "app.nectarlink"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("app.nectarlink.services", "app.nectarlink"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("sn.nectarlink.services", "app.nectarlink"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("sn.nectarlink.services.dev", "app.nectarlink"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("com.custom.fork", "com.custom.fork"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("com.example.app; reboot"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("--user 0 com.example.app"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage("com"))
+        assertFalse(WeavelaServiceContract.isAllowedUninstallPackage(""))
     }
 
     @Test
     fun backgroundLaunchAndProvisioningRestrictPackageAndActivity() {
         val allowed = setOf("app.nectarlink", "app.nectarlink.dev")
-        val pcStart = NectarlinkServiceContract.ALLOWED_BACKGROUND_ACTIVITY
-        assertTrue(NectarlinkServiceContract.isAllowedBackgroundLaunch("app.nectarlink", pcStart, allowed))
-        assertTrue(NectarlinkServiceContract.isAllowedBackgroundLaunch("app.nectarlink.dev", pcStart, allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedBackgroundLaunch("app.nectarlink", "app.nectarlink.android.MainActivity", allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedBackgroundLaunch("com.other.app", pcStart, allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedBackgroundLaunch("app.nectarlink", "", allowed))
+        val pcStart = WeavelaServiceContract.ALLOWED_BACKGROUND_ACTIVITY
+        assertTrue(WeavelaServiceContract.isAllowedBackgroundLaunch("app.nectarlink", pcStart, allowed))
+        assertTrue(WeavelaServiceContract.isAllowedBackgroundLaunch("app.nectarlink.dev", pcStart, allowed))
+        assertFalse(WeavelaServiceContract.isAllowedBackgroundLaunch("app.nectarlink", "app.nectarlink.android.MainActivity", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedBackgroundLaunch("com.other.app", pcStart, allowed))
+        assertFalse(WeavelaServiceContract.isAllowedBackgroundLaunch("app.nectarlink", "", allowed))
 
-        assertTrue(NectarlinkServiceContract.isAllowedProvisionPackage("app.nectarlink", allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedProvisionPackage("com.other.app", allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedProvisionPackage("invalid", allowed))
+        assertTrue(WeavelaServiceContract.isAllowedProvisionPackage("app.nectarlink", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedProvisionPackage("com.other.app", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedProvisionPackage("invalid", allowed))
     }
 
     @Test
     fun displayPointerBrightnessAndShellCommandsEnforceHelperLimits() {
-        assertTrue(NectarlinkServiceContract.isAllowedBrightness(0))
-        assertTrue(NectarlinkServiceContract.isAllowedBrightness(255))
-        assertFalse(NectarlinkServiceContract.isAllowedBrightness(-1))
-        assertFalse(NectarlinkServiceContract.isAllowedBrightness(256))
+        assertTrue(WeavelaServiceContract.isAllowedBrightness(0))
+        assertTrue(WeavelaServiceContract.isAllowedBrightness(255))
+        assertFalse(WeavelaServiceContract.isAllowedBrightness(-1))
+        assertFalse(WeavelaServiceContract.isAllowedBrightness(256))
 
-        assertTrue(NectarlinkServiceContract.isAllowedDisplayRequest(1080, 1920, 320, 8_000_000, 60, "h264"))
-        assertFalse(NectarlinkServiceContract.isAllowedDisplayRequest(8, 1920, 320, 8_000_000, 60, "h264"))
-        assertFalse(NectarlinkServiceContract.isAllowedDisplayRequest(1080, 1920, 50, 8_000_000, 60, "h264"))
-        assertFalse(NectarlinkServiceContract.isAllowedDisplayRequest(1080, 1920, 320, 0, 60, "h264"))
-        assertFalse(NectarlinkServiceContract.isAllowedDisplayRequest(1080, 1920, 320, 8_000_000, 60, "vp9"))
+        assertTrue(WeavelaServiceContract.isAllowedDisplayRequest(1080, 1920, 320, 8_000_000, 60, "h264"))
+        assertFalse(WeavelaServiceContract.isAllowedDisplayRequest(8, 1920, 320, 8_000_000, 60, "h264"))
+        assertFalse(WeavelaServiceContract.isAllowedDisplayRequest(1080, 1920, 50, 8_000_000, 60, "h264"))
+        assertFalse(WeavelaServiceContract.isAllowedDisplayRequest(1080, 1920, 320, 0, 60, "h264"))
+        assertFalse(WeavelaServiceContract.isAllowedDisplayRequest(1080, 1920, 320, 8_000_000, 60, "vp9"))
 
-        assertTrue(NectarlinkServiceContract.isAllowedPointerStart("left", 0.5f))
-        assertTrue(NectarlinkServiceContract.isAllowedPointerStart("right", 0.0f))
-        assertFalse(NectarlinkServiceContract.isAllowedPointerStart("top", 0.5f))
-        assertFalse(NectarlinkServiceContract.isAllowedPointerStart("left", Float.NaN))
+        assertTrue(WeavelaServiceContract.isAllowedPointerStart("left", 0.5f))
+        assertTrue(WeavelaServiceContract.isAllowedPointerStart("right", 0.0f))
+        assertFalse(WeavelaServiceContract.isAllowedPointerStart("top", 0.5f))
+        assertFalse(WeavelaServiceContract.isAllowedPointerStart("left", Float.NaN))
 
         val allowed = setOf("app.nectarlink", "app.nectarlink.dev")
-        assertTrue(NectarlinkServiceContract.isAllowedShellCommand("svc wifi enable", allowed))
-        assertTrue(NectarlinkServiceContract.isAllowedShellCommand("settings put system screen_brightness 128", allowed))
-        assertTrue(NectarlinkServiceContract.isAllowedShellCommand("pm uninstall com.example.app", allowed))
+        assertTrue(WeavelaServiceContract.isAllowedShellCommand("svc wifi enable", allowed))
+        assertTrue(WeavelaServiceContract.isAllowedShellCommand("settings put system screen_brightness 128", allowed))
+        assertTrue(WeavelaServiceContract.isAllowedShellCommand("pm uninstall com.example.app", allowed))
         assertTrue(
-            NectarlinkServiceContract.isAllowedShellCommand(
-                "am start -n app.nectarlink/${NectarlinkServiceContract.ALLOWED_BACKGROUND_ACTIVITY}",
+            WeavelaServiceContract.isAllowedShellCommand(
+                "am start -n app.nectarlink/${WeavelaServiceContract.ALLOWED_BACKGROUND_ACTIVITY}",
                 allowed,
             ),
         )
-        assertFalse(NectarlinkServiceContract.isAllowedShellCommand("pm uninstall app.nectarlink", allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedShellCommand("pm uninstall app.nectarlink.dev", allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedShellCommand("am start -n app.nectarlink/.MainActivity", allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedShellCommand("am start -n com.example/.MainActivity", allowed))
-        assertFalse(NectarlinkServiceContract.isAllowedShellCommand("reboot", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedShellCommand("pm uninstall app.nectarlink", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedShellCommand("pm uninstall app.nectarlink.dev", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedShellCommand("am start -n app.nectarlink/.MainActivity", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedShellCommand("am start -n com.example/.MainActivity", allowed))
+        assertFalse(WeavelaServiceContract.isAllowedShellCommand("reboot", allowed))
     }
 
     @Test
     fun apiVersionHandshakeRejectsUnknownAndMismatchedVersions() {
-        assertTrue(NectarlinkServiceContract.isSupportedApiVersion(NectarlinkServiceContract.API_VERSION))
-        assertFalse(NectarlinkServiceContract.isSupportedApiVersion(0))
-        assertFalse(NectarlinkServiceContract.isSupportedApiVersion(-1))
-        assertFalse(NectarlinkServiceContract.isSupportedApiVersion(NectarlinkServiceContract.API_VERSION + 1))
+        assertTrue(WeavelaServiceContract.isSupportedApiVersion(WeavelaServiceContract.API_VERSION))
+        assertFalse(WeavelaServiceContract.isSupportedApiVersion(0))
+        assertFalse(WeavelaServiceContract.isSupportedApiVersion(-1))
+        assertFalse(WeavelaServiceContract.isSupportedApiVersion(WeavelaServiceContract.API_VERSION + 1))
 
         fun status(version: Int, enabled: Boolean = true, authorized: Boolean = true) = ServiceStatus(
             apiVersion = version,
@@ -132,22 +132,22 @@ class NectarlinkServiceClientTest {
         )
 
         assertNull(
-            NectarlinkServiceClient.handshakeRejectionReason(
-                NectarlinkServiceContract.API_VERSION,
-                status(NectarlinkServiceContract.API_VERSION),
+            WeavelaServiceClient.handshakeRejectionReason(
+                WeavelaServiceContract.API_VERSION,
+                status(WeavelaServiceContract.API_VERSION),
             ),
         )
-        assertNotNull(NectarlinkServiceClient.handshakeRejectionReason(0, status(1)))
-        assertNotNull(NectarlinkServiceClient.handshakeRejectionReason(2, status(2)))
-        assertNotNull(NectarlinkServiceClient.handshakeRejectionReason(1, status(2)))
-        assertNotNull(NectarlinkServiceClient.handshakeRejectionReason(1, null))
+        assertNotNull(WeavelaServiceClient.handshakeRejectionReason(0, status(1)))
+        assertNotNull(WeavelaServiceClient.handshakeRejectionReason(2, status(2)))
+        assertNotNull(WeavelaServiceClient.handshakeRejectionReason(1, status(2)))
+        assertNotNull(WeavelaServiceClient.handshakeRejectionReason(1, null))
         assertEquals(
             "service disabled",
-            NectarlinkServiceClient.handshakeRejectionReason(1, status(1, enabled = false)),
+            WeavelaServiceClient.handshakeRejectionReason(1, status(1, enabled = false)),
         )
         assertEquals(
             "caller not authorized",
-            NectarlinkServiceClient.handshakeRejectionReason(1, status(1, authorized = false)),
+            WeavelaServiceClient.handshakeRejectionReason(1, status(1, authorized = false)),
         )
     }
 }

@@ -6,7 +6,7 @@ import android.companion.CompanionDeviceService
 import android.companion.DevicePresenceEvent
 import android.os.Build
 import androidx.annotation.RequiresApi
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.service.ConnectionService
 
 /**
@@ -54,7 +54,7 @@ class PcCompanionService : CompanionDeviceService() {
         if (!app.nectarlink.android.ui.Preferences.isBackgroundServiceEnabled(appContext)) {
             return
         }
-        val core = (appContext as? NectarlinkApplication)?.core
+        val core = (appContext as? WeavelaApplication)?.core
         val state = core?.state?.value
         if (state != null && state.status is app.nectarlink.android.core.CoreStatus.Ready && state.devices.isEmpty()) {
             PcCompanion.disassociateForRemovedPc(appContext, pcName = null, noDevicesRemaining = true)

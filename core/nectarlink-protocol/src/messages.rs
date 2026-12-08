@@ -1709,7 +1709,7 @@ pub mod platform {
     /// Android-based versions (4 and older) and the Android app layer of
     /// HarmonyOS 5 and later.
     pub const HARMONY: &str = "os.harmony";
-    /// Offered by phones where the system doesn't let NectarLink's
+    /// Offered by phones where the system doesn't let Weavela's
     /// accessibility service (Assist) run, so `mirror.input` can't come
     /// from Assist: HarmonyOS 5 and later (#541).
     pub const ASSIST_BLOCKED: &str = "input.assist_blocked";
@@ -1735,7 +1735,7 @@ pub mod app_manage {
     /// Error code: the phone's "Manage apps from this PC" switch is off for
     /// that PC (it's needed for every action but [`INFO`] and [`FORCE_STOP`]).
     pub const SWITCH_OFF: &str = "APP_MANAGE_OFF";
-    /// Error code: the phone never does that to this app (NectarLink, the
+    /// Error code: the phone never does that to this app (Weavela, the
     /// home screen, the keyboard, parts of Android itself).
     pub const PROTECTED: &str = "APP_PROTECTED";
 
@@ -2506,7 +2506,7 @@ fn is_shell_word(s: &str) -> bool {
 /// since Android 11 `/data/app/~~<random>/<package>-<random>/base.apk`. Android
 /// names the folder after the package, and package names never contain `-`, so
 /// the folder's name up to its first `-` is the package. That has to be
-/// NectarLink's own ([`is_own_package`]): another app whose name merely contains
+/// Weavela's own ([`is_own_package`]): another app whose name merely contains
 /// it (`com.x.app.nectarlink.y`) would otherwise get its code run as the shell.
 /// The path becomes `CLASSPATH`, which `:` splits into several entries, so it
 /// may not hold one (Android's folder names never do).
@@ -2525,7 +2525,7 @@ pub fn is_valid_app_apk(apk: &str) -> bool {
     package_dir.split_once('-').is_some_and(|(package, random)| is_own_package(package) && !random.is_empty())
 }
 
-/// NectarLink's package. Debug builds of the PC app also accept its local
+/// Weavela's package. Debug builds of the PC app also accept its local
 /// test build (`app.nectarlink.dev`, the `applicationIdSuffix` of a
 /// side-by-side build); release builds accept no other package.
 pub fn is_own_package(p: &str) -> bool {
@@ -2533,7 +2533,7 @@ pub fn is_own_package(p: &str) -> bool {
 }
 
 /// A grant the phone may ask for itself, and nothing else: a permission or
-/// app op for NectarLink's own package, or its own notification listener.
+/// app op for Weavela's own package, or its own notification listener.
 pub fn is_valid_grant(grant: &str) -> bool {
     let words: Vec<&str> = grant.split(' ').collect();
     if !words.iter().all(|w| is_shell_word(w)) {
@@ -3784,10 +3784,10 @@ pub struct PhotoSending {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PhotosChanged {}
 
-/// Capability: tells and hears of new NectarLink builds (`event.update`).
+/// Capability: tells and hears of new Weavela builds (`event.update`).
 pub const UPDATE_HINT: &str = "update.hint";
 
-/// Body of `event.update`: a new build of NectarLink is out on `channel`.
+/// Body of `event.update`: a new build of Weavela is out on `channel`.
 /// A device that checks for updates (usually the PC, which is plugged in)
 /// tells its peers, so a phone needn't check on its own. Only a hint: the
 /// receiver checks the channel's feed itself before installing anything.
@@ -5791,7 +5791,7 @@ pub struct DiagDay {
     pub counts: Vec<(String, Vec<(String, u32)>)>,
 }
 
-/// One crash: where in NectarLink's code, what kind, never values.
+/// One crash: where in Weavela's code, what kind, never values.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DiagCrash {
     pub sig: String,
@@ -5968,7 +5968,7 @@ pub mod unlock {
     pub const FROM_PHONE_AWAY: &str = "from-phone: away";
     /// The PC's session isn't locked.
     pub const FROM_PHONE_NOT_LOCKED: &str = "from-phone: not locked";
-    /// Nobody has typed the password on the PC since NectarLink started there.
+    /// Nobody has typed the password on the PC since Weavela started there.
     pub const FROM_PHONE_PASSWORD_FIRST: &str = "from-phone: password first";
     /// The signed-in user isn't set up to unlock with this phone.
     pub const FROM_PHONE_NOT_ENROLLED: &str = "from-phone: not enrolled";
@@ -6905,7 +6905,7 @@ name"
         for apk in [
             "/data/app/other.app-1/base.apk",
             "/sdcard/app.nectarlink/base.apk",
-            // Other apps whose package merely contains NectarLink's.
+            // Other apps whose package merely contains Weavela's.
             "/data/app/~~kG3x_Q==/com.x.app.nectarlink.y-Ab1==/base.apk",
             "/data/app/~~kG3x_Q==/app.nectarlink.evil-Ab1==/base.apk",
             "/data/app/~~kG3x_Q==/app.nectarlinkx-Ab1==/base.apk",

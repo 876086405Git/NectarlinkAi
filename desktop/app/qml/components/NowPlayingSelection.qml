@@ -145,7 +145,7 @@ QtObject {
     }
 
     // The player the tray acts on when nothing plays (#1083): the one last
-    // played, paused, skipped or picked in NectarLink, or that last started
+    // played, paused, skipped or picked in Weavela, or that last started
     // playing. The card follows it, and tells the app what's picked here, so
     // the card, the tray and the flyout all act on the same player.
     readonly property string remembered: MediaList.remembered

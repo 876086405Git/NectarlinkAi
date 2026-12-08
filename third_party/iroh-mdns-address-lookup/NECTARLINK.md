@@ -2,7 +2,7 @@
 
 This is [iroh-mdns-address-lookup](https://crates.io/crates/iroh-mdns-address-lookup)
 0.6.1 by the n0 team (MIT OR Apache-2.0, see `LICENSE-MIT` and
-`LICENSE-APACHE`), with two small changes, marked "NectarLink patch" in `src/lib.rs`.
+`LICENSE-APACHE`), with two small changes, marked "Weavela patch" in `src/lib.rs`.
 
 ## The changes
 

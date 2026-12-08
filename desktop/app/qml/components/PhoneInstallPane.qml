@@ -143,7 +143,7 @@ Column {
                 width: parent.width
                 role: "title"
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("Put NectarlinkAi on a phone over USB")
+                text: qsTr("Put Weavela on a phone over USB")
             }
             Txt {
                 width: parent.width
@@ -151,7 +151,7 @@ Column {
                 muted: true
                 wrapMode: Text.WordWrap
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("For phones that block installing from a browser, or when a cable is simply easier. NectarlinkAi checks what's needed and walks you through the rest.")
+                text: qsTr("For phones that block installing from a browser, or when a cable is simply easier. Weavela checks what's needed and walks you through the rest.")
             }
         }
     }
@@ -179,7 +179,7 @@ Column {
                     muted: true
                     wrapMode: Text.WordWrap
                     text: Preferences.usbDebuggingAtStart()
-                        ? qsTr("USB is turned off for this copy of NectarlinkAi.")
+                        ? qsTr("USB is turned off for this copy of Weavela.")
                         : qsTr("Use USB debugging is off in Settings › Connection & About.")
                 }
                 Txt {
@@ -191,8 +191,8 @@ Column {
                     text: !pane.s.server
                         ? qsTr("Starting them…")
                         : pane.tools.own
-                            ? qsTr("Ready. NectarlinkAi uses the copy it downloaded from Google.")
-                            : qsTr("Ready. NectarlinkAi uses the ones already on this PC.")
+                            ? qsTr("Ready. Weavela uses the copy it downloaded from Google.")
+                            : qsTr("Ready. Weavela uses the ones already on this PC.")
                 }
                 Column {
                     width: parent.width
@@ -203,7 +203,7 @@ Column {
                         role: "bodySmall"
                         muted: true
                         wrapMode: Text.WordWrap
-                        text: qsTr("This PC doesn't have them yet. NectarlinkAi can get them from Google: about 8 MB, kept in NectarlinkAi's own folder, and also used to connect phones over a cable.")
+                        text: qsTr("This PC doesn't have them yet. Weavela can get them from Google: about 8 MB, kept in Weavela's own folder, and also used to connect phones over a cable.")
                     }
                     Txt {
                         width: parent.width
@@ -331,7 +331,7 @@ Column {
                 done: pane.installed
                 current: pane.phoneReady && !pane.installed
                 enabled: pane.phoneReady
-                title: qsTr("Install NectarlinkAi")
+                title: qsTr("Install Weavela")
                 last: true
 
                 Txt {
@@ -341,8 +341,8 @@ Column {
                     muted: true
                     wrapMode: Text.WordWrap
                     text: pane.s.latest
-                        ? qsTr("NectarlinkAi %1 comes from its own releases on GitHub and is checked before it's sent to the phone.").arg(pane.s.latest)
-                        : qsTr("NectarlinkAi comes from its own releases on GitHub and is checked before it's sent to the phone.")
+                        ? qsTr("Weavela %1 comes from its own releases on GitHub and is checked before it's sent to the phone.").arg(pane.s.latest)
+                        : qsTr("Weavela comes from its own releases on GitHub and is checked before it's sent to the phone.")
                 }
 
                 Repeater {
@@ -617,11 +617,11 @@ Column {
                             if (row.phone.tooOld)
                                 app = qsTr("needs Android 8.0 or newer")
                             else if (!row.phone.installed)
-                                app = qsTr("NectarlinkAi isn't on it yet")
+                                app = qsTr("Weavela isn't on it yet")
                             else if (row.phone.outdated)
-                                app = qsTr("has NectarlinkAi %1, %2 is newer").arg(row.phone.installed).arg(pane.s.latest)
+                                app = qsTr("has Weavela %1, %2 is newer").arg(row.phone.installed).arg(pane.s.latest)
                             else
-                                app = qsTr("has NectarlinkAi %1").arg(row.phone.installed)
+                                app = qsTr("has Weavela %1").arg(row.phone.installed)
                             return android ? android + " · " + app : app
                         }
                     }
@@ -657,8 +657,8 @@ Column {
                     role: "bodySmall"
                     wrapMode: Text.WordWrap
                     text: row.mine.kind === "downloading"
-                        ? (row.mine.total > 0 ? qsTr("Downloading NectarlinkAi… %1%").arg(pane.percent(row.mine.done, row.mine.total))
-                                              : qsTr("Getting NectarlinkAi…"))
+                        ? (row.mine.total > 0 ? qsTr("Downloading Weavela… %1%").arg(pane.percent(row.mine.done, row.mine.total))
+                                              : qsTr("Getting Weavela…"))
                         : row.mine.kind === "sending"
                             ? qsTr("Sending it to the phone… %1%").arg(pane.percent(row.mine.done, row.mine.total))
                             : row.mine.kind === "uninstalling"
@@ -705,7 +705,7 @@ Column {
                         role: "bodySmall"
                         wrapMode: Text.WordWrap
                         color: Theme.primaryContainerContent
-                        text: qsTr("NectarlinkAi %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.").arg(row.mine.version || "")
+                        text: qsTr("Weavela %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.").arg(row.mine.version || "")
                     }
                     Row {
                         spacing: 8
@@ -767,7 +767,7 @@ Column {
                     role: "bodySmall"
                     wrapMode: Text.WordWrap
                     color: Theme.error
-                    text: qsTr("Remove the NectarlinkAi on %1 with everything it keeps, including the PCs it's paired with? This can't be undone.").arg(row.phone.name)
+                    text: qsTr("Remove the Weavela on %1 with everything it keeps, including the PCs it's paired with? This can't be undone.").arg(row.phone.name)
                 }
                 Row {
                     spacing: 8

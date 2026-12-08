@@ -156,7 +156,7 @@ impl Subscribers {
     }
 }
 
-/// Which local IPv4 addresses mDNS runs on (NectarLink patch).
+/// Which local IPv4 addresses mDNS runs on (Weavela patch).
 pub type InterfaceFilter = Arc<dyn Fn(Ipv4Addr) -> bool + Send + Sync>;
 
 /// Builder for [`MdnsAddressLookup`].
@@ -241,7 +241,7 @@ impl MdnsAddressLookupBuilder {
     }
 
     /// Sends and receives on every local IPv4 address that `include` accepts
-    /// (NectarLink patch).
+    /// (Weavela patch).
     ///
     /// Without it, swarm-discovery uses one socket that joins the mDNS group
     /// only on the interface the OS picks for multicast, so on a PC whose
@@ -592,7 +592,7 @@ impl MdnsAddressLookup {
     }
 }
 
-/// The IPv4 addresses among `addrs` that `include` accepts (NectarLink patch).
+/// The IPv4 addresses among `addrs` that `include` accepts (Weavela patch).
 fn local_ipv4s<'a>(
     addrs: impl Iterator<Item = &'a SocketAddr>,
     include: &dyn Fn(Ipv4Addr) -> bool,
@@ -617,7 +617,7 @@ fn lookup_duration(cadence: Duration) -> Duration {
     )
 }
 
-/// Explicit `resolve` subscribers indexed by peer and request ID (NectarLink patch).
+/// Explicit `resolve` subscribers indexed by peer and request ID (Weavela patch).
 type ResolverSenders = HashMap<
     PublicKey,
     HashMap<usize, mpsc::Sender<Result<AddressLookupItem, AddressLookupError>>>,
@@ -625,7 +625,7 @@ type ResolverSenders = HashMap<
 
 /// Delivers a newly discovered item to any live explicit resolvers for
 /// `endpoint_id`, pruning senders whose receivers were already dropped
-/// (NectarLink patch).
+/// (Weavela patch).
 ///
 /// Returns `true` only if at least one live resolver actually received `item`;
 /// if every waiting resolver had already timed out and closed its receiver,

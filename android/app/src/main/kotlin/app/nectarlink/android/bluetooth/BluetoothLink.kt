@@ -31,7 +31,7 @@ import java.util.UUID
  * same encrypted session, only light messages over it).
  *
  * Secure RFCOMM only: the PC has to be paired in Android's Bluetooth
- * settings, and NectarLink's own pairing still decides who's let in.
+ * settings, and Weavela's own pairing still decides who's let in.
  */
 class BluetoothLink(context: Context) {
     private val context = context.applicationContext
@@ -172,7 +172,7 @@ class BluetoothLink(context: Context) {
 
     companion object {
         private const val TAG = "BluetoothLink"
-        private const val SERVICE_NAME = "NectarLink"
+        private const val SERVICE_NAME = "Weavela"
         private const val BUFFER_BYTES = 16 * 1024
 
         private val serviceUuid: UUID by lazy { UUID.fromString(bluetoothServiceUuid()) }

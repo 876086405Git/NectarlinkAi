@@ -10,7 +10,7 @@ import app.nectarlink.android.mirror.InputService
 
 /**
  * Huawei's HarmonyOS (#541). Versions 4 and older are Android underneath and
- * run NectarLink as Android does. HarmonyOS 5 and later run Android apps in a
+ * run Weavela as Android does. HarmonyOS 5 and later run Android apps in a
  * compatibility layer that shares the screen but doesn't run accessibility
  * services (Assist) or offer Android's Wireless debugging (Elevated), so the
  * phone says so instead of sending people to settings that can't help.
@@ -73,7 +73,7 @@ object HarmonyOs {
 
     /**
      * Whether the system won't run Assist. Only on HarmonyOS, and never while
-     * the service is on: when Android doesn't list NectarLink's service at
+     * the service is on: when Android doesn't list Weavela's service at
      * all, or, on HarmonyOS 5 and later, when the user came back from the
      * accessibility settings [FAILED_VISITS_TO_BLOCK] times without it
      * turning on. On HarmonyOS 4 a listed service works, so leaving it off
@@ -162,8 +162,8 @@ object HarmonyOs {
     private fun failedVisits(context: Context): Int = prefs(context).getInt(KEY_FAILED_VISITS, 0)
 
     /**
-     * Whether Android lists NectarLink's accessibility service; true when it
-     * can't tell, as while NectarLink hides it itself because it's off (#931).
+     * Whether Android lists Weavela's accessibility service; true when it
+     * can't tell, as while Weavela hides it itself because it's off (#931).
      */
     private fun serviceListed(context: Context): Boolean {
         if (AssistListing.hidden(context)) return true

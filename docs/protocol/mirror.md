@@ -389,7 +389,7 @@ it then answers `mirror.apps` for this alone.
   change, which the PC waits up to 20 seconds for. Errors: `DENIED`
   (`mirroring` is off for the PC), `UNSUPPORTED` (no `mirror.apps.manage`,
   or an action the phone doesn't know), `BAD_MESSAGE` (`pkg` isn't a package
-  name), `APP_PROTECTED` (an app the phone and NectarLink need; see below),
+  name), `APP_PROTECTED` (an app the phone and Weavela need; see below),
   `APP_MANAGE_OFF` (the switch is off for this PC) and `INTERNAL` (Android
   refused or the command failed). A phone answers `APP_PROTECTED` before
   `APP_MANAGE_OFF`, since turning the switch on wouldn't help.
@@ -397,7 +397,7 @@ it then answers `mirror.apps` for this alone.
 Some apps are never stopped, cleared or turned off: Android itself, System
 UI, Settings, the shell (Elevated runs as it), the phone app, the settings
 storage, the permission controller, WebView, the package installer,
-NectarLink, and, as the phone reads them for each request, the home screen,
+Weavela, and, as the phone reads them for each request, the home screen,
 keyboard, SMS and phone apps in use. `info` opens for any app, since it
 changes nothing.
 

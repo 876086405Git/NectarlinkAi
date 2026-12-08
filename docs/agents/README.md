@@ -1,6 +1,6 @@
-# NectarLink for AI agents
+# Weavela for AI agents
 
-How agents and scripts use NectarLink, for people setting one up or building
+How agents and scripts use Weavela, for people setting one up or building
 on it. The user guide is [../guide/ai-agents.md](../guide/ai-agents.md); the
 decision is [ADR 0010](../adr/0010-agent-access.md).
 
@@ -18,12 +18,12 @@ whichever way it came:
 **Settings › AI agents** gives each new agent a prompt to paste into it, which
 has the agent add the `nectarlink` MCP server (or use the CLI) itself and check
 that it works. The prompt is English only and holds the command and the agent's
-name, never a token. NectarLink doesn't edit other apps' settings files.
+name, never a token. Weavela doesn't edit other apps' settings files.
 
 `nectarlink-agent` is installed next to the app. The agent's name is the one
 added in **Settings › AI agents**; its token is in
-`<NectarLink data>/agents/<name>.token` (or `NECTARLINK_AGENT_TOKEN`), and the
-port in `<NectarLink data>/agents/server.json`. Set `NECTARLINK_APP_DIR` when
+`<Weavela data>/agents/<name>.token` (or `NECTARLINK_AGENT_TOKEN`), and the
+port in `<Weavela data>/agents/server.json`. Set `NECTARLINK_APP_DIR` when
 the app uses another data folder.
 
 ## The checks
@@ -48,7 +48,7 @@ Every channel answers `{ "ok": true, "result": ... }` or
 
 | Code | Meaning | `nectarlink-agent do` exit |
 |---|---|---|
-| `AGENT_ACCESS_OFF`, `APP_NOT_RUNNING`, `APP_NOT_READY` | NectarLink isn't running, or agent access is off | 3 |
+| `AGENT_ACCESS_OFF`, `APP_NOT_RUNNING`, `APP_NOT_READY` | Weavela isn't running, or agent access is off | 3 |
 | `UNAUTHENTICATED`, `CLIENT_PAUSED`, `SCOPE_DENIED`, `READ_ONLY`, `DENIED`, `DEVICE_NOT_ALLOWED` | not allowed; only the user can change it (`user_action`) | 4 |
 | `CONFIRM_DENIED`, `CONFIRM_TIMEOUT`, `CONFIRMATION_PENDING` | the user said no, didn't answer, or hasn't yet | 5 |
 | `RATE_LIMITED` | wait `details.retry_after_ms` | 6 |

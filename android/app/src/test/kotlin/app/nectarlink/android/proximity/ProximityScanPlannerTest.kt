@@ -153,7 +153,7 @@ class ProximityScanPlannerTest {
         assertEquals(ProximityRadio.ON, ProximityScanPlanner.radio(sdk = 34, bluetoothOn = true, scanAllowed = true))
         assertEquals(ProximityRadio.OFF, ProximityScanPlanner.radio(sdk = 34, bluetoothOn = false, scanAllowed = true))
         assertEquals(ProximityRadio.NO_PERMISSION, ProximityScanPlanner.radio(sdk = 34, bluetoothOn = true, scanAllowed = false))
-        // Android 8 to 11 need location to scan, which NectarLink never asks for.
+        // Android 8 to 11 need location to scan, which Weavela never asks for.
         assertEquals(ProximityRadio.NO_PERMISSION, ProximityScanPlanner.radio(sdk = 30, bluetoothOn = true, scanAllowed = true))
         // And it doesn't listen then, whatever there is to listen for.
         for (radio in listOf(ProximityRadio.OFF, ProximityRadio.NO_PERMISSION)) {

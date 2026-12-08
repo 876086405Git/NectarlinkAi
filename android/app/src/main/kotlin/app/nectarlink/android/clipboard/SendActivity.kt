@@ -14,7 +14,7 @@ import androidx.activity.ComponentActivity
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
-import app.nectarlink.android.NectarlinkApplication
+import app.nectarlink.android.WeavelaApplication
 import app.nectarlink.android.R
 import app.nectarlink.android.core.Device
 import app.nectarlink.android.files.OutgoingFiles
@@ -211,7 +211,7 @@ class SendActivity : ComponentActivity() {
 
     /** Shared text goes to the PCs' clipboards once the user says so. */
     private fun confirmText(text: String, html: String?) {
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val explicit = targetPcId()
         val all = core.state.value.devices
         val targets = if (explicit != null) {
@@ -232,7 +232,7 @@ class SendActivity : ComponentActivity() {
 
     /** A link opens on [pc] once the user says so. */
     private fun confirmLink(pc: Device, url: String) {
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         confirm(getString(R.string.share_confirm_link, pc.name), url, R.string.clip_action_open) {
             scope.launch { finishWith(core.openLinkOnPc(pc.id, url)) }
         }
@@ -251,7 +251,7 @@ class SendActivity : ComponentActivity() {
     /** Files go to one PC: the connected one, or the one the user picks (queueing if offline). */
     private fun sendFiles(uris: List<Uri>, handoff: Boolean = false) {
         sent = true
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val chosen = targetPcId()?.let { core.state.value.device(it) }
         if (chosen != null) {
             sendFilesTo(chosen, uris, handoff)
@@ -275,7 +275,7 @@ class SendActivity : ComponentActivity() {
      * confirmation show as notifications; an offline one queues, and says so.
      */
     private fun sendFilesTo(pc: Device, uris: List<Uri>, handoff: Boolean) {
-        (application as NectarlinkApplication).core.sendFiles(pc.id, uris, handoff)
+        (application as WeavelaApplication).core.sendFiles(pc.id, uris, handoff)
         if (pc.online) closeActivity() else finishWith(getString(R.string.send_queue_offline_toast, pc.name))
     }
 
@@ -298,7 +298,7 @@ class SendActivity : ComponentActivity() {
      */
     private fun sendLink(url: String, text: String) {
         sent = true
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val chosenPcId = targetPcId()
         if (chosenPcId != null) {
             val pc = core.state.value.device(chosenPcId)
@@ -331,7 +331,7 @@ class SendActivity : ComponentActivity() {
 
     private fun send(text: String, html: String? = null) {
         sent = true
-        val core = (application as NectarlinkApplication).core
+        val core = (application as WeavelaApplication).core
         val pcId = targetPcId()
         scope.launch { finishWith(core.sendClipboard(text, pcId, html)) }
     }
@@ -344,7 +344,7 @@ class SendActivity : ComponentActivity() {
 
     /**
      * Removes our standalone task from Recents when launched with [Intent.FLAG_ACTIVITY_NEW_TASK]
-     * (MIUI/HyperOS otherwise keeps a blank "Send with NectarLink" card, #1146), while leaving
+     * (MIUI/HyperOS otherwise keeps a blank "Send with Weavela" card, #1146), while leaving
      * another app's task intact when started from the system share sheet.
      */
     private fun closeActivity() {
@@ -453,7 +453,7 @@ class SendActivity : ComponentActivity() {
             pcId: String?,
             onDone: () -> Unit,
         ) {
-            val app = context.applicationContext as NectarlinkApplication
+            val app = context.applicationContext as WeavelaApplication
             val done: (String) -> Unit = { message ->
                 Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
                 onDone()

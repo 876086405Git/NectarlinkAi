@@ -166,9 +166,9 @@ calls. `call.log` needs the call log permission. `call.dial` uses
 `CALL_PHONE` isn't granted. `call.sims` needs `CALL_PHONE` and
 `READ_PHONE_STATE`: it lists `TelecomManager.getCallCapablePhoneAccounts()`
 and calls with `EXTRA_PHONE_ACCOUNT_HANDLE`. `call.incall` needs Android 12 or later and
-the `MANAGE_ONGOING_CALLS` app-op, which lets Telecom bind NectarLink's
+the `MANAGE_ONGOING_CALLS` app-op, which lets Telecom bind Weavela's
 in-call service as a calling companion without it being the phone app.
-Apps can't grant that app-op to themselves; NectarLink's Elevated mode
+Apps can't grant that app-op to themselves; Weavela's Elevated mode
 (Wireless debugging) grants it through the shell when it starts.
 
 `call.audio` needs Android 13 or later and Elevated (§2.6).
@@ -216,7 +216,7 @@ While the sound is on the PC, the phone shows an ongoing notification
 saying so, with a **Back to phone** button.
 
 **On Android**: only the shell user holds `CALL_AUDIO_INTERCEPTION`, so
-NectarLink's Elevated helper reaches the call's sound: an `AudioRecord` on
+Weavela's Elevated helper reaches the call's sound: an `AudioRecord` on
 `VOICE_DOWNLINK` and an `AudioTrack` with `USAGE_CALL_ASSISTANT`, both in
 call redirection mode `PSTN` (what `AudioManager`'s
 `getCallDownlinkExtractionAudioRecord` and
@@ -270,7 +270,7 @@ either device.
 
 Not in this service:
 
-- **Recording calls.** NectarLink doesn't record calls; `call.audio`
+- **Recording calls.** Weavela doesn't record calls; `call.audio`
   only carries the sound while the call goes on.
 
 ## 3. Privacy

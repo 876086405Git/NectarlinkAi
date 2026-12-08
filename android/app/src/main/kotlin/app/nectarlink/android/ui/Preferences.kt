@@ -206,27 +206,27 @@ class Preferences(context: Context) {
     fun updatePcMediaNotification(enabled: Boolean) {
         prefs.edit { putBoolean(PC_MEDIA_NOTIFICATION, enabled) }
         _pcMediaNotification.value = enabled
-        (appContext as? app.nectarlink.android.NectarlinkApplication)?.core?.pcMedia?.showNotification(enabled)
+        (appContext as? app.nectarlink.android.WeavelaApplication)?.core?.pcMedia?.showNotification(enabled)
     }
 
     fun updateVolumeKeysControlPc(enabled: Boolean) {
         prefs.edit { putBoolean(VOLUME_KEYS_CONTROL_PC, enabled) }
         _volumeKeysControlPc.value = enabled
-        (appContext as app.nectarlink.android.NectarlinkApplication).core.pcMedia.volumeKeys(enabled)
+        (appContext as app.nectarlink.android.WeavelaApplication).core.pcMedia.volumeKeys(enabled)
     }
 
     fun updatePcSoundBufferMs(ms: Int) {
         val value = ms.coerceIn(MIN_SOUND_BUFFER_MS, MAX_SOUND_BUFFER_MS)
         prefs.edit { putInt(PC_SOUND_BUFFER_MS, value) }
         _pcSoundBufferMs.value = value
-        (appContext as app.nectarlink.android.NectarlinkApplication).core.setPcSoundBufferMs(value)
+        (appContext as app.nectarlink.android.WeavelaApplication).core.setPcSoundBufferMs(value)
     }
 
     fun updateQuietWhileUsingPc(enabled: Boolean) {
         prefs.edit { putBoolean(QUIET_WHILE_USING_PC, enabled) }
         _quietWhileUsingPc.value = enabled
         app.nectarlink.android.notifications.NotificationListener.refreshHostHints()
-        (appContext as? app.nectarlink.android.NectarlinkApplication)?.core?.refreshCapabilities()
+        (appContext as? app.nectarlink.android.WeavelaApplication)?.core?.refreshCapabilities()
     }
 
     fun updateHideFromRecents(hide: Boolean) {
@@ -378,9 +378,9 @@ class Preferences(context: Context) {
                 .getBoolean(QUIET_WHILE_USING_PC, false)
 
         /**
-         * Keeps NectarLink's tasks out of the recent apps screen, or puts them
+         * Keeps Weavela's tasks out of the recent apps screen, or puts them
          * back (#409): where clearing recent apps also stops what's running,
-         * NectarLink then can't be closed by accident.
+         * Weavela then can't be closed by accident.
          */
         fun applyHideFromRecents(context: Context, hide: Boolean) {
             runCatching {
@@ -390,7 +390,7 @@ class Preferences(context: Context) {
             }
         }
 
-        /** Whether NectarLink keeps out of the recent apps screen (#409). */
+        /** Whether Weavela keeps out of the recent apps screen (#409). */
         fun isHideFromRecents(context: Context): Boolean =
             context.applicationContext
                 .getSharedPreferences("appearance", Context.MODE_PRIVATE)

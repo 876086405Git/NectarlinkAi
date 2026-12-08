@@ -184,7 +184,7 @@ impl SigningKey {
     pub fn parse(line: &str) -> Result<Self, Error> {
         let mut parts = line.trim().splitn(3, ':');
         let (Some(SECRET_PREFIX), Some(id), Some(seeds)) = (parts.next(), parts.next(), parts.next()) else {
-            return Err(Error::Key("not a NectarLink feed key"));
+            return Err(Error::Key("not a Weavela feed key"));
         };
         if !is_key_id(id) {
             return Err(Error::Key("a key name"));

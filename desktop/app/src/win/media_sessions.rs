@@ -3,7 +3,7 @@
 //! sessions apps report to Windows (Global System Media Transport
 //! Controls), and commands from a phone sent to them.
 //!
-//! NectarlinkAi's own session (a phone's media in the flyout) is left out, so
+//! Weavela's own session (a phone's media in the flyout) is left out, so
 //! a phone never gets its own music back.
 
 use std::{
@@ -414,7 +414,7 @@ fn watch(
     Ok(())
 }
 
-/// Every session but NectarlinkAi's own, the one Windows considers current
+/// Every session but Weavela's own, the one Windows considers current
 /// first.
 fn snapshot(
     live: &[(GlobalSystemMediaTransportControlsSession, String)],
@@ -452,8 +452,8 @@ fn snapshot(
     players.into_iter().map(|(_, p)| p).collect()
 }
 
-/// Whether a session's app ID is NectarlinkAi's own: the process's ID, or the
-/// sparse package's (`Nectarlink.Desktop_<publisher>!Nectarlink`) when the
+/// Whether a session's app ID is Weavela's own: the process's ID, or the
+/// sparse package's (`Weavela.Desktop_<publisher>!Weavela`) when the
 /// app runs with package identity.
 fn is_own_id(id: &str) -> bool {
     id.eq_ignore_ascii_case(AUMID)
@@ -955,7 +955,7 @@ pub fn command(player: &str, action: MediaAction, position: Option<u64>) -> Resu
 }
 
 /// Tracks which PC media sessions were actively playing when a phone call
-/// started and were paused by NectarlinkAi, so only those sessions are resumed
+/// started and were paused by Weavela, so only those sessions are resumed
 /// when the call ends.
 #[derive(Debug, Default)]
 pub(crate) struct PausedForCall {
@@ -995,8 +995,8 @@ fn paused_for_call<T>(f: impl FnOnce(&mut PausedForCall) -> T) -> T {
 }
 
 /// Pauses any PC media sessions that are currently playing (excluding
-/// NectarlinkAi's own SMTC session) and remembers them so [`resume_after_call`]
-/// can resume only what NectarlinkAi paused.
+/// Weavela's own SMTC session) and remembers them so [`resume_after_call`]
+/// can resume only what Weavela paused.
 pub fn pause_for_call() {
     if MANAGER.get().is_none() {
         return;
@@ -1089,10 +1089,10 @@ mod tests {
 
     #[test]
     fn nectarlinks_own_sessions_are_left_out() {
-        assert!(is_own_id("Nectarlink.Desktop"));
-        assert!(is_own_id("Nectarlink.Desktop_x9vsc3j3gdrmg!Nectarlink"));
+        assert!(is_own_id("Weavela.Desktop"));
+        assert!(is_own_id("Weavela.Desktop_x9vsc3j3gdrmg!Weavela"));
         assert!(!is_own_id("Spotify.exe"));
-        assert!(!is_own_id("Nectarlink.DesktopOther"));
+        assert!(!is_own_id("Weavela.DesktopOther"));
         assert!(!is_own_id("Nectar"));
     }
 

@@ -45,7 +45,7 @@ internal object LinuxUnlockKeys {
     private const val STORE = "AndroidKeyStore"
     private const val PREFS = "linux_unlock_keys"
     private const val ALIAS = "nl-linux-unlock-"
-    private const val LOG_TAG = "NectarLinkUnlock"
+    private const val LOG_TAG = "WeavelaUnlock"
     private val enrollmentProof = "nectarlink/linux-unlock/enrollment/v1\u0000".toByteArray(Charsets.US_ASCII)
 
     private fun pcPrefix(pc: String) = "$ALIAS$pc-"

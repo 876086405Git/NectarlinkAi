@@ -31,7 +31,7 @@ object UnlockKeys {
     private const val FORMAT: Byte = 1
     private const val IV_LEN = 12
     private const val TAG_BITS = 128
-    private const val LOG_TAG = "NectarLinkUnlock"
+    private const val LOG_TAG = "WeavelaUnlock"
 
     /** The key it's about is gone: added fingerprint, cleared data, wrong format. */
     class KeyGone : Exception()

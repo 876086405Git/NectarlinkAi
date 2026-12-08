@@ -6,7 +6,7 @@ import app.nectarlink.android.ui.guide.FeatureArea
 import app.nectarlink.android.ui.guide.FeatureLiveBadge
 import app.nectarlink.android.ui.guide.FeaturesGuideCatalog
 import app.nectarlink.android.ui.guide.GuideFixAction
-import app.nectarlink.services.client.NectarlinkServiceContract
+import app.nectarlink.services.client.WeavelaServiceContract
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
@@ -261,7 +261,7 @@ class WalkthroughStateTest {
     fun elevatedGuideIsHiddenOnlyAfterHandshakeAndPerCapability() {
         val appWindows = FeaturesGuideCatalog.entries.first { it.id == "phone_app_windows" }
         val quickToggles = FeaturesGuideCatalog.entries.first { it.id == "phone_quick_toggles" }
-        val fullCaps = NectarlinkServiceContract.requiredElevatedCapabilities(35)
+        val fullCaps = WeavelaServiceContract.requiredElevatedCapabilities(35)
 
         // Stock / unverified / refused service never hides Elevated.
         val refusedState = CoreState(
@@ -270,7 +270,7 @@ class WalkthroughStateTest {
             romServiceCapabilities = fullCaps,
         )
         assertFalse(refusedState.hideElevated)
-        assertFalse(refusedState.hasElevatedCapability(NectarlinkServiceContract.CAP_APP_VIRTUAL_DISPLAY))
+        assertFalse(refusedState.hasElevatedCapability(WeavelaServiceContract.CAP_APP_VIRTUAL_DISPLAY))
         assertEquals(GuideFixAction.ENABLE_ELEVATED, appWindows.evaluateFixAction(refusedState))
         assertTrue(appWindows.evaluateBadge(refusedState) is FeatureLiveBadge.NeedsPowerLevel)
 
@@ -278,13 +278,13 @@ class WalkthroughStateTest {
         val missingVirtualDisplay = CoreState(
             elevated = false,
             romServiceAvailable = true,
-            romServiceCapabilities = fullCaps and NectarlinkServiceContract.CAP_APP_VIRTUAL_DISPLAY.inv(),
+            romServiceCapabilities = fullCaps and WeavelaServiceContract.CAP_APP_VIRTUAL_DISPLAY.inv(),
             dndAccess = true,
         )
         assertFalse(missingVirtualDisplay.hideElevated)
-        assertTrue(missingVirtualDisplay.hasElevatedCapability(NectarlinkServiceContract.CAP_CLIPBOARD_SYNC))
-        assertTrue(missingVirtualDisplay.hasElevatedCapability(NectarlinkServiceContract.CAP_SYSTEM_TOGGLES))
-        assertFalse(missingVirtualDisplay.hasElevatedCapability(NectarlinkServiceContract.CAP_APP_VIRTUAL_DISPLAY))
+        assertTrue(missingVirtualDisplay.hasElevatedCapability(WeavelaServiceContract.CAP_CLIPBOARD_SYNC))
+        assertTrue(missingVirtualDisplay.hasElevatedCapability(WeavelaServiceContract.CAP_SYSTEM_TOGGLES))
+        assertFalse(missingVirtualDisplay.hasElevatedCapability(WeavelaServiceContract.CAP_APP_VIRTUAL_DISPLAY))
         assertEquals(GuideFixAction.ENABLE_ELEVATED, appWindows.evaluateFixAction(missingVirtualDisplay))
         assertNull(quickToggles.evaluateFixAction(missingVirtualDisplay))
 
@@ -292,7 +292,7 @@ class WalkthroughStateTest {
         val missingSystemToggles = CoreState(
             elevated = false,
             romServiceAvailable = true,
-            romServiceCapabilities = fullCaps and NectarlinkServiceContract.CAP_SYSTEM_TOGGLES.inv(),
+            romServiceCapabilities = fullCaps and WeavelaServiceContract.CAP_SYSTEM_TOGGLES.inv(),
             dndAccess = true,
         )
         assertFalse(missingSystemToggles.hideElevated)

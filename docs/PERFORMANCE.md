@@ -1,4 +1,4 @@
-# NectarLink Performance Budgets & Measurements
+# Weavela Performance Budgets & Measurements
 
 This document records the release performance budgets, root-cause regression audits, and measured BEFORE/AFTER results across the Windows Desktop app (`nectarlink-desktop`), the Rust core engine (`nectarlink-core`), and the Android companion app (`app.nectarlink.android`).
 
@@ -49,14 +49,14 @@ This document records the release performance budgets, root-cause regression aud
 2. **Full-Screen `GlassBackdrop` Radial Gradient Overdraw (`MainActivity.kt`)**:
    - **Root Cause**: In Glass mode, `GlassBackdrop` drew two full-screen overlapping `Brush.radialGradient` shaders across the entire `1080×2400` viewport behind every frame (~2.0× full-screen fragment shader overdraw before any card rendered).
    - **Fix**: Removed `GlassBackdrop` so `Surface(color = MaterialTheme.colorScheme.background)` renders a clean single-pass background.
-3. **10 Parallel `animateColorAsState` Channels on `NectarlinkTheme` (`Theme.kt`)**:
+3. **10 Parallel `animateColorAsState` Channels on `WeavelaTheme` (`Theme.kt`)**:
    - **Root Cause**: Every theme or artwork seed change ran 10 simultaneous `animateColorAsState` tween animations on `ColorScheme` roles, allocating a new `ColorScheme` and invalidating every `MaterialTheme.colorScheme` reader across the entire UI tree on every frame for `320 ms`.
    - **Fix**: Used `targetScheme` directly without per-frame `ColorScheme` allocation storms.
 4. **Multi-Pass `Modifier.liquidGlassCard` Overdraw & White Top Highlight (`Theme.kt`, `MainActivity.kt`)**:
    - **Root Cause**: `Modifier.liquidGlassCard` previously executed 3 separate draw passes per card (`drawRoundRect(baseColor)`, `drawRoundRect(topSheen)`, `drawRoundRect(topLeftSpecular)`) plus an asymmetric bright white top border (`innerRimBrush`), and `Modifier.glassModalBlur` applied a full-screen `RenderEffect.createBlurEffect(18.dp)` to the entire `LazyColumn` when a modal opened.
    - **Fix**: Simplified `Modifier.liquidGlassCard` to a single flat fill pass + a single subtle uniform 1dp hairline border (`outlineColor`), removed the bright white top rim from `liquidGlassCard` and `FloatingDockTabPill`, and made `Modifier.glassModalBlur` a no-op.
-5. **Cold-Start Main-Thread Binder IPC & JNI/Keystore Contention (`NectarlinkApplication.kt`, `Core.kt`, `SystemMonitors.kt`, `MainActivity.kt`)**:
-   - **Root Cause**: `NectarlinkApplication.onCreate()` previously triggered `core.start()` synchronously before `MainActivity.onCreate()`, causing JNA `libnectarlink_ffi.so` loading, Android Keystore IPC, SQLite initialization, and `BroadcastReceiver` / `TelephonyCallback` registrations on `Dispatchers.Main` to contend with first-frame rendering.
+5. **Cold-Start Main-Thread Binder IPC & JNI/Keystore Contention (`WeavelaApplication.kt`, `Core.kt`, `SystemMonitors.kt`, `MainActivity.kt`)**:
+   - **Root Cause**: `WeavelaApplication.onCreate()` previously triggered `core.start()` synchronously before `MainActivity.onCreate()`, causing JNA `libnectarlink_ffi.so` loading, Android Keystore IPC, SQLite initialization, and `BroadcastReceiver` / `TelephonyCallback` registrations on `Dispatchers.Main` to contend with first-frame rendering.
    - **Fix**: Deferred `core.start()` via `Choreographer.getInstance().postFrameCallback` (with a `120 ms` headless fallback), deferred `SystemMonitors` receiver/observer startup by `48 ms`, made `WifiManager.MulticastLock` creation lazy, deferred runtime permission prompts via `window.decorView.post`, and snapped immediately out of `ScreenRoute.Starting` without a `200 ms` crossfade.
 6. **Bloom Theme `RenderNode` Outline Clipping & `ActivityResultLauncher` Churn During Scroll (`HomeScreen.kt`, `SettingsScreen.kt`, `MainActivity.kt`)**:
    - **Root Cause**: In `HomeScreen.kt`, outer card `Surface(shape = MaterialTheme.shapes.extraLarge, ...)` wrappers allocated hardware `RenderNode` outline clips as cards entered the viewport, and `PermissionsSetupCard` registered 4 `rememberLauncherForActivityResult` `DisposableEffect`s even when collapsed. In `SettingsScreen.kt`, the 5 Bloom color seed swatches used `Surface(shape = CircleShape)` + `Modifier.border(..., CircleShape)` (5 clipped `RenderNode`s) and `Modifier.animateItem` on every section.
