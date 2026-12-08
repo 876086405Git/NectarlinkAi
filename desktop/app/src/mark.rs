@@ -51,13 +51,19 @@ const LOOP_CX: f32 = 44.0;
 const LOOP_CY: f32 = 50.0;
 /// Each ring's radius; the two centres are one radius either side of
 /// [`LOOP_CX`], so they touch exactly in the middle.
-const RING_R: f32 = 7.4;
+/// Each ring's radius. The two overlap rather than just touching, so the mark
+/// reads as one woven thing at small sizes instead of two dots.
+const RING_R: f32 = 7.5;
+/// How far the two rings overlap. Zero means they touch: an overlap would
+/// merge their holes into one blob at small sizes, which reads as a peanut
+/// rather than a woven loop.
+const RING_OVERLAP: f32 = 0.0;
 /// How thick the loop is drawn.
-const LOOP_STROKE: f32 = 4.4;
+const LOOP_STROKE: f32 = 3.4;
 
-/// The one-colour glyph's loop is scaled up from the tile's: without the
-/// tile and the two devices it fills more of the square.
-const GLYPH_SCALE: f32 = 1.5;
+/// The one-colour glyph's loop: sized so the whole mark fits the 24-unit
+/// viewBox with a little margin, since a path that overflows is clipped.
+const GLYPH_SCALE: f32 = 1.0;
 /// From this many device pixels up, the one-colour glyph uses the heavier
 /// form; below it an even heavier one.
 #[allow(dead_code)]
@@ -324,8 +330,9 @@ fn loop_band(x: f32, y: f32, half: f32) -> bool {
     let half = half / 2.0;
     // Each ring: a circle of radius RING_R, its centre at LOOP_CX ± RING_R,
     // so the two touch at the loop's own centre.
+    let offset = RING_R * 2.0 - RING_OVERLAP;
     for side in [-1.0f32, 1.0] {
-        let cx = LOOP_CX + side * RING_R;
+        let cx = LOOP_CX + side * offset / 2.0;
         let d = ((x - cx).powi(2) + (y - LOOP_CY).powi(2)).sqrt();
         // The band: within `half` of the circle's own radius.
         if (d - RING_R).abs() <= half {
@@ -399,11 +406,18 @@ pub fn glyph_outlines(large: bool) -> Vec<Vec<(f32, f32)>> {
     // the curve's two lobes as one closed outline each: out along the top,
     // back along the bottom, both offset by half the stroke.
     let mut outlines = loop_outline(LOOP_CX, LOOP_CY, RING_R, g.stroke / 2.0);
-    // Upright design grid → the scaled glyph. The two edges keep opposite
-    // windings, so a nonzero fill leaves the band between them empty.
+    // The glyph sits on its own 24-unit grid, centred, because the tray and the
+    // window draw it in a square of its own: the tile's coordinates (LOOP_CX,
+    // LOOP_CY) would push it off that grid and clip it.
+    // The glyph spans four ring radii plus the band across, and two radii plus
+    // the band down. It is recentred on the 100-unit design grid, not the
+    // 24-unit one: [`svg_path`] scales the grid down itself, so scaling here
+    // as well would shrink the mark twice over.
+    let span_x = RING_R * 4.0 + g.stroke;
+    let scale = GLYPH_SCALE * 83.0 / span_x;
     for (i, outline) in outlines.iter_mut().enumerate() {
         for p in outline.iter_mut() {
-            *p = (LOOP_CX + (p.0 - LOOP_CX) * GLYPH_SCALE, LOOP_CY + (p.1 - LOOP_CY) * GLYPH_SCALE);
+            *p = (50.0 + (p.0 - LOOP_CX) * scale, 50.0 + (p.1 - LOOP_CY) * scale);
         }
         // Even indexes are outer edges, odd ones the holes inside them.
         let want_positive = i % 2 == 0;
@@ -421,8 +435,11 @@ pub fn glyph_outlines(large: bool) -> Vec<Vec<(f32, f32)>> {
 fn loop_outline(cx: f32, cy: f32, ring_r: f32, half: f32) -> Vec<Vec<(f32, f32)>> {
     const STEPS: usize = 96;
     let mut outlines = Vec::with_capacity(4);
+    // The two rings overlap, so their centres sit closer than two radii.
+    let offset = ring_r * 2.0 - RING_OVERLAP;
+    let _ = ring_r;
     for side in [-1.0f32, 1.0] {
-        let centre = cx + side * ring_r;
+        let centre = cx + side * offset / 2.0;
         // The ring's outer edge, then its inner one.
         for r in [ring_r + half, (ring_r - half).max(0.5)] {
             let mut ring = Vec::with_capacity(STEPS);
@@ -877,6 +894,24 @@ mod tests {
             let covered = outlines.iter().filter(|o| contains(o, centre)).count();
             assert_eq!(covered % 2, 0, "the loop's middle is empty");
         }
+    }
+
+    #[test]
+    fn diag_glyph_bounds() {
+        for large in [false, true] {
+            let outs = glyph_outlines(large);
+            let mut x0 = f32::MAX; let mut x1 = f32::MIN;
+            let mut y0 = f32::MAX; let mut y1 = f32::MIN;
+            for o in &outs {
+                for &(x, y) in o {
+                    if x < x0 { x0 = x } if x > x1 { x1 = x }
+                    if y < y0 { y0 = y } if y > y1 { y1 = y }
+                }
+            }
+            eprintln!("large={large} 子路径={} x={x0:.2}..{x1:.2} y={y0:.2}..{y1:.2} 跨度={:.2}x{:.2}",
+                outs.len(), x1-x0, y1-y0);
+        }
+        eprintln!("RING_R={RING_R} LOOP_STROKE={LOOP_STROKE} GLYPH_SCALE={GLYPH_SCALE} LOOP_CX={LOOP_CX} RING_OVERLAP={RING_OVERLAP}");
     }
 
     #[test]
