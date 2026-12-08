@@ -184,6 +184,8 @@ pub fn init(data_dir: &Path) {
 }
 
 fn load_config(path: &Path, mtime: &mut Option<SystemTime>) -> DeckConfig {
+    // DeckConfig::load fills in labels a tile was saved without, so the tiles
+    // survive being sanitized.
     let config = DeckConfig::load(path);
     let Some(migrated) = migrate_tile_ids(&config) else { return config };
     if file_mtime(path) != *mtime {
@@ -196,6 +198,66 @@ fn load_config(path: &Path, mtime: &mut Option<SystemTime>) -> DeckConfig {
     }
     *mtime = file_mtime(path);
     migrated
+}
+
+/// The label to show for a tile: the one the user gave it, or the default for
+/// its action in the app's language.
+///
+/// The layout stores the default in English (the phone shows its own wording
+/// for these, see `defaultDeckLabel` on Android), so a label that still
+/// matches the English default is translated here and a name the user typed is
+/// left alone.
+pub fn tile_label(tile: &DeckTileConfig) -> String {
+    let kind = tile.action.kind();
+    let stored = tile.label.trim();
+    if stored.is_empty() || stored == deck_kinds::default_label(kind) {
+        return default_label_in_app_language(kind);
+    }
+    stored.to_owned()
+}
+
+/// The label to store for a tile of `kind` the editor saved as `label`.
+///
+/// The editor fills its field with the default in the app's language, so a
+/// label that is still that default (or the English one) is stored as the
+/// English default: the layout then shows the right words after a language
+/// change, and the phone recognises it as a default too.
+fn stored_label(kind: &str, label: &str) -> String {
+    let default = deck_kinds::default_label(kind);
+    let typed = label.trim();
+    if typed.is_empty() || typed == default || typed == default_label_in_app_language(kind) {
+        default.to_owned()
+    } else {
+        typed.to_owned()
+    }
+}
+
+/// The default label for `kind` in the app's language. `tr!` only reads
+/// literals, so each default is written out.
+fn default_label_in_app_language(kind: &str) -> String {
+    match kind {
+        deck_kinds::MEDIA_PLAY_PAUSE => tr!("Deck", "Play / pause"),
+        deck_kinds::MEDIA_NEXT => tr!("Deck", "Next"),
+        deck_kinds::MEDIA_PREVIOUS => tr!("Deck", "Previous"),
+        deck_kinds::VOLUME_UP => tr!("Deck", "Volume up"),
+        deck_kinds::VOLUME_DOWN => tr!("Deck", "Volume down"),
+        deck_kinds::VOLUME_MUTE => tr!("Deck", "Mute audio"),
+        deck_kinds::MIC_MUTE => tr!("Deck", "Mic mute"),
+        deck_kinds::LOCK_PC => tr!("Deck", "Lock PC"),
+        deck_kinds::SHOW_DESKTOP => tr!("Deck", "Show desktop"),
+        deck_kinds::SWITCH_WINDOW => tr!("Deck", "Switch window"),
+        deck_kinds::SCREENSHOT => tr!("Deck", "Screenshot"),
+        deck_kinds::SHORTCUT => tr!("Deck", "Shortcut"),
+        deck_kinds::OPEN_URL => tr!("Deck", "Open website"),
+        deck_kinds::TYPE_TEXT => tr!("Deck", "Type text"),
+        deck_kinds::LAUNCH_APP => tr!("Deck", "Launch app"),
+        deck_kinds::RUN_COMMAND => tr!("Deck", "Run command"),
+        deck_kinds::RESTART_PC => tr!("Deck", "Restart"),
+        deck_kinds::SHUT_DOWN_PC => tr!("Deck", "Shut down"),
+        deck_kinds::MACRO => tr!("Deck", "Macro"),
+        deck_kinds::TOGGLE => tr!("Deck", "On / off"),
+        _ => tr!("Deck", "Action"),
+    }
 }
 
 fn reload_from_disk_if_modified() {
@@ -959,11 +1021,7 @@ pub fn save_tile(
     // Pictures chosen in the editor and not kept go with this save.
     deck_images::clear_pending();
     let kind = action.kind();
-    let final_label = if label.trim().is_empty() {
-        deck_kinds::default_label(kind).to_owned()
-    } else {
-        label.trim().to_owned()
-    };
+    let final_label = stored_label(kind, label);
     let final_icon = if deck_icons::ALL.contains(&icon) {
         icon.to_owned()
     } else {
@@ -1029,6 +1087,43 @@ pub fn save_tile(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn tile(action: DeckAction, label: &str) -> DeckTileConfig {
+        let kind = action.kind();
+        DeckTileConfig {
+            id: "t".into(),
+            label: label.into(),
+            icon: deck_kinds::default_icon(kind).into(),
+            color: deck_kinds::default_color(kind).into(),
+            action,
+            image: None,
+        }
+    }
+
+    /// A default label is shown translated, and a name the user typed is not.
+    #[test]
+    fn tile_label_translates_only_the_default() {
+        let kind = deck_kinds::MEDIA_PLAY_PAUSE;
+        let expected = default_label_in_app_language(kind);
+
+        let default = deck_kinds::default_label(kind);
+        assert_eq!(tile_label(&tile(DeckAction::MediaPlayPause, default)), expected);
+        assert_eq!(tile_label(&tile(DeckAction::MediaPlayPause, "My music")), "My music");
+        // A tile saved without a label shows the default, not nothing.
+        assert_eq!(tile_label(&tile(DeckAction::MediaPlayPause, "")), expected);
+    }
+
+    /// Saving the editor's translated default keeps the stored label English,
+    /// so changing the app's language still shows the right words.
+    #[test]
+    fn storing_a_translated_default_keeps_the_english_one() {
+        let kind = deck_kinds::VOLUME_UP;
+        let english = deck_kinds::default_label(kind);
+        assert_eq!(stored_label(kind, english), english);
+        assert_eq!(stored_label(kind, &default_label_in_app_language(kind)), english);
+        assert_eq!(stored_label(kind, "  "), english);
+        assert_eq!(stored_label(kind, "Louder"), "Louder");
+    }
 
     #[test]
     fn builds_and_validates_editor_actions() {

@@ -3795,7 +3795,107 @@
         <source>The picture is missing. Choose it again.</source>
         <translation>A imagem sumiu. Escolha de novo.</translation>
     </message>
-</context>
+    <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Play / pause</source>
+        <translation>Reproduzir / pausar</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Next</source>
+        <translation>Próxima faixa</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Previous</source>
+        <translation>Faixa anterior</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume up</source>
+        <translation>Aumentar volume</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume down</source>
+        <translation>Diminuir volume</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mute audio</source>
+        <translation>Silenciar alto-falante</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mic mute</source>
+        <translation>Silenciar microfone</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Lock PC</source>
+        <translation>Bloquear PC</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Screenshot</source>
+        <translation>Captura de tela</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shortcut</source>
+        <translation>Atalho de teclado</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Open website</source>
+        <translation>Abrir site</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Type text</source>
+        <translation>Digitar trecho de texto</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Launch app</source>
+        <translation>Abrir app</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Run command</source>
+        <translation>Executar comando do shell</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Restart</source>
+        <translation>Reiniciar o PC</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shut down</source>
+        <translation>Desligar o PC</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Macro</source>
+        <translation>Macro (várias ações)</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Action</source>
+        <translation>Ação</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Show desktop</source>
+        <translation>Mostrar área de trabalho</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Switch window</source>
+        <translation>Alternar janela</translation>
+    </message>
+    </context>
 <context>
     <name>DeckPage</name>
     <message>

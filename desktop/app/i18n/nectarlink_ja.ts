@@ -3795,7 +3795,107 @@
         <source>The picture is missing. Choose it again.</source>
         <translation>画像が見つかりません。もう一度選んでください。</translation>
     </message>
-</context>
+    <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Play / pause</source>
+        <translation>再生 / 一時停止</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Next</source>
+        <translation>次の曲</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Previous</source>
+        <translation>前の曲</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume up</source>
+        <translation>音量アップ</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume down</source>
+        <translation>音量ダウン</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mute audio</source>
+        <translation>スピーカーをミュートする</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mic mute</source>
+        <translation>マイクをミュートにする</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Lock PC</source>
+        <translation>PCをロック</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Screenshot</source>
+        <translation>スクリーンショット</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shortcut</source>
+        <translation>キーボードショートカット</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Open website</source>
+        <translation>ウェブサイトを開く</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Type text</source>
+        <translation>テキストスニペットを入力</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Launch app</source>
+        <translation>アプリを起動</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Run command</source>
+        <translation>シェルコマンドを実行</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Restart</source>
+        <translation>PC を再起動</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shut down</source>
+        <translation>PC をシャットダウン</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Macro</source>
+        <translation>マクロ（複数の操作）</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Action</source>
+        <translation>アクション</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Show desktop</source>
+        <translation>デスクトップを表示</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Switch window</source>
+        <translation>ウィンドウの切り替え</translation>
+    </message>
+    </context>
 <context>
     <name>DeckPage</name>
     <message>

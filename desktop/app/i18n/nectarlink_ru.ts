@@ -3795,7 +3795,107 @@
         <source>The picture is missing. Choose it again.</source>
         <translation>Изображение пропало. Выберите его снова.</translation>
     </message>
-</context>
+    <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Play / pause</source>
+        <translation>Пуск / пауза</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Next</source>
+        <translation>Следующий трек</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Previous</source>
+        <translation>Предыдущий трек</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume up</source>
+        <translation>Громче</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume down</source>
+        <translation>Тише</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mute audio</source>
+        <translation>Выключить динамик</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mic mute</source>
+        <translation>Выключить микрофон</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Lock PC</source>
+        <translation>Заблокировать ПК</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Screenshot</source>
+        <translation>Снимок экрана</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shortcut</source>
+        <translation>Сочетание клавиш</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Open website</source>
+        <translation>Открыть сайт</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Type text</source>
+        <translation>Напечатать текст</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Launch app</source>
+        <translation>Запустить приложение</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Run command</source>
+        <translation>Выполнить команду</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Restart</source>
+        <translation>Перезагрузить ПК</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shut down</source>
+        <translation>Выключить ПК</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Macro</source>
+        <translation>Макрос (несколько действий)</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Action</source>
+        <translation>Действие</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Show desktop</source>
+        <translation>Показать рабочий стол</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Switch window</source>
+        <translation>Переключить окно</translation>
+    </message>
+    </context>
 <context>
     <name>DeckPage</name>
     <message>

@@ -3810,7 +3810,107 @@
         <source>The picture is missing. Choose it again.</source>
         <translation>Görüntü bulunamadı. Yeniden seçin.</translation>
     </message>
-</context>
+    <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Play / pause</source>
+        <translation>Oynat / duraklat</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Next</source>
+        <translation>Sonraki parça</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Previous</source>
+        <translation>Önceki parça</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume up</source>
+        <translation>Sesi artır</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Volume down</source>
+        <translation>Sesi azalt</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mute audio</source>
+        <translation>Hoparlörü sessize al</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Mic mute</source>
+        <translation>Mikrofonu sessize al</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Lock PC</source>
+        <translation>Bilgisayarı kilitle</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Screenshot</source>
+        <translation>Ekran görüntüsü</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shortcut</source>
+        <translation>Klavye kısayolu</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Open website</source>
+        <translation>Web sitesi aç</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Type text</source>
+        <translation>Metin parçası yaz</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Launch app</source>
+        <translation>Uygulama başlat</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Run command</source>
+        <translation>Kabuk komutu çalıştır</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Restart</source>
+        <translation>Bilgisayarı yeniden başlat</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Shut down</source>
+        <translation>Bilgisayarı kapat</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Macro</source>
+        <translation>Makro (birkaç eylem)</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Action</source>
+        <translation>Eylem</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Show desktop</source>
+        <translation>Masaüstünü göster</translation>
+    </message>
+        <message>
+        <location filename="rust_strings.h" line="0"/>
+        <source>Switch window</source>
+        <translation>Pencere değiştir</translation>
+    </message>
+    </context>
 <context>
     <name>DeckPage</name>
     <message>

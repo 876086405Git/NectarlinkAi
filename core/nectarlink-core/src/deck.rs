@@ -589,12 +589,32 @@ impl DeckConfig {
     /// save would otherwise replace the user's layout with the default.
     pub fn load(path: &Path) -> Self {
         let Ok(text) = std::fs::read_to_string(path) else { return Self::default_deck() };
-        let loaded = serde_json::from_str::<DeckConfig>(&text).ok().and_then(DeckConfig::sanitized);
+        let loaded = serde_json::from_str::<DeckConfig>(&text)
+            .ok()
+            .map(DeckConfig::fill_blank_labels)
+            .and_then(DeckConfig::sanitized);
         loaded.unwrap_or_else(|| {
             tracing::warn!("the Deck layout can't be read; starting from the default");
             let _ = std::fs::rename(path, path.with_extension("json.bad"));
             Self::default_deck()
         })
+    }
+
+    /// Gives tiles saved without a label the default for their action. A blank
+    /// label is not a valid one, so without this the tiles would be dropped as
+    /// the layout is sanitized — and a layout of nothing but such tiles would
+    /// read as unreadable and reset to the default.
+    fn fill_blank_labels(self) -> Self {
+        if !self.pages.iter().flat_map(|p| &p.tiles).any(|t| t.label.trim().is_empty()) {
+            return self;
+        }
+        let mut filled = self;
+        for tile in filled.pages.iter_mut().flat_map(|p| &mut p.tiles) {
+            if tile.label.trim().is_empty() {
+                tile.label = deck_kinds::default_label(tile.action.kind()).to_owned();
+            }
+        }
+        filled
     }
 
     /// Writes `self` as pretty-printed JSON to `path`, all or nothing.

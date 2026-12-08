@@ -167,7 +167,7 @@ impl qobject::DeckController {
                         };
                         UiTile {
                             id: t.id.clone(),
-                            label: t.label.clone(),
+                            label: deck::tile_label(t),
                             icon: t.icon.clone(),
                             color: t.color.clone(),
                             kind,
