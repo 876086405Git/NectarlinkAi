@@ -78,3 +78,7 @@ __pycache__/
 # Icon and logo drafts, generated locally and not part of the build.
 trae-images/
 .brand-drafts/
+
+# Windows maintenance for this PC (crash reports, driver backups, one-off
+# scripts from tracking down the explorer.exe crashes). Local only.
+_sysmaintenance/
