@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!--
+  Resources the shrinker must keep even though nothing in code names them.
+
+  The launcher icon is reached only through the manifest's android:icon, and the
+  manifest is not something shrinkResources reads for every reference. Keeping the
+  five densities here means a future shrinker change cannot quietly drop one and
+  leave some screen sizes with no icon.
+
+  These are PNGs, not an adaptive icon, on purpose: a release build splits a vector
+  drawable into $name__0..N pieces, which broke the adaptive icon this app used to
+  have. See android/app/LAUNCHER-ICON.md.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@mipmap/ic_launcher" />

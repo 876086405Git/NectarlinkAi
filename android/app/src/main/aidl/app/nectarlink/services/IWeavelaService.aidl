@@ -3,15 +3,15 @@ package app.nectarlink.services;
 
 import android.os.ParcelFileDescriptor;
 import app.nectarlink.services.IDisplaySession;
-import app.nectarlink.services.INectarlinkServiceCallback;
+import app.nectarlink.services.IWeavelaServiceCallback;
 import app.nectarlink.services.PointerScreenInfo;
 import app.nectarlink.services.ServiceStatus;
 
-interface INectarlinkService {
+interface IWeavelaService {
     int getApiVersion();
     ServiceStatus getStatus();
-    void registerCallback(INectarlinkServiceCallback callback);
-    void unregisterCallback(INectarlinkServiceCallback callback);
+    void registerCallback(IWeavelaServiceCallback callback);
+    void unregisterCallback(IWeavelaServiceCallback callback);
     boolean provisionAppPermissions(String targetPackage);
 
     boolean injectTouch(int displayId, int action, float x, float y);
