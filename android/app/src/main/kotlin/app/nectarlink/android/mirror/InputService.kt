@@ -180,6 +180,9 @@ class InputService : AccessibilityService() {
                     input.rt.toInt(),
                 )
             }
+            // What one PC sends another: a phone has no right or middle
+            // button, and a touch is already its left one.
+            is MirrorInputEvent.Button, is MirrorInputEvent.Move -> Unit
         }
     }
 

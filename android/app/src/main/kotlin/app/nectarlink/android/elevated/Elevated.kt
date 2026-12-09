@@ -23,6 +23,7 @@ import app.nectarlink.android.banking.BankingPause
 import app.nectarlink.android.calls.CallCompanion
 import app.nectarlink.android.core.ReconnectPolicy
 import app.nectarlink.android.notifications.NotificationListener
+import app.nectarlink.core.KeyMod
 import app.nectarlink.core.MirrorInputEvent
 import app.nectarlink.core.TouchPhase
 import app.nectarlink.services.ServiceStatus
@@ -1390,6 +1391,10 @@ object Elevated {
                 event.key == "notifications" && display == null -> "C cmd statusbar expand-notifications"
                 else -> return true
             }
+            // A mouse button and relative motion are what one PC sends another:
+            // a phone has no right or middle button, and its touch is the left
+            // one. Ignored here rather than half-done.
+            is MirrorInputEvent.Button, is MirrorInputEvent.Move -> return true
             // A key typed on the PC types; anything longer (a paste, a word from
             // an input method, an emoji) goes on the clipboard, quietly, and is
             // pasted at once: typing it out took a moment per letter, and a line
@@ -1433,7 +1438,7 @@ object Elevated {
             is MirrorInputEvent.Scroll ->
                 client.injectScroll(targetDisplay, event.x * w, event.y * h, event.dx, event.dy)
             is MirrorInputEvent.Key -> keys[event.key]?.let {
-                client.injectKey(targetDisplay, it, 0)
+                client.injectKey(targetDisplay, it, metaState(event.mods))
             } ?: when {
                 event.key == "select_all" ->
                     client.injectKey(targetDisplay, KeyEvent.KEYCODE_A, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
@@ -1441,6 +1446,8 @@ object Elevated {
                     client.expandNotifications()
                 else -> true
             }
+            // See above: what one PC sends another, which this phone ignores.
+            is MirrorInputEvent.Button, is MirrorInputEvent.Move -> true
             is MirrorInputEvent.Text -> when {
                 event.text.isEmpty() -> true
                 event.text == "\n" || event.text == "\r" || event.text == "\r\n" ->
@@ -2096,6 +2103,24 @@ object Elevated {
     private const val SMS_WRITE_MS = 30_000L
     /** Setting the clipboard is one call; a helper that takes longer is stuck or gone. */
     private const val CLIPBOARD_WRITE_MS = 2_000L
+
+    /**
+     * The modifiers held during a key press, as Android's meta state: a PC
+     * controlling this phone sends Ctrl+C and its like, which a phone's own
+     * touchpad never did.
+     */
+    private fun metaState(mods: List<KeyMod>): Int {
+        var state = 0
+        for (mod in mods) {
+            state = state or when (mod) {
+                KeyMod.CTRL -> KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON
+                KeyMod.ALT -> KeyEvent.META_ALT_ON or KeyEvent.META_ALT_LEFT_ON
+                KeyMod.SHIFT -> KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON
+                KeyMod.WIN -> KeyEvent.META_META_ON or KeyEvent.META_META_LEFT_ON
+            }
+        }
+        return state
+    }
 
     private val keys = mapOf(
         "back" to KeyEvent.KEYCODE_BACK,

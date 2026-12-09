@@ -1275,8 +1275,12 @@ pub enum MirrorInputEvent {
     },
     /// "back", "home", "recents", "enter", "backspace", "delete", "left",
     /// "right", "up", "down", "tab" or "notifications".
+    /// `mods` are held while it goes down: a PC controlling another PC needs
+    /// Ctrl+C and its like, which a phone never sent and leaves empty.
     Key {
         key: String,
+        #[uniffi(default = [])]
+        mods: Vec<KeyMod>,
     },
     Text {
         text: String,
@@ -1291,6 +1295,22 @@ pub enum MirrorInputEvent {
         lt: u8,
         rt: u8,
     },
+    /// A mouse button pressed, released or clicked, at `x`, `y` (fractions of
+    /// the screen). A PC controlling another PC sends this: a phone has no
+    /// right or middle button.
+    Button {
+        button: MouseButton,
+        action: ButtonAction,
+        x: f32,
+        y: f32,
+    },
+    /// The pointer moved by `dx`, `dy` in logical pixels, for a PC
+    /// controlling another PC: a remote desktop moves the pointer relatively,
+    /// so it needs no idea of the other screen's size.
+    Move {
+        dx: f32,
+        dy: f32,
+    },
 }
 
 pub type MirrorInput = MirrorInputEvent;
@@ -1302,8 +1322,12 @@ impl std::fmt::Debug for MirrorInputEvent {
             MirrorInputEvent::Text { text } => write!(f, "Text({} bytes)", text.len()),
             MirrorInputEvent::Touch { action, .. } => write!(f, "Touch({action:?})"),
             MirrorInputEvent::Scroll { .. } => f.write_str("Scroll"),
-            MirrorInputEvent::Key { key } => write!(f, "Key({key})"),
+            MirrorInputEvent::Key { key, mods } => write!(f, "Key({key}, {mods:?})"),
             MirrorInputEvent::Gamepad { buttons, .. } => write!(f, "Gamepad({buttons:#06x})"),
+            MirrorInputEvent::Button { button, action, .. } => {
+                write!(f, "Button({button:?} {action:?})")
+            }
+            MirrorInputEvent::Move { dx, dy } => write!(f, "Move({dx}, {dy})"),
         }
     }
 }
@@ -1379,11 +1403,98 @@ impl DeviceInput {
     }
 }
 
+/// A modifier held during a `MirrorInputEvent::Key` press.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum KeyMod {
+    Ctrl,
+    Alt,
+    Shift,
+    Win,
+}
+
+/// A mouse button on the PC.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum MouseButton {
+    Left,
+    Right,
+    Middle,
+}
+
+/// What to do with a `MouseButton`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum ButtonAction {
+    Down,
+    Up,
+    Click,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
 pub enum TouchPhase {
     Down,
     Move,
     Up,
+}
+
+impl From<core::KeyMod> for KeyMod {
+    fn from(m: core::KeyMod) -> Self {
+        match m {
+            core::KeyMod::Ctrl => KeyMod::Ctrl,
+            core::KeyMod::Alt => KeyMod::Alt,
+            core::KeyMod::Shift => KeyMod::Shift,
+            core::KeyMod::Win => KeyMod::Win,
+        }
+    }
+}
+
+impl From<KeyMod> for core::KeyMod {
+    fn from(m: KeyMod) -> Self {
+        match m {
+            KeyMod::Ctrl => core::KeyMod::Ctrl,
+            KeyMod::Alt => core::KeyMod::Alt,
+            KeyMod::Shift => core::KeyMod::Shift,
+            KeyMod::Win => core::KeyMod::Win,
+        }
+    }
+}
+
+impl From<core::MouseButton> for MouseButton {
+    fn from(b: core::MouseButton) -> Self {
+        match b {
+            core::MouseButton::Left => MouseButton::Left,
+            core::MouseButton::Right => MouseButton::Right,
+            core::MouseButton::Middle => MouseButton::Middle,
+        }
+    }
+}
+
+impl From<MouseButton> for core::MouseButton {
+    fn from(b: MouseButton) -> Self {
+        match b {
+            MouseButton::Left => core::MouseButton::Left,
+            MouseButton::Right => core::MouseButton::Right,
+            MouseButton::Middle => core::MouseButton::Middle,
+        }
+    }
+}
+
+impl From<core::ButtonAction> for ButtonAction {
+    fn from(a: core::ButtonAction) -> Self {
+        match a {
+            core::ButtonAction::Down => ButtonAction::Down,
+            core::ButtonAction::Up => ButtonAction::Up,
+            core::ButtonAction::Click => ButtonAction::Click,
+        }
+    }
+}
+
+impl From<ButtonAction> for core::ButtonAction {
+    fn from(a: ButtonAction) -> Self {
+        match a {
+            ButtonAction::Down => core::ButtonAction::Down,
+            ButtonAction::Up => core::ButtonAction::Up,
+            ButtonAction::Click => core::ButtonAction::Click,
+        }
+    }
 }
 
 impl From<core::MirrorInput> for MirrorInputEvent {
@@ -1400,11 +1511,21 @@ impl From<core::MirrorInput> for MirrorInputEvent {
                 pointer,
             },
             core::MirrorInput::Scroll { x, y, dx, dy } => MirrorInputEvent::Scroll { x, y, dx, dy },
-            core::MirrorInput::Key { key } => MirrorInputEvent::Key { key },
+            core::MirrorInput::Key { key, mods } => MirrorInputEvent::Key {
+                key,
+                mods: mods.into_iter().map(KeyMod::from).collect(),
+            },
             core::MirrorInput::Text { text } => MirrorInputEvent::Text { text },
             core::MirrorInput::Gamepad { buttons, lx, ly, rx, ry, lt, rt } => {
                 MirrorInputEvent::Gamepad { buttons, lx, ly, rx, ry, lt, rt }
             }
+            core::MirrorInput::Button { button, action, x, y } => MirrorInputEvent::Button {
+                button: button.into(),
+                action: action.into(),
+                x,
+                y,
+            },
+            core::MirrorInput::Move { dx, dy } => MirrorInputEvent::Move { dx, dy },
         }
     }
 }
@@ -1423,11 +1544,21 @@ impl From<MirrorInputEvent> for core::MirrorInput {
                 pointer,
             },
             MirrorInputEvent::Scroll { x, y, dx, dy } => core::MirrorInput::Scroll { x, y, dx, dy },
-            MirrorInputEvent::Key { key } => core::MirrorInput::Key { key },
+            MirrorInputEvent::Key { key, mods } => core::MirrorInput::Key {
+                key,
+                mods: mods.into_iter().map(core::KeyMod::from).collect(),
+            },
             MirrorInputEvent::Text { text } => core::MirrorInput::Text { text },
             MirrorInputEvent::Gamepad { buttons, lx, ly, rx, ry, lt, rt } => {
                 core::MirrorInput::Gamepad { buttons, lx, ly, rx, ry, lt, rt }
             }
+            MirrorInputEvent::Button { button, action, x, y } => core::MirrorInput::Button {
+                button: button.into(),
+                action: action.into(),
+                x,
+                y,
+            },
+            MirrorInputEvent::Move { dx, dy } => core::MirrorInput::Move { dx, dy },
         }
     }
 }
