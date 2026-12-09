@@ -3516,9 +3516,10 @@ async fn the_phone_screen_streams_to_the_pc() {
         )
         .await
         .unwrap();
-    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "back".into() }).await.unwrap();
-    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "lock".into() }).await.unwrap();
-    assert!(pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "power".into() }).await.is_err());
+    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "back".into(), mods: Vec::new() }).await.unwrap();
+    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "lock".into(), mods: Vec::new() }).await.unwrap();
+    // A key name outside the list is a key of the PC's own keyboard, so it goes.
+    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "power".into(), mods: Vec::new() }).await.unwrap();
     // A second finger goes only to a phone that holds several at once (#739);
     // this one doesn't say it does, so it never hears of one.
     let second = MirrorInput::Touch { action: TouchAction::Down, x: 0.5, y: 0.5, pointer: 1 };
@@ -3948,7 +3949,7 @@ async fn phone_apps_open_in_windows_of_their_own() {
     assert!(matches!(pc.node.mirror_resize(phone_id, 7, 10, 600, 100).await, Err(Error::Protocol(_))));
     assert!(matches!(pc.node.mirror_resize(phone_id, 7, 1024, 768, 400).await, Err(Error::Protocol(_))));
     pc.node.mirror_resize(phone_id, 7, 1024, 768, 100).await.unwrap();
-    pc.node.mirror_input(phone_id, 7, MirrorInput::Key { key: "back".into() }).await.unwrap();
+    pc.node.mirror_input(phone_id, 7, MirrorInput::Key { key: "back".into(), mods: Vec::new() }).await.unwrap();
     pc.node.mirror_keyframe(phone_id, 7).await;
     pc.node.mirror_stop(phone_id, 7).await;
     let ended = wait_for(&mut pc, "stopped", |e| match e {

@@ -198,9 +198,11 @@ during a stream, the sender sends a new config packet.
 ```
 t = "mirror.input"   b = { type: "touch", action: "down" | "move" | "up", x: float, y: float, ? pointer: uint }
                    | { type: "scroll", x: float, y: float, dx: float, dy: float }
-                   | { type: "key", key: text }
+                   | { type: "key", key: text, ? mods: [text] }
                    | { type: "text", text: text }
                    | { type: "gamepad", buttons: uint, lx: int, ly: int, rx: int, ry: int, lt: uint, rt: uint }
+                   | { type: "button", button: "left" | "right" | "middle", action: "down" | "up" | "click", x: float, y: float }
+                   | { type: "move", dx: float, dy: float }
 ```
 
 Sent by the PC, not answered (input is only worth it right away), and
@@ -248,6 +250,20 @@ bottom), so they hold at any size and rotation.
   `lt` and `rt` are unsigned 8-bit trigger axes (`0..=255`). At Elevated,
   the phone injects matching `KeyEvent` (`SOURCE_GAMEPAD`) and `MotionEvent`
   (`SOURCE_JOYSTICK`) inputs on the target display.
+
+- `mods` (on `key`): the modifiers held, `ctrl`, `alt`, `shift` or `win`. A
+  phone leaves it out; a PC controlling another PC needs Ctrl+C and its like.
+  A key name outside the list above is taken as a key of the receiving PC's
+  own keyboard, which is what a PC sends.
+- `button`: a mouse button at `x`, `y` (fractions, as `touch`). A phone has no
+  right or middle button and sends its left one as `touch`, so only a PC
+  controlling another PC sends this; a phone from before it drops the message.
+- `move`: the pointer moved by `dx`, `dy` in logical pixels, relative to where
+  it is. A remote desktop moves the far pointer by how far the near one moved,
+  so the controlling side needs no idea of the other screen's size, and the
+  cursor stays where both sides think it is across screens of different sizes
+  and several monitors. The receiving PC clamps at its desktop edges, as a real
+  mouse is. Only a PC sends this.
 
 The Windows app maps the left button to a finger, right-click to Back,
 middle-click to Home, Ctrl+C to syncing the phone's clipboard back to the PC,

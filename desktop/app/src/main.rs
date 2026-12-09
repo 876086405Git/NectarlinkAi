@@ -69,6 +69,7 @@ mod palette;
 mod pc_audio_stream;
 mod pc_battery;
 mod pc_mirror;
+mod pc_viewer;
 mod pc_mute;
 mod pc_notifications;
 mod pc_storage;

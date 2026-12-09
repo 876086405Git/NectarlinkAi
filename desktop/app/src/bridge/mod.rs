@@ -28,6 +28,8 @@ pub mod messages;
 #[allow(unsafe_code)]
 pub mod mirror;
 #[allow(unsafe_code)]
+pub mod viewer;
+#[allow(unsafe_code)]
 pub mod mirror_drag;
 #[allow(unsafe_code)]
 pub mod native;

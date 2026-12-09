@@ -654,7 +654,7 @@ impl qobject::Mirror {
     }
 
     pub fn press(&self, key: &QString, name: &QString) {
-        self.send(key, MirrorInput::Key { key: String::from(name) });
+        self.send(key, MirrorInput::Key { key: String::from(name), mods: Vec::new() });
     }
 
     pub fn text(&self, key: &QString, text: &QString) {

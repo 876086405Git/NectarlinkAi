@@ -639,7 +639,10 @@ impl Flow {
                         mods: vec![nectarlink_core::KeyMod::Alt],
                     })
                 } else {
-                    Out::Input(MirrorInput::Key { key: nectarlink_core::mirror_keys::BACK.into() })
+                    Out::Input(MirrorInput::Key {
+                key: nectarlink_core::mirror_keys::BACK.into(),
+                mods: Vec::new(),
+            })
                 };
                 let _ = out.send(back);
             }
@@ -662,7 +665,7 @@ impl Flow {
         }
         let State::OnPhone { out, .. } = &self.state else { return };
         let input = match pointer_flow::key_action(code, self.mods.ctrl, self.mods.alt) {
-            KeyAction::Key(key) => Some(MirrorInput::Key { key: key.into() }),
+            KeyAction::Key(key) => Some(MirrorInput::Key { key: key.into(), mods: Vec::new() }),
             KeyAction::Text => self.mods.text(code, scan).map(|text| MirrorInput::Text { text }),
             KeyAction::Paste => match super::clipboard::read_for_paste() {
                 super::clipboard::Clip::Text { text, .. }

@@ -2180,12 +2180,32 @@ pub enum MirrorInput {
     },
     /// The mouse wheel at a point, in notches (positive: down / right).
     Scroll { x: f32, y: f32, dx: f32, dy: f32 },
-    /// A key with no text: one of [`mirror_keys`].
-    Key { key: String },
+    /// A key with no text: one of [`mirror_keys`], or any name
+    /// [`crate::messages::RemoteInput`] takes.
+    /// `mods` are held while it goes down: a PC controlling another PC needs
+    /// Ctrl+C and its like, which a phone never sent and left empty.
+    Key {
+        key: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        mods: Vec<KeyMod>,
+    },
     /// Typed text, into what has the focus.
     Text { text: String },
     /// Gamepad controller state (XInput-style buttons bitmask, stick axes, and triggers).
     Gamepad { buttons: u16, lx: i16, ly: i16, rx: i16, ry: i16, lt: u8, rt: u8 },
+    /// A mouse button pressed, released or clicked, at `x`, `y` (fractions of
+    /// the screen). A PC controlling another PC sends this: a phone has no
+    /// right or middle button, and its [`MirrorInput::Touch`] is the left one.
+    /// A device from before it drops the whole message, which is why a phone
+    /// never sends it.
+    #[serde(rename = "button")]
+    Button { button: MouseButton, action: ButtonAction, x: f32, y: f32 },
+    /// The pointer moved by `dx`, `dy` in logical pixels, for a PC
+    /// controlling another PC: a remote desktop moves the pointer relatively,
+    /// so it needs no idea of the other screen's size and keeps working when
+    /// that screen is several. Not clamped to the screen, unlike a touch.
+    #[serde(rename = "move")]
+    Move { dx: f32, dy: f32 },
 }
 
 fn is_first_finger(pointer: &u8) -> bool {
@@ -2269,9 +2289,12 @@ impl std::fmt::Debug for MirrorInput {
             MirrorInput::Touch { action, pointer: 0, .. } => write!(f, "Touch({action:?})"),
             MirrorInput::Touch { action, pointer, .. } => write!(f, "Touch({action:?}, {pointer})"),
             MirrorInput::Scroll { .. } => f.write_str("Scroll"),
-            MirrorInput::Key { key } => write!(f, "Key({key})"),
+            MirrorInput::Key { key, mods } if mods.is_empty() => write!(f, "Key({key})"),
+            MirrorInput::Key { key, mods } => write!(f, "Key({mods:?}+{key})"),
             MirrorInput::Text { text } => write!(f, "Text({} bytes)", text.len()),
             MirrorInput::Gamepad { buttons, .. } => write!(f, "Gamepad({buttons:#06x})"),
+            MirrorInput::Button { button, action, .. } => write!(f, "Button({button:?} {action:?})"),
+            MirrorInput::Move { dx, dy } => write!(f, "Move({dx}, {dy})"),
         }
     }
 }
@@ -2291,9 +2314,21 @@ impl MirrorInput {
                     && dx.abs() <= 100.0
                     && dy.abs() <= 100.0
             }
-            MirrorInput::Key { key } => mirror_keys::ALL.contains(&key.as_str()),
+            // A phone sends one of `mirror_keys`; a PC controlling another PC
+            // names any key its own keyboard has, so the name is only checked
+            // for being a name at all.
+            MirrorInput::Key { key, mods } => {
+                !key.is_empty() && key.len() <= 32 && mods.len() <= 4
+            }
             MirrorInput::Text { text } => !text.is_empty() && text.len() <= mirror::MAX_TEXT_BYTES,
             MirrorInput::Gamepad { .. } => true,
+            // On screen, like a touch, so a click lands where the viewer saw it.
+            MirrorInput::Button { x, y, .. } => on_screen(*x) && on_screen(*y),
+            // Relative, so any finite distance is a real one; the PC clamps at
+            // its desktop edges the way a real mouse is clamped.
+            MirrorInput::Move { dx, dy } => {
+                dx.is_finite() && dy.is_finite() && dx.abs() <= 10_000.0 && dy.abs() <= 10_000.0
+            }
         }
     }
 }
@@ -7540,8 +7575,31 @@ name"
         assert_eq!(env.body::<MirrorInput>().unwrap(), touch);
         assert!(!MirrorInput::Touch { action: TouchAction::Up, x: 1.5, y: 0.0, pointer: 0 }.is_valid());
         assert!(!MirrorInput::Touch { action: TouchAction::Up, x: f32::NAN, y: 0.0, pointer: 0 }.is_valid());
-        assert!(MirrorInput::Key { key: "back".into() }.is_valid());
-        assert!(!MirrorInput::Key { key: "power".into() }.is_valid());
+        assert!(MirrorInput::Key { key: "back".into(), mods: Vec::new() }.is_valid());
+        // A PC names any key of its own keyboard; an empty name is not one.
+        assert!(MirrorInput::Key { key: "power".into(), mods: Vec::new() }.is_valid());
+        assert!(!MirrorInput::Key { key: String::new(), mods: Vec::new() }.is_valid());
+        // A PC controlling another PC: a click lands where it was aimed.
+        assert!(
+            MirrorInput::Button {
+                button: MouseButton::Right,
+                action: ButtonAction::Down,
+                x: 0.25,
+                y: 0.75,
+            }
+            .is_valid()
+        );
+        assert!(
+            !MirrorInput::Button {
+                button: MouseButton::Left,
+                action: ButtonAction::Up,
+                x: 1.5,
+                y: 0.5,
+            }
+            .is_valid()
+        );
+        assert!(MirrorInput::Move { dx: 3.0, dy: -2.0 }.is_valid());
+        assert!(!MirrorInput::Move { dx: f32::NAN, dy: 0.0 }.is_valid());
         for key in [
             mirror_keys::COPY,
             mirror_keys::CUT,
@@ -7549,7 +7607,7 @@ name"
             mirror_keys::LOCK,
             mirror_keys::SEND,
         ] {
-            assert!(MirrorInput::Key { key: key.into() }.is_valid());
+            assert!(MirrorInput::Key { key: key.into(), mods: Vec::new() }.is_valid());
         }
         assert!(!MirrorInput::Text { text: String::new() }.is_valid());
         assert!(!format!("{:?}", MirrorInput::Text { text: "secret".into() }).contains("secret"));

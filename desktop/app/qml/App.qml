@@ -53,6 +53,28 @@ QtObject {
         }
     }
 
+    // Remote assistance: one window while this PC controls another.
+    property var assistWindow: null
+    readonly property Component assistWindowComponent: Component {
+        RemoteAssistWindow {}
+    }
+
+    function syncAssistWindow() {
+        if (Viewer.active) {
+            if (!app.assistWindow) {
+                const w = assistWindowComponent.createObject(app, { device: Viewer.device })
+                if (w) {
+                    app.assistWindow = w
+                } else {
+                    console.warn("RemoteAssistWindow createObject failed:", assistWindowComponent.errorString())
+                }
+            }
+        } else if (app.assistWindow) {
+            app.assistWindow.destroy()
+            app.assistWindow = null
+        }
+    }
+
     property var shelfWindow: null
     readonly property Component shelfWindowComponent: Component {
         ShelfWindow {}
@@ -278,10 +300,12 @@ QtObject {
 
     Component.onCompleted: {
         Mirror.windowsChanged.connect(app.syncMirrorWindows)
+        Viewer.activeChanged.connect(app.syncAssistWindow)
         AppController.shelfOpenChanged.connect(app.syncShelfWindow)
         Preferences.nectarIslandChanged.connect(app.syncIslandWindow)
         Preferences.menuBarStatusChanged.connect(app.syncIslandWindow)
         app.syncMirrorWindows()
+        app.syncAssistWindow()
         app.syncShelfWindow()
         app.syncMediaFlyoutWindow()
         app.syncCameraWindow()

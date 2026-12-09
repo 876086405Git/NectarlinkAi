@@ -538,8 +538,18 @@ fn mirror_inputs(rng: &mut Rng) -> Result<Vec<MirrorInput>, String> {
             pointer: rng.unsigned(u8::MAX.into()) as u8,
         });
         out.push(MirrorInput::Scroll { x: rng.f32(), y: rng.f32(), dx: rng.f32(), dy: rng.f32() });
-        out.push(MirrorInput::Key { key: rng.text() });
+        out.push(MirrorInput::Key {
+            key: rng.text(),
+            mods: (0..rng.below(3)).map(|_| arb::<KeyMod>(rng)).collect::<Result<Vec<_>, _>>()?,
+        });
         out.push(MirrorInput::Text { text: rng.text() });
+        out.push(MirrorInput::Button {
+            button: arb::<MouseButton>(rng)?,
+            action: arb::<ButtonAction>(rng)?,
+            x: rng.f32(),
+            y: rng.f32(),
+        });
+        out.push(MirrorInput::Move { dx: rng.f32(), dy: rng.f32() });
         out.push(MirrorInput::Gamepad {
             buttons: rng.unsigned(u16::MAX.into()) as u16,
             lx: rng.signed(i16::MIN.into(), i16::MAX.into()) as i16,
@@ -550,7 +560,7 @@ fn mirror_inputs(rng: &mut Rng) -> Result<Vec<MirrorInput>, String> {
             rt: rng.unsigned(u8::MAX.into()) as u8,
         });
     }
-    let mut seen = [false; 5];
+    let mut seen = [false; 7];
     for input in &out {
         seen[match input {
             MirrorInput::Touch { .. } => 0,
@@ -558,6 +568,8 @@ fn mirror_inputs(rng: &mut Rng) -> Result<Vec<MirrorInput>, String> {
             MirrorInput::Key { .. } => 2,
             MirrorInput::Text { .. } => 3,
             MirrorInput::Gamepad { .. } => 4,
+            MirrorInput::Button { .. } => 5,
+            MirrorInput::Move { .. } => 6,
         }] = true;
     }
     if seen.contains(&false) {

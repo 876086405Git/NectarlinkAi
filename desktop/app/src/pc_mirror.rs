@@ -356,22 +356,34 @@ mod imp {
             MirrorInput::Text { text } => {
                 win::input::type_text(&text);
             }
-            MirrorInput::Key { key } => match key.as_str() {
-                mirror_keys::BACK => win::input::press_key("escape", &[]),
+            // A PC controlling another PC names a key the way its own
+            // keyboard does, with whatever modifiers are held.
+            MirrorInput::Key { key, mods } => match key.as_str() {
+                mirror_keys::BACK => win::input::press_key("escape", &mods),
                 mirror_keys::HOME => win::input::press_key("a", &[KeyMod::Win]),
-                mirror_keys::RECENTS => win::input::press_key("task_view", &[]),
-                mirror_keys::ENTER => win::input::press_key("enter", &[]),
-                mirror_keys::BACKSPACE => win::input::press_key("backspace", &[]),
-                mirror_keys::DELETE => win::input::press_key("delete", &[]),
-                mirror_keys::LEFT => win::input::press_key("left", &[]),
-                mirror_keys::RIGHT => win::input::press_key("right", &[]),
-                mirror_keys::UP => win::input::press_key("up", &[]),
-                mirror_keys::DOWN => win::input::press_key("down", &[]),
-                mirror_keys::TAB => win::input::press_key("tab", &[]),
+                mirror_keys::RECENTS => win::input::press_key("task_view", &mods),
+                mirror_keys::ENTER => win::input::press_key("enter", &mods),
+                mirror_keys::BACKSPACE => win::input::press_key("backspace", &mods),
+                mirror_keys::DELETE => win::input::press_key("delete", &mods),
+                mirror_keys::LEFT => win::input::press_key("left", &mods),
+                mirror_keys::RIGHT => win::input::press_key("right", &mods),
+                mirror_keys::UP => win::input::press_key("up", &mods),
+                mirror_keys::DOWN => win::input::press_key("down", &mods),
+                mirror_keys::TAB => win::input::press_key("tab", &mods),
                 mirror_keys::NOTIFICATIONS => win::input::press_key("n", &[KeyMod::Win]),
+                // Any other name a PC sends is a key of its own keyboard.
+                other if !other.is_empty() => win::input::press_key(other, &mods),
                 _ => {}
             },
             MirrorInput::Gamepad { .. } => {}
+            // A PC controlling another PC: its pointer moves relatively, so
+            // it needs no idea of this screen's size, and its right and middle
+            // buttons reach the PC as themselves.
+            MirrorInput::Move { dx, dy } => win::input::move_relative(dx, dy),
+            MirrorInput::Button { button, action, x, y } => {
+                win::input::move_absolute(x, y);
+                win::input::mouse_button(button, action);
+            }
         };
         #[cfg(windows)]
         inject();

@@ -766,6 +766,16 @@ pub const DESKTOP_PAIR_FEATURES: &[FeatureDef] = &[
     // The other PC opens it in its browser, unless its user turned links
     // off for this PC there (its `links` toggle, checked when it arrives).
     FeatureDef { id: "pc.links", group: FeatureGroup::Device, requires: &[peer("link.open")], partial: None },
+    // Remote assistance: this PC sees the other one's screen. The other PC
+    // decides there whether its screen is shared (`pc_mirror`) and whether its
+    // mouse and keyboard may be driven (`remote_input`), both off by default;
+    // this only says whether it offers the ability at all.
+    FeatureDef {
+        id: "pc.screen",
+        group: FeatureGroup::Device,
+        requires: &[peer("mirror.capture"), peer("mirror.input")],
+        partial: None,
+    },
 ];
 const ASSIST: Unlock = Unlock::Power(PowerLevel::Assist);
 const UPDATE: Unlock = Unlock::UpdateApp;

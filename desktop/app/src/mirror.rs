@@ -1306,10 +1306,10 @@ pub fn set_remote_keyboard(device: Option<DeviceId>) {
         return;
     }
     if let Some(old) = prev {
-        input(Window::screen(old), nectarlink_core::MirrorInput::Key { key: "keyboard_off".into() });
+        input(Window::screen(old), nectarlink_core::MirrorInput::Key { key: "keyboard_off".into(), mods: Vec::new() });
     }
     if let Some(new) = device {
-        input(Window::screen(new), nectarlink_core::MirrorInput::Key { key: "keyboard_on".into() });
+        input(Window::screen(new), nectarlink_core::MirrorInput::Key { key: "keyboard_on".into(), mods: Vec::new() });
     }
     core_host::host().hub.changed(Changes::MIRROR);
 }
@@ -1327,7 +1327,7 @@ pub fn toggle_remote_keyboard(device: DeviceId) {
 /// to `device` while remote keyboard mode is active.
 pub fn keyboard_press(device: DeviceId, key_name: String) {
     if keyboard_device() == Some(device) {
-        input(Window::screen(device), nectarlink_core::MirrorInput::Key { key: key_name });
+        input(Window::screen(device), nectarlink_core::MirrorInput::Key { key: key_name, mods: Vec::new() });
     }
 }
 
