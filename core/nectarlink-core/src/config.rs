@@ -18,7 +18,8 @@ pub struct NodeConfig {
     /// This device's power level (phones) or [`PowerLevel::NotApplicable`].
     pub power: PowerLevel,
     /// Allow connections through relay servers ("Reach my phone away from
-    /// home"). Off by default: LAN only.
+    /// home"). Off by default: LAN only. Each app decides what a fresh
+    /// install starts with (the desktop app starts with it on).
     pub away_mode: bool,
     /// Connect only through a USB cable: no Wi-Fi, mobile data or relay
     /// connections, and no local discovery. Off by default.
