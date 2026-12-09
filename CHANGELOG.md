@@ -4,6 +4,49 @@ All notable changes to Weavela. Versions follow
 [semantic versioning](https://semver.org); before 1.0, a minor version may
 change things that need a step from you, and its notes say so.
 
+## 0.2.0 (2026-12-09)
+
+This build carries what this fork has that the upstream app doesn't: controlling one PC from
+another, a fresh install that can be reached away from home, and Chinese text that is actually
+Chinese.
+
+### New
+
+- **Control another PC.** Pair a PC with another PC, then **Control this PC** on that PC's page.
+  You see its screen and drive its mouse, keyboard and wheel from here. It asks its own user
+  before sharing anything, and its **Remote mouse, keyboard & Deck** switch decides whether the
+  input is taken at all; both are per-device and off until allowed. Pick which of its screens to
+  watch when it has more than one, and set the picture with the same quality steps a phone's
+  mirroring uses, which step down by themselves on a relay.
+- **A session rides out a drop.** A Wi-Fi roam or a relay change no longer ends a viewer session:
+  it asks again three times, two seconds apart, then lets go so a PC that was switched off doesn't
+  leave a window flickering.
+- **Reachable away from home on a fresh install.** **Connect over mobile data** now starts on, so
+  a new install can be reached from another network without a detour through Settings. An
+  existing install keeps whatever it had: turning it off stays off.
+- **The whole interface in Chinese.** Every string this fork added is translated in all twelve
+  catalogues, so the Chinese and Traditional Chinese builds show Chinese rather than falling back
+  to English.
+
+### Changed
+
+- The tile that starts a remote session is called **Control <that PC>** rather than **Control this
+  PC**, which read as the wrong machine on the other PC's page.
+- The screen-sharing prompt now only asks whether to allow it; the "turn on Remote mouse,
+  keyboard & Deck in Settings" line moved out of the way of that decision.
+
+### Fixed
+
+- The app came up blank after a remote-session window was added: its picture was given a property
+  the video view doesn't have, so the window failed to load and took the whole interface with it.
+- Deck tile labels show in the app's language.
+- The one-colour mark keeps its holes at small sizes, and is sized for its own 24-unit grid.
+- The installer is named after the app rather than the old brand.
+
+### Builds
+
+This fork points at its own repository and carries no upstream community links.
+
 ## 0.1.7 (unreleased)
 
 ### New
