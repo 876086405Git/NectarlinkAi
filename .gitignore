@@ -82,3 +82,6 @@ trae-images/
 # Windows maintenance for this PC (crash reports, driver backups, one-off
 # scripts from tracking down the explorer.exe crashes). Local only.
 _sysmaintenance/
+
+# Crash dumps from tooling run on this PC (WER full dumps), local only.
+crashdumps/
