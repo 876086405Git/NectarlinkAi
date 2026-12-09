@@ -1655,7 +1655,7 @@ NativeWindow {
             Txt {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("%1 wants to view this PC's screen. Control needs Remote mouse, keyboard & Deck in Settings.").arg(AppController.pcMirrorPromptDeviceName)
+                text: qsTr("%1 wants to view this PC's screen.").arg(AppController.pcMirrorPromptDeviceName)
                 role: "body"
                 muted: true
                 wrapMode: Text.WordWrap

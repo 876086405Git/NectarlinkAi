@@ -3234,11 +3234,12 @@ Item {
             // Remote assistance: see that PC's screen and drive its mouse and
             // keyboard. It asks its own user first unless they allowed this PC,
             // and its "Remote mouse, keyboard & Deck" setting decides whether
-            // the input is taken at all.
+            // the input is taken at all. The title says whose screen it is:
+            // this tile is on the page for the other PC.
             ActionTile {
                 width: pcActions.tileWidth
                 deviceOnline: pcHome.online
-                title: qsTr("Control this PC")
+                title: qsTr("Control %1").arg(pcHome.name)
                 subtitle: ""
                 iconPath: Icons.mirror
                 feature: pcHome.feature("pc.screen")
