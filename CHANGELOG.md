@@ -4,6 +4,41 @@ All notable changes to Weavela. Versions follow
 [semantic versioning](https://semver.org); before 1.0, a minor version may
 change things that need a step from you, and its notes say so.
 
+## 0.4.0 (2026-12-10)
+
+Pairing a phone with a PC needed a camera pointed at a screen, or a 120-character
+link carried intact from one device to the other. Neither works when the two are on
+different networks and nothing can be pointed at anything. Now there is a code: six
+symbols, read out over a call or typed in.
+
+### New
+
+- **A six-symbol pairing code.** The PC page shows it beside the link; the phone's
+  pairing screen gained **Pair by code** to type it. The code is not a hash of the
+  link but a key — the same six symbols derive the same key on both sides, and the
+  link is published under it as a signed record on the public pkarr relay the app
+  already uses. Works from any network, with no server of our own.
+- **The record is sealed.** AES-256-GCM under a key derived from the code, so the
+  relay and anyone reading the DNS see ciphertext; only someone with the code can
+  open it. A test checks the stored record never reads as a link.
+
+### Changed
+
+- A published code drops the LAN addresses from its link before sealing. A DNS TXT
+  string holds 255 bytes and a sealed, base64 link with its addresses ran past that,
+  which failed at publish time with "DNS encoding error" after the pairing screen was
+  already up.
+
+### Notes
+
+- Six symbols is 30 bits, small enough to enumerate. A code is therefore never the
+  only thing between a stranger and a pairing: the ceremony still ends with the
+  6-digit comparison both screens show, which only the two real devices can compute.
+  A guessed code starts a pairing and cannot finish one.
+- The derivation is 100,000 PBKDF2 rounds, not the million a hardened short-code
+  scheme uses: a million measured 380 ms on a desktop and an estimated 0.8–1.9 s on a
+  phone, against 36 ms and about 0.1 s here. A code lives five minutes.
+
 ## 0.3.0 (2026-12-09)
 
 Two PCs can now find each other without a camera. The QR code a phone scans was the only way to
