@@ -2045,4 +2045,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Pega el enlace primero</string>
     <string name="action_paste">Pegar</string>
+    <string name="pair_paste_from_clipboard">Tomado del portapapeles. Comprueba que es el PC correcto y pulsa Emparejar.</string>
+    <string name="pair_paste_manual">El portapapeles está vacío. Pega o escribe el enlace arriba.</string>
 </resources>

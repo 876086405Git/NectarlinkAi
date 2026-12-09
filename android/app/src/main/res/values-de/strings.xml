@@ -2035,4 +2035,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Fügen Sie zuerst den Link ein</string>
     <string name="action_paste">Einfügen</string>
+    <string name="pair_paste_from_clipboard">Aus der Zwischenablage übernommen. Prüfen Sie, ob es der richtige PC ist, und tippen Sie dann auf Koppeln.</string>
+    <string name="pair_paste_manual">Die Zwischenablage ist leer. Fügen Sie den Link oben ein oder tippen Sie ihn ein.</string>
 </resources>

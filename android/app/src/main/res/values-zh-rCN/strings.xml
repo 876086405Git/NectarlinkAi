@@ -1893,4 +1893,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">请先粘贴链接</string>
     <string name="action_paste">粘贴</string>
+    <string name="pair_paste_from_clipboard">已从剪贴板读取。确认是对的那台电脑，再点「配对」。</string>
+    <string name="pair_paste_manual">剪贴板里没有内容。请在上面粘贴或输入链接。</string>
 </resources>

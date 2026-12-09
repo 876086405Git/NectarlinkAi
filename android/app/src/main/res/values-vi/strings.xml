@@ -1960,4 +1960,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Hãy dán liên kết trước</string>
     <string name="action_paste">Dán</string>
+    <string name="pair_paste_from_clipboard">Đã lấy từ bộ nhớ tạm. Kiểm tra đúng PC rồi nhấn Ghép nối.</string>
+    <string name="pair_paste_manual">Bộ nhớ tạm trống. Hãy dán hoặc nhập liên kết ở trên.</string>
 </resources>

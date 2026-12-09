@@ -240,6 +240,9 @@ fun PairingScreen(
  * carries the one-time secret and the addresses to try, so the ceremony that
  * follows is the same one a scan starts.
  */
+/** What every pairing link starts with, to tell one apart from other text. */
+private const val PAIR_LINK_PREFIX = "nectarlink://pair"
+
 @Composable
 private fun PasteLinkDialog(
     onDismiss: () -> Unit,
@@ -247,7 +250,24 @@ private fun PasteLinkDialog(
 ) {
     val clipboard = LocalClipboardManager.current
     var text by rememberSaveable { mutableStateOf("") }
+    var tookFromClipboard by rememberSaveable { mutableStateOf(false) }
+    var looked by rememberSaveable { mutableStateOf(false) }
     val cleaned = text.trim()
+
+    // The link is usually on the clipboard already: the PC copied it a
+    // moment ago and it travelled here in a chat. Reading it on open saves
+    // the tap, and when there is nothing to read the field says so rather
+    // than leaving people wondering whether the button is broken.
+    LaunchedEffect(Unit) {
+        if (!looked) {
+            looked = true
+            val clip = clipboard.getText()?.text?.trim().orEmpty()
+            if (clip.startsWith(PAIR_LINK_PREFIX)) {
+                text = clip
+                tookFromClipboard = true
+            }
+        }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -261,18 +281,32 @@ private fun PasteLinkDialog(
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(
                     value = text,
-                    onValueChange = { text = it },
+                    onValueChange = { text = it; tookFromClipboard = false },
                     label = { Text(stringResource(R.string.pair_paste_label)) },
                     placeholder = { Text(stringResource(R.string.pair_paste_placeholder)) },
                     singleLine = false,
                     maxLines = 4,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    stringResource(
+                        when {
+                            tookFromClipboard -> R.string.pair_paste_from_clipboard
+                            else -> R.string.pair_paste_manual
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(4.dp))
                 TextButton(
                     onClick = {
-                        val clip = clipboard.getText()
-                        if (clip != null) text = clip.text.trim()
+                        val clip = clipboard.getText()?.text?.trim().orEmpty()
+                        if (clip.isNotEmpty()) {
+                            text = clip
+                            tookFromClipboard = clip.startsWith(PAIR_LINK_PREFIX)
+                        }
                     },
                 ) {
                     Text(stringResource(R.string.action_paste))

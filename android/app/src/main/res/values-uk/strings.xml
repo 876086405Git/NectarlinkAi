@@ -2050,4 +2050,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Спочатку вставте посилання</string>
     <string name="action_paste">Вставити</string>
+    <string name="pair_paste_from_clipboard">Взято з буфера обміну. Перевірте, чи це той комп’ютер, і натисніть «Сполучити».</string>
+    <string name="pair_paste_manual">У буфері обміну порожньо. Вставте або введіть посилання вище.</string>
 </resources>

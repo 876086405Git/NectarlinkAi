@@ -14,6 +14,8 @@
     <string name="pair_show_hint">On your other phone or tablet, open Weavela, tap Pair, and scan this code.</string>
     <string name="pair_show_qr_desc">Pairing code for another phone or tablet</string>
     <string name="action_show_code">Pair a phone or tablet instead</string>
+    <string name="pair_paste_from_clipboard">Taken from your clipboard. Check it is the right PC, then tap Pair.</string>
+    <string name="pair_paste_manual">Nothing on the clipboard. Paste or type the link above.</string>
     <string name="action_paste_link">Paste a pairing link</string>
     <string name="pair_paste_title">Paste a pairing link</string>
     <string name="pair_paste_hint">Copy the link on your PC (Copy pairing link on its PC page) and paste it here. This works from another network, unlike a scan.</string>

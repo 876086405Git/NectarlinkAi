@@ -1893,4 +1893,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">請先貼上連結</string>
     <string name="action_paste">貼上</string>
+    <string name="pair_paste_from_clipboard">已從剪貼簿讀取。確認是對的那台電腦，再點「配對」。</string>
+    <string name="pair_paste_manual">剪貼簿裡沒有內容。請在上方貼上或輸入連結。</string>
 </resources>

@@ -2034,4 +2034,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Önce bağlantıyı yapıştırın</string>
     <string name="action_paste">Yapıştır</string>
+    <string name="pair_paste_from_clipboard">Panodan alındı. Doğru bilgisayar olduğunu kontrol edip Eşleştir\'e dokunun.</string>
+    <string name="pair_paste_manual">Pano boş. Bağlantıyı yukarıya yapıştırın veya yazın.</string>
 </resources>

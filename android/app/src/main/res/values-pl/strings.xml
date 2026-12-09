@@ -2049,4 +2049,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Najpierw wklej link</string>
     <string name="action_paste">Wklej</string>
+    <string name="pair_paste_from_clipboard">Pobrano ze schowka. Sprawdź, czy to właściwy komputer, i naciśnij Sparuj.</string>
+    <string name="pair_paste_manual">Schowek jest pusty. Wklej lub wpisz link powyżej.</string>
 </resources>

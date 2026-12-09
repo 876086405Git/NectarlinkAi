@@ -1907,4 +1907,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Сначала вставьте ссылку</string>
     <string name="action_paste">Вставить</string>
+    <string name="pair_paste_from_clipboard">Взято из буфера обмена. Проверьте, тот ли это компьютер, и нажмите «Сопрячь».</string>
+    <string name="pair_paste_manual">В буфере обмена пусто. Вставьте или введите ссылку выше.</string>
 </resources>

@@ -2035,4 +2035,6 @@
     <string name="pair_paste_placeholder">nectarlink://pair?…</string>
     <string name="pair_paste_empty">Cole o link primeiro</string>
     <string name="action_paste">Colar</string>
+    <string name="pair_paste_from_clipboard">Copiado da área de transferência. Confirme se é o PC certo e toque em Emparelhar.</string>
+    <string name="pair_paste_manual">A área de transferência está vazia. Cole ou digite o link acima.</string>
 </resources>
