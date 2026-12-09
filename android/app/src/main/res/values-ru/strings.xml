@@ -1909,4 +1909,9 @@
     <string name="action_paste">Вставить</string>
     <string name="pair_paste_from_clipboard">Взято из буфера обмена. Проверьте, тот ли это компьютер, и нажмите «Сопрячь».</string>
     <string name="pair_paste_manual">В буфере обмена пусто. Вставьте или введите ссылку выше.</string>
+    <string name="action_pair_by_code">Сопрячь по коду</string>
+    <string name="pair_code_title">Введите код сопряжения</string>
+    <string name="pair_code_hint">Шесть символов со страницы PC вашего компьютера. Работает из любой сети; сканирование — нет.</string>
+    <string name="pair_code_label">Код сопряжения</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

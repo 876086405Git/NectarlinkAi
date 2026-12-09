@@ -44,6 +44,8 @@ Item {
     /// The pairing link to send: the ID alone cannot start a pairing, the
     /// link carries the one-time secret and the addresses to try.
     readonly property string pairLink: Pairing.link || ""
+    /// Six symbols standing for the same pairing, for reading out.
+    readonly property string shortCode: Pairing.shortCode || ""
     readonly property bool linkCopied: copiedTimer.running
     /// The link lasts five minutes, so this page asks for one while it shows.
     readonly property bool hosting: Pairing.state === "hosting"
@@ -67,7 +69,7 @@ Item {
         repeat: true
         running: page.active && page.windowShown
         triggeredOnStart: true
-        onTriggered: Pairing.beginLink()
+        onTriggered: Pairing.startShortCode()
     }
 
     onActiveChanged: {
@@ -192,6 +194,45 @@ Item {
                         iconPath: Icons.clipboard
                         enabled: page.pairLink.length > 0
                         onClicked: page.copyLink()
+                    }
+
+                    // The six symbols, for reading out over a call: the shortest
+                    // way to move a pairing from one PC to another.
+                    Row {
+                        width: parent.width
+                        spacing: 12
+                        visible: page.shortCode.length > 0
+
+                        CodeDigits {
+                            anchors.verticalCenter: parent.verticalCenter
+                            code: page.shortCode.replace("-", "")
+                        }
+                        Column {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: parent.width - 6 * 52 - 12
+                            spacing: 4
+                            Txt {
+                                text: qsTr("Or read out this code")
+                                role: "label"
+                            }
+                            Txt {
+                                width: parent.width
+                                text: qsTr("Six characters the other PC types in. Works from any network.")
+                                role: "bodySmall"
+                                muted: true
+                                wrapMode: Text.WordWrap
+                            }
+                            Button {
+                                text: codeCopied.running ? qsTr("Copied") : qsTr("Copy code")
+                                variant: "tonal"
+                                size: "sm"
+                                onClicked: {
+                                    AppController.copyText(page.shortCode)
+                                    codeCopied.restart()
+                                }
+                            }
+                            Timer { id: codeCopied; interval: 1600 }
+                        }
                     }
 
                     Txt {

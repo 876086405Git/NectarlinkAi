@@ -4,92 +4,108 @@
 <context>
     <name>AddByIdSheet</name>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="40"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
         <source>Add a PC by ID</source>
         <translation>Adicionar um PC por ID</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="52"/>
         <source>Paste the ID the other PC shows. It starts with nectarlink://pair.</source>
         <translation>Cole o ID que o outro PC mostra. Começa com nectarlink://pair.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="71"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="60"/>
+        <source>Or type its 6-character code</source>
+        <translation>Ou digite o código de 6 caracteres</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="79"/>
+        <source>K7M-2QX</source>
+        <translation>K7M-2QX</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="98"/>
+        <source>Pairing code</source>
+        <translation>Código de emparelhamento</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="136"/>
         <source>Pairing ID</source>
         <translation>ID de emparelhamento</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="75"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="140"/>
         <source>nectarlink://pair?…</source>
         <translation>nectarlink://pair?…</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="87"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="152"/>
         <source>Reaching the other PC…</source>
         <translation>Falando com o outro PC…</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="94"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="159"/>
         <source>Make sure both PCs show the same 6-digit code.</source>
         <translation>Confirme que os dois PCs mostram o mesmo código de 6 dígitos.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="107"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="172"/>
         <source>%1 is paired with this PC.</source>
         <translation>%1 está emparelhado com este PC.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="118"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="183"/>
         <source>Couldn&apos;t reach that PC. Check the ID is complete and that both PCs are online.</source>
         <translation>Não foi possível alcançar esse PC. Verifique se o ID está completo e se os dois PCs estão online.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="120"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="185"/>
         <source>The codes didn&apos;t match, so nothing was paired.</source>
         <translation>Os códigos não coincidiram, então nada foi emparelhado.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="122"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="187"/>
         <source>Pairing was declined on one of the PCs.</source>
         <translation>O emparelhamento foi recusado em um dos PCs.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="124"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="189"/>
         <source>That PC isn&apos;t ready to pair. Open its Add a PC page, then try again.</source>
         <translation>Esse PC não está pronto para emparelhar. Abra lá a página &quot;Adicionar um PC&quot; e tente de novo.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="126"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="191"/>
         <source>That ID has expired. Ask the other PC for a new one.</source>
         <translation>Esse ID expirou. Peça um novo ao outro PC.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="128"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="193"/>
         <source>Pairing didn&apos;t work.</source>
         <translation>O emparelhamento não funcionou.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="207"/>
         <source>Done</source>
         <translation>Concluir</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="207"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="156"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="221"/>
         <source>They don&apos;t match</source>
         <translation>Não coincidem</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="160"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="225"/>
         <source>Codes match</source>
         <translation>Os códigos coincidem</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="166"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="109"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="231"/>
         <source>Pair</source>
         <translation>Emparelhar</translation>
     </message>
@@ -12538,42 +12554,58 @@ O que precisa
 <context>
     <name>PairSheet</name>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="28"/>
+        <location filename="../qml/components/PairSheet.qml" line="29"/>
         <source>Pair with another PC</source>
         <translation>Emparelhar com outro PC</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="34"/>
+        <location filename="../qml/components/PairSheet.qml" line="35"/>
         <source>Send this to the other PC, or show the code for it to scan. It works from another network; a scan only works on this one.</source>
         <translation>Envie isto ao outro PC ou mostre o código para ele escanear. Funciona de outra rede; escanear só nesta.</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <location filename="../qml/components/PairSheet.qml" line="95"/>
         <source>Starting…</source>
         <translation>Iniciando…</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <location filename="../qml/components/PairSheet.qml" line="65"/>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
         <source>Copied</source>
         <translation>Copiado</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <location filename="../qml/components/PairSheet.qml" line="48"/>
+        <source>Or read out this code</source>
+        <translation>Ou leia este código em voz alta</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <source>On the other PC, choose Paste a pairing link and type these six characters. They work from any network.</source>
+        <translation>No outro PC, escolha &quot;Colar um link de emparelhamento&quot; e digite estes seis caracteres. Funciona de qualquer rede.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="65"/>
+        <source>Copy code</source>
+        <translation>Copiar código</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
         <source>Copy</source>
         <translation>Copiar</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="97"/>
+        <location filename="../qml/components/PairSheet.qml" line="135"/>
         <source>Pairing QR code</source>
         <translation>Código QR de emparelhamento</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="104"/>
+        <location filename="../qml/components/PairSheet.qml" line="142"/>
         <source>Refreshes in %1 s</source>
         <translation>Atualiza em %1 s</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="114"/>
+        <location filename="../qml/components/PairSheet.qml" line="152"/>
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
@@ -12766,62 +12798,77 @@ O que precisa
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="96"/>
+        <location filename="../qml/pages/PcsPage.qml" line="98"/>
         <source>Your PCs</source>
         <translation>Seus PCs</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="104"/>
+        <location filename="../qml/pages/PcsPage.qml" line="106"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>Nenhum PC emparelhado ainda. Adicione um abaixo; depois cada um pode controlar a tela e o mouse do outro.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="145"/>
+        <location filename="../qml/pages/PcsPage.qml" line="147"/>
         <source>Connected</source>
         <translation>Conectado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="146"/>
+        <location filename="../qml/pages/PcsPage.qml" line="148"/>
         <source>Not connected</source>
         <translation>Não conectado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="153"/>
+        <location filename="../qml/pages/PcsPage.qml" line="155"/>
         <source>Control</source>
         <translation>Controlar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="168"/>
+        <location filename="../qml/pages/PcsPage.qml" line="170"/>
         <source>Add a PC</source>
         <translation>Adicionar um PC</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="184"/>
+        <location filename="../qml/pages/PcsPage.qml" line="186"/>
         <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
         <translation>Copie o link de emparelhamento deste PC e envie ao outro, do jeito que vocês já conversam. Funciona de outra rede.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <location filename="../qml/pages/PcsPage.qml" line="193"/>
         <source>Link copied</source>
         <translation>Link copiado</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <location filename="../qml/pages/PcsPage.qml" line="193"/>
         <source>Copy pairing link</source>
         <translation>Copiar link de emparelhamento</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="200"/>
+        <location filename="../qml/pages/PcsPage.qml" line="215"/>
+        <source>Or read out this code</source>
+        <translation>Ou leia este código em voz alta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="220"/>
+        <source>Six characters the other PC types in. Works from any network.</source>
+        <translation>Seis caracteres que o outro PC digita. Funciona de qualquer rede.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <source>Copy code</source>
+        <translation>Copiar código</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="241"/>
         <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
         <translation>Válido por 5 minutos; depois esta página cria outro. Enquanto vale, este PC aceita o emparelhamento.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="238"/>
+        <location filename="../qml/pages/PcsPage.qml" line="279"/>
         <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
-        <translation>No outro PC, abra esta página e cole o link em "Adicionar por ID". Os dois PCs mostram um código de 6 dígitos para comparar, como ao emparelhar um telefone próximo.</translation>
+        <translation>No outro PC, abra esta página e cole o link em &quot;Adicionar por ID&quot;. Os dois PCs mostram um código de 6 dígitos para comparar, como ao emparelhar um telefone próximo.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="248"/>
+        <location filename="../qml/pages/PcsPage.qml" line="289"/>
         <source>This PC&apos;s ID: %1</source>
         <translation>ID deste PC: %1</translation>
     </message>
@@ -12838,8 +12885,9 @@ O que precisa
         <translation type="vanished">Iniciando…</translation>
     </message>
     <message>
+        <location filename="../qml/pages/PcsPage.qml" line="226"/>
         <source>Copied</source>
-        <translation type="vanished">Copiado</translation>
+        <translation>Copiado</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -12850,22 +12898,22 @@ O que precisa
         <translation type="vanished">No outro PC, abra esta página e cole o ID em &quot;Adicionar por ID&quot;. Os dois PCs mostram um código de 6 dígitos para comparar, como ao emparelhar um telefone próximo.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="255"/>
+        <location filename="../qml/pages/PcsPage.qml" line="296"/>
         <source>Add by ID…</source>
         <translation>Adicionar por ID…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="272"/>
+        <location filename="../qml/pages/PcsPage.qml" line="313"/>
         <source>Or scan a code</source>
         <translation>Ou escaneie um código</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="277"/>
+        <location filename="../qml/pages/PcsPage.qml" line="318"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>Só funciona quando os dois PCs estão na mesma rede. Mostre o código aqui e escaneie lá, ou o contrário.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="283"/>
+        <location filename="../qml/pages/PcsPage.qml" line="324"/>
         <source>Show pairing code</source>
         <translation>Mostrar código de emparelhamento</translation>
     </message>

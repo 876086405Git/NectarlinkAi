@@ -1947,4 +1947,9 @@
     <string name="action_paste">Tempel</string>
     <string name="pair_paste_from_clipboard">Diambil dari papan klip. Pastikan PC-nya benar, lalu ketuk Pasangkan.</string>
     <string name="pair_paste_manual">Papan klip kosong. Tempel atau ketik tautannya di atas.</string>
+    <string name="action_pair_by_code">Pasangkan lewat kode</string>
+    <string name="pair_code_title">Ketik kode pemasangan</string>
+    <string name="pair_code_hint">Enam karakter yang ditampilkan di halaman PC Anda. Berfungsi dari jaringan mana pun; memindai tidak.</string>
+    <string name="pair_code_label">Kode pemasangan</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

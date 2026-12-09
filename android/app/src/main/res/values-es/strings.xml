@@ -2047,4 +2047,9 @@
     <string name="action_paste">Pegar</string>
     <string name="pair_paste_from_clipboard">Tomado del portapapeles. Comprueba que es el PC correcto y pulsa Emparejar.</string>
     <string name="pair_paste_manual">El portapapeles está vacío. Pega o escribe el enlace arriba.</string>
+    <string name="action_pair_by_code">Emparejar por código</string>
+    <string name="pair_code_title">Escribe un código de emparejamiento</string>
+    <string name="pair_code_hint">Seis caracteres que muestra la página PC de tu PC. Funciona desde cualquier red; escanear, no.</string>
+    <string name="pair_code_label">Código de emparejamiento</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

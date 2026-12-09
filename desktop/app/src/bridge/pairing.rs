@@ -8,6 +8,8 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
+use std::sync::Mutex;
+
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_QString_QVariant, QList, QString, QVariant};
 use nectarlink_core::{DeviceId, PairingFailure};
@@ -37,6 +39,8 @@ pub mod qobject {
         /// "idle", "starting", "hosting", "connecting", "comparing",
         /// "confirmed", "paired" or "failed".
         #[qproperty(QString, state)]
+        /// The six-symbol code standing for this PC's pairing link, or empty.
+        #[qproperty(QString, short_code)]
         /// The pairing link as text, for sending to a PC that cannot scan it.
         #[qproperty(QString, link)]
         /// The QR code as an SVG path over a `qrSize`×`qrSize` grid.
@@ -70,6 +74,16 @@ pub mod qobject {
         /// Pairs with a nearby device that shows its pairing screen.
         #[qinvokable]
         fn pair_nearby(self: Pin<&mut Pairing>, device: &QString);
+        /// Makes a six-symbol code standing for a pairing link, so the other
+        /// device can pair by typing it. Returns nothing; the code arrives as
+        /// \`shortCode\`.
+        #[qinvokable]
+        #[cxx_name = "startShortCode"]
+        fn start_short_code(self: Pin<&mut Pairing>);
+        /// Pairs with the device offering \`code\`.
+        #[qinvokable]
+        #[cxx_name = "joinShortCode"]
+        fn join_short_code(self: Pin<&mut Pairing>, code: &QString);
         /// Joins a PC whose pairing link was pasted here rather than scanned.
         /// The link carries the secret and the addresses to try, so this works
         /// across networks where nothing announces itself. Says what went
@@ -97,6 +111,7 @@ pub mod qobject {
 #[derive(Default)]
 pub struct PairingRust {
     state: QString,
+    short_code: QString,
     link: QString,
     qr_path: QString,
     qr_size: i32,
@@ -119,6 +134,10 @@ impl cxx_qt::Initialize for qobject::Pairing {
         );
     }
 }
+
+/// A short code made by `start_short_code`, waiting for `refresh` to put it
+/// on screen. The spawn that makes it cannot reach the object it belongs to.
+static PENDING_CODE: Mutex<Option<String>> = Mutex::new(None);
 
 fn hub() -> &'static crate::state::Hub {
     &core_host::host().hub
@@ -182,8 +201,19 @@ impl qobject::Pairing {
             return;
         }
 
-        if !matches!(&view, PairingView::Hosting { .. }) && !self.link.is_empty() {
-            self.as_mut().set_link(QString::default());
+        // A code made by start_short_code reaches the screen here.
+        if matches!(&view, PairingView::Hosting { .. }) {
+            if let Some(code) = PENDING_CODE.lock().expect("code slot").take() {
+                self.as_mut().set_short_code(QString::from(&code));
+            }
+        }
+        if !matches!(&view, PairingView::Hosting { .. }) {
+            if !self.link.is_empty() {
+                self.as_mut().set_link(QString::default());
+            }
+            if !self.short_code.is_empty() {
+                self.as_mut().set_short_code(QString::default());
+            }
         }
         let state = match &view {
             PairingView::Idle => "idle",
@@ -268,6 +298,60 @@ impl qobject::Pairing {
             // Success and failure arrive as pairing events.
             if let Err(e) = node.pairing_start_nearby(peer).await {
                 tracing::info!(error = %e, "nearby pairing ended");
+                hub().update(|s| match s.pairing {
+                    PairingView::Connecting { .. } => {
+                        s.set_pairing(PairingView::Failed(PairingFailure::Unreachable))
+                    }
+                    _ => Changes::NONE,
+                });
+            }
+        });
+    }
+
+    pub fn start_short_code(self: Pin<&mut Self>) {
+        let Some(node) = core_host::node() else { return };
+        hub().update(|s| s.set_pairing(PairingView::Starting));
+        core_host::spawn(async move {
+            match node.pairing_start_short().await {
+                Ok((code, uri)) => {
+                    let code = code.to_display();
+                    let uri = uri.to_uri();
+                    hub().update(|s| {
+                        s.set_pairing(PairingView::Hosting {
+                            uri,
+                            expires_at: SystemTime::now() + QR_LIFETIME,
+                        })
+                    });
+                    // Handed to refresh() through a slot of its own: the code
+                    // belongs to this pairing, and the object that shows it is
+                    // refreshed from the hub on a timer.
+                    PENDING_CODE.lock().expect("code slot").replace(code);
+                }
+                Err(e) => {
+                    tracing::warn!(error = %e, "can't publish a pairing code");
+                    hub().update(|s| {
+                        s.set_pairing(PairingView::Failed(PairingFailure::Other(e.to_string())))
+                    });
+                }
+            }
+        });
+    }
+
+    pub fn join_short_code(self: Pin<&mut Self>, code: &QString) {
+        let Ok(code) = nectarlink_protocol::shortcode::ShortCode::parse(&String::from(code)) else {
+            hub().update(|s| {
+                s.set_pairing(PairingView::Failed(PairingFailure::Other(
+                    "that isn't a pairing code".into(),
+                )))
+            });
+            return;
+        };
+        let Some(node) = core_host::node() else { return };
+        hub().update(|s| s.set_pairing(PairingView::Connecting { peer: node.device_id() }));
+        core_host::spawn(async move {
+            // Success and failure arrive as pairing events.
+            if let Err(e) = node.pairing_join_short(code).await {
+                tracing::info!(error = %e, "pairing with a short code ended");
                 hub().update(|s| match s.pairing {
                     PairingView::Connecting { .. } => {
                         s.set_pairing(PairingView::Failed(PairingFailure::Unreachable))

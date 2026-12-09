@@ -1895,4 +1895,9 @@
     <string name="action_paste">貼上</string>
     <string name="pair_paste_from_clipboard">已從剪貼簿讀取。確認是對的那台電腦，再點「配對」。</string>
     <string name="pair_paste_manual">剪貼簿裡沒有內容。請在上方貼上或輸入連結。</string>
+    <string name="action_pair_by_code">用配對碼配對</string>
+    <string name="pair_code_title">輸入配對碼</string>
+    <string name="pair_code_hint">電腦「電腦」頁上顯示的 6 個字元。任何網路都能用，掃碼不行。</string>
+    <string name="pair_code_label">配對碼</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

@@ -2051,4 +2051,9 @@
     <string name="action_paste">Wklej</string>
     <string name="pair_paste_from_clipboard">Pobrano ze schowka. Sprawdź, czy to właściwy komputer, i naciśnij Sparuj.</string>
     <string name="pair_paste_manual">Schowek jest pusty. Wklej lub wpisz link powyżej.</string>
+    <string name="action_pair_by_code">Sparuj przez kod</string>
+    <string name="pair_code_title">Wpisz kod parowania</string>
+    <string name="pair_code_hint">Sześć znaków pokazywanych na stronie PC twojego komputera. Działa z każdej sieci; skanowanie nie.</string>
+    <string name="pair_code_label">Kod parowania</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

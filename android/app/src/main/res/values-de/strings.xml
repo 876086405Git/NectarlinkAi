@@ -2037,4 +2037,9 @@
     <string name="action_paste">Einfügen</string>
     <string name="pair_paste_from_clipboard">Aus der Zwischenablage übernommen. Prüfen Sie, ob es der richtige PC ist, und tippen Sie dann auf Koppeln.</string>
     <string name="pair_paste_manual">Die Zwischenablage ist leer. Fügen Sie den Link oben ein oder tippen Sie ihn ein.</string>
+    <string name="action_pair_by_code">Per Code koppeln</string>
+    <string name="pair_code_title">Kopplungscode eingeben</string>
+    <string name="pair_code_hint">Sechs Zeichen, die die PC-Seite Ihres PCs zeigt. Funktioniert aus jedem Netzwerk, ein Scan nicht.</string>
+    <string name="pair_code_label">Kopplungscode</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

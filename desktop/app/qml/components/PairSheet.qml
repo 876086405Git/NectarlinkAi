@@ -12,10 +12,11 @@ Sheet {
 
     readonly property string state_: Pairing.state
     readonly property string link: Pairing.link || ""
+    readonly property string shortCode: Pairing.shortCode || ""
 
     onOpenedChanged: {
         if (opened)
-            Pairing.start()
+            Pairing.startShortCode()
         else
             Pairing.cancel()
     }
@@ -35,6 +36,43 @@ Sheet {
             role: "body"
             muted: true
             wrapMode: Text.WordWrap
+        }
+
+        // The six symbols: the fastest way when the two devices are apart.
+        Column {
+            width: parent.width
+            spacing: 10
+            visible: sheet.shortCode.length > 0
+
+            Txt {
+                text: qsTr("Or read out this code")
+                role: "label"
+            }
+            CodeDigits {
+                anchors.horizontalCenter: parent.horizontalCenter
+                code: sheet.shortCode.replace("-", "")
+            }
+            Txt {
+                width: parent.width
+                text: qsTr("On the other PC, choose Paste a pairing link and type these six characters. They work from any network.")
+                role: "bodySmall"
+                muted: true
+                wrapMode: Text.WordWrap
+                horizontalAlignment: Text.AlignHCenter
+            }
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: copiedCode.running ? qsTr("Copied") : qsTr("Copy code")
+                variant: "tonal"
+                size: "sm"
+                onClicked: {
+                    AppController.copyText(sheet.shortCode)
+                    copiedCode.restart()
+                }
+            }
+            Timer { id: copiedCode; interval: 1600 }
+
+            Divider { width: parent.width }
         }
 
         // The link, to copy and send.

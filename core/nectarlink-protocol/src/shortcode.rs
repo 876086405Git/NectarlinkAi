@@ -127,6 +127,19 @@ impl ShortCode {
         out
     }
 
+    /// A code nobody has used before.
+    ///
+    /// Drawn from the OS randomness, so two hostings never share a code even if
+    /// they start in the same millisecond.
+    pub fn random() -> Self {
+        let mut bytes: [u8; SHORT_LEN] = rand::random();
+        // The symbols are 5-bit values; keep every byte inside the alphabet.
+        for b in &mut bytes {
+            *b &= 0x1f;
+        }
+        Self(bytes)
+    }
+
     /// The bytes behind the symbols, for tests and for a stable ordering.
     pub fn bytes(self) -> [u8; SHORT_LEN] {
         self.0

@@ -3060,6 +3060,21 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
         }
     }
 
+    /** Pairs with the PC offering a six-symbol code. */
+    fun joinShortCode(code: String) = command {
+        _state.update { it.copy(pairing = PairingState.Joining) }
+        try {
+            it.pairingJoinShort(code)
+        } catch (e: WeavelaException) {
+            val failure = when (e) {
+                is WeavelaException.InvalidPairingLink -> PairingFailure.Other("not a pairing code")
+                is WeavelaException.Denied -> PairingFailure.Rejected
+                else -> PairingFailure.Unreachable
+            }
+            _state.update { s -> s.copy(pairing = PairingState.Failed(failure)) }
+        }
+    }
+
     /** Pairs with the PC whose QR code was scanned. */
     fun joinWithLink(link: String) = command {
         _state.update { it.copy(pairing = PairingState.Joining) }

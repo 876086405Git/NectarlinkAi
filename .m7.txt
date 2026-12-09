@@ -1,0 +1,17 @@
+feat(pairing): a code on both ends, and the wiring under it
+
+The PC page shows six symbols and the phone can type them, so the two
+devices pair without a camera or a link to carry intact. Both sides go
+through Node::pairing_start_short / pairing_join_short, which publish
+and resolve through the public pkarr relay and then run the pairing
+ceremony a scan starts.
+
+A published link drops its LAN addresses before sealing: a DNS TXT
+string holds 255 bytes, and a sealed, base64 link with its addresses
+ran past that and failed at publish time with "DNS encoding error" —
+after the pairing screen was already up. The addresses are the part to
+drop, since a code is for two devices on different networks anyway.
+A test now holds the worst realistic case under the limit.
+
+Every new string is translated in all twelve catalogues, desktop and
+phone.

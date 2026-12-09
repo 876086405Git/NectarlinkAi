@@ -2027,4 +2027,9 @@
     <string name="action_paste">貼り付け</string>
     <string name="pair_paste_from_clipboard">クリップボードから読み取りました。正しい PC か確認して「ペアリング」を押してください。</string>
     <string name="pair_paste_manual">クリップボードに何もありません。上にリンクを貼り付けるか入力してください。</string>
+    <string name="action_pair_by_code">コードでペアリング</string>
+    <string name="pair_code_title">ペアリングコードを入力</string>
+    <string name="pair_code_hint">PC の「PC」ページに表示される 6 文字です。どのネットワークからでも使えます。スキャンは不可です。</string>
+    <string name="pair_code_label">ペアリングコード</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

@@ -2711,6 +2711,7 @@ dependencies = [
  "ciborium",
  "data-encoding",
  "hmac",
+ "rand",
  "serde",
  "serde_bytes",
  "sha2",

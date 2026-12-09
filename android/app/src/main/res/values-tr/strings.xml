@@ -2036,4 +2036,9 @@
     <string name="action_paste">Yapıştır</string>
     <string name="pair_paste_from_clipboard">Panodan alındı. Doğru bilgisayar olduğunu kontrol edip Eşleştir\'e dokunun.</string>
     <string name="pair_paste_manual">Pano boş. Bağlantıyı yukarıya yapıştırın veya yazın.</string>
+    <string name="action_pair_by_code">Kodla eşleştir</string>
+    <string name="pair_code_title">Eşleştirme kodu girin</string>
+    <string name="pair_code_hint">Bilgisayarınızın PC sayfasında gösterilen altı karakter. Her ağdan çalışır; tarama çalışmaz.</string>
+    <string name="pair_code_label">Eşleştirme kodu</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

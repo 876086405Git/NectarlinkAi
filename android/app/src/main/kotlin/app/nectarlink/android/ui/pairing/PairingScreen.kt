@@ -73,6 +73,8 @@ interface PairingActions {
     /** The screen is shown or hidden (discovery needs a multicast lock). */
     fun visible(open: Boolean)
     fun join(link: String)
+    /** Pairs with the device offering a six-symbol code. */
+    fun joinCode(code: String)
     fun pairNearby(id: String)
     fun confirm(matches: Boolean)
     fun reset()
@@ -131,6 +133,7 @@ fun PairingScreen(
     var showing by rememberSaveable { mutableStateOf(false) }
     var showCodeLink by remember { mutableStateOf<String?>(null) }
     var pasting by rememberSaveable { mutableStateOf(false) }
+    var enteringCode by rememberSaveable { mutableStateOf(false) }
     val pairing = state.pairing
     val reducedMotion = LocalReducedMotion.current
     DisposableEffect(Unit) {
@@ -165,6 +168,13 @@ fun PairingScreen(
     }
     val openPaste: () -> Unit = {
         pasting = true
+        enteringCode = false
+        nearby = false
+        showing = false
+    }
+    val openCode: () -> Unit = {
+        enteringCode = true
+        pasting = false
         nearby = false
         showing = false
     }
@@ -188,6 +198,7 @@ fun PairingScreen(
                 onToggleNearby = toggleNearby,
                 onToggleShowing = toggleShowing,
                 onPasteLink = openPaste,
+                onEnterCode = openCode,
                 onCancel = cancel,
             )
             PairingLayoutMode.TwoPaneLandscape -> LandscapePairingLayout(
@@ -202,6 +213,7 @@ fun PairingScreen(
                 onToggleNearby = toggleNearby,
                 onToggleShowing = toggleShowing,
                 onPasteLink = openPaste,
+                onEnterCode = openCode,
                 onCancel = cancel,
             )
             PairingLayoutMode.CompactScrollable -> CompactScrollablePairingLayout(
@@ -218,6 +230,7 @@ fun PairingScreen(
                 onToggleNearby = toggleNearby,
                 onToggleShowing = toggleShowing,
                 onPasteLink = openPaste,
+                onEnterCode = openCode,
                 onCancel = cancel,
             )
         }
@@ -232,6 +245,69 @@ fun PairingScreen(
             },
         )
     }
+
+    if (enteringCode) {
+        EnterCodeDialog(
+            onDismiss = { enteringCode = false },
+            onPair = { code ->
+                enteringCode = false
+                actions.joinCode(code)
+            },
+        )
+    }
+}
+
+/**
+ * Typing the six symbols a PC shows, for a pairing from another network.
+ *
+ * A scan needs the two devices in sight of each other and a link needs the
+ * whole 120 characters to survive the trip; six characters survive being read
+ * out over a call.
+ */
+@Composable
+private fun EnterCodeDialog(
+    onDismiss: () -> Unit,
+    onPair: (String) -> Unit,
+) {
+    var text by rememberSaveable { mutableStateOf("") }
+    val cleaned = text.trim().uppercase()
+    // Six symbols, plus room for the dash and a space someone adds.
+    val ready = cleaned.count { it.isLetterOrDigit() } == 6
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.pair_code_title)) },
+        text = {
+            Column {
+                Text(
+                    stringResource(R.string.pair_code_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    label = { Text(stringResource(R.string.pair_code_label)) },
+                    placeholder = { Text(stringResource(R.string.pair_code_placeholder)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onPair(cleaned) },
+                enabled = ready,
+            ) {
+                Text(stringResource(R.string.action_pair))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }
 
 /**
@@ -342,6 +418,7 @@ private fun PortraitPairingLayout(
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
     onPasteLink: () -> Unit,
+    onEnterCode: () -> Unit,
     onCancel: () -> Unit,
 ) {
     Column(
@@ -382,6 +459,7 @@ private fun PortraitPairingLayout(
             onToggleNearby = onToggleNearby,
             onToggleShowing = onToggleShowing,
             onPasteLink = onPasteLink,
+            onEnterCode = onEnterCode,
             onCancel = onCancel,
         )
     }
@@ -400,6 +478,7 @@ private fun LandscapePairingLayout(
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
     onPasteLink: () -> Unit,
+    onEnterCode: () -> Unit,
     onCancel: () -> Unit,
 ) {
     Row(
@@ -437,6 +516,7 @@ private fun LandscapePairingLayout(
                     onToggleNearby = onToggleNearby,
                     onToggleShowing = onToggleShowing,
                     onPasteLink = onPasteLink,
+                    onEnterCode = onEnterCode,
                     onCancel = onCancel,
                 )
             }
@@ -500,6 +580,7 @@ private fun CompactScrollablePairingLayout(
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
     onPasteLink: () -> Unit,
+    onEnterCode: () -> Unit,
     onCancel: () -> Unit,
 ) {
     Column(
@@ -564,6 +645,7 @@ private fun CompactScrollablePairingLayout(
             onToggleNearby = onToggleNearby,
             onToggleShowing = onToggleShowing,
             onPasteLink = onPasteLink,
+            onEnterCode = onEnterCode,
             onCancel = onCancel,
         )
     }
@@ -681,6 +763,7 @@ private fun PairingActionsFooter(
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
     onPasteLink: () -> Unit,
+    onEnterCode: () -> Unit,
     onCancel: () -> Unit,
 ) {
     if (pairing == PairingState.Idle) {
@@ -691,6 +774,11 @@ private fun PairingActionsFooter(
         }
         TextButton(onClick = onToggleShowing) {
             Text(stringResource(if (showing) R.string.action_scan_instead else R.string.action_show_code))
+        }
+        // A code is the shortest of the three: six characters read out over a
+        // call, no link to carry intact.
+        TextButton(onClick = onEnterCode) {
+            Text(stringResource(R.string.action_pair_by_code))
         }
         // A link is what works between two networks: nothing to point a
         // camera at when the PC is somewhere else.

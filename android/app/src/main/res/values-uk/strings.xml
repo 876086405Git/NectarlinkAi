@@ -2052,4 +2052,9 @@
     <string name="action_paste">Вставити</string>
     <string name="pair_paste_from_clipboard">Взято з буфера обміну. Перевірте, чи це той комп’ютер, і натисніть «Сполучити».</string>
     <string name="pair_paste_manual">У буфері обміну порожньо. Вставте або введіть посилання вище.</string>
+    <string name="action_pair_by_code">Сполучити за кодом</string>
+    <string name="pair_code_title">Введіть код сполучення</string>
+    <string name="pair_code_hint">Шість символів зі сторінки PC вашого комп’ютера. Працює з будь-якої мережі; сканування — ні.</string>
+    <string name="pair_code_label">Код сполучення</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

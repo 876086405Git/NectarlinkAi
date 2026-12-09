@@ -32,6 +32,12 @@ Sheet {
         return text.trim()
     }
 
+    // A code may be typed with the group dash, in lower case, or with a space
+    // where someone paused; the core accepts all of it.
+    function cleanCode(text) {
+        return text.trim()
+    }
+
     Column {
         width: parent.width
         spacing: 14
@@ -48,6 +54,65 @@ Sheet {
             muted: true
             wrapMode: Text.WordWrap
         }
+
+        // Six characters, when the other PC read its code out.
+        Txt {
+            text: qsTr("Or type its 6-character code")
+            role: "label"
+        }
+
+        Row {
+            width: parent.width
+            spacing: 10
+
+            Rectangle {
+                width: parent.width - pairCode.width - 10
+                height: 44
+                radius: Theme.radiusMd
+                color: Theme.surfaceContainerLow
+                border.width: codeField.activeFocus ? 2 : 1
+                border.color: codeField.activeFocus ? Theme.primary : Theme.outlineVariant
+
+                Txt {
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    text: qsTr("K7M-2QX")
+                    muted: true
+                    visible: Theme.hintShown(codeField)
+                }
+
+                TextInput {
+                    id: codeField
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    color: Theme.surfaceContent
+                    font.family: Theme.fontMono
+                    font.pixelSize: 16
+                    selectionColor: Theme.primaryContainer
+                    selectedTextColor: Theme.primaryContainerContent
+                    maximumLength: 8
+                    selectByMouse: true
+                    clip: true
+                    enabled: !sheet.busy
+                    readOnly: sheet.busy
+                    Accessible.name: qsTr("Pairing code")
+                    onAccepted: {
+                        if (sheet.cleanCode(codeField.text).length > 0)
+                            Pairing.joinShortCode(sheet.cleanCode(codeField.text))
+                    }
+                }
+            }
+
+            Button {
+                id: pairCode
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("Pair")
+                enabled: !sheet.busy && sheet.cleanCode(codeField.text).length > 0
+                onClicked: Pairing.joinShortCode(sheet.cleanCode(codeField.text))
+            }
+        }
+
+        Divider { width: parent.width }
 
         Rectangle {
             width: parent.width

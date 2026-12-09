@@ -16,6 +16,11 @@
     <string name="action_show_code">Pair a phone or tablet instead</string>
     <string name="pair_paste_from_clipboard">Taken from your clipboard. Check it is the right PC, then tap Pair.</string>
     <string name="pair_paste_manual">Nothing on the clipboard. Paste or type the link above.</string>
+    <string name="action_pair_by_code">Pair by code</string>
+    <string name="pair_code_title">Type a pairing code</string>
+    <string name="pair_code_hint">Six characters shown on your PC\'s PC page. They work from any network, unlike a scan.</string>
+    <string name="pair_code_label">Pairing code</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
     <string name="action_paste_link">Paste a pairing link</string>
     <string name="pair_paste_title">Paste a pairing link</string>
     <string name="pair_paste_hint">Copy the link on your PC (Copy pairing link on its PC page) and paste it here. This works from another network, unlike a scan.</string>

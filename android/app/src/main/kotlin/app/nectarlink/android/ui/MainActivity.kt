@@ -667,6 +667,7 @@ private fun App(
         object : PairingActions {
             override fun visible(open: Boolean) = core.setPairingScreenOpen(open)
             override fun join(link: String) = core.joinWithLink(link)
+            override fun joinCode(code: String) = core.joinShortCode(code)
             override fun pairNearby(id: String) = core.pairNearby(id)
             override fun confirm(matches: Boolean) = core.confirmCode(matches)
             override fun reset() = core.resetPairing()

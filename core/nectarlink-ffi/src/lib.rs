@@ -4639,6 +4639,26 @@ impl WeavelaNode {
     }
 
     /// Pairs with the device whose pairing link was scanned.
+    /// Makes a pairing link and publishes it under a six-symbol code. Returns
+    /// the code to show; the link it stands for lives five minutes.
+    pub async fn pairing_start_short(&self) -> Result<String> {
+        let node = self.node.clone();
+        self.run(async move {
+            let (code, _uri) = node.pairing_start_short().await?;
+            Ok(code.to_display())
+        })
+        .await
+    }
+
+    /// Pairs with the device offering `code`, looked up through the public
+    /// pkarr relay.
+    pub async fn pairing_join_short(&self, code: String) -> Result<()> {
+        let parsed = core::ShortCode::parse(&code)
+            .map_err(|_| WeavelaError::InvalidPairingLink)?;
+        let node = self.node.clone();
+        self.run(async move { Ok(node.pairing_join_short(parsed).await?) }).await
+    }
+
     pub async fn pairing_join(&self, link: String) -> Result<()> {
         let node = self.node.clone();
         self.run(async move { Ok(node.pairing_join(&link).await?) }).await

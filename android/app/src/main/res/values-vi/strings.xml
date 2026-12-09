@@ -1962,4 +1962,9 @@
     <string name="action_paste">Dán</string>
     <string name="pair_paste_from_clipboard">Đã lấy từ bộ nhớ tạm. Kiểm tra đúng PC rồi nhấn Ghép nối.</string>
     <string name="pair_paste_manual">Bộ nhớ tạm trống. Hãy dán hoặc nhập liên kết ở trên.</string>
+    <string name="action_pair_by_code">Ghép nối bằng mã</string>
+    <string name="pair_code_title">Nhập mã ghép nối</string>
+    <string name="pair_code_hint">Sáu ký tự hiển thị trên trang PC của máy bạn. Dùng được từ mọi mạng; quét thì không.</string>
+    <string name="pair_code_label">Mã ghép nối</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

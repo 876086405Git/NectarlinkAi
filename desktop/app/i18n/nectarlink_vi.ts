@@ -4,92 +4,108 @@
 <context>
     <name>AddByIdSheet</name>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="40"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
         <source>Add a PC by ID</source>
         <translation>Thêm PC bằng ID</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="52"/>
         <source>Paste the ID the other PC shows. It starts with nectarlink://pair.</source>
         <translation>Dán ID mà PC kia hiển thị. Nó bắt đầu bằng nectarlink://pair.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="71"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="60"/>
+        <source>Or type its 6-character code</source>
+        <translation>Hoặc nhập mã 6 ký tự của nó</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="79"/>
+        <source>K7M-2QX</source>
+        <translation>K7M-2QX</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="98"/>
+        <source>Pairing code</source>
+        <translation>Mã ghép nối</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="136"/>
         <source>Pairing ID</source>
         <translation>ID ghép nối</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="75"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="140"/>
         <source>nectarlink://pair?…</source>
         <translation>nectarlink://pair?…</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="87"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="152"/>
         <source>Reaching the other PC…</source>
         <translation>Đang liên hệ PC kia…</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="94"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="159"/>
         <source>Make sure both PCs show the same 6-digit code.</source>
         <translation>Hãy chắc cả hai PC hiển thị cùng một mã 6 chữ số.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="107"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="172"/>
         <source>%1 is paired with this PC.</source>
         <translation>%1 đã được ghép nối với PC này.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="118"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="183"/>
         <source>Couldn&apos;t reach that PC. Check the ID is complete and that both PCs are online.</source>
         <translation>Không liên hệ được PC đó. Kiểm tra ID có đầy đủ và cả hai PC đều trực tuyến.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="120"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="185"/>
         <source>The codes didn&apos;t match, so nothing was paired.</source>
         <translation>Mã không khớp nên chưa ghép nối gì.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="122"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="187"/>
         <source>Pairing was declined on one of the PCs.</source>
         <translation>Việc ghép nối bị từ chối trên một trong hai PC.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="124"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="189"/>
         <source>That PC isn&apos;t ready to pair. Open its Add a PC page, then try again.</source>
         <translation>PC đó chưa sẵn sàng ghép nối. Mở trang &quot;Thêm PC&quot; ở đó rồi thử lại.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="126"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="191"/>
         <source>That ID has expired. Ask the other PC for a new one.</source>
         <translation>ID đó đã hết hạn. Hãy xin ID mới từ PC kia.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="128"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="193"/>
         <source>Pairing didn&apos;t work.</source>
         <translation>Ghép nối không thành công.</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="207"/>
         <source>Done</source>
         <translation>Xong</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="207"/>
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="156"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="221"/>
         <source>They don&apos;t match</source>
         <translation>Không khớp</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="160"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="225"/>
         <source>Codes match</source>
         <translation>Mã khớp</translation>
     </message>
     <message>
-        <location filename="../qml/components/AddByIdSheet.qml" line="166"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="109"/>
+        <location filename="../qml/components/AddByIdSheet.qml" line="231"/>
         <source>Pair</source>
         <translation>Ghép nối</translation>
     </message>
@@ -12505,42 +12521,58 @@ Nó cần gì
 <context>
     <name>PairSheet</name>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="28"/>
+        <location filename="../qml/components/PairSheet.qml" line="29"/>
         <source>Pair with another PC</source>
         <translation>Ghép nối với PC khác</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="34"/>
+        <location filename="../qml/components/PairSheet.qml" line="35"/>
         <source>Send this to the other PC, or show the code for it to scan. It works from another network; a scan only works on this one.</source>
         <translation>Gửi nội dung này sang PC kia hoặc hiện mã để nó quét. Dùng được từ mạng khác; quét chỉ trong cùng mạng này.</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <location filename="../qml/components/PairSheet.qml" line="95"/>
         <source>Starting…</source>
         <translation>Đang khởi động…</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <location filename="../qml/components/PairSheet.qml" line="65"/>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
         <source>Copied</source>
         <translation>Đã sao chép</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <location filename="../qml/components/PairSheet.qml" line="48"/>
+        <source>Or read out this code</source>
+        <translation>Hoặc đọc mã này</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <source>On the other PC, choose Paste a pairing link and type these six characters. They work from any network.</source>
+        <translation>Trên PC kia, chọn &quot;Dán liên kết ghép nối&quot; và nhập sáu ký tự này. Dùng được từ mọi mạng.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="65"/>
+        <source>Copy code</source>
+        <translation>Sao chép mã</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
         <source>Copy</source>
         <translation>Sao chép</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="97"/>
+        <location filename="../qml/components/PairSheet.qml" line="135"/>
         <source>Pairing QR code</source>
         <translation>Mã QR ghép nối</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="104"/>
+        <location filename="../qml/components/PairSheet.qml" line="142"/>
         <source>Refreshes in %1 s</source>
         <translation>Làm mới sau %1 giây</translation>
     </message>
     <message>
-        <location filename="../qml/components/PairSheet.qml" line="114"/>
+        <location filename="../qml/components/PairSheet.qml" line="152"/>
         <source>Close</source>
         <translation>Ghép nối với PC khác</translation>
     </message>
@@ -12733,62 +12765,77 @@ Nó cần gì
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="96"/>
+        <location filename="../qml/pages/PcsPage.qml" line="98"/>
         <source>Your PCs</source>
         <translation>Các PC của bạn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="104"/>
+        <location filename="../qml/pages/PcsPage.qml" line="106"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>Chưa ghép nối PC nào. Thêm một cái bên dưới; sau đó mỗi bên có thể điều khiển màn hình và chuột của bên kia.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="145"/>
+        <location filename="../qml/pages/PcsPage.qml" line="147"/>
         <source>Connected</source>
         <translation>Đã kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="146"/>
+        <location filename="../qml/pages/PcsPage.qml" line="148"/>
         <source>Not connected</source>
         <translation>Chưa kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="153"/>
+        <location filename="../qml/pages/PcsPage.qml" line="155"/>
         <source>Control</source>
         <translation>Điều khiển</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="168"/>
+        <location filename="../qml/pages/PcsPage.qml" line="170"/>
         <source>Add a PC</source>
         <translation>Thêm PC</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="184"/>
+        <location filename="../qml/pages/PcsPage.qml" line="186"/>
         <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
         <translation>Sao chép liên kết ghép nối của PC này và gửi cho PC kia, theo cách bạn vẫn liên lạc. Dùng được từ mạng khác.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <location filename="../qml/pages/PcsPage.qml" line="193"/>
         <source>Link copied</source>
         <translation>Đã sao chép liên kết</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <location filename="../qml/pages/PcsPage.qml" line="193"/>
         <source>Copy pairing link</source>
         <translation>Sao chép liên kết ghép nối</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="200"/>
+        <location filename="../qml/pages/PcsPage.qml" line="215"/>
+        <source>Or read out this code</source>
+        <translation>Hoặc đọc mã này</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="220"/>
+        <source>Six characters the other PC types in. Works from any network.</source>
+        <translation>Sáu ký tự mà PC kia sẽ nhập. Dùng được từ mọi mạng.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <source>Copy code</source>
+        <translation>Sao chép mã</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="241"/>
         <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
         <translation>Có hiệu lực 5 phút, sau đó trang này tạo liên kết mới. Trong thời gian đó PC này chấp nhận ghép nối.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="238"/>
+        <location filename="../qml/pages/PcsPage.qml" line="279"/>
         <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
-        <translation>Trên PC kia, mở trang này và dán liên kết vào "Thêm bằng ID". Hai PC sẽ hiện một mã 6 chữ số để đối chiếu, giống như ghép nối điện thoại ở gần.</translation>
+        <translation>Trên PC kia, mở trang này và dán liên kết vào &quot;Thêm bằng ID&quot;. Hai PC sẽ hiện một mã 6 chữ số để đối chiếu, giống như ghép nối điện thoại ở gần.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="248"/>
+        <location filename="../qml/pages/PcsPage.qml" line="289"/>
         <source>This PC&apos;s ID: %1</source>
         <translation>ID của PC này: %1</translation>
     </message>
@@ -12805,8 +12852,9 @@ Nó cần gì
         <translation type="vanished">Chưa ghép nối PC nào. Thêm một cái bên dưới; sau đó mỗi bên có thể điều khiển màn hình và chuột của bên kia.</translation>
     </message>
     <message>
+        <location filename="../qml/pages/PcsPage.qml" line="226"/>
         <source>Copied</source>
-        <translation type="vanished">Đã kết nối</translation>
+        <translation>Đã kết nối</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -12817,22 +12865,22 @@ Nó cần gì
         <translation type="vanished">Điều khiển</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="255"/>
+        <location filename="../qml/pages/PcsPage.qml" line="296"/>
         <source>Add by ID…</source>
         <translation>Thêm PC</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="272"/>
+        <location filename="../qml/pages/PcsPage.qml" line="313"/>
         <source>Or scan a code</source>
         <translation>Gửi ID của PC này sang PC kia và dán ở đó. Cả hai cách đều như nhau.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="277"/>
+        <location filename="../qml/pages/PcsPage.qml" line="318"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>ID của PC này</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="283"/>
+        <location filename="../qml/pages/PcsPage.qml" line="324"/>
         <source>Show pairing code</source>
         <translation>Đang khởi động…</translation>
     </message>

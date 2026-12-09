@@ -189,6 +189,8 @@ pub use nectarlink_protocol::{
     },
     pairing::PairingUri,
 };
+/// Short pairing codes, re-exported so the FFI layer needs one dependency.
+pub use nectarlink_protocol::shortcode::ShortCode;
 pub use node::{DataRetentionCounts, Node, PeerDiagnostics, PeerPermissions};
 pub use notifications::{NotificationError, SHOW as NOTIFY_SHOW};
 pub use palette::{

@@ -24,6 +24,7 @@ use nectarlink_protocol::{
         NotifyAction, NotifyKey, PermAsk, PowerLevel, Ring, types,
     },
     pairing::PairingUri,
+    shortcode::ShortCode,
 };
 use tokio::sync::{Notify, broadcast};
 use tokio_util::sync::CancellationToken;
@@ -3096,6 +3097,42 @@ impl Node {
     /// Pairs with the device whose pairing link was scanned.
     pub async fn pairing_join(&self, uri: &str) -> Result<()> {
         let uri = PairingUri::parse(uri)?;
+        if uri.id == self.shared.id {
+            return Err(Error::Protocol("cannot pair a device with itself".into()));
+        }
+        pairing::join_qr(&self.shared, &uri).await
+    }
+
+    /// Makes a pairing link and publishes it under a six-symbol code, so the
+    /// other device can pair by typing the code instead of scanning anything.
+    ///
+    /// The link itself is unchanged: a code is only another way to carry it,
+    /// and the ceremony that follows is the one a scan starts. Returns the code
+    /// to show; the record lives for [`crate::shortcode::TTL_SECONDS`].
+    pub async fn pairing_start_short(&self) -> Result<(ShortCode, PairingUri)> {
+        let uri = pairing::start_host(&self.shared).await?;
+        // A fresh code each time: reusing one would let a stranger who saw an
+        // old code reach the new pairing.
+        let code = ShortCode::random();
+        crate::shortcode::publish(code, &uri).await.map_err(|e| {
+            // The pairing screen is already up; say why the code is not.
+            Error::Protocol(format!("can't publish the pairing code: {e}"))
+        })?;
+        Ok((code, uri))
+    }
+
+    /// Pairs with the device offering `code`.
+    ///
+    /// Resolves the code through the public relay, then joins the link exactly
+    /// as a scan would: the 6-digit comparison still decides whether the
+    /// pairing completes, so a guessed code cannot pair on its own.
+    pub async fn pairing_join_short(&self, code: ShortCode) -> Result<()> {
+        let uri = crate::shortcode::resolve(code).await.map_err(|e| {
+            Error::Protocol(match e {
+                crate::shortcode::ShortCodeError::NotFound => "no device is offering that code".into(),
+                other => format!("can't look that code up: {other}"),
+            })
+        })?;
         if uri.id == self.shared.id {
             return Err(Error::Protocol("cannot pair a device with itself".into()));
         }

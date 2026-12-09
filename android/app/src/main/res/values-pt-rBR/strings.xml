@@ -2037,4 +2037,9 @@
     <string name="action_paste">Colar</string>
     <string name="pair_paste_from_clipboard">Copiado da área de transferência. Confirme se é o PC certo e toque em Emparelhar.</string>
     <string name="pair_paste_manual">A área de transferência está vazia. Cole ou digite o link acima.</string>
+    <string name="action_pair_by_code">Emparelhar por código</string>
+    <string name="pair_code_title">Digite um código de emparelhamento</string>
+    <string name="pair_code_hint">Seis caracteres mostrados na página PC do seu PC. Funciona de qualquer rede; escanear não.</string>
+    <string name="pair_code_label">Código de emparelhamento</string>
+    <string name="pair_code_placeholder">K7M-2QX</string>
 </resources>

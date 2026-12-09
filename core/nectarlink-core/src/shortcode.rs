@@ -43,6 +43,10 @@ const RECORD_NAME: &str = "_nectarlink";
 /// How long a published code stays resolvable. Short: a code is meant to be
 /// used now, and a long window is only a longer time to guess it.
 const RECORD_TTL: u32 = 300;
+
+/// How long a published code stays resolvable, in seconds. A code is meant to
+/// be used now, and a longer window is only a longer time to guess it.
+pub const TTL_SECONDS: u32 = RECORD_TTL;
 /// A resolve that takes longer than this is treated as "no such code".
 const NET_TIMEOUT: Duration = Duration::from_secs(8);
 /// Nonce length for AES-256-GCM.
@@ -69,7 +73,18 @@ pub enum ShortCodeError {
 pub async fn publish(code: ShortCode, uri: &PairingUri) -> Result<(), ShortCodeError> {
     let seed = code.seed();
     let key = iroh::SecretKey::from_bytes(&seed);
-    let payload = seal(&seed, uri.to_uri().as_bytes())?;
+    // A DNS TXT string holds 255 bytes, and a sealed, base64 link with its
+    // LAN addresses runs past that. The addresses are the part to drop: a
+    // code is for two devices on different networks, where the relay and the
+    // published DNS record are how they find each other anyway. On one
+    // network the nearby flow already pairs without any of this.
+    let trimmed = PairingUri {
+        id: uri.id,
+        secret: uri.secret,
+        name: uri.name.clone(),
+        addrs: Vec::new(),
+    };
+    let payload = seal(&seed, trimmed.to_uri().as_bytes())?;
     let payload = encode_text(&payload);
     let packet = SignedPacket::from_txt_strings(&key, RECORD_NAME, [payload], RECORD_TTL)
         .map_err(|e| ShortCodeError::Network(e.to_string()))?;
@@ -243,6 +258,27 @@ mod tests {
         let haystack = String::from_utf8_lossy(&sealed);
         assert!(!haystack.contains("nectarlink://pair"), "the sealed record leaked the link");
         assert!(!haystack.contains(&uri.id.to_string()), "the sealed record leaked the device id");
+    }
+
+    #[test]
+    fn a_sealed_link_fits_in_a_txt_record() {
+        // A DNS TXT string holds at most 255 bytes, and a link that does not fit
+        // fails at publish time with "DNS encoding error" — after the pairing
+        // screen is already up. Keep the worst realistic case under the limit.
+        let uri = PairingUri {
+            id: DeviceId([0xff; 32]),
+            secret: [0xff; 16],
+            name: "a-rather-long-computer-name".into(),
+            addrs: Vec::new(),
+        };
+        let seed = ShortCode::parse("K7M2QX").unwrap().seed();
+        let sealed = seal(&seed, uri.to_uri().as_bytes()).unwrap();
+        let encoded = encode_text(&sealed);
+        assert!(
+            encoded.len() <= 255,
+            "the sealed link is {} bytes, past the 255-byte TXT limit",
+            encoded.len()
+        );
     }
 
     #[test]
