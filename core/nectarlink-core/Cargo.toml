@@ -12,6 +12,9 @@ repository.workspace = true
 nectarlink-adb.workspace = true
 nectarlink-protocol.workspace = true
 iroh.workspace = true
+iroh-dns.workspace = true
+hmac.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
 iroh-relay = { version = "1.3", default-features = false }
 noq-proto.workspace = true
 iroh-mdns-address-lookup.workspace = true
