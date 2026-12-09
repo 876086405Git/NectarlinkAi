@@ -1864,7 +1864,10 @@ pub struct Settings {
     #[serde(default, alias = "forward_pc_notifications_to_phone")]
     pub forward_pc_notifications_to_phone: bool,
     /// Allow staying connected over mobile data (LTE/5G) / relay when away from Wi-Fi.
-    #[serde(default, alias = "away_mode")]
+    /// On by default so a fresh install can be reached from another network
+    /// without a detour through Settings; a file that has the field keeps
+    /// whatever the user chose.
+    #[serde(default = "default_true", alias = "away_mode")]
     pub away_mode: bool,
     /// Interface selected for connections on Linux. Empty uses system routing.
     #[serde(default)]
@@ -2134,7 +2137,7 @@ impl Default for Settings {
             pc_audio_phones: Vec::new(),
             share_pc_storage: false,
             forward_pc_notifications_to_phone: false,
-            away_mode: false,
+            away_mode: true,
             network_interface: String::new(),
             walkthrough_completed: false,
             walkthrough_step: 0,
@@ -2431,6 +2434,21 @@ mod tests {
         }
         assert_eq!(pinned_apps("phone").len(), MAX_PINNED_APPS);
         set_pinned_apps_all(std::collections::HashMap::new());
+    }
+
+    #[test]
+    fn a_fresh_install_starts_reachable_over_a_relay() {
+        // A new install can be reached from another network without a detour
+        // through Settings (#1012); a file that has the field keeps what the
+        // user chose, on or off.
+        assert!(Settings::default().away_mode, "a fresh install is reachable away from home");
+        let written: Settings = serde_json::from_str(r#"{ "awayMode": false }"#).unwrap();
+        assert!(!written.away_mode, "the user turning it off sticks");
+        let turned_on: Settings = serde_json::from_str(r#"{ "awayMode": true }"#).unwrap();
+        assert!(turned_on.away_mode);
+        // A file from before the setting existed takes the default.
+        let old: Settings = serde_json::from_str(r#"{ "theme": "bloom" }"#).unwrap();
+        assert!(old.away_mode);
     }
 
     #[test]

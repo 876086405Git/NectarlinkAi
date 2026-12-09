@@ -3845,8 +3845,8 @@ fn load_guide_doc_content(raw_key: &str) -> (String, String) {
             tr!("Guide", "Privacy and security"),
             tr!(
                 "Guide",
-                "Local by default\n\
-             Your phone and PC talk directly over your local network or USB cable. When Connect over mobile data is on, encrypted traffic can use a relay when away from home. Automatic update checks contact GitHub Releases and can be turned off in Settings › Updates › Check for updates.\n\n\
+                "Encrypted, end to end\n\
+             Your phone and PC talk directly over your local network or USB cable. Connect over mobile data is on to start with, so away from home encrypted traffic can use a relay; turn it off to stay on your local network. Automatic update checks contact GitHub Releases and can be turned off in Settings › Updates › Check for updates.\n\n\
              End-to-end encrypted\n\
              Every connection uses QUIC with TLS 1.3 and Ed25519 device certificates verified during pairing. Device keys are protected by Windows DPAPI and the Android Keystore.\n\n\
              Per-device sharing controls\n\

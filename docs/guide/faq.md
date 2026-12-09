@@ -18,7 +18,7 @@ No. Weavela works with any Android phone or tablet running Android 8.0 (API 26) 
 
 ### Do my phone and PC have to be on the same Wi-Fi network?
 
-By default, yes: Weavela connects directly over your local network (Wi-Fi or Ethernet) or over a USB data cable (`On USB`). If you want your phone and PC to stay connected when you leave home on mobile data (LTE/5G) or use a separate Wi-Fi network, turn on **Connect over mobile data** in **Settings › Connection** on your PC and **Settings › Devices** on your phone.
+Not always. Weavela connects directly over your local network (Wi-Fi or Ethernet) or over a USB data cable (`On USB`). **Connect over mobile data** starts on, so when a direct path is not possible your phone and PC can stay connected from a different network (mobile data, or another Wi-Fi) through an encrypted relay. Turn it off in **Settings › Connection** on your PC and **Settings › Devices** on your phone to keep everything on your local network.
 
 ### Does my data pass through a server when I use **Connect over mobile data**?
 

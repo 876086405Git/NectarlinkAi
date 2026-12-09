@@ -95,7 +95,7 @@ Sheet {
             muted: true
             visible: sheet.snapshot === null || !Preferences.awayMode
             text: sheet.snapshot === null ? qsTr("Waiting for the connection service…")
-                                          : qsTr("Turn on Connect over mobile data to use your enabled relays.")
+                                          : qsTr("Turn on Connect over mobile data to use your enabled relays again.")
         }
         Txt {
             width: parent.width

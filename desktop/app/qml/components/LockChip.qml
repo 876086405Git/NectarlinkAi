@@ -71,7 +71,7 @@ Rectangle {
         case "enableAddon":
             return qsTr("Open Settings › Camera to set up the Weavela virtual camera add-on.")
         case "enablePath":
-            return qsTr("Open Settings › Connection and turn on Connect over mobile data.")
+            return qsTr("Open Settings › Connection and check Connect over mobile data is on.")
         case "enableToggle":
             return qsTr("This feature is turned off for this device. Its switch is in the feature's section of Settings.")
         case "allowOnPhone":

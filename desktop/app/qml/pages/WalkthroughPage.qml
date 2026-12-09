@@ -882,8 +882,8 @@ FocusScope {
                                     },
                                     {
                                         icon: Icons.wifi,
-                                        title: qsTr("Local network by default"),
-                                        body: qsTr("Pairing and transfers stay on your local network unless you turn on \"Connect over mobile data\", and automatic update checks can be turned off in Settings.")
+                                        title: qsTr("Encrypted, end to end"),
+                                        body: qsTr("Pairing and transfers go straight between your devices, or through a relay that only forwards encrypted packets when Connect over mobile data is on. You can turn that off to stay on your local network, and automatic update checks can be turned off in Settings.")
                                     }
                                 ]
 

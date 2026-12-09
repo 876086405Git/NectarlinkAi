@@ -460,7 +460,7 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
                     "Doctor",
                     "%1 announces itself at %2, which isn't in a private range such as 192.168.x.x. \
                      Weavela connects on such a network once both apps are up to date. Until then, \
-                     turn on Connect over mobile data on both, or connect with a USB cable.",
+                     check Connect over mobile data is still on for both, or connect with a USB cable.",
                     name,
                     d.mdns_addrs[0].ip()
                 ),
