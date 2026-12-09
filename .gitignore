@@ -85,3 +85,6 @@ _sysmaintenance/
 
 # Crash dumps from tooling run on this PC (WER full dumps), local only.
 crashdumps/
+
+# Screenshots taken while checking the UI, local only.
+.screenshots/

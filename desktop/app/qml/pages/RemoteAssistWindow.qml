@@ -63,7 +63,7 @@ Window {
         id: video
         anchors.fill: parent
         /// `<device>/<session>`: the screen session, as a phone's mirror uses.
-        key: root.device + "/0"
+        stream: root.device + "/0"
     }
 
     // The pointer: relative movement, buttons where it was clicked, and the
