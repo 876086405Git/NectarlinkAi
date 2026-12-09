@@ -2,6 +2,99 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR" sourcelanguage="en_US">
 <context>
+    <name>AddByIdSheet</name>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="40"/>
+        <source>Add a PC by ID</source>
+        <translation>Adicionar um PC por ID</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
+        <source>Paste the ID the other PC shows. It starts with nectarlink://pair.</source>
+        <translation>Cole o ID que o outro PC mostra. Começa com nectarlink://pair.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="71"/>
+        <source>Pairing ID</source>
+        <translation>ID de emparelhamento</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="75"/>
+        <source>nectarlink://pair?…</source>
+        <translation>nectarlink://pair?…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="87"/>
+        <source>Reaching the other PC…</source>
+        <translation>Falando com o outro PC…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="94"/>
+        <source>Make sure both PCs show the same 6-digit code.</source>
+        <translation>Confirme que os dois PCs mostram o mesmo código de 6 dígitos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="107"/>
+        <source>%1 is paired with this PC.</source>
+        <translation>%1 está emparelhado com este PC.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="118"/>
+        <source>Couldn&apos;t reach that PC. Check the ID is complete and that both PCs are online.</source>
+        <translation>Não foi possível alcançar esse PC. Verifique se o ID está completo e se os dois PCs estão online.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="120"/>
+        <source>The codes didn&apos;t match, so nothing was paired.</source>
+        <translation>Os códigos não coincidiram, então nada foi emparelhado.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="122"/>
+        <source>Pairing was declined on one of the PCs.</source>
+        <translation>O emparelhamento foi recusado em um dos PCs.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="124"/>
+        <source>That PC isn&apos;t ready to pair. Open its Add a PC page, then try again.</source>
+        <translation>Esse PC não está pronto para emparelhar. Abra lá a página "Adicionar um PC" e tente de novo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="126"/>
+        <source>That ID has expired. Ask the other PC for a new one.</source>
+        <translation>Esse ID expirou. Peça um novo ao outro PC.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="128"/>
+        <source>Pairing didn&apos;t work.</source>
+        <translation>O emparelhamento não funcionou.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Done</source>
+        <translation>Concluir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="156"/>
+        <source>They don&apos;t match</source>
+        <translation>Não coincidem</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="160"/>
+        <source>Codes match</source>
+        <translation>Os códigos coincidem</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="166"/>
+        <source>Pair</source>
+        <translation>Emparelhar</translation>
+    </message>
+</context>
+<context>
     <name>AgentConfirmSheet</name>
     <message>
         <location filename="../qml/components/AgentConfirmSheet.qml" line="19"/>
@@ -4769,7 +4862,7 @@
     <message>
         <location filename="rust_strings.h" line="386"/>
         <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. Weavela connects on such a network once both apps are up to date. Until then, check Connect over mobile data is still on for both, or connect with a USB cable.</source>
-        <translation>%1 se anuncia em %2, que não está em uma faixa privada como 192.168.x.x. O Weavela se conecta nessa rede quando os dois aplicativos estão atualizados. Até lá, verifique se "Conectar por dados móveis" continua ativado nos dois aparelhos ou conecte-os com um cabo USB.</translation>
+        <translation>%1 se anuncia em %2, que não está em uma faixa privada como 192.168.x.x. O Weavela se conecta nessa rede quando os dois aplicativos estão atualizados. Até lá, verifique se &quot;Conectar por dados móveis&quot; continua ativado nos dois aparelhos ou conecte-os com um cabo USB.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="419"/>
@@ -6356,7 +6449,7 @@ Every connection uses QUIC with TLS 1.3 and Ed25519 device certificates verified
 Per-device sharing controls
 Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC screen mirroring are turned off by default for each paired device until you turn them on.</source>
         <translation>Criptografado de ponta a ponta
-Seu telefone e seu PC conversam diretamente pela rede local ou por um cabo USB. "Conectar por dados móveis" vem ativado, então fora de casa o tráfego criptografado pode usar um retransmissor; desative para ficar na rede local. As verificações automáticas de atualização acessam o GitHub Releases e podem ser desativadas em Configurações › Atualizações › Verificar atualizações.
+Seu telefone e seu PC conversam diretamente pela rede local ou por um cabo USB. &quot;Conectar por dados móveis&quot; vem ativado, então fora de casa o tráfego criptografado pode usar um retransmissor; desative para ficar na rede local. As verificações automáticas de atualização acessam o GitHub Releases e podem ser desativadas em Configurações › Atualizações › Verificar atualizações.
 
 Criptografado de ponta a ponta
 Toda conexão usa QUIC com TLS 1.3 e certificados de dispositivo Ed25519 verificados durante o emparelhamento. As chaves dos dispositivos são protegidas pelo Windows DPAPI e pelo Android Keystore.
@@ -9695,7 +9788,7 @@ O que precisa
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
         <source>Open Settings › Connection and check Connect over mobile data is on.</source>
-        <translation>Abra Configurações › Conexão e verifique se "Conectar por dados móveis" está ativado.</translation>
+        <translation>Abra Configurações › Conexão e verifique se &quot;Conectar por dados móveis&quot; está ativado.</translation>
     </message>
     <message>
         <source>Open Settings › Connection and turn on Connect over mobile data.</source>
@@ -9776,178 +9869,193 @@ O que precisa
     <name>MainWindow</name>
     <message>
         <location filename="../qml/MainWindow.qml" line="828"/>
-        <location filename="../qml/MainWindow.qml" line="1114"/>
+        <location filename="../qml/MainWindow.qml" line="1116"/>
         <source>Home</source>
         <translation>Início</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="851"/>
-        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1120"/>
         <source>Messages</source>
         <translation>Mensagens</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="863"/>
-        <location filename="../qml/MainWindow.qml" line="1119"/>
+        <location filename="../qml/MainWindow.qml" line="1121"/>
         <source>Calls</source>
         <translation>Chamadas</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="875"/>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Photos</source>
         <translation>Fotos</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="886"/>
-        <location filename="../qml/MainWindow.qml" line="1122"/>
+        <location filename="../qml/MainWindow.qml" line="1124"/>
         <source>Apps</source>
         <translation>Apps</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="897"/>
-        <location filename="../qml/MainWindow.qml" line="1123"/>
+        <location filename="../qml/MainWindow.qml" line="1125"/>
         <source>Deck</source>
         <translation>Deck</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="908"/>
+        <location filename="../qml/MainWindow.qml" line="1238"/>
         <source>Guide</source>
         <translation>Guia</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="919"/>
-        <location filename="../qml/MainWindow.qml" line="1125"/>
+        <location filename="../qml/MainWindow.qml" line="921"/>
+        <location filename="../qml/MainWindow.qml" line="1128"/>
         <source>Settings</source>
         <translation>Configurações</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1040"/>
+        <location filename="../qml/MainWindow.qml" line="910"/>
+        <source>PC</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1042"/>
         <source>Pair a new device</source>
         <translation>Parear um novo dispositivo</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1105"/>
+        <location filename="../qml/MainWindow.qml" line="1107"/>
         <source>Back to Home</source>
         <translation>Voltar ao Início</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1116"/>
-        <location filename="../qml/MainWindow.qml" line="1245"/>
+        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1260"/>
         <source>Timeline</source>
         <translation>Timeline</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Files</source>
         <translation>Arquivos</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1124"/>
+        <location filename="../qml/MainWindow.qml" line="1126"/>
+        <source>PCs</source>
+        <translation>PCs</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1127"/>
         <source>Features guide</source>
         <translation>Guia de recursos</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1138"/>
+        <location filename="../qml/MainWindow.qml" line="1141"/>
         <source>Sharing screen with %1</source>
         <translation>Compartilhando a tela com %1</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1139"/>
+        <location filename="../qml/MainWindow.qml" line="1142"/>
         <source>Sharing screen</source>
         <translation>Compartilhando a tela</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1216"/>
+        <location filename="../qml/MainWindow.qml" line="1219"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1217"/>
+        <location filename="../qml/MainWindow.qml" line="1220"/>
         <source>Stop sharing this PC&apos;s screen</source>
         <translation>Parar de compartilhar a tela deste PC</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1233"/>
+        <location filename="../qml/MainWindow.qml" line="1240"/>
+        <source>What each feature needs, and where to find it</source>
+        <translation>O que cada recurso precisa e onde encontrá-lo</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1248"/>
         <source>Commands</source>
         <translation>Comandos</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1235"/>
+        <location filename="../qml/MainWindow.qml" line="1250"/>
         <source>Command palette (%1)</source>
         <translation>Paleta de comandos (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1236"/>
+        <location filename="../qml/MainWindow.qml" line="1251"/>
         <source>Command palette (Ctrl+K)</source>
         <translation>Paleta de comandos (Ctrl+K)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1247"/>
+        <location filename="../qml/MainWindow.qml" line="1262"/>
         <source>Files, clips, links, photos, recordings and sessions</source>
         <translation>Arquivos, itens copiados, links, fotos, gravações e sessões</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1261"/>
+        <location filename="../qml/MainWindow.qml" line="1276"/>
         <source>Customize</source>
         <translation>Personalizar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1262"/>
+        <location filename="../qml/MainWindow.qml" line="1277"/>
         <source>Customize Home (Ctrl+E)</source>
         <translation>Personalizar o Início (Ctrl+E)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1274"/>
+        <location filename="../qml/MainWindow.qml" line="1289"/>
         <source>Refresh</source>
         <translation>Atualizar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1295"/>
+        <location filename="../qml/MainWindow.qml" line="1310"/>
         <source>What&apos;s new</source>
         <translation>Novidades</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1117"/>
+        <location filename="../qml/MainWindow.qml" line="1119"/>
         <source>Chat with %1</source>
         <translation>Chat com %1</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1571"/>
+        <location filename="../qml/MainWindow.qml" line="1587"/>
         <source>%1 is ringing this PC</source>
         <translation>%1 está fazendo este PC tocar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1577"/>
+        <location filename="../qml/MainWindow.qml" line="1593"/>
         <source>Stop ringing</source>
         <translation>Parar de tocar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1603"/>
+        <location filename="../qml/MainWindow.qml" line="1619"/>
         <source>Allow %1 to control this PC?</source>
         <translation>Permitir que %1 controle este PC?</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1610"/>
+        <location filename="../qml/MainWindow.qml" line="1626"/>
         <source>%1 wants to use this PC&apos;s mouse and keyboard. You can change this in Settings.</source>
         <translation>%1 quer usar o mouse e o teclado deste PC. Você pode mudar essa opção em Configurações.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1620"/>
-        <location filename="../qml/MainWindow.qml" line="1668"/>
-        <location filename="../qml/MainWindow.qml" line="1721"/>
+        <location filename="../qml/MainWindow.qml" line="1636"/>
+        <location filename="../qml/MainWindow.qml" line="1684"/>
+        <location filename="../qml/MainWindow.qml" line="1737"/>
         <source>Not now</source>
         <translation>Agora não</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1624"/>
-        <location filename="../qml/MainWindow.qml" line="1673"/>
-        <location filename="../qml/MainWindow.qml" line="1726"/>
+        <location filename="../qml/MainWindow.qml" line="1640"/>
+        <location filename="../qml/MainWindow.qml" line="1689"/>
+        <location filename="../qml/MainWindow.qml" line="1742"/>
         <source>Allow</source>
         <translation>Permitir</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1651"/>
+        <location filename="../qml/MainWindow.qml" line="1667"/>
         <source>Allow %1 to view this PC&apos;s screen?</source>
         <translation>Permitir que %1 veja a tela deste PC?</translation>
     </message>
@@ -9956,28 +10064,28 @@ O que precisa
         <translation type="vanished">%1 quer ver a tela deste PC. Para controlar o PC, ative Mouse, teclado e Deck remotos em Configurações.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1677"/>
-        <location filename="../qml/MainWindow.qml" line="1730"/>
+        <location filename="../qml/MainWindow.qml" line="1693"/>
+        <location filename="../qml/MainWindow.qml" line="1746"/>
         <source>Allow for this device</source>
         <translation>Permitir para este dispositivo</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1759"/>
+        <location filename="../qml/MainWindow.qml" line="1775"/>
         <source>Photo ready on clipboard</source>
         <translation>Foto pronta na área de transferência</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1776"/>
+        <location filename="../qml/MainWindow.qml" line="1792"/>
         <source>Keep on clipboard</source>
         <translation>Manter na área de transferência</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1780"/>
+        <location filename="../qml/MainWindow.qml" line="1796"/>
         <source>Paste into active window</source>
         <translation>Colar na janela ativa</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/MainWindow.qml" line="944"/>
+        <location filename="../qml/MainWindow.qml" line="946"/>
         <source>Device: %1. Switch device, %n new on the others</source>
         <translation>
             <numerusform>Dispositivo: %1. Trocar de dispositivo, %n novo nos outros</numerusform>
@@ -9985,27 +10093,27 @@ O que precisa
         </translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="945"/>
+        <location filename="../qml/MainWindow.qml" line="947"/>
         <source>Device: %1. Switch device</source>
         <translation>Dispositivo: %1. Trocar de dispositivo</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1658"/>
+        <location filename="../qml/MainWindow.qml" line="1674"/>
         <source>%1 wants to view this PC&apos;s screen.</source>
         <translation>%1 quer ver a tela deste PC.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1704"/>
+        <location filename="../qml/MainWindow.qml" line="1720"/>
         <source>Play this PC&apos;s sound on %1?</source>
         <translation>Tocar o som deste PC em %1?</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1711"/>
+        <location filename="../qml/MainWindow.qml" line="1727"/>
         <source>%1 asked to play everything this PC plays, calls included, on itself.</source>
         <translation>%1 pediu para tocar nele tudo o que este PC toca, inclusive chamadas.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1115"/>
+        <location filename="../qml/MainWindow.qml" line="1117"/>
         <source>Notifications</source>
         <translation>Notificações</translation>
     </message>
@@ -12428,6 +12536,49 @@ O que precisa
     </message>
 </context>
 <context>
+    <name>PairSheet</name>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="28"/>
+        <source>Pair with another PC</source>
+        <translation>Emparelhar com outro PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="34"/>
+        <source>Send this to the other PC, or show the code for it to scan. It works from another network; a scan only works on this one.</source>
+        <translation>Envie isto ao outro PC ou mostre o código para ele escanear. Funciona de outra rede; escanear só nesta.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <source>Starting…</source>
+        <translation>Iniciando…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="97"/>
+        <source>Pairing QR code</source>
+        <translation>Código QR de emparelhamento</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
+        <source>Refreshes in %1 s</source>
+        <translation>Atualiza em %1 s</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="114"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
     <name>PairingPanel</name>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="83"/>
@@ -12610,6 +12761,89 @@ O que precisa
         <location filename="rust_strings.h" line="735"/>
         <source>Can&apos;t find the player&apos;s window. Play the video on this PC again, then turn on Play on phone.</source>
         <translation>Não foi possível encontrar a janela do player. Reproduza o vídeo neste PC de novo e ative Reproduzir no celular.</translation>
+    </message>
+</context>
+<context>
+    <name>PcsPage</name>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="72"/>
+        <source>Your PCs</source>
+        <translation>Seus PCs</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="80"/>
+        <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
+        <translation>Nenhum PC emparelhado ainda. Adicione um abaixo; depois cada um pode controlar a tela e o mouse do outro.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="121"/>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="122"/>
+        <source>Not connected</source>
+        <translation>Não conectado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="129"/>
+        <source>Control</source>
+        <translation>Controlar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="144"/>
+        <source>Add a PC</source>
+        <translation>Adicionar um PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="160"/>
+        <source>Send this PC&apos;s ID to the other one, and paste it there. Both ways work the same.</source>
+        <translation>Envie o ID deste PC ao outro e cole lá. Os dois caminhos funcionam igual.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="167"/>
+        <source>This PC&apos;s ID</source>
+        <translation>ID deste PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="188"/>
+        <source>Starting…</source>
+        <translation>Iniciando…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="211"/>
+        <source>On the other PC, open this page and paste the ID into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
+        <translation>No outro PC, abra esta página e cole o ID em "Adicionar por ID". Os dois PCs mostram um código de 6 dígitos para comparar, como ao emparelhar um telefone próximo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="218"/>
+        <source>Add by ID…</source>
+        <translation>Adicionar por ID…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="235"/>
+        <source>Or scan a code</source>
+        <translation>Ou escaneie um código</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="240"/>
+        <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
+        <translation>Só funciona quando os dois PCs estão na mesma rede. Mostre o código aqui e escaneie lá, ou o contrário.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="246"/>
+        <source>Show pairing code</source>
+        <translation>Mostrar código de emparelhamento</translation>
     </message>
 </context>
 <context>
@@ -15309,7 +15543,7 @@ O que precisa
     <message>
         <location filename="../qml/components/RelaySheet.qml" line="98"/>
         <source>Turn on Connect over mobile data to use your enabled relays again.</source>
-        <translation>Ative "Conectar por dados móveis" para voltar a usar os retransmissores habilitados.</translation>
+        <translation>Ative &quot;Conectar por dados móveis&quot; para voltar a usar os retransmissores habilitados.</translation>
     </message>
     <message>
         <location filename="../qml/components/RelaySheet.qml" line="104"/>
@@ -21603,7 +21837,7 @@ O que precisa
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="886"/>
         <source>Pairing and transfers go straight between your devices, or through a relay that only forwards encrypted packets when Connect over mobile data is on. You can turn that off to stay on your local network, and automatic update checks can be turned off in Settings.</source>
-        <translation>O emparelhamento e as transferências vão direto entre seus aparelhos, ou por um retransmissor que só encaminha pacotes criptografados quando "Conectar por dados móveis" está ativado. Desative isso para ficar na rede local, e as verificações automáticas de atualização podem ser desativadas em Configurações.</translation>
+        <translation>O emparelhamento e as transferências vão direto entre seus aparelhos, ou por um retransmissor que só encaminha pacotes criptografados quando &quot;Conectar por dados móveis&quot; está ativado. Desative isso para ficar na rede local, e as verificações automáticas de atualização podem ser desativadas em Configurações.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1484"/>

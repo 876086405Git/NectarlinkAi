@@ -2,6 +2,99 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr_TR" sourcelanguage="en_US">
 <context>
+    <name>AddByIdSheet</name>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="40"/>
+        <source>Add a PC by ID</source>
+        <translation>Kimlikle bilgisayar ekle</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
+        <source>Paste the ID the other PC shows. It starts with nectarlink://pair.</source>
+        <translation>Diğer bilgisayarın gösterdiği kimliği yapıştırın. nectarlink://pair ile başlar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="71"/>
+        <source>Pairing ID</source>
+        <translation>Eşleştirme kimliği</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="75"/>
+        <source>nectarlink://pair?…</source>
+        <translation>nectarlink://pair?…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="87"/>
+        <source>Reaching the other PC…</source>
+        <translation>Diğer bilgisayara ulaşılıyor…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="94"/>
+        <source>Make sure both PCs show the same 6-digit code.</source>
+        <translation>İki bilgisayarın da aynı 6 haneli kodu gösterdiğinden emin olun.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="107"/>
+        <source>%1 is paired with this PC.</source>
+        <translation>%1 bu bilgisayarla eşleştirildi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="118"/>
+        <source>Couldn&apos;t reach that PC. Check the ID is complete and that both PCs are online.</source>
+        <translation>O bilgisayara ulaşılamadı. Kimliğin tam olduğunu ve iki bilgisayarın da çevrimiçi olduğunu kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="120"/>
+        <source>The codes didn&apos;t match, so nothing was paired.</source>
+        <translation>Kodlar eşleşmedi, bu yüzden hiçbir şey eşleştirilmedi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="122"/>
+        <source>Pairing was declined on one of the PCs.</source>
+        <translation>Eşleştirme bilgisayarlardan birinde reddedildi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="124"/>
+        <source>That PC isn&apos;t ready to pair. Open its Add a PC page, then try again.</source>
+        <translation>O bilgisayar eşleştirmeye hazır değil. Orada "Bilgisayar ekle" sayfasını açıp tekrar deneyin.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="126"/>
+        <source>That ID has expired. Ask the other PC for a new one.</source>
+        <translation>Bu kimliğin süresi doldu. Diğer bilgisayardan yenisini isteyin.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="128"/>
+        <source>Pairing didn&apos;t work.</source>
+        <translation>Eşleştirme başarısız oldu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Done</source>
+        <translation>Bitti</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="156"/>
+        <source>They don&apos;t match</source>
+        <translation>Eşleşmiyor</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="160"/>
+        <source>Codes match</source>
+        <translation>Kodlar eşleşiyor</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="166"/>
+        <source>Pair</source>
+        <translation>Eşleştir</translation>
+    </message>
+</context>
+<context>
     <name>AgentConfirmSheet</name>
     <message>
         <location filename="../qml/components/AgentConfirmSheet.qml" line="19"/>
@@ -4781,7 +4874,7 @@
     <message>
         <location filename="rust_strings.h" line="386"/>
         <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. Weavela connects on such a network once both apps are up to date. Until then, check Connect over mobile data is still on for both, or connect with a USB cable.</source>
-        <translation>%1 kendini %2 adresinde duyuruyor, ancak bu 192.168.x.x gibi özel bir aralıkta değil. Weavela bu tür bir ağa her iki uygulama güncel olduğunda bağlanır. O zamana kadar her iki cihazda "Mobil veriyle bağlan" seçeneğinin hâlâ açık olduğunu kontrol edin veya USB kablosuyla bağlanın.</translation>
+        <translation>%1 kendini %2 adresinde duyuruyor, ancak bu 192.168.x.x gibi özel bir aralıkta değil. Weavela bu tür bir ağa her iki uygulama güncel olduğunda bağlanır. O zamana kadar her iki cihazda &quot;Mobil veriyle bağlan&quot; seçeneğinin hâlâ açık olduğunu kontrol edin veya USB kablosuyla bağlanın.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="419"/>
@@ -6368,7 +6461,7 @@ Every connection uses QUIC with TLS 1.3 and Ed25519 device certificates verified
 Per-device sharing controls
 Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC screen mirroring are turned off by default for each paired device until you turn them on.</source>
         <translation>Uçtan uca şifreli
-Telefonunuz ve bilgisayarınız doğrudan yerel ağınız veya bir USB kablosu üzerinden konuşur. "Mobil veriyle bağlan" başlangıçta açıktır, bu yüzden evden uzaktayken şifreli trafik bir aktarıcı kullanabilir; yerel ağda kalmak için bunu kapatın. Otomatik güncelleme denetimleri GitHub Releases ile iletişim kurar ve Ayarlar › Güncellemeler › Güncellemeleri denetle bölümünden kapatılabilir.
+Telefonunuz ve bilgisayarınız doğrudan yerel ağınız veya bir USB kablosu üzerinden konuşur. &quot;Mobil veriyle bağlan&quot; başlangıçta açıktır, bu yüzden evden uzaktayken şifreli trafik bir aktarıcı kullanabilir; yerel ağda kalmak için bunu kapatın. Otomatik güncelleme denetimleri GitHub Releases ile iletişim kurar ve Ayarlar › Güncellemeler › Güncellemeleri denetle bölümünden kapatılabilir.
 
 Uçtan uca şifreli
 Her bağlantı QUIC, TLS 1.3 ve eşleştirme sırasında doğrulanan Ed25519 cihaz sertifikaları kullanır. Cihaz anahtarları Windows DPAPI ve Android Keystore tarafından korunur.
@@ -9701,7 +9794,7 @@ Neler gerekir
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
         <source>Open Settings › Connection and check Connect over mobile data is on.</source>
-        <translation>Ayarlar › Bağlantı bölümünü açın ve "Mobil veriyle bağlan" seçeneğinin açık olduğunu kontrol edin.</translation>
+        <translation>Ayarlar › Bağlantı bölümünü açın ve &quot;Mobil veriyle bağlan&quot; seçeneğinin açık olduğunu kontrol edin.</translation>
     </message>
     <message>
         <source>Open Settings › Connection and turn on Connect over mobile data.</source>
@@ -9782,178 +9875,193 @@ Neler gerekir
     <name>MainWindow</name>
     <message>
         <location filename="../qml/MainWindow.qml" line="828"/>
-        <location filename="../qml/MainWindow.qml" line="1114"/>
+        <location filename="../qml/MainWindow.qml" line="1116"/>
         <source>Home</source>
         <translation>Ana Sayfa</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="851"/>
-        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1120"/>
         <source>Messages</source>
         <translation>Mesajlar</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="863"/>
-        <location filename="../qml/MainWindow.qml" line="1119"/>
+        <location filename="../qml/MainWindow.qml" line="1121"/>
         <source>Calls</source>
         <translation>Aramalar</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="875"/>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Photos</source>
         <translation>Fotoğraflar</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="886"/>
-        <location filename="../qml/MainWindow.qml" line="1122"/>
+        <location filename="../qml/MainWindow.qml" line="1124"/>
         <source>Apps</source>
         <translation>Uygulamalar</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="897"/>
-        <location filename="../qml/MainWindow.qml" line="1123"/>
+        <location filename="../qml/MainWindow.qml" line="1125"/>
         <source>Deck</source>
         <translation>Deck</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="908"/>
+        <location filename="../qml/MainWindow.qml" line="1238"/>
         <source>Guide</source>
         <translation>Rehber</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="919"/>
-        <location filename="../qml/MainWindow.qml" line="1125"/>
+        <location filename="../qml/MainWindow.qml" line="921"/>
+        <location filename="../qml/MainWindow.qml" line="1128"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1040"/>
+        <location filename="../qml/MainWindow.qml" line="910"/>
+        <source>PC</source>
+        <translation>Bilgisayar</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1042"/>
         <source>Pair a new device</source>
         <translation>Yeni cihaz eşleştir</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1105"/>
+        <location filename="../qml/MainWindow.qml" line="1107"/>
         <source>Back to Home</source>
         <translation>Ana Sayfa&apos;ya dön</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1116"/>
-        <location filename="../qml/MainWindow.qml" line="1245"/>
+        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1260"/>
         <source>Timeline</source>
         <translation>Timeline</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Files</source>
         <translation>Dosyalar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1124"/>
+        <location filename="../qml/MainWindow.qml" line="1126"/>
+        <source>PCs</source>
+        <translation>Bilgisayarlar</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1127"/>
         <source>Features guide</source>
         <translation>Özellik rehberi</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1138"/>
+        <location filename="../qml/MainWindow.qml" line="1141"/>
         <source>Sharing screen with %1</source>
         <translation>Ekran %1 ile paylaşılıyor</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1139"/>
+        <location filename="../qml/MainWindow.qml" line="1142"/>
         <source>Sharing screen</source>
         <translation>Ekran paylaşılıyor</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1216"/>
+        <location filename="../qml/MainWindow.qml" line="1219"/>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1217"/>
+        <location filename="../qml/MainWindow.qml" line="1220"/>
         <source>Stop sharing this PC&apos;s screen</source>
         <translation>Bu bilgisayarın ekranını paylaşmayı durdur</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1233"/>
+        <location filename="../qml/MainWindow.qml" line="1240"/>
+        <source>What each feature needs, and where to find it</source>
+        <translation>Her özelliğin neye ihtiyacı var ve nerede bulunur</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1248"/>
         <source>Commands</source>
         <translation>Komutlar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1235"/>
+        <location filename="../qml/MainWindow.qml" line="1250"/>
         <source>Command palette (%1)</source>
         <translation>Komut paleti (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1236"/>
+        <location filename="../qml/MainWindow.qml" line="1251"/>
         <source>Command palette (Ctrl+K)</source>
         <translation>Komut paleti (Ctrl+K)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1247"/>
+        <location filename="../qml/MainWindow.qml" line="1262"/>
         <source>Files, clips, links, photos, recordings and sessions</source>
         <translation>Dosyalar, panodan öğeler, bağlantılar, fotoğraflar, kayıtlar ve oturumlar</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1261"/>
+        <location filename="../qml/MainWindow.qml" line="1276"/>
         <source>Customize</source>
         <translation>Özelleştir</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1262"/>
+        <location filename="../qml/MainWindow.qml" line="1277"/>
         <source>Customize Home (Ctrl+E)</source>
         <translation>Ana Sayfa&apos;yı özelleştir (Ctrl+E)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1274"/>
+        <location filename="../qml/MainWindow.qml" line="1289"/>
         <source>Refresh</source>
         <translation>Yenile</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1295"/>
+        <location filename="../qml/MainWindow.qml" line="1310"/>
         <source>What&apos;s new</source>
         <translation>Yenilikler</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1117"/>
+        <location filename="../qml/MainWindow.qml" line="1119"/>
         <source>Chat with %1</source>
         <translation>%1 ile sohbet</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1571"/>
+        <location filename="../qml/MainWindow.qml" line="1587"/>
         <source>%1 is ringing this PC</source>
         <translation>%1 bu bilgisayarı çaldırıyor</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1577"/>
+        <location filename="../qml/MainWindow.qml" line="1593"/>
         <source>Stop ringing</source>
         <translation>Çalmayı durdur</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1603"/>
+        <location filename="../qml/MainWindow.qml" line="1619"/>
         <source>Allow %1 to control this PC?</source>
         <translation>%1 bu bilgisayarı kontrol edebilsin mi?</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1610"/>
+        <location filename="../qml/MainWindow.qml" line="1626"/>
         <source>%1 wants to use this PC&apos;s mouse and keyboard. You can change this in Settings.</source>
         <translation>%1 bu bilgisayarın faresini ve klavyesini kullanmak istiyor. Bunu Ayarlar&apos;dan değiştirebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1620"/>
-        <location filename="../qml/MainWindow.qml" line="1668"/>
-        <location filename="../qml/MainWindow.qml" line="1721"/>
+        <location filename="../qml/MainWindow.qml" line="1636"/>
+        <location filename="../qml/MainWindow.qml" line="1684"/>
+        <location filename="../qml/MainWindow.qml" line="1737"/>
         <source>Not now</source>
         <translation>Şimdi değil</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1624"/>
-        <location filename="../qml/MainWindow.qml" line="1673"/>
-        <location filename="../qml/MainWindow.qml" line="1726"/>
+        <location filename="../qml/MainWindow.qml" line="1640"/>
+        <location filename="../qml/MainWindow.qml" line="1689"/>
+        <location filename="../qml/MainWindow.qml" line="1742"/>
         <source>Allow</source>
         <translation>İzin ver</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1651"/>
+        <location filename="../qml/MainWindow.qml" line="1667"/>
         <source>Allow %1 to view this PC&apos;s screen?</source>
         <translation>%1 bu bilgisayarın ekranını görüntüleyebilsin mi?</translation>
     </message>
@@ -9962,55 +10070,55 @@ Neler gerekir
         <translation type="vanished">%1 bu bilgisayarın ekranını görüntülemek istiyor. Kontrol için Ayarlar&apos;da Uzaktan fare, klavye ve Deck gerekir.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1677"/>
-        <location filename="../qml/MainWindow.qml" line="1730"/>
+        <location filename="../qml/MainWindow.qml" line="1693"/>
+        <location filename="../qml/MainWindow.qml" line="1746"/>
         <source>Allow for this device</source>
         <translation>Bu cihaz için izin ver</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1759"/>
+        <location filename="../qml/MainWindow.qml" line="1775"/>
         <source>Photo ready on clipboard</source>
         <translation>Fotoğraf panoda hazır</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1776"/>
+        <location filename="../qml/MainWindow.qml" line="1792"/>
         <source>Keep on clipboard</source>
         <translation>Panoda tut</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1780"/>
+        <location filename="../qml/MainWindow.qml" line="1796"/>
         <source>Paste into active window</source>
         <translation>Etkin pencereye yapıştır</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/MainWindow.qml" line="944"/>
+        <location filename="../qml/MainWindow.qml" line="946"/>
         <source>Device: %1. Switch device, %n new on the others</source>
         <translation>
             <numerusform>Cihaz: %1. Cihaz değiştir, diğerlerinde %n yeni</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="945"/>
+        <location filename="../qml/MainWindow.qml" line="947"/>
         <source>Device: %1. Switch device</source>
         <translation>Cihaz: %1. Cihaz değiştir</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1658"/>
+        <location filename="../qml/MainWindow.qml" line="1674"/>
         <source>%1 wants to view this PC&apos;s screen.</source>
         <translation>%1 bu bilgisayarın ekranını görmek istiyor.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1704"/>
+        <location filename="../qml/MainWindow.qml" line="1720"/>
         <source>Play this PC&apos;s sound on %1?</source>
         <translation>Bu bilgisayarın sesi %1 üzerinde çalınsın mı?</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1711"/>
+        <location filename="../qml/MainWindow.qml" line="1727"/>
         <source>%1 asked to play everything this PC plays, calls included, on itself.</source>
         <translation>%1, bu bilgisayarın çaldığı her şeyi, aramalar dahil, kendisinde çalmak istiyor.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1115"/>
+        <location filename="../qml/MainWindow.qml" line="1117"/>
         <source>Notifications</source>
         <translation>Bildirimler</translation>
     </message>
@@ -12426,6 +12534,49 @@ Neler gerekir
     </message>
 </context>
 <context>
+    <name>PairSheet</name>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="28"/>
+        <source>Pair with another PC</source>
+        <translation>Başka bir bilgisayarla eşleştir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="34"/>
+        <source>Send this to the other PC, or show the code for it to scan. It works from another network; a scan only works on this one.</source>
+        <translation>Bunu diğer bilgisayara gönderin ya da taranması için kodu gösterin. Başka bir ağdan çalışır; tarama yalnızca bu ağda.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <source>Starting…</source>
+        <translation>Başlatılıyor…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copied</source>
+        <translation>Kopyalandı</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copy</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="97"/>
+        <source>Pairing QR code</source>
+        <translation>Eşleştirme QR kodu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
+        <source>Refreshes in %1 s</source>
+        <translation>%1 sn sonra yenilenir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="114"/>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+</context>
+<context>
     <name>PairingPanel</name>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="83"/>
@@ -12608,6 +12759,89 @@ Neler gerekir
         <location filename="rust_strings.h" line="735"/>
         <source>Can&apos;t find the player&apos;s window. Play the video on this PC again, then turn on Play on phone.</source>
         <translation>Oynatıcının penceresi bulunamıyor. Videoyu bu bilgisayarda yeniden oynatın, ardından Telefonda oynat&apos;ı açın.</translation>
+    </message>
+</context>
+<context>
+    <name>PcsPage</name>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="72"/>
+        <source>Your PCs</source>
+        <translation>Bilgisayarlarınız</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="80"/>
+        <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
+        <translation>Henüz eşleştirilmiş bilgisayar yok. Aşağıdan bir tane ekleyin; sonra her biri diğerinin ekranını ve faresini denetleyebilir.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="121"/>
+        <source>Connected</source>
+        <translation>Bağlı</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="122"/>
+        <source>Not connected</source>
+        <translation>Bağlı değil</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="129"/>
+        <source>Control</source>
+        <translation>Denetle</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="144"/>
+        <source>Add a PC</source>
+        <translation>Bilgisayar ekle</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="160"/>
+        <source>Send this PC&apos;s ID to the other one, and paste it there. Both ways work the same.</source>
+        <translation>Bu bilgisayarın kimliğini diğerine gönderin ve orada yapıştırın. İki yol da aynı şekilde çalışır.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="167"/>
+        <source>This PC&apos;s ID</source>
+        <translation>Bu bilgisayarın kimliği</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="188"/>
+        <source>Starting…</source>
+        <translation>Başlatılıyor…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copied</source>
+        <translation>Kopyalandı</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copy</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="211"/>
+        <source>On the other PC, open this page and paste the ID into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
+        <translation>Diğer bilgisayarda bu sayfayı açın ve kimliği "Kimlikle ekle" alanına yapıştırın. İki bilgisayar da karşılaştırmak için 6 haneli bir kod gösterir; yakındaki bir telefonu eşleştirmekle aynı.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="218"/>
+        <source>Add by ID…</source>
+        <translation>Kimlikle ekle…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="235"/>
+        <source>Or scan a code</source>
+        <translation>Veya kod tarayın</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="240"/>
+        <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
+        <translation>Yalnızca iki bilgisayar aynı ağdayken çalışır. Kodu burada gösterip orada tarayın, ya da tersini yapın.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="246"/>
+        <source>Show pairing code</source>
+        <translation>Eşleştirme kodunu göster</translation>
     </message>
 </context>
 <context>
@@ -15304,7 +15538,7 @@ Neler gerekir
     <message>
         <location filename="../qml/components/RelaySheet.qml" line="98"/>
         <source>Turn on Connect over mobile data to use your enabled relays again.</source>
-        <translation>Etkinleştirdiğiniz aktarıcıları yeniden kullanmak için "Mobil veriyle bağlan" seçeneğini açın.</translation>
+        <translation>Etkinleştirdiğiniz aktarıcıları yeniden kullanmak için &quot;Mobil veriyle bağlan&quot; seçeneğini açın.</translation>
     </message>
     <message>
         <location filename="../qml/components/RelaySheet.qml" line="104"/>
@@ -21617,7 +21851,7 @@ Neler gerekir
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="886"/>
         <source>Pairing and transfers go straight between your devices, or through a relay that only forwards encrypted packets when Connect over mobile data is on. You can turn that off to stay on your local network, and automatic update checks can be turned off in Settings.</source>
-        <translation>Eşleştirme ve aktarımlar doğrudan cihazlarınız arasında ya da "Mobil veriyle bağlan" açıkken yalnızca şifreli paketleri ileten bir aktarıcı üzerinden yapılır. Yerel ağda kalmak için bunu kapatabilirsiniz; otomatik güncelleme denetimleri Ayarlar’dan kapatılabilir.</translation>
+        <translation>Eşleştirme ve aktarımlar doğrudan cihazlarınız arasında ya da &quot;Mobil veriyle bağlan&quot; açıkken yalnızca şifreli paketleri ileten bir aktarıcı üzerinden yapılır. Yerel ağda kalmak için bunu kapatabilirsiniz; otomatik güncelleme denetimleri Ayarlar’dan kapatılabilir.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1484"/>

@@ -2,6 +2,99 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW" sourcelanguage="en">
 <context>
+    <name>AddByIdSheet</name>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="40"/>
+        <source>Add a PC by ID</source>
+        <translation>用 ID 新增電腦</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
+        <source>Paste the ID the other PC shows. It starts with nectarlink://pair.</source>
+        <translation>貼上對方電腦顯示的 ID，它以 nectarlink://pair 開頭。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="71"/>
+        <source>Pairing ID</source>
+        <translation>配對 ID</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="75"/>
+        <source>nectarlink://pair?…</source>
+        <translation>nectarlink://pair?…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="87"/>
+        <source>Reaching the other PC…</source>
+        <translation>正在連線對方電腦…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="94"/>
+        <source>Make sure both PCs show the same 6-digit code.</source>
+        <translation>請確認兩台電腦顯示的 6 位數字一致。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="107"/>
+        <source>%1 is paired with this PC.</source>
+        <translation>%1 已與此電腦配對。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="118"/>
+        <source>Couldn&apos;t reach that PC. Check the ID is complete and that both PCs are online.</source>
+        <translation>連不上那台電腦。請檢查 ID 是否完整，以及兩台電腦是否都在線上。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="120"/>
+        <source>The codes didn&apos;t match, so nothing was paired.</source>
+        <translation>兩邊數字不一致，未完成配對。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="122"/>
+        <source>Pairing was declined on one of the PCs.</source>
+        <translation>其中一台電腦取消了配對。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="124"/>
+        <source>That PC isn&apos;t ready to pair. Open its Add a PC page, then try again.</source>
+        <translation>那台電腦還沒準備好配對。請先在它上面開啟「新增電腦」頁面，再試一次。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="126"/>
+        <source>That ID has expired. Ask the other PC for a new one.</source>
+        <translation>這個 ID 已過期，請向對方電腦索取新的。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="128"/>
+        <source>Pairing didn&apos;t work.</source>
+        <translation>配對沒有成功。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="156"/>
+        <source>They don&apos;t match</source>
+        <translation>數字不一致</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="160"/>
+        <source>Codes match</source>
+        <translation>數字一致</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="166"/>
+        <source>Pair</source>
+        <translation>配對</translation>
+    </message>
+</context>
+<context>
     <name>AgentConfirmSheet</name>
     <message>
         <location filename="../qml/components/AgentConfirmSheet.qml" line="19"/>
@@ -9786,178 +9879,193 @@ What it needs
     <name>MainWindow</name>
     <message>
         <location filename="../qml/MainWindow.qml" line="828"/>
-        <location filename="../qml/MainWindow.qml" line="1114"/>
+        <location filename="../qml/MainWindow.qml" line="1116"/>
         <source>Home</source>
         <translation>首頁</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="851"/>
-        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1120"/>
         <source>Messages</source>
         <translation>訊息</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="863"/>
-        <location filename="../qml/MainWindow.qml" line="1119"/>
+        <location filename="../qml/MainWindow.qml" line="1121"/>
         <source>Calls</source>
         <translation>通話</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="875"/>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Photos</source>
         <translation>照片</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="886"/>
-        <location filename="../qml/MainWindow.qml" line="1122"/>
+        <location filename="../qml/MainWindow.qml" line="1124"/>
         <source>Apps</source>
         <translation>應用程式</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="897"/>
-        <location filename="../qml/MainWindow.qml" line="1123"/>
+        <location filename="../qml/MainWindow.qml" line="1125"/>
         <source>Deck</source>
         <translation>Deck</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="908"/>
+        <location filename="../qml/MainWindow.qml" line="1238"/>
         <source>Guide</source>
         <translation>指南</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="919"/>
-        <location filename="../qml/MainWindow.qml" line="1125"/>
+        <location filename="../qml/MainWindow.qml" line="921"/>
+        <location filename="../qml/MainWindow.qml" line="1128"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1040"/>
+        <location filename="../qml/MainWindow.qml" line="910"/>
+        <source>PC</source>
+        <translation>電腦</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1042"/>
         <source>Pair a new device</source>
         <translation>配對新的裝置</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1105"/>
+        <location filename="../qml/MainWindow.qml" line="1107"/>
         <source>Back to Home</source>
         <translation>返回首頁</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1116"/>
-        <location filename="../qml/MainWindow.qml" line="1245"/>
+        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1260"/>
         <source>Timeline</source>
         <translation>Timeline</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Files</source>
         <translation>檔案</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1124"/>
+        <location filename="../qml/MainWindow.qml" line="1126"/>
+        <source>PCs</source>
+        <translation>電腦</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1127"/>
         <source>Features guide</source>
         <translation>功能指南</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1138"/>
+        <location filename="../qml/MainWindow.qml" line="1141"/>
         <source>Sharing screen with %1</source>
         <translation>正在與 %1 分享螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1139"/>
+        <location filename="../qml/MainWindow.qml" line="1142"/>
         <source>Sharing screen</source>
         <translation>正在分享螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1216"/>
+        <location filename="../qml/MainWindow.qml" line="1219"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1217"/>
+        <location filename="../qml/MainWindow.qml" line="1220"/>
         <source>Stop sharing this PC&apos;s screen</source>
         <translation>停止分享本機螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1233"/>
+        <location filename="../qml/MainWindow.qml" line="1240"/>
+        <source>What each feature needs, and where to find it</source>
+        <translation>每項功能需要什麼，以及在哪裡找到它</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1248"/>
         <source>Commands</source>
         <translation>指令</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1235"/>
+        <location filename="../qml/MainWindow.qml" line="1250"/>
         <source>Command palette (%1)</source>
         <translation>指令面板（%1）</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1236"/>
+        <location filename="../qml/MainWindow.qml" line="1251"/>
         <source>Command palette (Ctrl+K)</source>
         <translation>指令面板（Ctrl+K）</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1247"/>
+        <location filename="../qml/MainWindow.qml" line="1262"/>
         <source>Files, clips, links, photos, recordings and sessions</source>
         <translation>檔案、剪貼內容、連結、照片、錄製和對話</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1261"/>
+        <location filename="../qml/MainWindow.qml" line="1276"/>
         <source>Customize</source>
         <translation>自訂</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1262"/>
+        <location filename="../qml/MainWindow.qml" line="1277"/>
         <source>Customize Home (Ctrl+E)</source>
         <translation>自訂首頁 (Ctrl+E)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1274"/>
+        <location filename="../qml/MainWindow.qml" line="1289"/>
         <source>Refresh</source>
         <translation>重新整理</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1295"/>
+        <location filename="../qml/MainWindow.qml" line="1310"/>
         <source>What&apos;s new</source>
         <translation>新功能</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1117"/>
+        <location filename="../qml/MainWindow.qml" line="1119"/>
         <source>Chat with %1</source>
         <translation>與 %1 聊天</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1571"/>
+        <location filename="../qml/MainWindow.qml" line="1587"/>
         <source>%1 is ringing this PC</source>
         <translation>%1 正在讓本機響鈴</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1577"/>
+        <location filename="../qml/MainWindow.qml" line="1593"/>
         <source>Stop ringing</source>
         <translation>停止響鈴</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1603"/>
+        <location filename="../qml/MainWindow.qml" line="1619"/>
         <source>Allow %1 to control this PC?</source>
         <translation>允許 %1 控制本機嗎？</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1610"/>
+        <location filename="../qml/MainWindow.qml" line="1626"/>
         <source>%1 wants to use this PC&apos;s mouse and keyboard. You can change this in Settings.</source>
         <translation>%1 想要使用本機的滑鼠和鍵盤。你可以在設定中更改。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1620"/>
-        <location filename="../qml/MainWindow.qml" line="1668"/>
-        <location filename="../qml/MainWindow.qml" line="1721"/>
+        <location filename="../qml/MainWindow.qml" line="1636"/>
+        <location filename="../qml/MainWindow.qml" line="1684"/>
+        <location filename="../qml/MainWindow.qml" line="1737"/>
         <source>Not now</source>
         <translation>稍後再說</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1624"/>
-        <location filename="../qml/MainWindow.qml" line="1673"/>
-        <location filename="../qml/MainWindow.qml" line="1726"/>
+        <location filename="../qml/MainWindow.qml" line="1640"/>
+        <location filename="../qml/MainWindow.qml" line="1689"/>
+        <location filename="../qml/MainWindow.qml" line="1742"/>
         <source>Allow</source>
         <translation>允許</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1651"/>
+        <location filename="../qml/MainWindow.qml" line="1667"/>
         <source>Allow %1 to view this PC&apos;s screen?</source>
         <translation>允許 %1 檢視本機螢幕嗎？</translation>
     </message>
@@ -9966,55 +10074,55 @@ What it needs
         <translation type="vanished">%1 想要檢視本機螢幕。如需控制，請在設定中開啟遠端滑鼠、鍵盤與 Deck。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1677"/>
-        <location filename="../qml/MainWindow.qml" line="1730"/>
+        <location filename="../qml/MainWindow.qml" line="1693"/>
+        <location filename="../qml/MainWindow.qml" line="1746"/>
         <source>Allow for this device</source>
         <translation>允許此裝置</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1759"/>
+        <location filename="../qml/MainWindow.qml" line="1775"/>
         <source>Photo ready on clipboard</source>
         <translation>照片已複製到剪貼簿</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1776"/>
+        <location filename="../qml/MainWindow.qml" line="1792"/>
         <source>Keep on clipboard</source>
         <translation>保留在剪貼簿</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1780"/>
+        <location filename="../qml/MainWindow.qml" line="1796"/>
         <source>Paste into active window</source>
         <translation>貼上到目前視窗</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/MainWindow.qml" line="944"/>
+        <location filename="../qml/MainWindow.qml" line="946"/>
         <source>Device: %1. Switch device, %n new on the others</source>
         <translation>
             <numerusform>裝置：%1。切換裝置，其他裝置上有 %n 則新內容</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="945"/>
+        <location filename="../qml/MainWindow.qml" line="947"/>
         <source>Device: %1. Switch device</source>
         <translation>裝置：%1。切換裝置</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1658"/>
+        <location filename="../qml/MainWindow.qml" line="1674"/>
         <source>%1 wants to view this PC&apos;s screen.</source>
         <translation>%1 想要檢視本機畫面。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1704"/>
+        <location filename="../qml/MainWindow.qml" line="1720"/>
         <source>Play this PC&apos;s sound on %1?</source>
         <translation>在 %1 上播放這台電腦的聲音？</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1711"/>
+        <location filename="../qml/MainWindow.qml" line="1727"/>
         <source>%1 asked to play everything this PC plays, calls included, on itself.</source>
         <translation>%1 請求在自身播放這台電腦播放的所有聲音，包括通話。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1115"/>
+        <location filename="../qml/MainWindow.qml" line="1117"/>
         <source>Notifications</source>
         <translation>通知</translation>
     </message>
@@ -12430,6 +12538,49 @@ What it needs
     </message>
 </context>
 <context>
+    <name>PairSheet</name>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="28"/>
+        <source>Pair with another PC</source>
+        <translation>與另一台電腦配對</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="34"/>
+        <source>Send this to the other PC, or show the code for it to scan. It works from another network; a scan only works on this one.</source>
+        <translation>把這段傳給對方電腦，或讓對方掃描二維碼。跨網路可用；掃碼僅在同一個網路下有效。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <source>Starting…</source>
+        <translation>正在啟動…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copied</source>
+        <translation>已複製</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copy</source>
+        <translation>複製</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="97"/>
+        <source>Pairing QR code</source>
+        <translation>配對二維碼</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
+        <source>Refreshes in %1 s</source>
+        <translation>%1 秒後重新整理</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="114"/>
+        <source>Close</source>
+        <translation>關閉</translation>
+    </message>
+</context>
+<context>
     <name>PairingPanel</name>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="83"/>
@@ -12612,6 +12763,89 @@ What it needs
         <location filename="rust_strings.h" line="735"/>
         <source>Can&apos;t find the player&apos;s window. Play the video on this PC again, then turn on Play on phone.</source>
         <translation>找不到播放器的視窗。請在此電腦上重新播放影片，然後開啟「在手機上播放」。</translation>
+    </message>
+</context>
+<context>
+    <name>PcsPage</name>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="72"/>
+        <source>Your PCs</source>
+        <translation>你的電腦</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="80"/>
+        <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
+        <translation>還沒有配對任何電腦。在下面新增一台，之後兩台可以互相控制螢幕和滑鼠。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="121"/>
+        <source>Connected</source>
+        <translation>已連線</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="122"/>
+        <source>Not connected</source>
+        <translation>未連線</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="129"/>
+        <source>Control</source>
+        <translation>控制</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="144"/>
+        <source>Add a PC</source>
+        <translation>新增電腦</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="160"/>
+        <source>Send this PC&apos;s ID to the other one, and paste it there. Both ways work the same.</source>
+        <translation>把這台電腦的 ID 傳給對方，貼到它那邊。兩邊操作一樣。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="167"/>
+        <source>This PC&apos;s ID</source>
+        <translation>本機 ID</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="188"/>
+        <source>Starting…</source>
+        <translation>正在啟動…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copied</source>
+        <translation>已複製</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copy</source>
+        <translation>複製</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="211"/>
+        <source>On the other PC, open this page and paste the ID into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
+        <translation>在對方電腦上開啟這個頁面，把 ID 貼到「用 ID 新增」裡。兩台電腦會各自顯示一個 6 位數字，核對一致即可——和手機附近配對一樣。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="218"/>
+        <source>Add by ID…</source>
+        <translation>用 ID 新增…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="235"/>
+        <source>Or scan a code</source>
+        <translation>或掃碼配對</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="240"/>
+        <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
+        <translation>僅在兩台電腦處於同一網路時有效。在這裡顯示二維碼，用那邊掃描；反過來也行。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="246"/>
+        <source>Show pairing code</source>
+        <translation>顯示配對二維碼</translation>
     </message>
 </context>
 <context>

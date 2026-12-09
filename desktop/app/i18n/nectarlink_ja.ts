@@ -2,6 +2,99 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja_JP" sourcelanguage="en_US">
 <context>
+    <name>AddByIdSheet</name>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="40"/>
+        <source>Add a PC by ID</source>
+        <translation>ID で PC を追加</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
+        <source>Paste the ID the other PC shows. It starts with nectarlink://pair.</source>
+        <translation>相手の PC に表示されている ID を貼り付けます。nectarlink://pair で始まります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="71"/>
+        <source>Pairing ID</source>
+        <translation>ペアリング ID</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="75"/>
+        <source>nectarlink://pair?…</source>
+        <translation>nectarlink://pair?…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="87"/>
+        <source>Reaching the other PC…</source>
+        <translation>相手の PC に接続しています…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="94"/>
+        <source>Make sure both PCs show the same 6-digit code.</source>
+        <translation>両方の PC に同じ 6 桁のコードが表示されていることを確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="107"/>
+        <source>%1 is paired with this PC.</source>
+        <translation>%1 はこの PC とペアリング済みです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="118"/>
+        <source>Couldn&apos;t reach that PC. Check the ID is complete and that both PCs are online.</source>
+        <translation>その PC に接続できませんでした。ID が完全か、両方の PC がオンラインかを確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="120"/>
+        <source>The codes didn&apos;t match, so nothing was paired.</source>
+        <translation>コードが一致しなかったため、ペアリングされませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="122"/>
+        <source>Pairing was declined on one of the PCs.</source>
+        <translation>いずれかの PC でペアリングが拒否されました。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="124"/>
+        <source>That PC isn&apos;t ready to pair. Open its Add a PC page, then try again.</source>
+        <translation>その PC はペアリングの準備ができていません。そちらで「PC を追加」ページを開いてから、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="126"/>
+        <source>That ID has expired. Ask the other PC for a new one.</source>
+        <translation>その ID は期限切れです。相手の PC から新しい ID をもらってください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="128"/>
+        <source>Pairing didn&apos;t work.</source>
+        <translation>ペアリングできませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Done</source>
+        <translation>完了</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="156"/>
+        <source>They don&apos;t match</source>
+        <translation>一致しません</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="160"/>
+        <source>Codes match</source>
+        <translation>コードが一致</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="166"/>
+        <source>Pair</source>
+        <translation>ペアリング</translation>
+    </message>
+</context>
+<context>
     <name>AgentConfirmSheet</name>
     <message>
         <location filename="../qml/components/AgentConfirmSheet.qml" line="19"/>
@@ -9750,178 +9843,193 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <name>MainWindow</name>
     <message>
         <location filename="../qml/MainWindow.qml" line="828"/>
-        <location filename="../qml/MainWindow.qml" line="1114"/>
+        <location filename="../qml/MainWindow.qml" line="1116"/>
         <source>Home</source>
         <translation>ホーム</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="851"/>
-        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1120"/>
         <source>Messages</source>
         <translation>メッセージ</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="863"/>
-        <location filename="../qml/MainWindow.qml" line="1119"/>
+        <location filename="../qml/MainWindow.qml" line="1121"/>
         <source>Calls</source>
         <translation>通話</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="875"/>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Photos</source>
         <translation>写真</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="886"/>
-        <location filename="../qml/MainWindow.qml" line="1122"/>
+        <location filename="../qml/MainWindow.qml" line="1124"/>
         <source>Apps</source>
         <translation>アプリ</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="897"/>
-        <location filename="../qml/MainWindow.qml" line="1123"/>
+        <location filename="../qml/MainWindow.qml" line="1125"/>
         <source>Deck</source>
         <translation>Deck</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="908"/>
+        <location filename="../qml/MainWindow.qml" line="1238"/>
         <source>Guide</source>
         <translation>ガイド</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="919"/>
-        <location filename="../qml/MainWindow.qml" line="1125"/>
+        <location filename="../qml/MainWindow.qml" line="921"/>
+        <location filename="../qml/MainWindow.qml" line="1128"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1040"/>
+        <location filename="../qml/MainWindow.qml" line="910"/>
+        <source>PC</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1042"/>
         <source>Pair a new device</source>
         <translation>新しいデバイスをペアリングする</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1105"/>
+        <location filename="../qml/MainWindow.qml" line="1107"/>
         <source>Back to Home</source>
         <translation>ホームに戻る</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1116"/>
-        <location filename="../qml/MainWindow.qml" line="1245"/>
+        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1260"/>
         <source>Timeline</source>
         <translation>Timeline</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Files</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1124"/>
+        <location filename="../qml/MainWindow.qml" line="1126"/>
+        <source>PCs</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1127"/>
         <source>Features guide</source>
         <translation>機能ガイド</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1138"/>
+        <location filename="../qml/MainWindow.qml" line="1141"/>
         <source>Sharing screen with %1</source>
         <translation>%1と画面を共有</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1139"/>
+        <location filename="../qml/MainWindow.qml" line="1142"/>
         <source>Sharing screen</source>
         <translation>画面共有</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1216"/>
+        <location filename="../qml/MainWindow.qml" line="1219"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1217"/>
+        <location filename="../qml/MainWindow.qml" line="1220"/>
         <source>Stop sharing this PC&apos;s screen</source>
         <translation>このPCの画面共有を停止する</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1233"/>
+        <location filename="../qml/MainWindow.qml" line="1240"/>
+        <source>What each feature needs, and where to find it</source>
+        <translation>各機能に何が必要か、どこにあるか</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1248"/>
         <source>Commands</source>
         <translation>コマンド</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1235"/>
+        <location filename="../qml/MainWindow.qml" line="1250"/>
         <source>Command palette (%1)</source>
         <translation>コマンドパレット (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1236"/>
+        <location filename="../qml/MainWindow.qml" line="1251"/>
         <source>Command palette (Ctrl+K)</source>
         <translation>コマンドパレット (Ctrl+K)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1247"/>
+        <location filename="../qml/MainWindow.qml" line="1262"/>
         <source>Files, clips, links, photos, recordings and sessions</source>
         <translation>ファイル、クリップ、リンク、写真、録音、セッション</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1261"/>
+        <location filename="../qml/MainWindow.qml" line="1276"/>
         <source>Customize</source>
         <translation>カスタマイズ</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1262"/>
+        <location filename="../qml/MainWindow.qml" line="1277"/>
         <source>Customize Home (Ctrl+E)</source>
         <translation>ホームをカスタマイズ (Ctrl+E)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1274"/>
+        <location filename="../qml/MainWindow.qml" line="1289"/>
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1295"/>
+        <location filename="../qml/MainWindow.qml" line="1310"/>
         <source>What&apos;s new</source>
         <translation>新機能</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1117"/>
+        <location filename="../qml/MainWindow.qml" line="1119"/>
         <source>Chat with %1</source>
         <translation>%1 とのチャット</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1571"/>
+        <location filename="../qml/MainWindow.qml" line="1587"/>
         <source>%1 is ringing this PC</source>
         <translation>%1 がこの PC を鳴らしています</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1577"/>
+        <location filename="../qml/MainWindow.qml" line="1593"/>
         <source>Stop ringing</source>
         <translation>鳴り止ませる</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1603"/>
+        <location filename="../qml/MainWindow.qml" line="1619"/>
         <source>Allow %1 to control this PC?</source>
         <translation>%1 にこの PC の操作を許可しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1610"/>
+        <location filename="../qml/MainWindow.qml" line="1626"/>
         <source>%1 wants to use this PC&apos;s mouse and keyboard. You can change this in Settings.</source>
         <translation>%1 はこの PC のマウスとキーボードを使用しようとしています。設定で変更できます。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1620"/>
-        <location filename="../qml/MainWindow.qml" line="1668"/>
-        <location filename="../qml/MainWindow.qml" line="1721"/>
+        <location filename="../qml/MainWindow.qml" line="1636"/>
+        <location filename="../qml/MainWindow.qml" line="1684"/>
+        <location filename="../qml/MainWindow.qml" line="1737"/>
         <source>Not now</source>
         <translation>今はしない</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1624"/>
-        <location filename="../qml/MainWindow.qml" line="1673"/>
-        <location filename="../qml/MainWindow.qml" line="1726"/>
+        <location filename="../qml/MainWindow.qml" line="1640"/>
+        <location filename="../qml/MainWindow.qml" line="1689"/>
+        <location filename="../qml/MainWindow.qml" line="1742"/>
         <source>Allow</source>
         <translation>許可</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1651"/>
+        <location filename="../qml/MainWindow.qml" line="1667"/>
         <source>Allow %1 to view this PC&apos;s screen?</source>
         <translation>%1 にこの PC の画面を表示してもよろしいですか？</translation>
     </message>
@@ -9930,55 +10038,55 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <translation type="vanished">%1 がこの PC の画面を表示しようとしています。操作も許可するには、「設定」で「リモートマウス、キーボード＆Deck」を有効にする必要があります。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1677"/>
-        <location filename="../qml/MainWindow.qml" line="1730"/>
+        <location filename="../qml/MainWindow.qml" line="1693"/>
+        <location filename="../qml/MainWindow.qml" line="1746"/>
         <source>Allow for this device</source>
         <translation>このデバイスに対して許可</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1759"/>
+        <location filename="../qml/MainWindow.qml" line="1775"/>
         <source>Photo ready on clipboard</source>
         <translation>クリップボードに写真の準備完了</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1776"/>
+        <location filename="../qml/MainWindow.qml" line="1792"/>
         <source>Keep on clipboard</source>
         <translation>クリップボードに保持</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1780"/>
+        <location filename="../qml/MainWindow.qml" line="1796"/>
         <source>Paste into active window</source>
         <translation>アクティブなウィンドウに貼り付け</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/MainWindow.qml" line="944"/>
+        <location filename="../qml/MainWindow.qml" line="946"/>
         <source>Device: %1. Switch device, %n new on the others</source>
         <translation>
             <numerusform>デバイス: %1。デバイスを切り替え、ほかに新着 %n 件</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="945"/>
+        <location filename="../qml/MainWindow.qml" line="947"/>
         <source>Device: %1. Switch device</source>
         <translation>デバイス: %1。デバイスを切り替え</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1658"/>
+        <location filename="../qml/MainWindow.qml" line="1674"/>
         <source>%1 wants to view this PC&apos;s screen.</source>
         <translation>%1 がこの PC の画面を表示しようとしています。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1704"/>
+        <location filename="../qml/MainWindow.qml" line="1720"/>
         <source>Play this PC&apos;s sound on %1?</source>
         <translation>このPCの音を%1で再生しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1711"/>
+        <location filename="../qml/MainWindow.qml" line="1727"/>
         <source>%1 asked to play everything this PC plays, calls included, on itself.</source>
         <translation>%1が、通話を含めこのPCで再生されるすべての音を自分で再生しようとしています。</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1115"/>
+        <location filename="../qml/MainWindow.qml" line="1117"/>
         <source>Notifications</source>
         <translation>通知</translation>
     </message>
@@ -12390,6 +12498,49 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
 </context>
 <context>
+    <name>PairSheet</name>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="28"/>
+        <source>Pair with another PC</source>
+        <translation>別の PC とペアリング</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="34"/>
+        <source>Send this to the other PC, or show the code for it to scan. It works from another network; a scan only works on this one.</source>
+        <translation>これを相手の PC に送るか、コードを表示してスキャンしてもらいます。別のネットワークからも使えます。スキャンは同じネットワーク内のみです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <source>Starting…</source>
+        <translation>起動中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copied</source>
+        <translation>コピーしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="97"/>
+        <source>Pairing QR code</source>
+        <translation>ペアリング QR コード</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
+        <source>Refreshes in %1 s</source>
+        <translation>%1 秒後に更新</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="114"/>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
     <name>PairingPanel</name>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="83"/>
@@ -12568,6 +12719,89 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="rust_strings.h" line="735"/>
         <source>Can&apos;t find the player&apos;s window. Play the video on this PC again, then turn on Play on phone.</source>
         <translation>プレーヤーのウィンドウが見つかりません。このPCで動画を再生し直してから、「スマートフォンで再生」をオンにしてください。</translation>
+    </message>
+</context>
+<context>
+    <name>PcsPage</name>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="72"/>
+        <source>Your PCs</source>
+        <translation>あなたの PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="80"/>
+        <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
+        <translation>まだ PC がペアリングされていません。下で追加すると、互いの画面とマウスを操作できるようになります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="121"/>
+        <source>Connected</source>
+        <translation>接続済み</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="122"/>
+        <source>Not connected</source>
+        <translation>未接続</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="129"/>
+        <source>Control</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="144"/>
+        <source>Add a PC</source>
+        <translation>PC を追加</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="160"/>
+        <source>Send this PC&apos;s ID to the other one, and paste it there. Both ways work the same.</source>
+        <translation>この PC の ID を相手に送り、そちらで貼り付けます。どちらの方法でも同じです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="167"/>
+        <source>This PC&apos;s ID</source>
+        <translation>この PC の ID</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="188"/>
+        <source>Starting…</source>
+        <translation>起動中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copied</source>
+        <translation>コピーしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="211"/>
+        <source>On the other PC, open this page and paste the ID into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
+        <translation>相手の PC でこのページを開き、ID を「ID で追加」に貼り付けます。両方の PC に 6 桁のコードが表示されるので照合します。近くのスマートフォンとペアリングするのと同じです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="218"/>
+        <source>Add by ID…</source>
+        <translation>ID で追加…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="235"/>
+        <source>Or scan a code</source>
+        <translation>またはコードをスキャン</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="240"/>
+        <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
+        <translation>両方の PC が同じネットワークにある場合のみ使えます。ここにコードを表示してそちらでスキャンするか、その逆にします。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="246"/>
+        <source>Show pairing code</source>
+        <translation>ペアリングコードを表示</translation>
     </message>
 </context>
 <context>

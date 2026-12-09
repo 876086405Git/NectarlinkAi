@@ -903,16 +903,18 @@ NativeWindow {
                 }
                 onClicked: window.page = "deck"
             }
+            // The other PCs this one can drive. The guide moved to the title
+            // bar: what this rail is for is the thing people use every day.
             NavItem {
-                iconPath: Icons.book
-                text: qsTr("Guide")
-                selected: window.page === "guide"
-                activeHover: rail.hoveredNav === "guide"
+                iconPath: Icons.desktop
+                text: qsTr("PC")
+                selected: window.page === "pcs"
+                activeHover: rail.hoveredNav === "pcs"
                 onHoveredChanged: {
-                    if (hovered) rail.hoveredNav = "guide"
-                    else if (rail.hoveredNav === "guide") rail.hoveredNav = ""
+                    if (hovered) rail.hoveredNav = "pcs"
+                    else if (rail.hoveredNav === "pcs") rail.hoveredNav = ""
                 }
-                onClicked: window.page = "guide"
+                onClicked: window.page = "pcs"
             }
             NavItem {
                 iconPath: Icons.settings
@@ -1121,6 +1123,7 @@ NativeWindow {
                         ? (pageLoader.item && pageLoader.item.showingFiles === true ? qsTr("Files") : qsTr("Photos"))
                     : window.page === "apps" ? qsTr("Apps")
                     : window.page === "deck" ? qsTr("Deck")
+                    : window.page === "pcs" ? qsTr("PCs")
                     : window.page === "guide" ? qsTr("Features guide")
                     : qsTr("Settings")
                 role: "headline"
@@ -1226,6 +1229,18 @@ NativeWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
 
+                // The guide, which used to sit in the rail: it is a thing to
+                // read now and then, not one of the places people live.
+                IconButton {
+                    id: guideTopBtn
+                    anchors.verticalCenter: parent.verticalCenter
+                    iconPath: Icons.book
+                    text: qsTr("Guide")
+                    tonal: window.page === "guide"
+                    label: qsTr("What each feature needs, and where to find it")
+                    onClicked: window.page = window.page === "guide" ? "home" : "guide"
+                    Component.onCompleted: window.addCaptionHole(guideTopBtn)
+                }
                 IconButton {
                     id: paletteTopBtn
                     anchors.verticalCenter: parent.verticalCenter
@@ -1421,6 +1436,7 @@ NativeWindow {
                     case "photos": return "qrc:/qt/qml/app/nectarlink/qml/pages/PhotosPage.qml"
                     case "apps": return "qrc:/qt/qml/app/nectarlink/qml/pages/AppsPage.qml"
                     case "deck": return "qrc:/qt/qml/app/nectarlink/qml/pages/DeckPage.qml"
+                    case "pcs": return "qrc:/qt/qml/app/nectarlink/qml/pages/PcsPage.qml"
                     case "guide": return "qrc:/qt/qml/app/nectarlink/qml/pages/FeaturesGuidePage.qml"
                     case "settings": return "qrc:/qt/qml/app/nectarlink/qml/pages/SettingsPage.qml"
                     default: return "qrc:/qt/qml/app/nectarlink/qml/pages/HomePage.qml"

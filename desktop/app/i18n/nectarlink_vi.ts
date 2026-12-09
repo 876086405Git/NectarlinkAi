@@ -2,6 +2,99 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi_VN" sourcelanguage="en_US">
 <context>
+    <name>AddByIdSheet</name>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="40"/>
+        <source>Add a PC by ID</source>
+        <translation>Thêm PC bằng ID</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="46"/>
+        <source>Paste the ID the other PC shows. It starts with nectarlink://pair.</source>
+        <translation>Dán ID mà PC kia hiển thị. Nó bắt đầu bằng nectarlink://pair.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="71"/>
+        <source>Pairing ID</source>
+        <translation>ID ghép nối</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="75"/>
+        <source>nectarlink://pair?…</source>
+        <translation>nectarlink://pair?…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="87"/>
+        <source>Reaching the other PC…</source>
+        <translation>Đang liên hệ PC kia…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="94"/>
+        <source>Make sure both PCs show the same 6-digit code.</source>
+        <translation>Hãy chắc cả hai PC hiển thị cùng một mã 6 chữ số.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="107"/>
+        <source>%1 is paired with this PC.</source>
+        <translation>%1 đã được ghép nối với PC này.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="118"/>
+        <source>Couldn&apos;t reach that PC. Check the ID is complete and that both PCs are online.</source>
+        <translation>Không liên hệ được PC đó. Kiểm tra ID có đầy đủ và cả hai PC đều trực tuyến.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="120"/>
+        <source>The codes didn&apos;t match, so nothing was paired.</source>
+        <translation>Mã không khớp nên chưa ghép nối gì.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="122"/>
+        <source>Pairing was declined on one of the PCs.</source>
+        <translation>Việc ghép nối bị từ chối trên một trong hai PC.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="124"/>
+        <source>That PC isn&apos;t ready to pair. Open its Add a PC page, then try again.</source>
+        <translation>PC đó chưa sẵn sàng ghép nối. Mở trang "Thêm PC" ở đó rồi thử lại.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="126"/>
+        <source>That ID has expired. Ask the other PC for a new one.</source>
+        <translation>ID đó đã hết hạn. Hãy xin ID mới từ PC kia.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="128"/>
+        <source>Pairing didn&apos;t work.</source>
+        <translation>Ghép nối không thành công.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Done</source>
+        <translation>Xong</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="142"/>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="156"/>
+        <source>They don&apos;t match</source>
+        <translation>Không khớp</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="160"/>
+        <source>Codes match</source>
+        <translation>Mã khớp</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AddByIdSheet.qml" line="166"/>
+        <source>Pair</source>
+        <translation>Ghép nối</translation>
+    </message>
+</context>
+<context>
     <name>AgentConfirmSheet</name>
     <message>
         <location filename="../qml/components/AgentConfirmSheet.qml" line="19"/>
@@ -4766,7 +4859,7 @@
     <message>
         <location filename="rust_strings.h" line="386"/>
         <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. Weavela connects on such a network once both apps are up to date. Until then, check Connect over mobile data is still on for both, or connect with a USB cable.</source>
-        <translation>%1 tự quảng bá tại %2, địa chỉ này không thuộc dải riêng như 192.168.x.x. Weavela sẽ kết nối trong mạng như vậy khi cả hai ứng dụng đều được cập nhật. Trước đó, hãy kiểm tra "Kết nối qua dữ liệu di động" vẫn bật trên cả hai hoặc kết nối bằng cáp USB.</translation>
+        <translation>%1 tự quảng bá tại %2, địa chỉ này không thuộc dải riêng như 192.168.x.x. Weavela sẽ kết nối trong mạng như vậy khi cả hai ứng dụng đều được cập nhật. Trước đó, hãy kiểm tra &quot;Kết nối qua dữ liệu di động&quot; vẫn bật trên cả hai hoặc kết nối bằng cáp USB.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="419"/>
@@ -6353,7 +6446,7 @@ Every connection uses QUIC with TLS 1.3 and Ed25519 device certificates verified
 Per-device sharing controls
 Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC screen mirroring are turned off by default for each paired device until you turn them on.</source>
         <translation>Mã hóa đầu cuối
-Điện thoại và máy tính của bạn nói chuyện trực tiếp qua mạng cục bộ hoặc cáp USB. "Kết nối qua dữ liệu di động" bật sẵn, nên khi ra khỏi nhà lưu lượng đã mã hóa có thể đi qua máy chủ chuyển tiếp; hãy tắt để chỉ dùng mạng cục bộ. Kiểm tra cập nhật tự động sẽ liên hệ GitHub Releases và có thể tắt trong Cài đặt › Cập nhật › Kiểm tra cập nhật.
+Điện thoại và máy tính của bạn nói chuyện trực tiếp qua mạng cục bộ hoặc cáp USB. &quot;Kết nối qua dữ liệu di động&quot; bật sẵn, nên khi ra khỏi nhà lưu lượng đã mã hóa có thể đi qua máy chủ chuyển tiếp; hãy tắt để chỉ dùng mạng cục bộ. Kiểm tra cập nhật tự động sẽ liên hệ GitHub Releases và có thể tắt trong Cài đặt › Cập nhật › Kiểm tra cập nhật.
 
 Mã hóa đầu cuối
 Mọi kết nối dùng QUIC với TLS 1.3 và chứng chỉ thiết bị Ed25519 được xác minh khi ghép nối. Khóa thiết bị được bảo vệ bởi Windows DPAPI và Android Keystore.
@@ -9707,7 +9800,7 @@ Nó cần gì
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
         <source>Open Settings › Connection and check Connect over mobile data is on.</source>
-        <translation>Mở Cài đặt › Kết nối và kiểm tra "Kết nối qua dữ liệu di động" đã bật.</translation>
+        <translation>Mở Cài đặt › Kết nối và kiểm tra &quot;Kết nối qua dữ liệu di động&quot; đã bật.</translation>
     </message>
     <message>
         <source>Open Settings › Connection and turn on Connect over mobile data.</source>
@@ -9755,178 +9848,193 @@ Nó cần gì
     <name>MainWindow</name>
     <message>
         <location filename="../qml/MainWindow.qml" line="828"/>
-        <location filename="../qml/MainWindow.qml" line="1114"/>
+        <location filename="../qml/MainWindow.qml" line="1116"/>
         <source>Home</source>
         <translation>Trang chủ</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="851"/>
-        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1120"/>
         <source>Messages</source>
         <translation>Tin nhắn</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="863"/>
-        <location filename="../qml/MainWindow.qml" line="1119"/>
+        <location filename="../qml/MainWindow.qml" line="1121"/>
         <source>Calls</source>
         <translation>Cuộc gọi</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="875"/>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Photos</source>
         <translation>Ảnh</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="886"/>
-        <location filename="../qml/MainWindow.qml" line="1122"/>
+        <location filename="../qml/MainWindow.qml" line="1124"/>
         <source>Apps</source>
         <translation>Ứng dụng</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="897"/>
-        <location filename="../qml/MainWindow.qml" line="1123"/>
+        <location filename="../qml/MainWindow.qml" line="1125"/>
         <source>Deck</source>
         <translation>Deck</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="908"/>
+        <location filename="../qml/MainWindow.qml" line="1238"/>
         <source>Guide</source>
         <translation>Hướng dẫn</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="919"/>
-        <location filename="../qml/MainWindow.qml" line="1125"/>
+        <location filename="../qml/MainWindow.qml" line="921"/>
+        <location filename="../qml/MainWindow.qml" line="1128"/>
         <source>Settings</source>
         <translation>Cài đặt</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1040"/>
+        <location filename="../qml/MainWindow.qml" line="910"/>
+        <source>PC</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1042"/>
         <source>Pair a new device</source>
         <translation>Ghép nối thiết bị mới</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1105"/>
+        <location filename="../qml/MainWindow.qml" line="1107"/>
         <source>Back to Home</source>
         <translation>Quay lại Trang chủ</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1116"/>
-        <location filename="../qml/MainWindow.qml" line="1245"/>
+        <location filename="../qml/MainWindow.qml" line="1118"/>
+        <location filename="../qml/MainWindow.qml" line="1260"/>
         <source>Timeline</source>
         <translation>Timeline</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1121"/>
+        <location filename="../qml/MainWindow.qml" line="1123"/>
         <source>Files</source>
         <translation>Tệp</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1124"/>
+        <location filename="../qml/MainWindow.qml" line="1126"/>
+        <source>PCs</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1127"/>
         <source>Features guide</source>
         <translation>Hướng dẫn tính năng</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1138"/>
+        <location filename="../qml/MainWindow.qml" line="1141"/>
         <source>Sharing screen with %1</source>
         <translation>Đang chia sẻ màn hình với %1</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1139"/>
+        <location filename="../qml/MainWindow.qml" line="1142"/>
         <source>Sharing screen</source>
         <translation>Đang chia sẻ màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1216"/>
+        <location filename="../qml/MainWindow.qml" line="1219"/>
         <source>Stop</source>
         <translation>Dừng</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1217"/>
+        <location filename="../qml/MainWindow.qml" line="1220"/>
         <source>Stop sharing this PC&apos;s screen</source>
         <translation>Dừng chia sẻ màn hình PC này</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1233"/>
+        <location filename="../qml/MainWindow.qml" line="1240"/>
+        <source>What each feature needs, and where to find it</source>
+        <translation>Mỗi tính năng cần gì và tìm nó ở đâu</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainWindow.qml" line="1248"/>
         <source>Commands</source>
         <translation>Lệnh</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1235"/>
+        <location filename="../qml/MainWindow.qml" line="1250"/>
         <source>Command palette (%1)</source>
         <translation>Bảng lệnh (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1236"/>
+        <location filename="../qml/MainWindow.qml" line="1251"/>
         <source>Command palette (Ctrl+K)</source>
         <translation>Bảng lệnh (Ctrl+K)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1247"/>
+        <location filename="../qml/MainWindow.qml" line="1262"/>
         <source>Files, clips, links, photos, recordings and sessions</source>
         <translation>Tệp, clip, liên kết, ảnh, bản ghi và phiên</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1261"/>
+        <location filename="../qml/MainWindow.qml" line="1276"/>
         <source>Customize</source>
         <translation>Tùy chỉnh</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1262"/>
+        <location filename="../qml/MainWindow.qml" line="1277"/>
         <source>Customize Home (Ctrl+E)</source>
         <translation>Tùy chỉnh Trang chủ (Ctrl+E)</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1274"/>
+        <location filename="../qml/MainWindow.qml" line="1289"/>
         <source>Refresh</source>
         <translation>Làm mới</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1295"/>
+        <location filename="../qml/MainWindow.qml" line="1310"/>
         <source>What&apos;s new</source>
         <translation>Có gì mới</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1117"/>
+        <location filename="../qml/MainWindow.qml" line="1119"/>
         <source>Chat with %1</source>
         <translation>Trò chuyện với %1</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1571"/>
+        <location filename="../qml/MainWindow.qml" line="1587"/>
         <source>%1 is ringing this PC</source>
         <translation>%1 đang làm PC này đổ chuông</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1577"/>
+        <location filename="../qml/MainWindow.qml" line="1593"/>
         <source>Stop ringing</source>
         <translation>Dừng đổ chuông</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1603"/>
+        <location filename="../qml/MainWindow.qml" line="1619"/>
         <source>Allow %1 to control this PC?</source>
         <translation>Cho phép %1 điều khiển PC này?</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1610"/>
+        <location filename="../qml/MainWindow.qml" line="1626"/>
         <source>%1 wants to use this PC&apos;s mouse and keyboard. You can change this in Settings.</source>
         <translation>%1 muốn dùng chuột và bàn phím của PC này. Bạn có thể thay đổi điều này trong Cài đặt.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1620"/>
-        <location filename="../qml/MainWindow.qml" line="1668"/>
-        <location filename="../qml/MainWindow.qml" line="1721"/>
+        <location filename="../qml/MainWindow.qml" line="1636"/>
+        <location filename="../qml/MainWindow.qml" line="1684"/>
+        <location filename="../qml/MainWindow.qml" line="1737"/>
         <source>Not now</source>
         <translation>Để sau</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1624"/>
-        <location filename="../qml/MainWindow.qml" line="1673"/>
-        <location filename="../qml/MainWindow.qml" line="1726"/>
+        <location filename="../qml/MainWindow.qml" line="1640"/>
+        <location filename="../qml/MainWindow.qml" line="1689"/>
+        <location filename="../qml/MainWindow.qml" line="1742"/>
         <source>Allow</source>
         <translation>Cho phép</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1651"/>
+        <location filename="../qml/MainWindow.qml" line="1667"/>
         <source>Allow %1 to view this PC&apos;s screen?</source>
         <translation>Cho phép %1 xem màn hình PC này?</translation>
     </message>
@@ -9935,55 +10043,55 @@ Nó cần gì
         <translation type="vanished">%1 muốn xem màn hình PC này. Tính năng Điều khiển cần Chuột, bàn phím &amp; Deck từ xa trong Cài đặt.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1677"/>
-        <location filename="../qml/MainWindow.qml" line="1730"/>
+        <location filename="../qml/MainWindow.qml" line="1693"/>
+        <location filename="../qml/MainWindow.qml" line="1746"/>
         <source>Allow for this device</source>
         <translation>Cho phép cho thiết bị này</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1759"/>
+        <location filename="../qml/MainWindow.qml" line="1775"/>
         <source>Photo ready on clipboard</source>
         <translation>Ảnh đã sẵn sàng trên bảng nhớ tạm</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1776"/>
+        <location filename="../qml/MainWindow.qml" line="1792"/>
         <source>Keep on clipboard</source>
         <translation>Giữ trên bảng nhớ tạm</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1780"/>
+        <location filename="../qml/MainWindow.qml" line="1796"/>
         <source>Paste into active window</source>
         <translation>Dán vào cửa sổ đang hoạt động</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/MainWindow.qml" line="944"/>
+        <location filename="../qml/MainWindow.qml" line="946"/>
         <source>Device: %1. Switch device, %n new on the others</source>
         <translation>
             <numerusform>Thiết bị: %1. Đổi thiết bị, %n mục mới trên các thiết bị khác</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="945"/>
+        <location filename="../qml/MainWindow.qml" line="947"/>
         <source>Device: %1. Switch device</source>
         <translation>Thiết bị: %1. Đổi thiết bị</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1658"/>
+        <location filename="../qml/MainWindow.qml" line="1674"/>
         <source>%1 wants to view this PC&apos;s screen.</source>
         <translation>%1 muốn xem màn hình của máy tính này.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1704"/>
+        <location filename="../qml/MainWindow.qml" line="1720"/>
         <source>Play this PC&apos;s sound on %1?</source>
         <translation>Phát âm thanh của PC này trên %1?</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1711"/>
+        <location filename="../qml/MainWindow.qml" line="1727"/>
         <source>%1 asked to play everything this PC plays, calls included, on itself.</source>
         <translation>%1 muốn phát mọi âm thanh của PC này, kể cả cuộc gọi, trên chính nó.</translation>
     </message>
     <message>
-        <location filename="../qml/MainWindow.qml" line="1115"/>
+        <location filename="../qml/MainWindow.qml" line="1117"/>
         <source>Notifications</source>
         <translation>Thông báo</translation>
     </message>
@@ -12395,6 +12503,49 @@ Nó cần gì
     </message>
 </context>
 <context>
+    <name>PairSheet</name>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="28"/>
+        <source>Pair with another PC</source>
+        <translation>Ghép nối với PC khác</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="34"/>
+        <source>Send this to the other PC, or show the code for it to scan. It works from another network; a scan only works on this one.</source>
+        <translation>Gửi nội dung này sang PC kia hoặc hiện mã để nó quét. Dùng được từ mạng khác; quét chỉ trong cùng mạng này.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="57"/>
+        <source>Starting…</source>
+        <translation>Đang khởi động…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copied</source>
+        <translation>Đã sao chép</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="66"/>
+        <source>Copy</source>
+        <translation>Sao chép</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="97"/>
+        <source>Pairing QR code</source>
+        <translation>Mã QR ghép nối</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="104"/>
+        <source>Refreshes in %1 s</source>
+        <translation>Làm mới sau %1 giây</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PairSheet.qml" line="114"/>
+        <source>Close</source>
+        <translation>Ghép nối với PC khác</translation>
+    </message>
+</context>
+<context>
     <name>PairingPanel</name>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="83"/>
@@ -12577,6 +12728,89 @@ Nó cần gì
         <location filename="rust_strings.h" line="735"/>
         <source>Can&apos;t find the player&apos;s window. Play the video on this PC again, then turn on Play on phone.</source>
         <translation>Không tìm thấy cửa sổ trình phát. Hãy phát lại video trên PC này, rồi bật Phát trên điện thoại.</translation>
+    </message>
+</context>
+<context>
+    <name>PcsPage</name>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="72"/>
+        <source>Your PCs</source>
+        <translation>Các PC của bạn</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="80"/>
+        <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
+        <translation>Chưa ghép nối PC nào. Thêm một cái bên dưới; sau đó mỗi bên có thể điều khiển màn hình và chuột của bên kia.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="121"/>
+        <source>Connected</source>
+        <translation>Đã kết nối</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="122"/>
+        <source>Not connected</source>
+        <translation>Chưa kết nối</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="129"/>
+        <source>Control</source>
+        <translation>Điều khiển</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="144"/>
+        <source>Add a PC</source>
+        <translation>Thêm PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="160"/>
+        <source>Send this PC&apos;s ID to the other one, and paste it there. Both ways work the same.</source>
+        <translation>Gửi ID của PC này sang PC kia và dán ở đó. Cả hai cách đều như nhau.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="167"/>
+        <source>This PC&apos;s ID</source>
+        <translation>Các PC của bạn</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="188"/>
+        <source>Starting…</source>
+        <translation>Chưa ghép nối PC nào. Thêm một cái bên dưới; sau đó mỗi bên có thể điều khiển màn hình và chuột của bên kia.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copied</source>
+        <translation>Đã kết nối</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="198"/>
+        <source>Copy</source>
+        <translation>Chưa kết nối</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="211"/>
+        <source>On the other PC, open this page and paste the ID into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
+        <translation>Điều khiển</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="218"/>
+        <source>Add by ID…</source>
+        <translation>Thêm PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="235"/>
+        <source>Or scan a code</source>
+        <translation>Gửi ID của PC này sang PC kia và dán ở đó. Cả hai cách đều như nhau.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="240"/>
+        <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
+        <translation>ID của PC này</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="246"/>
+        <source>Show pairing code</source>
+        <translation>Đang khởi động…</translation>
     </message>
 </context>
 <context>
@@ -15273,7 +15507,7 @@ Nó cần gì
     <message>
         <location filename="../qml/components/RelaySheet.qml" line="98"/>
         <source>Turn on Connect over mobile data to use your enabled relays again.</source>
-        <translation>Bật "Kết nối qua dữ liệu di động" để dùng lại các máy chủ chuyển tiếp đã bật.</translation>
+        <translation>Bật &quot;Kết nối qua dữ liệu di động&quot; để dùng lại các máy chủ chuyển tiếp đã bật.</translation>
     </message>
     <message>
         <location filename="../qml/components/RelaySheet.qml" line="104"/>
@@ -21562,7 +21796,7 @@ Nó cần gì
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="886"/>
         <source>Pairing and transfers go straight between your devices, or through a relay that only forwards encrypted packets when Connect over mobile data is on. You can turn that off to stay on your local network, and automatic update checks can be turned off in Settings.</source>
-        <translation>Ghép nối và truyền tệp diễn ra trực tiếp giữa các thiết bị của bạn, hoặc qua máy chủ chuyển tiếp chỉ chuyển các gói đã mã hóa khi "Kết nối qua dữ liệu di động" bật. Bạn có thể tắt để chỉ dùng mạng cục bộ, và có thể tắt kiểm tra cập nhật tự động trong Cài đặt.</translation>
+        <translation>Ghép nối và truyền tệp diễn ra trực tiếp giữa các thiết bị của bạn, hoặc qua máy chủ chuyển tiếp chỉ chuyển các gói đã mã hóa khi &quot;Kết nối qua dữ liệu di động&quot; bật. Bạn có thể tắt để chỉ dùng mạng cục bộ, và có thể tắt kiểm tra cập nhật tự động trong Cài đặt.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1484"/>

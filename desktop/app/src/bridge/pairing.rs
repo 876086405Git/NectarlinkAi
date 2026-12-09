@@ -37,6 +37,8 @@ pub mod qobject {
         /// "idle", "starting", "hosting", "connecting", "comparing",
         /// "confirmed", "paired" or "failed".
         #[qproperty(QString, state)]
+        /// The pairing link as text, for sending to a PC that cannot scan it.
+        #[qproperty(QString, link)]
         /// The QR code as an SVG path over a `qrSize`×`qrSize` grid.
         #[qproperty(QString, qr_path)]
         #[qproperty(i32, qr_size)]
@@ -58,6 +60,13 @@ pub mod qobject {
         /// Pairs with a nearby device that shows its pairing screen.
         #[qinvokable]
         fn pair_nearby(self: Pin<&mut Pairing>, device: &QString);
+        /// Joins a PC whose pairing link was pasted here rather than scanned.
+        /// The link carries the secret and the addresses to try, so this works
+        /// across networks where nothing announces itself. Says what went
+        /// wrong as \`failure\` does for a scan.
+        #[qinvokable]
+        #[cxx_name = "pairWithLink"]
+        fn pair_with_link(self: Pin<&mut Pairing>, link: &QString);
         /// Answers the code comparison.
         #[qinvokable]
         fn confirm(self: Pin<&mut Pairing>, codes_match: bool);
@@ -78,6 +87,7 @@ pub mod qobject {
 #[derive(Default)]
 pub struct PairingRust {
     state: QString,
+    link: QString,
     qr_path: QString,
     qr_size: i32,
     expires_at: f64,
@@ -162,6 +172,9 @@ impl qobject::Pairing {
             return;
         }
 
+        if !matches!(&view, PairingView::Hosting { .. }) && !self.link.is_empty() {
+            self.as_mut().set_link(QString::default());
+        }
         let state = match &view {
             PairingView::Idle => "idle",
             PairingView::Starting => "starting",
@@ -185,6 +198,9 @@ impl qobject::Pairing {
                     self.as_mut().rust_mut().shown_uri = uri.clone();
                 }
                 let ms = expires_at.duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as f64;
+                if self.link != QString::from(uri) {
+                    self.as_mut().set_link(QString::from(uri));
+                }
                 self.as_mut().set_expires_at(ms);
             }
             PairingView::Comparing { code, .. } | PairingView::Confirmed { code, .. } => {
@@ -231,6 +247,32 @@ impl qobject::Pairing {
             // Success and failure arrive as pairing events.
             if let Err(e) = node.pairing_start_nearby(peer).await {
                 tracing::info!(error = %e, "nearby pairing ended");
+                hub().update(|s| match s.pairing {
+                    PairingView::Connecting { .. } => {
+                        s.set_pairing(PairingView::Failed(PairingFailure::Unreachable))
+                    }
+                    _ => Changes::NONE,
+                });
+            }
+        });
+    }
+
+    pub fn pair_with_link(self: Pin<&mut Self>, link: &QString) {
+        let link = String::from(link).trim().to_owned();
+        if link.is_empty() {
+            return;
+        }
+        let Some(node) = core_host::node() else { return };
+        // The peer's ID is in the link; until the ceremony answers, show it as
+        // connecting so the page can say something is happening.
+        let peer = nectarlink_core::PairingUri::parse(&link).ok().map(|uri| uri.id);
+        if let Some(peer) = peer {
+            hub().update(|s| s.set_pairing(PairingView::Connecting { peer }));
+        }
+        core_host::spawn(async move {
+            // Success and failure arrive as pairing events.
+            if let Err(e) = node.pairing_join(&link).await {
+                tracing::info!(error = %e, "pairing with a pasted link ended");
                 hub().update(|s| match s.pairing {
                     PairingView::Connecting { .. } => {
                         s.set_pairing(PairingView::Failed(PairingFailure::Unreachable))
