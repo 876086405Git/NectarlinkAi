@@ -12810,82 +12810,106 @@ Wymagania
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="72"/>
+        <location filename="../qml/pages/PcsPage.qml" line="96"/>
         <source>Your PCs</source>
         <translation>Twoje komputery</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="80"/>
+        <location filename="../qml/pages/PcsPage.qml" line="104"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>Nie sparowano jeszcze żadnego komputera. Dodaj jeden poniżej; potem każdy może sterować ekranem i myszą drugiego.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="121"/>
+        <location filename="../qml/pages/PcsPage.qml" line="145"/>
         <source>Connected</source>
         <translation>Połączony</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="122"/>
+        <location filename="../qml/pages/PcsPage.qml" line="146"/>
         <source>Not connected</source>
         <translation>Niepołączony</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="129"/>
+        <location filename="../qml/pages/PcsPage.qml" line="153"/>
         <source>Control</source>
         <translation>Steruj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="144"/>
+        <location filename="../qml/pages/PcsPage.qml" line="168"/>
         <source>Add a PC</source>
         <translation>Dodaj komputer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="160"/>
+        <location filename="../qml/pages/PcsPage.qml" line="184"/>
+        <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
+        <translation>Skopiuj link parowania tego komputera i wyślij go drugiemu — tak, jak się zwykle komunikujecie. Działa też z innej sieci.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <source>Link copied</source>
+        <translation>Link skopiowany</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <source>Copy pairing link</source>
+        <translation>Kopiuj link parowania</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="200"/>
+        <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
+        <translation>Ważny 5 minut, potem ta strona tworzy nowy. Dopóki jest ważny, ten komputer przyjmuje parowanie.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="238"/>
+        <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
+        <translation>Na drugim komputerze otwórz tę stronę i wklej link w „Dodaj przez ID”. Oba komputery pokażą 6-cyfrowy kod do porównania, tak jak przy parowaniu telefonu w pobliżu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="248"/>
+        <source>This PC&apos;s ID: %1</source>
+        <translation>ID tego komputera: %1</translation>
+    </message>
+    <message>
         <source>Send this PC&apos;s ID to the other one, and paste it there. Both ways work the same.</source>
-        <translation>Wyślij ID tego komputera na drugi i wklej je tam. Obie drogi działają tak samo.</translation>
+        <translation type="vanished">Wyślij ID tego komputera na drugi i wklej je tam. Obie drogi działają tak samo.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="167"/>
         <source>This PC&apos;s ID</source>
-        <translation>ID tego komputera</translation>
+        <translation type="vanished">ID tego komputera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="188"/>
         <source>Starting…</source>
-        <translation>Uruchamianie…</translation>
+        <translation type="vanished">Uruchamianie…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="198"/>
         <source>Copied</source>
-        <translation>Skopiowano</translation>
+        <translation type="vanished">Skopiowano</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="198"/>
         <source>Copy</source>
-        <translation>Kopiuj</translation>
+        <translation type="vanished">Kopiuj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="211"/>
         <source>On the other PC, open this page and paste the ID into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
-        <translation>Na drugim komputerze otwórz tę stronę i wklej ID w „Dodaj przez ID”. Oba komputery pokażą 6-cyfrowy kod do porównania, tak jak przy parowaniu telefonu w pobliżu.</translation>
+        <translation type="vanished">Na drugim komputerze otwórz tę stronę i wklej ID w „Dodaj przez ID”. Oba komputery pokażą 6-cyfrowy kod do porównania, tak jak przy parowaniu telefonu w pobliżu.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="218"/>
+        <location filename="../qml/pages/PcsPage.qml" line="255"/>
         <source>Add by ID…</source>
         <translation>Dodaj przez ID…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="235"/>
+        <location filename="../qml/pages/PcsPage.qml" line="272"/>
         <source>Or scan a code</source>
         <translation>Albo zeskanuj kod</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="240"/>
+        <location filename="../qml/pages/PcsPage.qml" line="277"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>Działa tylko, gdy oba komputery są w tej samej sieci. Pokaż kod tutaj i zeskanuj tam, albo odwrotnie.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="246"/>
+        <location filename="../qml/pages/PcsPage.qml" line="283"/>
         <source>Show pairing code</source>
         <translation>Pokaż kod parowania</translation>
     </message>

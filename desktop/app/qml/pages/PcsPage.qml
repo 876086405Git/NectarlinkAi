@@ -39,18 +39,42 @@ Item {
         return out
     }
 
-    /// This PC's own ID, which the other one pastes.
+    /// This PC's own ID, shown so people can read it out.
     readonly property string ownId: AppController.deviceId || ""
-    readonly property bool idCopied: copiedTimer.running
+    /// The pairing link to send: the ID alone cannot start a pairing, the
+    /// link carries the one-time secret and the addresses to try.
+    readonly property string pairLink: Pairing.link || ""
+    readonly property bool linkCopied: copiedTimer.running
+    /// The link lasts five minutes, so this page asks for one while it shows.
+    readonly property bool hosting: Pairing.state === "hosting"
 
-    function copyOwnId() {
-        AppController.copyText(page.ownId)
+    function copyLink() {
+        AppController.copyText(page.pairLink)
         copiedTimer.restart()
     }
 
     Timer {
         id: copiedTimer
         interval: 1600
+    }
+
+    // A link made on arrival, and another before the old one runs out: a
+    // link nobody sends is worth nothing, and one that expired looks like
+    // the feature is broken.
+    Timer {
+        id: refreshLink
+        interval: 60 * 1000
+        repeat: true
+        running: page.active && page.windowShown
+        triggeredOnStart: true
+        onTriggered: Pairing.beginLink()
+    }
+
+    onActiveChanged: {
+        if (!active) {
+            refreshLink.stop()
+            Pairing.endLink()
+        }
     }
 
     Flickable {
@@ -157,49 +181,52 @@ Item {
 
                     Txt {
                         width: parent.width
-                        text: qsTr("Send this PC's ID to the other one, and paste it there. Both ways work the same.")
+                        text: qsTr("Copy this PC's pairing link and send it to the other one, however you two already talk. It works from another network.")
                         role: "body"
                         muted: true
                         wrapMode: Text.WordWrap
                     }
 
+                    Button {
+                        text: page.linkCopied ? qsTr("Link copied") : qsTr("Copy pairing link")
+                        iconPath: Icons.clipboard
+                        enabled: page.pairLink.length > 0
+                        onClicked: page.copyLink()
+                    }
+
                     Txt {
-                        text: qsTr("This PC's ID")
-                        role: "label"
+                        width: parent.width
+                        visible: page.pairLink.length > 0
+                        text: qsTr("Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.")
+                        role: "bodySmall"
+                        muted: true
+                        wrapMode: Text.WordWrap
                     }
 
                     Rectangle {
                         width: parent.width
-                        height: idRow.implicitHeight + 20
+                        height: linkRow.implicitHeight + 20
+                        visible: page.pairLink.length > 0
                         radius: Theme.radiusMd
                         color: Theme.surfaceContainerLow
                         border.width: 1
                         border.color: Theme.outlineVariant
 
                         Row {
-                            id: idRow
+                            id: linkRow
                             anchors.fill: parent
                             anchors.margins: 10
                             spacing: 10
 
                             Txt {
-                                width: parent.width - copyId.width - 10
+                                width: parent.width
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: page.ownId.length > 0 ? page.ownId : qsTr("Starting…")
+                                text: page.pairLink
                                 role: "code"
-                                size: 12
+                                size: 10
                                 wrapMode: Text.WrapAnywhere
-                                elide: Text.ElideMiddle
-                            }
-
-                            Button {
-                                id: copyId
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: page.idCopied ? qsTr("Copied") : qsTr("Copy")
-                                variant: "tonal"
-                                size: "sm"
-                                enabled: page.ownId.length > 0
-                                onClicked: page.copyOwnId()
+                                maximumLineCount: 3
+                                elide: Text.ElideRight
                             }
                         }
                     }
@@ -208,10 +235,20 @@ Item {
 
                     Txt {
                         width: parent.width
-                        text: qsTr("On the other PC, open this page and paste the ID into \"Add by ID\". It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.")
+                        text: qsTr("On the other PC, open this page and paste the link into \"Add by ID\". It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.")
                         role: "bodySmall"
                         muted: true
                         wrapMode: Text.WordWrap
+                    }
+
+                    // Readable, for saying it out loud over a call.
+                    Txt {
+                        width: parent.width
+                        visible: page.ownId.length > 0
+                        text: qsTr("This PC's ID: %1").arg(page.ownId)
+                        role: "caption"
+                        muted: true
+                        wrapMode: Text.WrapAnywhere
                     }
 
                     Button {

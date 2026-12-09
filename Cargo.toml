@@ -21,7 +21,7 @@ members = [
 exclude = ["third_party", "spikes"]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.97"
 authors = ["The Weavela contributors"]
@@ -33,13 +33,13 @@ repository = "https://github.com/thtbee/nectarlink"
 name = "Pollen"
 
 [workspace.dependencies]
-nectarlink-adb = { path = "core/nectarlink-adb", version = "0.2.0" }
-nectarlink-protocol = { path = "core/nectarlink-protocol", version = "0.2.0" }
-nectarlink-feed-signature = { path = "core/nectarlink-feed-signature", version = "0.2.0" }
-nectarlink-core = { path = "core/nectarlink-core", version = "0.2.0" }
-nectarlink-actions = { path = "core/nectarlink-actions", version = "0.2.0" }
-nectarlink-mcp = { path = "core/nectarlink-mcp", version = "0.2.0" }
-nectarlink-vcam = { path = "desktop/vcam", version = "0.2.0" }
+nectarlink-adb = { path = "core/nectarlink-adb", version = "0.3.0" }
+nectarlink-protocol = { path = "core/nectarlink-protocol", version = "0.3.0" }
+nectarlink-feed-signature = { path = "core/nectarlink-feed-signature", version = "0.3.0" }
+nectarlink-core = { path = "core/nectarlink-core", version = "0.3.0" }
+nectarlink-actions = { path = "core/nectarlink-actions", version = "0.3.0" }
+nectarlink-mcp = { path = "core/nectarlink-mcp", version = "0.3.0" }
+nectarlink-vcam = { path = "desktop/vcam", version = "0.3.0" }
 
 anyhow = "1"
 ciborium = "0.2"

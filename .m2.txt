@@ -1,0 +1,13 @@
+feat(pcs): copy a pairing link, and 0.3.0
+
+The ID alone cannot start a pairing: the link carries the one-time
+secret and the addresses to try. So the PC page now offers the link
+itself, kept fresh while the page is open (it lasts five minutes) and
+renewed on arrival, so a link left sitting is never why pairing fails.
+The bare ID stays below it, for reading out over a call.
+
+The bridge grew beginLink/endLink for this: the page needs a link
+without a pairing screen, and this PC has to accept the other one
+while that link is valid.
+
+A minor version, not a patch: this is a new way to pair.

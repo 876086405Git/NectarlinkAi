@@ -12775,82 +12775,106 @@ What it needs
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="72"/>
+        <location filename="../qml/pages/PcsPage.qml" line="96"/>
         <source>Your PCs</source>
         <translation>Ваши компьютеры</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="80"/>
+        <location filename="../qml/pages/PcsPage.qml" line="104"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>Пока не сопряжено ни одного компьютера. Добавьте ниже; после этого каждый сможет управлять экраном и мышью другого.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="121"/>
+        <location filename="../qml/pages/PcsPage.qml" line="145"/>
         <source>Connected</source>
         <translation>Подключён</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="122"/>
+        <location filename="../qml/pages/PcsPage.qml" line="146"/>
         <source>Not connected</source>
         <translation>Не подключён</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="129"/>
+        <location filename="../qml/pages/PcsPage.qml" line="153"/>
         <source>Control</source>
         <translation>Управлять</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="144"/>
+        <location filename="../qml/pages/PcsPage.qml" line="168"/>
         <source>Add a PC</source>
         <translation>Добавить компьютер</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="160"/>
+        <location filename="../qml/pages/PcsPage.qml" line="184"/>
+        <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
+        <translation>Скопируйте ссылку сопряжения этого компьютера и отправьте её другому — тем способом, которым вы обычно общаетесь. Она работает и из другой сети.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <source>Link copied</source>
+        <translation>Ссылка скопирована</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="191"/>
+        <source>Copy pairing link</source>
+        <translation>Копировать ссылку сопряжения</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="200"/>
+        <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
+        <translation>Действует 5 минут, затем страница создаёт новую. Пока она действует, этот компьютер принимает сопряжение.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="238"/>
+        <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
+        <translation>На другом компьютере откройте эту страницу и вставьте ссылку в «Добавить по ID». Оба компьютера покажут 6-значный код для сверки — так же, как при сопряжении телефона рядом.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="248"/>
+        <source>This PC&apos;s ID: %1</source>
+        <translation>ID этого компьютера: %1</translation>
+    </message>
+    <message>
         <source>Send this PC&apos;s ID to the other one, and paste it there. Both ways work the same.</source>
-        <translation>Отправьте ID этого компьютера на другой и вставьте там. Оба способа равноценны.</translation>
+        <translation type="vanished">Отправьте ID этого компьютера на другой и вставьте там. Оба способа равноценны.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="167"/>
         <source>This PC&apos;s ID</source>
-        <translation>ID этого компьютера</translation>
+        <translation type="vanished">ID этого компьютера</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="188"/>
         <source>Starting…</source>
-        <translation>Запуск…</translation>
+        <translation type="vanished">Запуск…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="198"/>
         <source>Copied</source>
-        <translation>Скопировано</translation>
+        <translation type="vanished">Скопировано</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="198"/>
         <source>Copy</source>
-        <translation>Копировать</translation>
+        <translation type="vanished">Копировать</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="211"/>
         <source>On the other PC, open this page and paste the ID into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
-        <translation>На другом компьютере откройте эту страницу и вставьте ID в «Добавить по ID». Оба компьютера покажут 6-значный код для сверки — так же, как при сопряжении телефона рядом.</translation>
+        <translation type="vanished">На другом компьютере откройте эту страницу и вставьте ID в «Добавить по ID». Оба компьютера покажут 6-значный код для сверки — так же, как при сопряжении телефона рядом.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="218"/>
+        <location filename="../qml/pages/PcsPage.qml" line="255"/>
         <source>Add by ID…</source>
         <translation>Добавить по ID…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="235"/>
+        <location filename="../qml/pages/PcsPage.qml" line="272"/>
         <source>Or scan a code</source>
         <translation>Или отсканируйте код</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="240"/>
+        <location filename="../qml/pages/PcsPage.qml" line="277"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>Работает, только когда оба компьютера в одной сети. Покажите код здесь и отсканируйте там, или наоборот.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="246"/>
+        <location filename="../qml/pages/PcsPage.qml" line="283"/>
         <source>Show pairing code</source>
         <translation>Показать код сопряжения</translation>
     </message>

@@ -57,6 +57,16 @@ pub mod qobject {
         /// Shows a QR code (and accepts nearby pairing) until cancelled.
         #[qinvokable]
         fn start(self: Pin<&mut Pairing>);
+        /// Makes a pairing link without a pairing screen: the PCs page shows
+        /// it to copy, and this PC accepts the other one while it lasts.
+        /// Returns nothing; the link arrives as \`link\`.
+        #[qinvokable]
+        #[cxx_name = "beginLink"]
+        fn begin_link(self: Pin<&mut Pairing>);
+        /// Stops accepting a pairing link made by \`beginLink\`.
+        #[qinvokable]
+        #[cxx_name = "endLink"]
+        fn end_link(self: Pin<&mut Pairing>);
         /// Pairs with a nearby device that shows its pairing screen.
         #[qinvokable]
         fn pair_nearby(self: Pin<&mut Pairing>, device: &QString);
@@ -238,6 +248,17 @@ impl qobject::Pairing {
 
     pub fn start(self: Pin<&mut Self>) {
         host_qr();
+    }
+
+    pub fn begin_link(self: Pin<&mut Self>) {
+        host_qr();
+    }
+
+    pub fn end_link(self: Pin<&mut Self>) {
+        if let Some(node) = core_host::node() {
+            node.pairing_cancel();
+        }
+        hub().update(|s| s.set_pairing(PairingView::Idle));
     }
 
     pub fn pair_nearby(self: Pin<&mut Self>, device: &QString) {

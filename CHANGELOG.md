@@ -4,6 +4,37 @@ All notable changes to Weavela. Versions follow
 [semantic versioning](https://semver.org); before 1.0, a minor version may
 change things that need a step from you, and its notes say so.
 
+## 0.3.0 (2026-12-09)
+
+Two PCs can now find each other without a camera. The QR code a phone scans was the only way to
+pair, and a PC has nothing to point at another PC — often on a different network, where nothing
+announces itself either. The rail's guide button became a PC page, and that page leads with a
+pairing link you copy and send the way you already talk to the other person.
+
+### New
+
+- **A PC page.** The sidebar's **Guide** button is now **PC**: every paired PC in one list, each
+  with its connection state and a **Control** button, and the way to add another below. The guide
+  moved to the title bar beside **Commands**, where something you read now and then belongs.
+- **Pair a PC by link.** **Copy pairing link** puts a `nectarlink://pair` link on the clipboard.
+  Send it to the other PC — a chat, a mail, anything — and paste it into **Add by ID** there. The
+  link carries the one-time secret and the addresses to try, so this works between two networks
+  where neither can see the other. It is valid for five minutes and the page makes a new one on
+  its own, so a link left open is never the reason pairing fails.
+- **A readable ID too.** Under the link the page shows this PC's device ID, for reading out over a
+  call when copy and paste is not at hand.
+
+### Changed
+
+- The guide is no longer a sidebar destination. It is a button in the title bar, and pressing it
+  again goes back to Home.
+
+### Fixed
+
+- A pairing link pasted into the app now starts the ceremony from the page that shows it, rather
+  than needing the pairing sheet opened first: the two PCs compare a 6-digit code on both screens,
+  the same check a nearby phone goes through.
+
 ## 0.2.0 (2026-12-09)
 
 This build carries what this fork has that the upstream app doesn't: controlling one PC from
