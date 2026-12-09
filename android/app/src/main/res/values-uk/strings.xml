@@ -2043,4 +2043,11 @@
     <string name="report_failed_play">Не вдалося надіслати звіт. Спробуйте ще раз трохи згодом.</string>
     <string name="elevated_steps_play">1. Увімкніть параметри розробника: у Налаштування › Про телефон натисніть «Номер збірки» 7 разів.\n2. У параметрах розробника ввімкніть «Бездротове налагодження» (у мережі Wi-Fi), відкрийте його й натисніть «Підключити пристрій за допомогою коду».\n3. Введіть 6-значний код у сповіщенні Weavela, не закриваючи вікно з кодом.</string>
     <string name="report_copied_play">Звіт скопійовано.</string>
+    <string name="action_paste_link">Вставити посилання сполучення</string>
+    <string name="pair_paste_title">Вставити посилання сполучення</string>
+    <string name="pair_paste_hint">Скопіюйте посилання на комп’ютері (Копіювати посилання сполучення на його сторінці PC) і вставте тут. Працює з іншої мережі; сканування — ні.</string>
+    <string name="pair_paste_label">Посилання сполучення</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Спочатку вставте посилання</string>
+    <string name="action_paste">Вставити</string>
 </resources>

@@ -25,12 +25,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -44,6 +46,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -127,6 +130,7 @@ fun PairingScreen(
     var nearby by rememberSaveable { mutableStateOf(false) }
     var showing by rememberSaveable { mutableStateOf(false) }
     var showCodeLink by remember { mutableStateOf<String?>(null) }
+    var pasting by rememberSaveable { mutableStateOf(false) }
     val pairing = state.pairing
     val reducedMotion = LocalReducedMotion.current
     DisposableEffect(Unit) {
@@ -159,6 +163,11 @@ fun PairingScreen(
         actions.reset()
         onDone()
     }
+    val openPaste: () -> Unit = {
+        pasting = true
+        nearby = false
+        showing = false
+    }
 
     BoxWithConstraints(
         modifier = Modifier
@@ -178,6 +187,7 @@ fun PairingScreen(
                 reducedMotion = reducedMotion,
                 onToggleNearby = toggleNearby,
                 onToggleShowing = toggleShowing,
+                onPasteLink = openPaste,
                 onCancel = cancel,
             )
             PairingLayoutMode.TwoPaneLandscape -> LandscapePairingLayout(
@@ -191,6 +201,7 @@ fun PairingScreen(
                 reducedMotion = reducedMotion,
                 onToggleNearby = toggleNearby,
                 onToggleShowing = toggleShowing,
+                onPasteLink = openPaste,
                 onCancel = cancel,
             )
             PairingLayoutMode.CompactScrollable -> CompactScrollablePairingLayout(
@@ -206,10 +217,82 @@ fun PairingScreen(
                 maxHeight = maxHeight,
                 onToggleNearby = toggleNearby,
                 onToggleShowing = toggleShowing,
+                onPasteLink = openPaste,
                 onCancel = cancel,
             )
         }
     }
+
+    if (pasting) {
+        PasteLinkDialog(
+            onDismiss = { pasting = false },
+            onPair = { link ->
+                pasting = false
+                actions.join(link)
+            },
+        )
+    }
+}
+
+/**
+ * Pasting a pairing link, for a PC that is not on this network: there is
+ * nothing to point a camera at, and local discovery finds nothing. The link
+ * carries the one-time secret and the addresses to try, so the ceremony that
+ * follows is the same one a scan starts.
+ */
+@Composable
+private fun PasteLinkDialog(
+    onDismiss: () -> Unit,
+    onPair: (String) -> Unit,
+) {
+    val clipboard = LocalClipboardManager.current
+    var text by rememberSaveable { mutableStateOf("") }
+    val cleaned = text.trim()
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.pair_paste_title)) },
+        text = {
+            Column {
+                Text(
+                    stringResource(R.string.pair_paste_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    label = { Text(stringResource(R.string.pair_paste_label)) },
+                    placeholder = { Text(stringResource(R.string.pair_paste_placeholder)) },
+                    singleLine = false,
+                    maxLines = 4,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(8.dp))
+                TextButton(
+                    onClick = {
+                        val clip = clipboard.getText()
+                        if (clip != null) text = clip.text.trim()
+                    },
+                ) {
+                    Text(stringResource(R.string.action_paste))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onPair(cleaned) },
+                enabled = cleaned.isNotEmpty(),
+            ) {
+                Text(stringResource(R.string.action_pair))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }
 
 @Composable
@@ -224,6 +307,7 @@ private fun PortraitPairingLayout(
     reducedMotion: Boolean,
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
+    onPasteLink: () -> Unit,
     onCancel: () -> Unit,
 ) {
     Column(
@@ -263,6 +347,7 @@ private fun PortraitPairingLayout(
             cancellable = cancellable,
             onToggleNearby = onToggleNearby,
             onToggleShowing = onToggleShowing,
+            onPasteLink = onPasteLink,
             onCancel = onCancel,
         )
     }
@@ -280,6 +365,7 @@ private fun LandscapePairingLayout(
     reducedMotion: Boolean,
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
+    onPasteLink: () -> Unit,
     onCancel: () -> Unit,
 ) {
     Row(
@@ -316,6 +402,7 @@ private fun LandscapePairingLayout(
                     cancellable = cancellable,
                     onToggleNearby = onToggleNearby,
                     onToggleShowing = onToggleShowing,
+                    onPasteLink = onPasteLink,
                     onCancel = onCancel,
                 )
             }
@@ -378,6 +465,7 @@ private fun CompactScrollablePairingLayout(
     maxHeight: Dp,
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
+    onPasteLink: () -> Unit,
     onCancel: () -> Unit,
 ) {
     Column(
@@ -441,6 +529,7 @@ private fun CompactScrollablePairingLayout(
             cancellable = cancellable,
             onToggleNearby = onToggleNearby,
             onToggleShowing = onToggleShowing,
+            onPasteLink = onPasteLink,
             onCancel = onCancel,
         )
     }
@@ -557,6 +646,7 @@ private fun PairingActionsFooter(
     cancellable: Boolean,
     onToggleNearby: () -> Unit,
     onToggleShowing: () -> Unit,
+    onPasteLink: () -> Unit,
     onCancel: () -> Unit,
 ) {
     if (pairing == PairingState.Idle) {
@@ -567,6 +657,11 @@ private fun PairingActionsFooter(
         }
         TextButton(onClick = onToggleShowing) {
             Text(stringResource(if (showing) R.string.action_scan_instead else R.string.action_show_code))
+        }
+        // A link is what works between two networks: nothing to point a
+        // camera at when the PC is somewhere else.
+        TextButton(onClick = onPasteLink) {
+            Text(stringResource(R.string.action_paste_link))
         }
     }
     if (cancellable && pairing !is PairingState.Paired) {

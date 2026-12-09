@@ -2038,4 +2038,11 @@
     <string name="report_failed_play">No se pudo enviar el informe. Vuelve a intentarlo dentro de un rato.</string>
     <string name="elevated_steps_play">1. Activa Opciones de desarrollador: en Ajustes › Acerca del teléfono, toca Número de compilación 7 veces.\n2. En Opciones de desarrollador, activa la depuración inalámbrica (con Wi-Fi), ábrela y toca Emparejar dispositivo con código de emparejamiento.\n3. Escribe el código de 6 dígitos en la notificación de Weavela, sin cerrar el código.</string>
     <string name="report_copied_play">El informe está copiado.</string>
+    <string name="action_paste_link">Pegar un enlace de emparejamiento</string>
+    <string name="pair_paste_title">Pegar un enlace de emparejamiento</string>
+    <string name="pair_paste_hint">Copia el enlace en el PC (Copiar enlace de emparejamiento en su página PC) y pégalo aquí. Funciona desde otra red; escanear, no.</string>
+    <string name="pair_paste_label">Enlace de emparejamiento</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Pega el enlace primero</string>
+    <string name="action_paste">Pegar</string>
 </resources>

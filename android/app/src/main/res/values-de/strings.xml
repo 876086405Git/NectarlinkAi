@@ -2028,4 +2028,11 @@
     <string name="report_failed_play">Der Bericht konnte nicht gesendet werden. Versuche es später noch einmal.</string>
     <string name="elevated_steps_play">1. Entwickleroptionen aktivieren: Tippe in „Einstellungen › Über das Telefon“ 7-mal auf „Build-Nummer“.\n2. Aktiviere in den Entwickleroptionen „Kabelloses Debugging“ (im WLAN), öffne es und tippe auf „Gerät mit Kopplungscode koppeln“.\n3. Gib den 6-stelligen Code in die Benachrichtigung von Weavela ein, ohne den Code-Dialog zu schließen.</string>
     <string name="report_copied_play">Der Bericht ist kopiert.</string>
+    <string name="action_paste_link">Kopplungslink einfügen</string>
+    <string name="pair_paste_title">Kopplungslink einfügen</string>
+    <string name="pair_paste_hint">Kopieren Sie den Link am PC (Kopplungslink kopieren auf seiner PC-Seite) und fügen Sie ihn hier ein. Das funktioniert auch aus einem anderen Netzwerk, ein Scan nicht.</string>
+    <string name="pair_paste_label">Kopplungslink</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Fügen Sie zuerst den Link ein</string>
+    <string name="action_paste">Einfügen</string>
 </resources>

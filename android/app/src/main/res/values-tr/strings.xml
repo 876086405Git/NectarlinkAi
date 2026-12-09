@@ -2027,4 +2027,11 @@
     <string name="report_failed_play">Rapor gönderilemedi. Biraz sonra yeniden dene.</string>
     <string name="elevated_steps_play">1. Geliştirici seçeneklerini açın: Ayarlar › Telefon hakkında bölümünde Derleme numarası\'na 7 kez dokunun.\n2. Geliştirici seçenekleri\'nde Kablosuz hata ayıklamayı açın (Wi-Fi\'da), içine girin ve Eşleme kodu ile cihazı eşle\'ye dokunun.\n3. Kodu kapatmadan 6 haneli kodu Weavela\'in bildirimine yazın.</string>
     <string name="report_copied_play">Rapor kopyalandı.</string>
+    <string name="action_paste_link">Eşleştirme bağlantısı yapıştır</string>
+    <string name="pair_paste_title">Eşleştirme bağlantısı yapıştır</string>
+    <string name="pair_paste_hint">Bağlantıyı bilgisayarda kopyalayın (PC sayfasındaki Eşleştirme bağlantısını kopyala) ve buraya yapıştırın. Başka bir ağdan çalışır; tarama çalışmaz.</string>
+    <string name="pair_paste_label">Eşleştirme bağlantısı</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Önce bağlantıyı yapıştırın</string>
+    <string name="action_paste">Yapıştır</string>
 </resources>

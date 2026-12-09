@@ -1900,4 +1900,11 @@
     <string name="report_failed_play">Не удалось отправить отчёт. Попробуйте ещё раз чуть позже.</string>
     <string name="elevated_steps_play">1. Включите параметры для разработчиков: в Настройки › О телефоне 7 раз нажмите на номер сборки.\n2. В параметрах для разработчиков включите «Отладка по Wi-Fi» (при подключении к Wi-Fi), откройте её и нажмите «Подключить устройство с помощью кода подключения».\n3. Введите 6-значный код в уведомление Weavela, не закрывая окно с кодом.</string>
     <string name="report_copied_play">Отчёт скопирован.</string>
+    <string name="action_paste_link">Вставить ссылку сопряжения</string>
+    <string name="pair_paste_title">Вставить ссылку сопряжения</string>
+    <string name="pair_paste_hint">Скопируйте ссылку на компьютере (Копировать ссылку сопряжения на его странице PC) и вставьте здесь. Работает из другой сети; сканирование — нет.</string>
+    <string name="pair_paste_label">Ссылка сопряжения</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Сначала вставьте ссылку</string>
+    <string name="action_paste">Вставить</string>
 </resources>

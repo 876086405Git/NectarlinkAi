@@ -1886,4 +1886,11 @@
     <string name="report_failed_play">无法发送报告。请稍后再试。</string>
     <string name="elevated_steps_play">1. 开启开发者选项：在设置 › 关于手机中，连续点按版本号7次。\n2. 在开发者选项中开启无线调试（需连接Wi-Fi），打开它并点按“使用配对码配对设备”。\n3. 在Weavela的通知中输入6位配对码，期间不要关闭配对码。</string>
     <string name="report_copied_play">报告已复制。</string>
+    <string name="action_paste_link">粘贴配对链接</string>
+    <string name="pair_paste_title">粘贴配对链接</string>
+    <string name="pair_paste_hint">在电脑上复制链接（电脑端「电脑」页的「复制配对链接」），粘贴到这里。跨网络也能用，扫码不行。</string>
+    <string name="pair_paste_label">配对链接</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">请先粘贴链接</string>
+    <string name="action_paste">粘贴</string>
 </resources>

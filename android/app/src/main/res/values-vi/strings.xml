@@ -1953,4 +1953,11 @@
     <string name="report_failed_play">Không gửi được báo cáo. Hãy thử lại sau ít phút.</string>
     <string name="elevated_steps_play">1. Bật Tùy chọn nhà phát triển: trong Cài đặt › Giới thiệu về điện thoại, chạm Số hiệu bản dựng 7 lần.\n2. Trong Tùy chọn nhà phát triển, bật Gỡ lỗi không dây (qua Wi-Fi), mở nó rồi chạm Ghép nối thiết bị bằng mã ghép nối.\n3. Nhập mã 6 chữ số vào thông báo của Weavela, không đóng mã.</string>
     <string name="report_copied_play">Đã sao chép báo cáo.</string>
+    <string name="action_paste_link">Dán liên kết ghép nối</string>
+    <string name="pair_paste_title">Dán liên kết ghép nối</string>
+    <string name="pair_paste_hint">Sao chép liên kết trên PC (Sao chép liên kết ghép nối ở trang PC của nó) rồi dán vào đây. Dùng được từ mạng khác; quét thì không.</string>
+    <string name="pair_paste_label">Liên kết ghép nối</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Hãy dán liên kết trước</string>
+    <string name="action_paste">Dán</string>
 </resources>

@@ -1938,4 +1938,11 @@
     <string name="report_failed_play">Laporan tidak dapat dikirim. Coba lagi nanti.</string>
     <string name="elevated_steps_play">1. Aktifkan Opsi pengembang: di Pengaturan › Tentang ponsel, ketuk Nomor versi 7 kali.\n2. Di Opsi pengembang, aktifkan Wireless debugging (saat terhubung Wi-Fi), buka menunya, lalu ketuk Pasangkan perangkat dengan kode pemasangan.\n3. Ketik kode 6 digit ke notifikasi Weavela tanpa menutup dialog kodenya.</string>
     <string name="report_copied_play">Laporan telah disalin.</string>
+    <string name="action_paste_link">Tempel tautan pemasangan</string>
+    <string name="pair_paste_title">Tempel tautan pemasangan</string>
+    <string name="pair_paste_hint">Salin tautan di PC (Salin tautan pemasangan di halaman PC-nya) lalu tempel di sini. Berfungsi dari jaringan lain; memindai tidak.</string>
+    <string name="pair_paste_label">Tautan pemasangan</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Tempel tautannya dulu</string>
+    <string name="action_paste">Tempel</string>
 </resources>

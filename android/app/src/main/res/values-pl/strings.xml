@@ -2042,4 +2042,11 @@
     <string name="report_failed_play">Nie udało się wysłać zgłoszenia. Spróbuj ponownie za jakiś czas.</string>
     <string name="elevated_steps_play">1. Włącz Opcje programisty: w Ustawieniach › Informacje o telefonie dotknij 7 razy pozycji Numer kompilacji.\n2. W Opcjach programisty włącz Debugowanie bezprzewodowe (przez Wi-Fi), otwórz je i dotknij Sparuj urządzenie za pomocą kodu parowania.\n3. Wpisz 6-cyfrowy kod w powiadomieniu Weavela, nie zamykając okna z kodem.</string>
     <string name="report_copied_play">Zgłoszenie jest skopiowane.</string>
+    <string name="action_paste_link">Wklej link parowania</string>
+    <string name="pair_paste_title">Wklej link parowania</string>
+    <string name="pair_paste_hint">Skopiuj link na komputerze (Kopiuj link parowania na jego stronie PC) i wklej go tutaj. Działa z innej sieci; skanowanie nie.</string>
+    <string name="pair_paste_label">Link parowania</string>
+    <string name="pair_paste_placeholder">nectarlink://pair?…</string>
+    <string name="pair_paste_empty">Najpierw wklej link</string>
+    <string name="action_paste">Wklej</string>
 </resources>
