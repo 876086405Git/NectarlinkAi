@@ -656,6 +656,7 @@ fn dispatch(host: &CoreHost, links: &mut LinkTracker, event: &nectarlink_core::N
     crate::mirror::on_event(event);
     crate::mirror_drag::on_event(event);
     crate::pc_mirror::on_event(event);
+    crate::pc_viewer::on_event(event);
     crate::remote::on_event(event);
     crate::transfers::on_event(event);
     crate::send_to::on_event(event);

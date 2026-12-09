@@ -101,6 +101,13 @@ fn screen_options(quality: Quality, on_relay: bool) -> MirrorStart {
     }
 }
 
+/// The screen options a viewer PC asks another PC for: the same quality steps
+/// a phone's mirroring uses, with the frame rate Settings picks, and a relay
+/// path stepped down the way it is for a phone.
+pub fn viewer_options(quality: Quality, on_relay: bool) -> MirrorStart {
+    with_frame_rate(screen_options(quality, on_relay), on_relay)
+}
+
 fn app_options(quality: Quality, on_relay: bool) -> MirrorStart {
     let options = screen_options(quality, on_relay);
     // App displays are limited to 1920 pixels by Android's app-window path.
@@ -128,7 +135,7 @@ fn with_frame_rate(options: MirrorStart, on_relay: bool) -> MirrorStart {
     MirrorStart { fps: if on_relay { fps.min(RELAY_MAX_FPS) } else { fps }, ..options }
 }
 
-fn on_relay(device: &DeviceId) -> bool {
+pub fn on_relay(device: &DeviceId) -> bool {
     core_host::host().hub.read(|s| {
         s.devices.iter().any(|d| {
             d.id == *device

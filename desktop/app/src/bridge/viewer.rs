@@ -59,6 +59,17 @@ pub mod qobject {
         /// Brings the properties up to date with the viewer.
         #[qinvokable]
         fn refresh(self: Pin<&mut Viewer>);
+        /// The far PC's screens, as JSON: `[{ id, width, height, primary }]`.
+        #[qinvokable]
+        fn displays(self: &Viewer) -> QString;
+        /// Asks the far PC which screens it has.
+        #[qinvokable]
+        #[cxx_name = "askDisplays"]
+        fn ask_displays(self: &Viewer);
+        /// Shows screen `id`, or the main one when `id` is -1.
+        #[qinvokable]
+        #[cxx_name = "showDisplay"]
+        fn show_display(self: &Viewer, id: i32);
     }
 }
 
@@ -126,6 +137,29 @@ impl qobject::Viewer {
 
     pub fn text(self: &Self, text: &QString) {
         crate::pc_viewer::text(&String::from(text));
+    }
+
+    pub fn displays(self: &Self) -> QString {
+        let screens: Vec<serde_json::Value> = crate::pc_viewer::displays()
+            .into_iter()
+            .map(|d| {
+                serde_json::json!({
+                    "id": d.id,
+                    "width": d.width,
+                    "height": d.height,
+                    "primary": d.primary,
+                })
+            })
+            .collect();
+        QString::from(&serde_json::Value::Array(screens).to_string())
+    }
+
+    pub fn ask_displays(self: &Self) {
+        crate::pc_viewer::ask_displays();
+    }
+
+    pub fn show_display(self: &Self, id: i32) {
+        crate::pc_viewer::show_display(if id < 0 { None } else { Some(id as u32) });
     }
 
     pub fn refresh(mut self: Pin<&mut Self>) {

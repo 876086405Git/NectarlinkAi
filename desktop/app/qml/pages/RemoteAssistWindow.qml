@@ -14,6 +14,34 @@ Window {
     /// The PC being controlled, from `Viewer`.
     required property string device
 
+    /// The far PC's screens, as `Viewer` reports them.
+    property var screens: []
+    /// Which of them is showing, as an index into `screens`.
+    property int currentScreen: 0
+
+    // The list arrives from the far PC a moment after the session opens; the
+    // picture is worth showing before it does, so this is not in the way.
+    Timer {
+        interval: 1500
+        running: Viewer.active
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: {
+            const list = JSON.parse(Viewer.displays())
+            if (list.length !== root.screens.length) {
+                root.screens = list
+                for (let i = 0; i < list.length; i++) {
+                    if (list[i].primary) {
+                        root.currentScreen = i
+                        break
+                    }
+                }
+            }
+        }
+    }
+
+    Component.onCompleted: Viewer.askDisplays()
+
     title: qsTr("Controlling another PC")
     width: 1280
     height: 800
@@ -141,13 +169,34 @@ Window {
         radius: 20
         color: "#CC000000"
 
-        Button {
-            id: disconnect
+        Row {
             anchors.centerIn: parent
-            variant: "tonal"
-            size: "sm"
-            text: qsTr("Disconnect")
-            onClicked: Viewer.stop()
+            spacing: 8
+
+            // Which of the far PC's screens: only when it has more than one,
+            // and only once it has answered.
+            Button {
+                id: screens
+                visible: root.screens.length > 1
+                variant: "text"
+                size: "sm"
+                text: qsTr("Screen %1 of %2").arg(root.currentScreen + 1).arg(root.screens.length)
+                onClicked: {
+                    // Next screen, wrapping: one button is enough for the two
+                    // or three a PC usually has.
+                    const next = (root.currentScreen + 1) % root.screens.length
+                    root.currentScreen = next
+                    Viewer.showDisplay(root.screens[next].id)
+                }
+            }
+
+            Button {
+                id: disconnect
+                variant: "tonal"
+                size: "sm"
+                text: qsTr("Disconnect")
+                onClicked: Viewer.stop()
+            }
         }
     }
 }

@@ -30,12 +30,25 @@ mod imp {
     /// far pointer race ahead of the near one.
     const POINTER_SPEED: f32 = 100.0;
 
+    /// How long to wait before asking again after a session dropped, in
+    /// milliseconds. A network blip is worth one retry; the far PC being
+    /// turned off is not, so this gives up after a few.
+    const RECONNECT_DELAY_MS: u64 = 2000;
+
+    /// How many times to ask again before leaving it to the user. Three
+    /// attempts covers a Wi-Fi roam and a relay change; past that the far PC
+    /// is off or refusing, and retrying would only flicker the window.
+    const RECONNECT_ATTEMPTS: u8 = 3;
+
     /// What this PC is controlling, if anything. One at a time: two screens
     /// driven from one keyboard would fight over the focus.
     static VIEWING: Mutex<Option<Viewing>> = Mutex::new(None);
 
     /// Whether a session is up, for the UI to show its window.
     static ACTIVE: AtomicBool = AtomicBool::new(false);
+
+    /// The far PC's screens, as last asked for.
+    static DISPLAYS: Mutex<Vec<nectarlink_core::MirrorDisplay>> = Mutex::new(Vec::new());
 
     struct Viewing {
         device: DeviceId,
@@ -50,6 +63,12 @@ mod imp {
         /// moves less than a pixel at a time still adds up.
         rest_x: f32,
         rest_y: f32,
+        /// How many times this session has been asked for again, for
+        /// [`RECONNECT_ATTEMPTS`].
+        attempts: u8,
+        /// Which of the far PC's screens to show, from `mirror_displays`;
+        /// `None` is its main one.
+        display: Option<u32>,
     }
 
     /// Starts controlling `device`: asks it for its screen. Its user is asked
@@ -73,35 +92,68 @@ mod imp {
             last_move: std::time::Instant::now(),
             rest_x: 0.0,
             rest_y: 0.0,
+            attempts: 0,
+            display: None,
         });
         ACTIVE.store(true, Ordering::Relaxed);
         drop(viewing);
 
+        ask(device);
+    }
+
+    /// Asks `device` for its screen. Called again when a session drops, so
+    /// the options live here rather than in [`start`].
+    fn ask(device: DeviceId) {
         // The screen, as a viewer asks for it: no phone-sized limits, and no
         // sound (a viewer hears its own PC, not the far one). `stay_awake` and
         // `screen_off` stay off: a PC left alone is the far user's business,
         // not the viewer's.
+        //
+        // The quality and frame rate come from the same Settings a phone's
+        // mirroring uses, so a viewer gets the same three steps, and a relay
+        // path steps down the same way (`screen_options` and `with_frame_rate`
+        // already know how).
+        let quality = crate::settings::mirror_quality();
+        let relayed = crate::mirror::on_relay(&device);
+        let display = VIEWING
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .as_ref()
+            .filter(|v| v.device == device)
+            .and_then(|v| v.display);
         let options = MirrorStart {
-            max_size: 4096,
-            fps: 60,
-            bitrate: 20_000_000,
             audio: false,
-            session: nectarlink_core::MIRROR_SCREEN,
-            app: None,
-            stay_awake: false,
-            screen_off: false,
-            watch: None,
-            sound_only: false,
-            display: None,
-            app_user: None,
-            window: None,
-            no_prompt: false,
+            display,
+            ..crate::mirror::viewer_options(quality, relayed)
         };
         crate::core_host::spawn(async move {
             let Some(node) = crate::core_host::node() else { return };
             if let Err(e) = node.mirror_start(device, options).await {
                 tracing::warn!(error = %e, "the other PC didn't share its screen");
-                stop();
+                give_up_or_retry(device);
+            }
+        });
+    }
+
+    fn give_up_or_retry(peer: DeviceId) {
+        let mut guard = VIEWING.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(viewing) = guard.as_mut().filter(|v| v.device == peer) else {
+            // Not the session that ended, or none is up: nothing to pick up.
+            return;
+        };
+        if viewing.attempts >= RECONNECT_ATTEMPTS {
+            drop(guard);
+            tracing::info!(attempts = RECONNECT_ATTEMPTS, "giving up on the other PC");
+            stop();
+            return;
+        }
+        viewing.attempts += 1;
+        drop(guard);
+        crate::core_host::spawn(async move {
+            tokio::time::sleep(std::time::Duration::from_millis(RECONNECT_DELAY_MS)).await;
+            // The user may have stopped while this waited.
+            if device() == Some(peer) {
+                ask(peer);
             }
         });
     }
@@ -216,6 +268,63 @@ mod imp {
         send(device, MirrorInput::Text { text: text.to_owned() });
     }
 
+    /// The far PC's screens, as last asked for: the main one first.
+    ///
+    /// Filled by [`ask_displays`], which cannot answer on the calling thread:
+    /// the UI asks once and reads this when the answer arrives.
+    pub fn displays() -> Vec<nectarlink_core::MirrorDisplay> {
+        DISPLAYS.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    /// Asks the far PC which screens it has, filling [`displays`].
+    pub fn ask_displays() {
+        let Some(peer) = device() else { return };
+        crate::core_host::spawn(async move {
+            let Some(node) = crate::core_host::node() else { return };
+            let found = node.mirror_displays(peer).await.unwrap_or_default();
+            *DISPLAYS.lock().unwrap_or_else(|e| e.into_inner()) = found;
+            crate::core_host::host().hub.changed(crate::state::Changes::MIRROR);
+        });
+    }
+
+    /// Shows `display` (an id from [`displays`]) instead of the one on screen,
+    /// asking again. `None` goes back to the far PC's main screen.
+    pub fn show_display(display: Option<u32>) {
+        let mut guard = VIEWING.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(viewing) = guard.as_mut() else { return };
+        if viewing.display == display {
+            return;
+        }
+        viewing.display = display;
+        // A new screen is a new session on the far side: ask for it rather
+        // than try to switch the running one.
+        viewing.attempts = 0;
+        let peer = viewing.device;
+        drop(guard);
+        ask(peer);
+    }
+
+    /// A session ended on the far side (its screen stopped, or the link
+    /// dropped): ask again a few times before letting it go, so a Wi-Fi roam
+    /// or a relay change does not end the session for the user.
+    pub fn on_event(event: &nectarlink_core::NodeEvent) {
+        match event {
+            nectarlink_core::NodeEvent::Mirroring { device: peer, session, on: false }
+                if *session == nectarlink_core::MIRROR_SCREEN =>
+            {
+                give_up_or_retry(*peer);
+            }
+            nectarlink_core::NodeEvent::LinkChanged {
+                device: peer,
+                link: nectarlink_core::LinkState::Offline { .. },
+            }
+            | nectarlink_core::NodeEvent::DeviceRemoved(peer) => {
+                give_up_or_retry(*peer);
+            }
+            _ => {}
+        }
+    }
+
     /// Sends one input event, in order with the ones before it.
     fn send(device: DeviceId, input: MirrorInput) {
         crate::core_host::spawn(async move {
@@ -247,6 +356,12 @@ mod imp {
     pub fn scrolled(_dx: f32, _dy: f32, _x: f32, _y: f32) {}
     pub fn key(_name: &str, _mods: &[KeyMod]) {}
     pub fn text(_text: &str) {}
+    pub fn on_event(_event: &nectarlink_core::NodeEvent) {}
+    pub fn displays() -> Vec<nectarlink_core::MirrorDisplay> {
+        Vec::new()
+    }
+    pub fn ask_displays() {}
+    pub fn show_display(_display: Option<u32>) {}
 }
 
 #[cfg(not(any(windows, target_os = "linux")))]
