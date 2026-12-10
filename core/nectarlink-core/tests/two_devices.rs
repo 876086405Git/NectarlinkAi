@@ -128,6 +128,9 @@ struct RecordingPlatform {
     pc_audio_outputs: Mutex<Vec<String>>,
     tasks: Mutex<Vec<nectarlink_core::TaskNotify>>,
     storage: Mutex<Option<nectarlink_core::FolderStorage>>,
+    /// What this device says it has installed, and what was asked of it.
+    apps: Mutex<Vec<nectarlink_core::AppEntry>>,
+    apps_opened: Mutex<Vec<String>>,
     pc_radio_changes: Mutex<Vec<(Option<bool>, Option<bool>)>>,
     /// What `phone_wallpaper` reads (none when unset), and how often it's read.
     wallpaper: Mutex<Option<nectarlink_core::Wallpaper>>,
@@ -981,6 +984,19 @@ impl Platform for RecordingPlatform {
         let guard = self.storage.lock().unwrap();
         let storage = guard.as_ref().ok_or(nectarlink_core::StorageError::Unsupported)?;
         storage.delete(path, confirmed)
+    }
+
+    fn apps_list(&self) -> Result<Vec<nectarlink_core::AppEntry>, nectarlink_core::Error> {
+        Ok(self.apps.lock().unwrap().clone())
+    }
+
+    fn apps_open(&self, target: &str) -> Result<bool, nectarlink_core::Error> {
+        // The list is the allow-list, as on a real PC.
+        if !self.apps.lock().unwrap().iter().any(|a| a.target == target) {
+            return Err(nectarlink_core::Error::Denied);
+        }
+        self.apps_opened.lock().unwrap().push(target.to_owned());
+        Ok(true)
     }
 }
 
@@ -6609,6 +6625,99 @@ async fn a_phone_browses_a_pcs_shared_folders() {
     // A PC that doesn't share its folders says no.
     *pc.platform.storage.lock().unwrap() = None;
     assert!(phone.node.storage_list(pc_id, "").await.is_err());
+}
+
+/// A phone sees the apps a PC has installed, opens one, and gets a file
+/// from it and gives one back (`docs/protocol/apps.md`, `storage.write`).
+#[tokio::test(flavor = "multi_thread")]
+async fn a_phone_sees_a_pcs_apps_and_moves_files_both_ways() {
+    use nectarlink_core::{FolderStorage, STORAGE_MOUNT, STORAGE_READ, STORAGE_WRITE};
+
+    let mut pc = device_with(
+        "Desktop",
+        DeviceKind::Desktop,
+        &["apps.list", "apps.open", STORAGE_MOUNT, STORAGE_READ, STORAGE_WRITE],
+    )
+    .await;
+    let mut phone = device_with("Pixel", DeviceKind::Phone, &[STORAGE_READ, STORAGE_WRITE]).await;
+
+    // What the PC says it has installed.
+    *pc.platform.apps.lock().unwrap() = vec![
+        nectarlink_core::AppEntry {
+            name: "Text Editor".into(),
+            target: "C:\\Windows\\notepad.exe".into(),
+            args: None,
+            icon: None,
+        },
+        nectarlink_core::AppEntry {
+            name: "Browser".into(),
+            target: "C:\\Browser\\browser.exe".into(),
+            args: Some("--profile 2".into()),
+            icon: None,
+        },
+    ];
+
+    // A folder to move files through.
+    let shared = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(shared.path().join("Docs")).unwrap();
+    std::fs::write(shared.path().join("Docs/report.txt"), b"from the PC").unwrap();
+    *pc.platform.storage.lock().unwrap() = Some(FolderStorage::new(shared.path()));
+
+    pair_qr(&mut pc, &mut phone).await;
+    let (pc_id, phone_id) = (pc.node.device_id(), phone.node.device_id());
+    pc.node.set_device_toggle(phone_id, "storage", true).unwrap();
+
+    // The apps it has. The service sorts them, so order is not the point.
+    let apps = with_timeout("list the PC apps", phone.node.apps_list(pc_id)).await.unwrap();
+    let mut names = apps.iter().map(|a| a.name.as_str()).collect::<Vec<_>>();
+    names.sort_unstable();
+    assert_eq!(names, ["Browser", "Text Editor"]);
+    let browser = apps.iter().find(|a| a.name == "Browser").unwrap();
+    assert_eq!(browser.args.as_deref(), Some("--profile 2"));
+
+    // Opening one is recorded; opening something it never listed is refused.
+    assert!(
+        with_timeout("open an app", phone.node.apps_open(pc_id, "C:\\Windows\\notepad.exe"))
+            .await
+            .unwrap()
+    );
+    assert_eq!(*pc.platform.apps_opened.lock().unwrap(), ["C:\\Windows\\notepad.exe"]);
+    assert!(
+        phone
+            .node
+            .apps_open(pc_id, "C:\\Windows\\System32\\calc.exe")
+            .await
+            .is_err(),
+        "a target the PC never listed must be refused"
+    );
+
+    // A file from the PC, read whole.
+    let (meta, mut stream) = with_timeout(
+        "read a file",
+        phone.node.storage_read_stream(pc_id, "Docs/report.txt", 0, None),
+    )
+    .await
+    .unwrap();
+    assert_eq!(meta.length, 11);
+    let mut got = Vec::new();
+    while let Some(chunk) = stream.read_chunk(usize::MAX).await.unwrap() {
+        got.extend_from_slice(&chunk);
+    }
+    assert_eq!(got, b"from the PC");
+
+    // A file to the PC, in a folder of its own.
+    let staged = tempfile::NamedTempFile::new().unwrap();
+    std::fs::write(staged.path(), b"from the phone").unwrap();
+    with_timeout(
+        "write a file",
+        phone.node.storage_write(pc_id, "Docs/note.txt", staged.path()),
+    )
+    .await
+    .unwrap();
+    assert_eq!(
+        std::fs::read(shared.path().join("Docs/note.txt")).unwrap(),
+        b"from the phone"
+    );
 }
 
 /// A folder whose entries don't fit one answer comes back whole, page by

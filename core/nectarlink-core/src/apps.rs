@@ -62,11 +62,28 @@ pub(crate) async fn handle(
                 }
             };
             let platform = shared.platform.clone();
-            let opened = tokio::task::spawn_blocking(move || platform.apps_open(&req.target))
+            let outcome = tokio::task::spawn_blocking(move || platform.apps_open(&req.target))
                 .await
-                .unwrap_or(Ok(false));
-            let body = AppsOpened { opened: opened.unwrap_or(false) };
-            session.send(Envelope::new(types::APPS_OPENED, &body)?.reply_to(env.id)).await?;
+                .unwrap_or_else(|e| Err(crate::Error::Protocol(e.to_string())));
+            // A refusal is an error, not an "opened: false": a target this PC
+            // never listed is denied, and the caller has to see that rather
+            // than a plain no.
+            match outcome {
+                Ok(opened) => {
+                    let body = AppsOpened { opened };
+                    session.send(Envelope::new(types::APPS_OPENED, &body)?.reply_to(env.id)).await?;
+                }
+                Err(e) => {
+                    let (code, msg) = match e {
+                        crate::Error::Denied => (ErrorCode::Denied, "that app is not on this PC".to_owned()),
+                        crate::Error::Unsupported => {
+                            (ErrorCode::Unsupported, "this PC does not open apps".to_owned())
+                        }
+                        other => (ErrorCode::Internal, other.to_string()),
+                    };
+                    session.send(Envelope::error(code, msg).reply_to(env.id)).await?;
+                }
+            }
             Ok(true)
         }
         _ => Ok(false),
