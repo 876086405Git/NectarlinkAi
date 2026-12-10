@@ -1,4 +1,4 @@
-[workspace]
+﻿[workspace]
 resolver = "3"
 members = [
     "core/nectarlink-adb",
@@ -21,25 +21,25 @@ members = [
 exclude = ["third_party", "spikes"]
 
 [workspace.package]
-version = "0.4.2"
+version = "0.4.3"
 edition = "2024"
 rust-version = "1.97"
 authors = ["The Weavela contributors"]
 repository = "https://github.com/thtbee/nectarlink"
 
-# Each release's name, from a bee's life (0.1 Pollen, …); the release
+# Each release's name, from a bee's life (0.1 Pollen, 鈥?; the release
 # workflow puts it in the release's title.
 [workspace.metadata.release]
 name = "Pollen"
 
 [workspace.dependencies]
-nectarlink-adb = { path = "core/nectarlink-adb", version = "0.4.2" }
-nectarlink-protocol = { path = "core/nectarlink-protocol", version = "0.4.2" }
-nectarlink-feed-signature = { path = "core/nectarlink-feed-signature", version = "0.4.2" }
-nectarlink-core = { path = "core/nectarlink-core", version = "0.4.2" }
-nectarlink-actions = { path = "core/nectarlink-actions", version = "0.4.2" }
-nectarlink-mcp = { path = "core/nectarlink-mcp", version = "0.4.2" }
-nectarlink-vcam = { path = "desktop/vcam", version = "0.4.2" }
+nectarlink-adb = { path = "core/nectarlink-adb", version = "0.4.3" }
+nectarlink-protocol = { path = "core/nectarlink-protocol", version = "0.4.3" }
+nectarlink-feed-signature = { path = "core/nectarlink-feed-signature", version = "0.4.3" }
+nectarlink-core = { path = "core/nectarlink-core", version = "0.4.3" }
+nectarlink-actions = { path = "core/nectarlink-actions", version = "0.4.3" }
+nectarlink-mcp = { path = "core/nectarlink-mcp", version = "0.4.3" }
+nectarlink-vcam = { path = "desktop/vcam", version = "0.4.3" }
 
 anyhow = "1"
 ciborium = "0.2"
