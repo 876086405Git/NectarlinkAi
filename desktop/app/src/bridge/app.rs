@@ -631,6 +631,19 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "pcAppOpen"]
         fn pc_app_open(self: &AppController, device: &QString, target: &QString);
+
+        /// Copies a file from another PC to this one (`storage.read`).
+        /// Answers arrive through `pc_files_revision`, so the page can say
+        /// what happened without polling.
+        #[qinvokable]
+        #[cxx_name = "pcFileDownload"]
+        fn pc_file_download(self: &AppController, device: &QString, path: &QString);
+
+        /// Copies a local file to another PC, at `path` (a folder there).
+        /// Answers arrive through `pc_files_revision` too.
+        #[qinvokable]
+        #[cxx_name = "pcFileUpload"]
+        fn pc_file_upload(self: &AppController, device: &QString, folder: &QString, local: &QString);
         /// Releases idle UI caches and trims the working set when closed to tray.
         #[qinvokable]
         fn trim_working_set(self: &AppController);
@@ -894,6 +907,92 @@ fn pc_files_error_code(error: &str) -> String {
         "failed".to_owned()
     }
 }
+/// Copies `path` on `peer` into this PC's Downloads folder, keeping the
+/// file's own name and adding a number when one is already there.
+async fn download_one(peer: nectarlink_core::DeviceId, path: &str) -> Result<std::path::PathBuf, String> {
+    use tokio::io::AsyncWriteExt;
+
+    let node = crate::core_host::node().ok_or_else(|| "offline".to_owned())?;
+    let (meta, mut stream) = node
+        .storage_read_stream(peer, path, 0, None)
+        .await
+        .map_err(|e| e.to_string())?;
+
+    let name = path.rsplit('/').next().unwrap_or("file");
+    let dir = crate::core_host::downloads_dir();
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let target = free_name(&dir, name);
+    // Beside the name it will have, so a cut-short transfer leaves nothing
+    // that looks like a whole file.
+    let staging = target.with_extension(format!(
+        "{}.part",
+        target.extension().and_then(|e| e.to_str()).unwrap_or("")
+    ));
+    let mut file = tokio::fs::File::create(&staging).await.map_err(|e| e.to_string())?;
+    let mut written = 0u64;
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        // iroh's RecvStream reads into a slice and answers how much it
+        // filled, or nothing at the end.
+        let Some(read) = stream.read(&mut buf).await.map_err(|e| e.to_string())? else {
+            break;
+        };
+        if read == 0 {
+            break;
+        }
+        file.write_all(&buf[..read]).await.map_err(|e| e.to_string())?;
+        written += read as u64;
+    }
+    file.flush().await.map_err(|e| e.to_string())?;
+    drop(file);
+    if written != meta.length {
+        let _ = std::fs::remove_file(&staging);
+        return Err(format!("only {written} of {} bytes arrived", meta.length));
+    }
+    std::fs::rename(&staging, &target).map_err(|e| e.to_string())?;
+    Ok(target)
+}
+
+/// Sends `local` to `folder` on `peer`.
+async fn upload_one(
+    peer: nectarlink_core::DeviceId,
+    folder: &str,
+    local: &std::path::Path,
+) -> Result<(), String> {
+    let name = local
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or_else(|| "that file has no name".to_owned())?;
+    let path = if folder.is_empty() { name.to_owned() } else { format!("{folder}/{name}") };
+    let node = crate::core_host::node().ok_or_else(|| "offline".to_owned())?;
+    node.storage_write(peer, path, local)
+        .await
+        .map(|_| ())
+        .map_err(|e| e.to_string())
+}
+
+/// `dir/name`, or `dir/name (2)` and so on when that name is taken.
+fn free_name(dir: &std::path::Path, name: &str) -> std::path::PathBuf {
+    let first = dir.join(name);
+    if !first.exists() {
+        return first;
+    }
+    let path = std::path::Path::new(name);
+    let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or(name);
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
+    for n in 2..1000 {
+        let candidate = if ext.is_empty() {
+            dir.join(format!("{stem} ({n})"))
+        } else {
+            dir.join(format!("{stem} ({n}).{ext}"))
+        };
+        if !candidate.exists() {
+            return candidate;
+        }
+    }
+    first
+}
+
 /// The short code the page switches on, for the apps service: a PC that does
 /// not share its apps refuses with "denied", which the page explains.
 fn pc_apps_error_code(error: &str) -> String {
@@ -3208,6 +3307,49 @@ impl qobject::AppController {
             Some((_, error)) => QString::from(error),
             None => QString::default(),
         }
+    }
+
+    /// Copies a file from another PC into this one's Downloads folder.
+    ///
+    /// The file is streamed, so a large one does not sit in memory, and it is
+    /// written beside the name it will have before being moved into place: a
+    /// transfer cut short leaves no half file that looks whole.
+    pub fn pc_file_download(&self, device: &QString, path: &QString) {
+        let Some(id) = super::parse_device(device) else { return };
+        let at = path.to_string();
+        let Some(qt) = controller() else { return };
+        crate::core_host::spawn(async move {
+            let outcome = download_one(id, &at).await;
+            let _ = qt.queue(move |mut object| {
+                match &outcome {
+                    Ok(saved) => tracing::info!(name = %saved.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "saved a file from the other PC"),
+                    Err(e) => tracing::info!(error = %e, "could not copy a file from the other PC"),
+                }
+                // The page rereads the listing, so a download that landed
+                // beside the file it came from shows up.
+                let revision = object.pc_files_revision.wrapping_add(1);
+                object.as_mut().set_pc_files_revision(revision);
+            });
+        });
+    }
+
+    /// Copies a local file to a folder on another PC.
+    pub fn pc_file_upload(&self, device: &QString, folder: &QString, local: &QString) {
+        let Some(id) = super::parse_device(device) else { return };
+        let to = folder.to_string();
+        let from = std::path::PathBuf::from(local.to_string());
+        let Some(qt) = controller() else { return };
+        crate::core_host::spawn(async move {
+            let outcome = upload_one(id, &to, &from).await;
+            let _ = qt.queue(move |mut object| {
+                match &outcome {
+                    Ok(()) => tracing::info!("sent a file to the other PC"),
+                    Err(e) => tracing::info!(error = %e, "could not send a file to the other PC"),
+                }
+                let revision = object.pc_files_revision.wrapping_add(1);
+                object.as_mut().set_pc_files_revision(revision);
+            });
+        });
     }
 
     /// Asks another PC for the apps it has installed. The answer arrives as

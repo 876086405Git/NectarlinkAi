@@ -8647,11 +8647,15 @@ name"
             size: 123_456,
             modified: 1_750_000_000_000,
             is_dir: false,
+            total: None,
+            free: None,
         };
         assert!(entry.is_valid());
         assert!(!format!("{entry:?}").contains("photo.jpg"));
         let dir_entry =
-            StorageEntry { name: "DCIM".into(), size: 999, modified: -5, is_dir: true }.sanitized().unwrap();
+            StorageEntry { name: "DCIM".into(), size: 999, modified: -5, is_dir: true, total: None, free: None }
+                .sanitized()
+                .unwrap();
         assert_eq!(dir_entry.size, 0);
         assert_eq!(dir_entry.modified, 0);
 

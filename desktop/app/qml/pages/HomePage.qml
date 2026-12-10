@@ -2750,13 +2750,26 @@ Item {
             }
 
             PcFilesPage {
+                id: filesPage
                 width: parent.width
                 height: 480
                 deviceId: filesSheet.deviceId
                 deviceName: filesSheet.deviceName
                 path: filesSheet.at
                 onOpenPath: function (next) { filesSheet.at = next }
+                onUploadRequested: filesUploadPicker.open()
+                onUploadPicked: function (localPath) {
+                    AppController.pcFileUpload(filesSheet.deviceId, filesSheet.at, localPath)
+                }
             }
+        }
+
+        // The file to send into the folder on screen.
+        FileDialog {
+            id: filesUploadPicker
+            title: qsTr("Upload to %1").arg(filesSheet.deviceName)
+            fileMode: FileDialog.OpenFile
+            onAccepted: filesPage.uploadPicked(selectedFile.toString())
         }
     }
 

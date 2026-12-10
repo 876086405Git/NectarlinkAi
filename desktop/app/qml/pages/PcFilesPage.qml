@@ -23,6 +23,19 @@ Item {
     property string error: ""
 
     signal openPath(string path)
+    /// A file the person picked to send to the folder being looked at.
+    signal uploadRequested()
+    signal uploadPicked(string localPath)
+
+    /// The full path of `name` inside the folder being looked at.
+    function fullPath(name) {
+        return root.path.length === 0 ? name : root.path + "/" + name
+    }
+
+    /// Brings `name` from the other PC to this one.
+    function download(name) {
+        AppController.pcFileDownload(root.deviceId, root.fullPath(name))
+    }
 
     function refresh() {
         root.loading = true
@@ -68,31 +81,53 @@ Item {
         width: parent.width
         spacing: Theme.gutter
 
-        // ---- Where we are ----
-        Row {
+        // ---- Where we are, and what can be put here ----
+        // An Item, not a Row: a Row lays its children out itself, so the
+        // upload button could not sit at the right end.
+        Item {
             width: parent.width
-            spacing: 4
+            height: Math.max(crumbRow.height, uploadHere.height)
 
-            Repeater {
-                model: root.crumbs
-                delegate: Row {
-                    required property var modelData
-                    required property int index
-                    spacing: 4
-                    Txt {
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: index > 0
-                        text: "/"
-                        role: "bodySmall"
-                        muted: true
-                    }
-                    Button {
-                        variant: "text"
-                        size: "sm"
-                        text: modelData.label
-                        onClicked: root.openPath(modelData.path)
+            Row {
+                id: crumbRow
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 4
+
+                Repeater {
+                    model: root.crumbs
+                    delegate: Row {
+                        required property var modelData
+                        required property int index
+                        spacing: 4
+                        Txt {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: index > 0
+                            text: "/"
+                            role: "bodySmall"
+                            muted: true
+                        }
+                        Button {
+                            variant: "text"
+                            size: "sm"
+                            text: modelData.label
+                            onClicked: root.openPath(modelData.path)
+                        }
                     }
                 }
+            }
+
+            // A file goes into the folder being looked at, not Downloads:
+            // that is the difference from Send files.
+            Button {
+                id: uploadHere
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                variant: "text"
+                size: "sm"
+                text: qsTr("Upload here")
+                visible: root.deviceId.length > 0
+                onClicked: root.uploadRequested()
             }
         }
 
@@ -144,7 +179,9 @@ Item {
                                 }
                             }
                             Column {
-                                width: parent.width - 56
+                                // The icon's 44 plus the row's spacing, named
+                                // rather than added up by hand.
+                                width: parent.width - 44 - parent.spacing
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 2
                                 Txt {
@@ -219,10 +256,14 @@ Item {
                         }
                         HoverHandler { id: hover }
 
+                        // The row stops short of the Download button rather
+                        // than running underneath it: a Row lays its children
+                        // out itself, so the button is not part of it.
                         Row {
                             anchors.left: parent.left
                             anchors.leftMargin: 8
-                            anchors.right: parent.right
+                            anchors.right: downloadButton.visible ? downloadButton.left : parent.right
+                            anchors.rightMargin: downloadButton.visible ? 12 : 0
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 12
 
@@ -233,7 +274,10 @@ Item {
                                 color: Theme.surfaceContent
                             }
                             Column {
-                                width: parent.width - 32 - sizeLabel.width - 24
+                                // The name and its size take what the icon
+                                // leaves: a fixed subtraction here is what put
+                                // text under the Download button before.
+                                width: parent.width - 20 - parent.spacing
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 1
                                 Txt {
@@ -251,13 +295,6 @@ Item {
                                                           : root.sizeText(modelData.size)
                                 }
                             }
-                            Txt {
-                                id: sizeLabel
-                                anchors.verticalCenter: parent.verticalCenter
-                                role: "caption"
-                                muted: true
-                                text: modelData.isDir ? "" : root.sizeText(modelData.size)
-                            }
                         }
 
                         TapHandler {
@@ -270,6 +307,19 @@ Item {
                         }
                         HoverHandler {
                             cursorShape: modelData.isDir ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        }
+
+                        // A file can be brought over; a folder cannot, yet.
+                        Button {
+                            id: downloadButton
+                            anchors.right: parent.right
+                            anchors.rightMargin: 8
+                            anchors.verticalCenter: parent.verticalCenter
+                            variant: "text"
+                            size: "sm"
+                            visible: !modelData.isDir
+                            text: qsTr("Download")
+                            onClicked: root.download(modelData.name)
                         }
                     }
                 }
