@@ -110,6 +110,11 @@ const BASE_CAPABILITIES: &[&str] = &[
     nectarlink_protocol::messages::diag::LINK_TEST,
     crate::notifications::HIDE,
     nectarlink_protocol::messages::chat::CAP,
+    // A PC lists its installed apps and starts one when asked
+    // (`docs/protocol/apps.md`). Offering it on every build is what makes a
+    // phone able to ask at all: `apps::list` refuses a peer that does not.
+    nectarlink_protocol::messages::types::APPS_LIST,
+    nectarlink_protocol::messages::types::APPS_OPEN,
 ];
 
 /// Offered by every phone and tablet: proximity awareness (#862), judged by

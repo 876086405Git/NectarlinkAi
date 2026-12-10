@@ -1400,10 +1400,6 @@ mod tests {
         "mirror.listen",
         "camera.virtual",
         "camera.continuity",
-        // A PC lists its installed apps and starts one when asked
-        // (docs/protocol/apps.md).
-        "apps.list",
-        "apps.open",
     ];
 
     fn pc() -> DeviceFacts {
