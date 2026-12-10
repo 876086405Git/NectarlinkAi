@@ -12765,77 +12765,89 @@ Nó cần gì
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="98"/>
+        <location filename="../qml/pages/PcsPage.qml" line="112"/>
         <source>Your PCs</source>
         <translation>Các PC của bạn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="106"/>
+        <location filename="../qml/pages/PcsPage.qml" line="120"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>Chưa ghép nối PC nào. Thêm một cái bên dưới; sau đó mỗi bên có thể điều khiển màn hình và chuột của bên kia.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="147"/>
+        <location filename="../qml/pages/PcsPage.qml" line="161"/>
         <source>Connected</source>
         <translation>Đã kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="148"/>
+        <location filename="../qml/pages/PcsPage.qml" line="162"/>
         <source>Not connected</source>
         <translation>Chưa kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="155"/>
+        <location filename="../qml/pages/PcsPage.qml" line="169"/>
         <source>Control</source>
         <translation>Điều khiển</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="170"/>
+        <location filename="../qml/pages/PcsPage.qml" line="184"/>
         <source>Add a PC</source>
         <translation>Thêm PC</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="186"/>
+        <location filename="../qml/pages/PcsPage.qml" line="200"/>
         <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
         <translation>Sao chép liên kết ghép nối của PC này và gửi cho PC kia, theo cách bạn vẫn liên lạc. Dùng được từ mạng khác.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Link copied</source>
         <translation>Đã sao chép liên kết</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Copy pairing link</source>
         <translation>Sao chép liên kết ghép nối</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="215"/>
+        <location filename="../qml/pages/PcsPage.qml" line="244"/>
+        <source>New code</source>
+        <translation>Mã mới</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="259"/>
+        <source>%1 min</source>
+        <translation>%1 phút</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="274"/>
+        <source>Valid for %1:%2, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
+        <translation>Có hiệu lực %1:%2, sau đó trang này tạo mã mới. Trong thời gian hiệu lực, PC này chấp nhận ghép nối.</translation>
+    </message>
+    <message>
         <source>Or read out this code</source>
-        <translation>Hoặc đọc mã này</translation>
+        <translation type="vanished">Hoặc đọc mã này</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="220"/>
         <source>Six characters the other PC types in. Works from any network.</source>
-        <translation>Sáu ký tự mà PC kia sẽ nhập. Dùng được từ mọi mạng.</translation>
+        <translation type="vanished">Sáu ký tự mà PC kia sẽ nhập. Dùng được từ mọi mạng.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copy code</source>
         <translation>Sao chép mã</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="241"/>
         <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
-        <translation>Có hiệu lực 5 phút, sau đó trang này tạo liên kết mới. Trong thời gian đó PC này chấp nhận ghép nối.</translation>
+        <translation type="vanished">Có hiệu lực 5 phút, sau đó trang này tạo liên kết mới. Trong thời gian đó PC này chấp nhận ghép nối.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="279"/>
+        <location filename="../qml/pages/PcsPage.qml" line="314"/>
         <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
         <translation>Trên PC kia, mở trang này và dán liên kết vào &quot;Thêm bằng ID&quot;. Hai PC sẽ hiện một mã 6 chữ số để đối chiếu, giống như ghép nối điện thoại ở gần.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="289"/>
+        <location filename="../qml/pages/PcsPage.qml" line="324"/>
         <source>This PC&apos;s ID: %1</source>
         <translation>ID của PC này: %1</translation>
     </message>
@@ -12852,7 +12864,7 @@ Nó cần gì
         <translation type="vanished">Chưa ghép nối PC nào. Thêm một cái bên dưới; sau đó mỗi bên có thể điều khiển màn hình và chuột của bên kia.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copied</source>
         <translation>Đã kết nối</translation>
     </message>
@@ -12865,22 +12877,22 @@ Nó cần gì
         <translation type="vanished">Điều khiển</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="296"/>
+        <location filename="../qml/pages/PcsPage.qml" line="331"/>
         <source>Add by ID…</source>
         <translation>Thêm PC</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="313"/>
+        <location filename="../qml/pages/PcsPage.qml" line="348"/>
         <source>Or scan a code</source>
         <translation>Gửi ID của PC này sang PC kia và dán ở đó. Cả hai cách đều như nhau.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="318"/>
+        <location filename="../qml/pages/PcsPage.qml" line="353"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>ID của PC này</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="324"/>
+        <location filename="../qml/pages/PcsPage.qml" line="359"/>
         <source>Show pairing code</source>
         <translation>Đang khởi động…</translation>
     </message>

@@ -12800,77 +12800,89 @@ What it needs
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="98"/>
+        <location filename="../qml/pages/PcsPage.qml" line="112"/>
         <source>Your PCs</source>
         <translation>你的電腦</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="106"/>
+        <location filename="../qml/pages/PcsPage.qml" line="120"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>還沒有配對任何電腦。在下面新增一台，之後兩台可以互相控制螢幕和滑鼠。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="147"/>
+        <location filename="../qml/pages/PcsPage.qml" line="161"/>
         <source>Connected</source>
         <translation>已連線</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="148"/>
+        <location filename="../qml/pages/PcsPage.qml" line="162"/>
         <source>Not connected</source>
         <translation>未連線</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="155"/>
+        <location filename="../qml/pages/PcsPage.qml" line="169"/>
         <source>Control</source>
         <translation>控制</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="170"/>
+        <location filename="../qml/pages/PcsPage.qml" line="184"/>
         <source>Add a PC</source>
         <translation>新增電腦</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="186"/>
+        <location filename="../qml/pages/PcsPage.qml" line="200"/>
         <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
         <translation>複製本機配對連結，傳給對方電腦——用你們平常的方式傳就行。跨網路也能用。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Link copied</source>
         <translation>連結已複製</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Copy pairing link</source>
         <translation>複製配對連結</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="215"/>
+        <location filename="../qml/pages/PcsPage.qml" line="244"/>
+        <source>New code</source>
+        <translation>換一個</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="259"/>
+        <source>%1 min</source>
+        <translation>%1 分鐘</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="274"/>
+        <source>Valid for %1:%2, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
+        <translation>有效期 %1:%2，之後本頁會換一個新的。有效期內本機接受配對。</translation>
+    </message>
+    <message>
         <source>Or read out this code</source>
-        <translation>或者把這個碼唸給對方</translation>
+        <translation type="vanished">或者把這個碼唸給對方</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="220"/>
         <source>Six characters the other PC types in. Works from any network.</source>
-        <translation>對方電腦輸入這 6 個字元。任何網路都能用。</translation>
+        <translation type="vanished">對方電腦輸入這 6 個字元。任何網路都能用。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copy code</source>
         <translation>複製配對碼</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="241"/>
         <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
-        <translation>5 分鐘內有效，之後本頁會自動換一個新的。有效期內本機接受配對。</translation>
+        <translation type="vanished">5 分鐘內有效，之後本頁會自動換一個新的。有效期內本機接受配對。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="279"/>
+        <location filename="../qml/pages/PcsPage.qml" line="314"/>
         <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
         <translation>在對方電腦上開啟這個頁面，把連結貼到「用 ID 新增」裡。兩台電腦會各自顯示一個 6 位數字，核對一致即可——和手機附近配對一樣。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="289"/>
+        <location filename="../qml/pages/PcsPage.qml" line="324"/>
         <source>This PC&apos;s ID: %1</source>
         <translation>本機 ID：%1</translation>
     </message>
@@ -12887,7 +12899,7 @@ What it needs
         <translation type="vanished">正在啟動…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copied</source>
         <translation>已複製</translation>
     </message>
@@ -12900,22 +12912,22 @@ What it needs
         <translation type="vanished">在對方電腦上開啟這個頁面，把 ID 貼到「用 ID 新增」裡。兩台電腦會各自顯示一個 6 位數字，核對一致即可——和手機附近配對一樣。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="296"/>
+        <location filename="../qml/pages/PcsPage.qml" line="331"/>
         <source>Add by ID…</source>
         <translation>用 ID 新增…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="313"/>
+        <location filename="../qml/pages/PcsPage.qml" line="348"/>
         <source>Or scan a code</source>
         <translation>或掃碼配對</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="318"/>
+        <location filename="../qml/pages/PcsPage.qml" line="353"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>僅在兩台電腦處於同一網路時有效。在這裡顯示二維碼，用那邊掃描；反過來也行。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="324"/>
+        <location filename="../qml/pages/PcsPage.qml" line="359"/>
         <source>Show pairing code</source>
         <translation>顯示配對二維碼</translation>
     </message>

@@ -12796,77 +12796,89 @@ Neler gerekir
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="98"/>
+        <location filename="../qml/pages/PcsPage.qml" line="112"/>
         <source>Your PCs</source>
         <translation>Bilgisayarlarınız</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="106"/>
+        <location filename="../qml/pages/PcsPage.qml" line="120"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>Henüz eşleştirilmiş bilgisayar yok. Aşağıdan bir tane ekleyin; sonra her biri diğerinin ekranını ve faresini denetleyebilir.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="147"/>
+        <location filename="../qml/pages/PcsPage.qml" line="161"/>
         <source>Connected</source>
         <translation>Bağlı</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="148"/>
+        <location filename="../qml/pages/PcsPage.qml" line="162"/>
         <source>Not connected</source>
         <translation>Bağlı değil</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="155"/>
+        <location filename="../qml/pages/PcsPage.qml" line="169"/>
         <source>Control</source>
         <translation>Denetle</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="170"/>
+        <location filename="../qml/pages/PcsPage.qml" line="184"/>
         <source>Add a PC</source>
         <translation>Bilgisayar ekle</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="186"/>
+        <location filename="../qml/pages/PcsPage.qml" line="200"/>
         <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
         <translation>Bu bilgisayarın eşleştirme bağlantısını kopyalayıp diğerine gönderin; nasıl konuşuyorsanız öyle. Başka bir ağdan da çalışır.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Link copied</source>
         <translation>Bağlantı kopyalandı</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Copy pairing link</source>
         <translation>Eşleştirme bağlantısını kopyala</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="215"/>
+        <location filename="../qml/pages/PcsPage.qml" line="244"/>
+        <source>New code</source>
+        <translation>Yeni kod</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="259"/>
+        <source>%1 min</source>
+        <translation>%1 dk</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="274"/>
+        <source>Valid for %1:%2, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
+        <translation>%1:%2 boyunca geçerli, sonra bu sayfa yenisini oluşturur. Geçerli olduğu sürece bu bilgisayar eşleştirmeyi kabul eder.</translation>
+    </message>
+    <message>
         <source>Or read out this code</source>
-        <translation>Veya bu kodu sesli okuyun</translation>
+        <translation type="vanished">Veya bu kodu sesli okuyun</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="220"/>
         <source>Six characters the other PC types in. Works from any network.</source>
-        <translation>Diğer bilgisayarın yazacağı altı karakter. Her ağdan çalışır.</translation>
+        <translation type="vanished">Diğer bilgisayarın yazacağı altı karakter. Her ağdan çalışır.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copy code</source>
         <translation>Kodu kopyala</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="241"/>
         <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
-        <translation>5 dakika geçerlidir, sonra bu sayfa yenisini oluşturur. Geçerli olduğu sürece bu bilgisayar eşleştirmeyi kabul eder.</translation>
+        <translation type="vanished">5 dakika geçerlidir, sonra bu sayfa yenisini oluşturur. Geçerli olduğu sürece bu bilgisayar eşleştirmeyi kabul eder.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="279"/>
+        <location filename="../qml/pages/PcsPage.qml" line="314"/>
         <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
         <translation>Diğer bilgisayarda bu sayfayı açın ve bağlantıyı &quot;Kimlikle ekle&quot; alanına yapıştırın. İki bilgisayar da karşılaştırmak için 6 haneli bir kod gösterir; yakındaki bir telefonu eşleştirmekle aynı.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="289"/>
+        <location filename="../qml/pages/PcsPage.qml" line="324"/>
         <source>This PC&apos;s ID: %1</source>
         <translation>Bu bilgisayarın kimliği: %1</translation>
     </message>
@@ -12883,7 +12895,7 @@ Neler gerekir
         <translation type="vanished">Başlatılıyor…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copied</source>
         <translation>Kopyalandı</translation>
     </message>
@@ -12896,22 +12908,22 @@ Neler gerekir
         <translation type="vanished">Diğer bilgisayarda bu sayfayı açın ve kimliği &quot;Kimlikle ekle&quot; alanına yapıştırın. İki bilgisayar da karşılaştırmak için 6 haneli bir kod gösterir; yakındaki bir telefonu eşleştirmekle aynı.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="296"/>
+        <location filename="../qml/pages/PcsPage.qml" line="331"/>
         <source>Add by ID…</source>
         <translation>Kimlikle ekle…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="313"/>
+        <location filename="../qml/pages/PcsPage.qml" line="348"/>
         <source>Or scan a code</source>
         <translation>Veya kod tarayın</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="318"/>
+        <location filename="../qml/pages/PcsPage.qml" line="353"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>Yalnızca iki bilgisayar aynı ağdayken çalışır. Kodu burada gösterip orada tarayın, ya da tersini yapın.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="324"/>
+        <location filename="../qml/pages/PcsPage.qml" line="359"/>
         <source>Show pairing code</source>
         <translation>Eşleştirme kodunu göster</translation>
     </message>

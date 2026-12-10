@@ -4,6 +4,32 @@ All notable changes to Weavela. Versions follow
 [semantic versioning](https://semver.org); before 1.0, a minor version may
 change things that need a step from you, and its notes say so.
 
+## 0.4.1 (2026-12-10)
+
+A patch on 0.4.0: the code on the PC page was said to last five minutes and did
+not, and the page gave no way to ask for a new one.
+
+### Fixed
+
+- **The pairing code changed every minute, not every five.** The page said "valid
+  for 5 minutes" while its timer remade the code after 60 seconds, so a code read
+  off the screen was often already gone by the time it was typed in. The timer now
+  matches the record's own five-minute TTL.
+- The page now counts down the code's actual lifetime ("Valid for 4:35") instead of
+  claiming a fixed five minutes.
+
+### New
+
+- **A button to make a new code now**, for when the one on screen has been read out
+  and someone is waiting.
+- **A choice of how long a code lasts**: 1, 5, 15 or 30 minutes, inline beside the
+  code. The record's TTL follows the choice.
+
+### Changed
+
+- The code block no longer repeats "read this out" and "six characters the other PC
+  types in": the digits, the copy button and the validity line say it already.
+
 ## 0.4.0 (2026-12-10)
 
 Pairing a phone with a PC needed a camera pointed at a screen, or a 120-character

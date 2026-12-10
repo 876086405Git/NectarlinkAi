@@ -1,0 +1,16 @@
+fix(pairing): the code lasts as long as the page says, and can be replaced
+
+The PC page said the code was valid for five minutes while its timer made
+a new one after sixty seconds, so a code read off the screen was often
+gone by the time it was typed in on the other PC. The timer now matches
+the record's own five-minute TTL, and the page counts that lifetime down
+instead of claiming a fixed five minutes.
+
+Two things the page was missing: a button to make a new code now, for when
+the one on screen has been read out and someone is waiting, and a choice of
+how long a code lasts (1, 5, 15 or 30 minutes) right beside it.
+
+The block no longer repeats "read this out" and "six characters the other
+PC types in": the digits, the copy button and the validity line say it.
+
+Every new string is translated in all twelve catalogues.

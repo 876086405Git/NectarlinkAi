@@ -46,6 +46,10 @@ Item {
     readonly property string pairLink: Pairing.link || ""
     /// Six symbols standing for the same pairing, for reading out.
     readonly property string shortCode: Pairing.shortCode || ""
+    /// Seconds left on the code on screen, for the "valid for" line.
+    property int secondsLeft: 0
+    /// How long a code lasts before the page makes a new one, in minutes.
+    property int codeMinutes: 5
     readonly property bool linkCopied: copiedTimer.running
     /// The link lasts five minutes, so this page asks for one while it shows.
     readonly property bool hosting: Pairing.state === "hosting"
@@ -62,14 +66,24 @@ Item {
 
     // A link made on arrival, and another before the old one runs out: a
     // link nobody sends is worth nothing, and one that expired looks like
-    // the feature is broken.
+    // the feature is broken. The interval matches the 5 minutes the page
+    // says, and the record's own TTL: a code that changes sooner than the
+    // page claims is a code someone types after it stopped working.
     Timer {
         id: refreshLink
-        interval: 60 * 1000
+        interval: page.codeMinutes * 60 * 1000
         repeat: true
         running: page.active && page.windowShown
         triggeredOnStart: true
         onTriggered: Pairing.startShortCode()
+    }
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: page.active && page.windowShown && page.pairLink.length > 0
+        triggeredOnStart: true
+        onTriggered: page.secondsLeft = Math.max(0, Math.round((Pairing.expiresAt - Date.now()) / 1000))
     }
 
     onActiveChanged: {
@@ -211,24 +225,43 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - 6 * 52 - 12
                             spacing: 4
-                            Txt {
-                                text: qsTr("Or read out this code")
-                                role: "label"
-                            }
-                            Txt {
-                                width: parent.width
-                                text: qsTr("Six characters the other PC types in. Works from any network.")
-                                role: "bodySmall"
-                                muted: true
-                                wrapMode: Text.WordWrap
-                            }
-                            Button {
-                                text: codeCopied.running ? qsTr("Copied") : qsTr("Copy code")
-                                variant: "tonal"
-                                size: "sm"
-                                onClicked: {
-                                    AppController.copyText(page.shortCode)
-                                    codeCopied.restart()
+                            Row {
+                                spacing: 8
+                                Button {
+                                    text: codeCopied.running ? qsTr("Copied") : qsTr("Copy code")
+                                    variant: "tonal"
+                                    size: "sm"
+                                    onClicked: {
+                                        AppController.copyText(page.shortCode)
+                                        codeCopied.restart()
+                                    }
+                                }
+                                // A code nobody can read out is worth nothing, and
+                                // one that changed a minute ago is worse: say when
+                                // it changes, let this button change it now, and let
+                                // the page say how long a code should last.
+                                Button {
+                                    text: qsTr("New code")
+                                    variant: "ghost"
+                                    size: "sm"
+                                    enabled: page.pairLink.length > 0
+                                    onClicked: Pairing.startShortCode()
+                                }
+                                // How long a code should last, chosen inline: four
+                                // values need no menu, and a menu that opens over
+                                // the digits hides the thing being set.
+                                Row {
+                                    spacing: 4
+                                    Repeater {
+                                        model: [1, 5, 15, 30]
+                                        delegate: Button {
+                                            required property int modelData
+                                            text: qsTr("%1 min").arg(modelData)
+                                            variant: page.codeMinutes === modelData ? "tonal" : "ghost"
+                                            size: "sm"
+                                            onClicked: page.codeMinutes = modelData
+                                        }
+                                    }
                                 }
                             }
                             Timer { id: codeCopied; interval: 1600 }
@@ -238,7 +271,9 @@ Item {
                     Txt {
                         width: parent.width
                         visible: page.pairLink.length > 0
-                        text: qsTr("Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.")
+                        text: qsTr("Valid for %1:%2, then this page makes a new one. While it is valid, this PC accepts the pairing.")
+                            .arg(Math.floor(page.secondsLeft / 60))
+                            .arg(("0" + page.secondsLeft % 60).slice(-2))
                         role: "bodySmall"
                         muted: true
                         wrapMode: Text.WordWrap

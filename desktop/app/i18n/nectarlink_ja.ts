@@ -12756,77 +12756,89 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
 <context>
     <name>PcsPage</name>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="98"/>
+        <location filename="../qml/pages/PcsPage.qml" line="112"/>
         <source>Your PCs</source>
         <translation>あなたの PC</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="106"/>
+        <location filename="../qml/pages/PcsPage.qml" line="120"/>
         <source>No PC is paired yet. Add one below, then either can drive the other&apos;s screen and mouse.</source>
         <translation>まだ PC がペアリングされていません。下で追加すると、互いの画面とマウスを操作できるようになります。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="147"/>
+        <location filename="../qml/pages/PcsPage.qml" line="161"/>
         <source>Connected</source>
         <translation>接続済み</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="148"/>
+        <location filename="../qml/pages/PcsPage.qml" line="162"/>
         <source>Not connected</source>
         <translation>未接続</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="155"/>
+        <location filename="../qml/pages/PcsPage.qml" line="169"/>
         <source>Control</source>
         <translation>操作</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="170"/>
+        <location filename="../qml/pages/PcsPage.qml" line="184"/>
         <source>Add a PC</source>
         <translation>PC を追加</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="186"/>
+        <location filename="../qml/pages/PcsPage.qml" line="200"/>
         <source>Copy this PC&apos;s pairing link and send it to the other one, however you two already talk. It works from another network.</source>
         <translation>この PC のペアリングリンクをコピーして、いつもの方法で相手の PC に送ってください。別のネットワークからも使えます。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Link copied</source>
         <translation>リンクをコピーしました</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="193"/>
+        <location filename="../qml/pages/PcsPage.qml" line="207"/>
         <source>Copy pairing link</source>
         <translation>ペアリングリンクをコピー</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="215"/>
+        <location filename="../qml/pages/PcsPage.qml" line="244"/>
+        <source>New code</source>
+        <translation>新しいコード</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="259"/>
+        <source>%1 min</source>
+        <translation>%1 分</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PcsPage.qml" line="274"/>
+        <source>Valid for %1:%2, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
+        <translation>%1:%2 有効です。その後このページは新しいコードを作ります。有効な間、この PC はペアリングを受け付けます。</translation>
+    </message>
+    <message>
         <source>Or read out this code</source>
-        <translation>またはこのコードを読み上げる</translation>
+        <translation type="vanished">またはこのコードを読み上げる</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="220"/>
         <source>Six characters the other PC types in. Works from any network.</source>
-        <translation>相手の PC が入力する 6 文字です。どのネットワークからでも使えます。</translation>
+        <translation type="vanished">相手の PC が入力する 6 文字です。どのネットワークからでも使えます。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copy code</source>
         <translation>コードをコピー</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="241"/>
         <source>Valid for 5 minutes, then this page makes a new one. While it is valid, this PC accepts the pairing.</source>
-        <translation>5 分間有効で、その後このページが新しいものを発行します。有効な間、この PC はペアリングを受け付けます。</translation>
+        <translation type="vanished">5 分間有効で、その後このページが新しいものを発行します。有効な間、この PC はペアリングを受け付けます。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="279"/>
+        <location filename="../qml/pages/PcsPage.qml" line="314"/>
         <source>On the other PC, open this page and paste the link into &quot;Add by ID&quot;. It asks you to confirm a 6-digit code on both screens, the same as pairing a phone nearby.</source>
         <translation>相手の PC でこのページを開き、リンクを「ID で追加」に貼り付けます。両方の PC に 6 桁のコードが表示されるので照合します。近くのスマートフォンとペアリングするのと同じです。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="289"/>
+        <location filename="../qml/pages/PcsPage.qml" line="324"/>
         <source>This PC&apos;s ID: %1</source>
         <translation>この PC の ID: %1</translation>
     </message>
@@ -12843,7 +12855,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <translation type="vanished">起動中…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="226"/>
+        <location filename="../qml/pages/PcsPage.qml" line="231"/>
         <source>Copied</source>
         <translation>コピーしました</translation>
     </message>
@@ -12856,22 +12868,22 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <translation type="vanished">相手の PC でこのページを開き、ID を「ID で追加」に貼り付けます。両方の PC に 6 桁のコードが表示されるので照合します。近くのスマートフォンとペアリングするのと同じです。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="296"/>
+        <location filename="../qml/pages/PcsPage.qml" line="331"/>
         <source>Add by ID…</source>
         <translation>ID で追加…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="313"/>
+        <location filename="../qml/pages/PcsPage.qml" line="348"/>
         <source>Or scan a code</source>
         <translation>またはコードをスキャン</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="318"/>
+        <location filename="../qml/pages/PcsPage.qml" line="353"/>
         <source>Only works when both PCs are on the same network. Show this code here and scan it there, or the other way round.</source>
         <translation>両方の PC が同じネットワークにある場合のみ使えます。ここにコードを表示してそちらでスキャンするか、その逆にします。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PcsPage.qml" line="324"/>
+        <location filename="../qml/pages/PcsPage.qml" line="359"/>
         <source>Show pairing code</source>
         <translation>ペアリングコードを表示</translation>
     </message>
