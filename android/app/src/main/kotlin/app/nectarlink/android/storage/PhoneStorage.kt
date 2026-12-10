@@ -70,7 +70,16 @@ class PhoneStorage(
             if (path.isEmpty()) {
                 for (volume in volumes) {
                     out.add(
-                        StorageEntry(name = volume.name, size = 0uL, modified = volume.dir.lastModified(), isDir = true),
+                        // A volume row could carry its capacity; Android
+                        // reports that separately, so leave it to the UI.
+                        StorageEntry(
+                            name = volume.name,
+                            size = 0uL,
+                            modified = volume.dir.lastModified(),
+                            isDir = true,
+                            total = null,
+                            free = null,
+                        ),
                     )
                 }
             }
@@ -87,6 +96,8 @@ class PhoneStorage(
                         size = if (isDir) 0uL else canon.length().coerceAtLeast(0L).toULong(),
                         modified = canon.lastModified(),
                         isDir = isDir,
+                        total = null,
+                        free = null,
                     ),
                 )
             }
@@ -467,7 +478,14 @@ class PhoneStorage(
     private fun listSaf(folders: List<SafFolder>, path: String): List<StorageEntry> {
         if (path.isEmpty()) {
             return folders.map {
-                StorageEntry(name = it.name, size = 0uL, modified = 0L, isDir = true)
+                StorageEntry(
+                    name = it.name,
+                    size = 0uL,
+                    modified = 0L,
+                    isDir = true,
+                    total = null,
+                    free = null,
+                )
             }
         }
         val (folder, sub) = splitSafPath(folders, path)
@@ -478,6 +496,8 @@ class PhoneStorage(
                 size = if (it.isDir) 0uL else it.size.coerceAtLeast(0L).toULong(),
                 modified = it.modified,
                 isDir = it.isDir,
+                total = null,
+                free = null,
             )
         }
     }

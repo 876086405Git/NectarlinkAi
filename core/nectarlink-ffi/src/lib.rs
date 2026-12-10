@@ -2064,6 +2064,10 @@ pub struct StorageEntry {
     /// Unix milliseconds.
     pub modified: i64,
     pub is_dir: bool,
+    /// Bytes on the disk a volume row stands for, and how much of it is
+    /// free. `None` for a file or folder inside one (`docs/protocol/storage.md`).
+    pub total: Option<u64>,
+    pub free: Option<u64>,
 }
 
 /// An opened file on this phone ready for ranged reading (`storage.read`).
@@ -4278,6 +4282,8 @@ impl core::Platform for PlatformAdapter {
                 size: e.size,
                 modified: e.modified,
                 is_dir: e.is_dir,
+                total: e.total,
+                free: e.free,
             })
             .collect())
     }
