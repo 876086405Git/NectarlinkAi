@@ -803,6 +803,20 @@ pub trait Platform: Send + Sync + 'static {
         Err(crate::StorageError::Unsupported)
     }
 
+    /// The apps this PC has installed (`apps.list`, `docs/protocol/apps.md`):
+    /// what a person can start from its Start menu. Empty when the PC does
+    /// not share its apps, which is why the setting is checked here rather
+    /// than in the service.
+    fn apps_list(&self) -> Result<Vec<crate::AppEntry>, crate::Error> {
+        Err(crate::Error::Unsupported)
+    }
+
+    /// Start the app named by `target` on this PC (`apps.open`). `target` is
+    /// one this PC listed. `Ok(false)` when it could not be started.
+    fn apps_open(&self, _target: &str) -> Result<bool, crate::Error> {
+        Err(crate::Error::Unsupported)
+    }
+
     /// Where a phone's webcam video stream goes on this PC when it starts
     /// streaming (`docs/protocol/webcam.md`). `None` refuses the stream.
     fn webcam_sink(

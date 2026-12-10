@@ -206,6 +206,12 @@ pub mod types {
     pub const STORAGE_RENAME: &str = "storage.rename";
     pub const STORAGE_DELETE: &str = "storage.delete";
     pub const STORAGE_CHANGED: &str = "storage.changed";
+    /// Asks a PC for the apps it has installed; answered with [`APPS_ENTRIES`].
+    pub const APPS_LIST: &str = "apps.list";
+    pub const APPS_ENTRIES: &str = "apps.entries";
+    /// Asks a PC to start one of its apps, by the `target` in an [`AppEntry`].
+    pub const APPS_OPEN: &str = "apps.open";
+    pub const APPS_OPENED: &str = "apps.opened";
     pub const ELEVATED_USB_START: &str = "elevated.usb.start";
     pub const ELEVATED_USB_READY: &str = "elevated.usb.ready";
     pub const MIC_START: &str = "mic.start";
@@ -5524,6 +5530,14 @@ pub struct StorageEntry {
     /// Last-modified time in Unix milliseconds.
     pub modified: i64,
     pub is_dir: bool,
+    /// For a drive at the root of a PC's storage: its capacity and free
+    /// space in bytes, so a viewer can show how full it is without a second
+    /// request. Absent for folders and files, and absent from devices that
+    /// do not measure it, so an older peer keeps working.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub total: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub free: Option<u64>,
 }
 
 /// Never prints entry names in logs (protocol v0 §11).
@@ -5552,6 +5566,96 @@ impl StorageEntry {
         }
         Some(self)
     }
+}
+
+// ---- Apps (docs/protocol/apps.md) ----
+
+/// One app installed on a PC, in `apps.entries`.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AppEntry {
+    /// What a person reads: the shortcut's name, e.g. "Microsoft Edge".
+    pub name: String,
+    /// What `apps.open` names it by: the program's path, or a package
+    /// identifier for a store app. Stable between lists.
+    pub target: String,
+    /// Arguments the shortcut carries, so opening it behaves as its own
+    /// shortcut would. Absent when there are none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub args: Option<String>,
+    /// The icon as a PNG, base64, when the far PC measured one. Absent
+    /// from devices that do not send icons, so an older peer keeps working.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
+}
+
+/// Never prints app names in logs (protocol v0 §11).
+impl std::fmt::Debug for AppEntry {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("AppEntry")
+            .field("has_args", &self.args.is_some())
+            .field("has_icon", &self.icon.is_some())
+            .finish_non_exhaustive()
+    }
+}
+
+impl AppEntry {
+    pub fn is_valid(&self) -> bool {
+        (1..=apps::MAX_NAME_BYTES).contains(&self.name.len())
+            && (1..=apps::MAX_TARGET_BYTES).contains(&self.target.len())
+            && !self.name.chars().any(char::is_control)
+    }
+
+    pub fn sanitized(mut self) -> Option<Self> {
+        if !self.is_valid() {
+            return None;
+        }
+        if self.icon.as_ref().is_some_and(|i| i.len() > apps::MAX_ICON_BYTES) {
+            self.icon = None;
+        }
+        Some(self)
+    }
+}
+
+/// Body of `apps.entries`: the apps a PC has installed.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AppsEntries {
+    #[serde(default)]
+    pub entries: Vec<AppEntry>,
+}
+
+/// Body of `apps.open`: the app to start on the far PC.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AppsOpen {
+    pub target: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub args: Option<String>,
+}
+
+impl AppsOpen {
+    pub fn is_valid(&self) -> bool {
+        (1..=apps::MAX_TARGET_BYTES).contains(&self.target.len())
+            && !self.target.chars().any(char::is_control)
+    }
+}
+
+/// Body of `apps.opened`: whether the far PC started it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AppsOpened {
+    #[serde(default)]
+    pub opened: bool,
+}
+
+/// Limits for the apps service (`docs/protocol/apps.md`).
+pub mod apps {
+    /// Maximum UTF-8 bytes in an app's display name.
+    pub const MAX_NAME_BYTES: usize = 255;
+    /// Maximum UTF-8 bytes in an app's target.
+    pub const MAX_TARGET_BYTES: usize = 1024;
+    /// Maximum bytes of base64 PNG in one icon: 64 KiB decodes to about
+    /// 48 KiB, enough for a 96x96 icon at any reasonable compression.
+    pub const MAX_ICON_BYTES: usize = 64 * 1024;
+    /// The most apps one answer carries; the rest are another page.
+    pub const MAX_ENTRIES: usize = 200;
 }
 
 /// Body of `storage.entries`: immediate children of a listed folder.

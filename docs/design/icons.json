@@ -179,7 +179,8 @@
     "switchCamera": "cameraswitch",
     "turnRight": "rotate_90_degrees_cw",
     "minimize": "minimize",
-    "popOut": "pip"
+    "popOut": "pip",
+    "hardDrive": "hard_drive"
   },
   "strokes": {
     "$note": "Each name's drawing from desktop/app/qml/Icons.qml before #1005 (git show 609a0544^:desktop/app/qml/Icons.qml), under the same name, except: colorDrop is the old colorSwatch (Settings > Appearance > Color drew it before #1005); volumeUp shares speaker's glyph, so it takes speaker's drawing; megaphone shares whatsNew's glyph, so it takes whatsNew's drawing. Glyphs without an entry were added after #1005 and stay Material Symbols. Names that share a glyph must share a drawing.",
@@ -254,6 +255,7 @@
     "file": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4",
     "attach": "M16 6l-8.41 8.59a2 2 0 0 0 2.83 2.83l8.41-8.59a4 4 0 1 0-5.66-5.66l-8.38 8.55a6 6 0 1 0 8.49 8.49l8.38-8.55",
     "folder": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z",
+    "hardDrive": "M4 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM5.5 11h2v2h-2zM17.5 14h.01",
     "sparkle": "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
     "whatsNew": "M3 10.2v3.6a1.2 1.2 0 0 0 1.2 1.2H7l8.6 4.6a.6.6 0 0 0 .9-.5V4.9a.6.6 0 0 0-.9-.5L7 9H4.2A1.2 1.2 0 0 0 3 10.2zM7 15l1.6 4.6M20 9.5a3.5 3.5 0 0 1 0 5",
     "megaphone": "M3 10.2v3.6a1.2 1.2 0 0 0 1.2 1.2H7l8.6 4.6a.6.6 0 0 0 .9-.5V4.9a.6.6 0 0 0-.9-.5L7 9H4.2A1.2 1.2 0 0 0 3 10.2zM7 15l1.6 4.6M20 9.5a3.5 3.5 0 0 1 0 5",

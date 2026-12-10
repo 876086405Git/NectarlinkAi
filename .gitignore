@@ -88,3 +88,6 @@ crashdumps/
 
 # Screenshots taken while checking the UI, local only.
 .screenshots/
+
+# Local UI-verification scripts, never part of the app.
+.*.ps1

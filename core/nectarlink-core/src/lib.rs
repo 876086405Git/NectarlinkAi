@@ -7,6 +7,7 @@
 //! `docs/architecture/core-api.md` for the design.
 
 mod actions;
+pub mod apps;
 pub mod shortcode;
 pub mod beacon;
 pub mod bluetooth;
@@ -210,6 +211,7 @@ pub use remote::{
 };
 pub use resync::Resync;
 pub use session::is_lan_ip;
+pub use apps::{AppEntry, AppsEntries, AppsOpen, AppsOpened};
 pub use storage::{
     FolderStorage, MAX_LISTED as MAX_STORAGE_LISTED, StorageError, StorageReadFile, TOGGLE as STORAGE_TOGGLE,
 };

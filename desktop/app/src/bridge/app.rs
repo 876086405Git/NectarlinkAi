@@ -146,8 +146,12 @@ pub mod qobject {
         #[qproperty(QString, clipboard_history)]
         /// Latest 4 timeline entries for the Home page card, as JSON.
         #[qproperty(QString, timeline_preview)]
-        /// Bumped whenever the Home card's summary (unread messages, missed calls,
+        
+/// Bumped whenever the Home card's summary (unread messages, missed calls,
         /// latest photo) changes for the watched phone.
+        /// Bumped when the listing for one of another PC's folders arrives.
+        #[qproperty(i32, pc_files_revision)]
+    #[qproperty(i32, pc_apps_revision)]
         #[qproperty(i32, home_summary_revision)]
         /// What the rail's badges show: texts not read here and missed calls
         /// not looked at (for the phone shown), plus active notifications across
@@ -600,6 +604,33 @@ pub mod qobject {
         /// Glanceable Home summary for `device` as JSON.
         #[qinvokable]
         fn home_summary(self: &AppController, device: &QString) -> QString;
+        /// Lists a folder on another PC (`storage.list`). `path` is `""` for
+        /// the drives. Answers arrive through `pc_files_revision`.
+        #[qinvokable]
+        fn pc_files(self: &AppController, device: &QString, path: &QString);
+        /// The entries listed for `path`, as JSON: `[{ name, isDir, size }]`.
+        #[qinvokable]
+        fn pc_files_for(self: &AppController, device: &QString, path: &QString) -> QString;
+        /// Why the last listing of `path` failed (`""` when it did not).
+        #[qinvokable]
+        fn pc_files_error(self: &AppController, device: &QString, path: &QString) -> QString;
+        /// Lists the apps another PC has installed (`apps.list`). Answers
+        /// arrive through `pc_apps_revision`.
+        #[qinvokable]
+        #[cxx_name = "pcApps"]
+        fn pc_apps(self: &AppController, device: &QString);
+        /// The apps listed for `device`, as JSON (`[]` before the answer).
+        #[qinvokable]
+        #[cxx_name = "pcAppsFor"]
+        fn pc_apps_for(self: &AppController, device: &QString) -> QString;
+        /// Why the last listing failed (`""` when it did not).
+        #[qinvokable]
+        #[cxx_name = "pcAppsError"]
+        fn pc_apps_error(self: &AppController, device: &QString) -> QString;
+        /// Starts an app on another PC (`apps.open`).
+        #[qinvokable]
+        #[cxx_name = "pcAppOpen"]
+        fn pc_app_open(self: &AppController, device: &QString, target: &QString);
         /// Releases idle UI caches and trims the working set when closed to tray.
         #[qinvokable]
         fn trim_working_set(self: &AppController);
@@ -711,6 +742,8 @@ pub mod qobject {
         fn media_flyout_hover_left(self: Pin<&mut AppController>);
     }
 
+
+
     impl cxx_qt::Threading for AppController {}
     impl cxx_qt::Initialize for AppController {}
 }
@@ -769,6 +802,8 @@ pub struct AppControllerRust {
     pending_dial: QString,
     clipboard_history: QString,
     timeline_preview: QString,
+    pc_files_revision: i32,
+    pc_apps_revision: i32,
     home_summary_revision: i32,
     unread_messages_badge: i32,
     missed_calls_badge: i32,
@@ -825,6 +860,50 @@ pub struct AppControllerRust {
     /// that icon instead of the main one.
     #[cfg(windows)]
     media_flyout_from_media_tray: bool,
+}
+
+/// What another PC answered for one folder: its entries, or why it failed.
+/// Keyed by device and path so going back to a folder shows it at once.
+static PC_FILES: OnceLock<
+    Mutex<std::collections::HashMap<(nectarlink_core::DeviceId, String), (Vec<serde_json::Value>, String)>>,
+> = OnceLock::new();
+
+/// The map above, made on first use.
+fn pc_files_store() -> &'static Mutex<
+    std::collections::HashMap<(nectarlink_core::DeviceId, String), (Vec<serde_json::Value>, String)>,
+> {
+    PC_FILES.get_or_init(|| Mutex::new(std::collections::HashMap::new()))
+}
+
+/// What each PC answered with, and why it failed, by device.
+static PC_APPS: OnceLock<Mutex<std::collections::HashMap<nectarlink_core::DeviceId, (serde_json::Value, String)>>> =
+    OnceLock::new();
+
+fn pc_apps_store()
+-> &'static Mutex<std::collections::HashMap<nectarlink_core::DeviceId, (serde_json::Value, String)>> {
+    PC_APPS.get_or_init(|| Mutex::new(std::collections::HashMap::new()))
+}
+
+/// The short code the page switches on, from the core's error.
+fn pc_files_error_code(error: &str) -> String {
+    if error.contains("Denied") || error.contains("denied") {
+        "denied".to_owned()
+    } else if error.contains("NotFound") || error.contains("not found") {
+        "not_found".to_owned()
+    } else {
+        "failed".to_owned()
+    }
+}
+/// The short code the page switches on, for the apps service: a PC that does
+/// not share its apps refuses with "denied", which the page explains.
+fn pc_apps_error_code(error: &str) -> String {
+    if error.contains("Denied") || error.contains("denied") {
+        "denied".to_owned()
+    } else if error.contains("Unsupported") {
+        "unsupported".to_owned()
+    } else {
+        "failed".to_owned()
+    }
 }
 
 /// The controller's thread handle, so other threads (second launch) can
@@ -3056,6 +3135,160 @@ impl qobject::AppController {
     pub fn home_summary(&self, device: &QString) -> QString {
         let Some(id) = super::parse_device(device) else { return QString::default() };
         QString::from(&home_summary_json(id))
+    }
+
+    /// Asks another PC for a folder listing. The answer arrives as
+    /// `pc_files_revision`, so the page can show it without polling.
+    pub fn pc_files(&self, device: &QString, path: &QString) {
+        let Some(id) = super::parse_device(device) else { return };
+        let at = path.to_string();
+        let Some(qt) = controller() else { return };
+        tracing::info!(path = %at, "asking the other PC for a folder");
+        crate::core_host::spawn(async move {
+            let outcome = match crate::core_host::node() {
+                Some(node) => {
+                    let res = node.storage_list(id, at.clone()).await;
+                    tracing::info!(ok = res.is_ok(), error = ?res.as_ref().err().map(|e| e.to_string()), "the other PC answered");
+                    res.map_err(|e| e.to_string())
+                }
+                None => {
+                    tracing::warn!("no node to ask");
+                    Err("offline".to_owned())
+                }
+            };
+            let _ = qt.queue(move |mut object| {
+                let entries = match &outcome {
+                    Ok(list) => list
+                        .iter()
+                        .map(|e| {
+                            serde_json::json!({
+                                "name": e.name,
+                                "isDir": e.is_dir,
+                                "size": e.size,
+                                // Drives carry how full they are;
+                                // folders and files do not.
+                                "total": e.total,
+                                "free": e.free,
+                            })
+                        })
+                        .collect::<Vec<_>>(),
+                    Err(_) => Vec::new(),
+                };
+                let error = match &outcome {
+                    Ok(_) => String::new(),
+                    Err(e) => pc_files_error_code(e),
+                };
+                let key = (id, at);
+                let mut store = pc_files_store().lock().unwrap_or_else(|e| e.into_inner());
+                store.insert(key, (entries, error));
+                drop(store);
+                let revision = object.pc_files_revision.wrapping_add(1);
+                object.as_mut().set_pc_files_revision(revision);
+            });
+        });
+    }
+
+    /// The entries listed for `path`, as JSON (`[]` before the answer).
+    pub fn pc_files_for(&self, device: &QString, path: &QString) -> QString {
+        let Some(id) = super::parse_device(device) else { return QString::from("[]") };
+        let at = path.to_string();
+        let store = pc_files_store().lock().unwrap_or_else(|e| e.into_inner());
+        match store.get(&(id, at)) {
+            Some((entries, _)) => QString::from(&serde_json::Value::Array(entries.clone()).to_string()),
+            None => QString::from("[]"),
+        }
+    }
+
+    /// Why the last listing of `path` failed (`""` when it did not).
+    pub fn pc_files_error(&self, device: &QString, path: &QString) -> QString {
+        let Some(id) = super::parse_device(device) else { return QString::default() };
+        let at = path.to_string();
+        let store = pc_files_store().lock().unwrap_or_else(|e| e.into_inner());
+        match store.get(&(id, at)) {
+            Some((_, error)) => QString::from(error),
+            None => QString::default(),
+        }
+    }
+
+    /// Asks another PC for the apps it has installed. The answer arrives as
+    /// `pc_apps_revision`, so the page can show it without polling.
+    pub fn pc_apps(&self, device: &QString) {
+        let Some(id) = super::parse_device(device) else { return };
+        let Some(qt) = controller() else { return };
+        crate::core_host::spawn(async move {
+            let outcome = match crate::core_host::node() {
+                Some(node) => {
+                    let res = node.apps_list(id).await;
+                    tracing::info!(
+                        ok = res.is_ok(),
+                        error = ?res.as_ref().err().map(|e| e.to_string()),
+                        count = res.as_ref().map(|a| a.len()).unwrap_or(0),
+                        "the other PC answered with its apps"
+                    );
+                    res.map_err(|e| e.to_string())
+                }
+                None => {
+                    tracing::warn!("no node to ask for apps");
+                    Err("offline".to_owned())
+                }
+            };
+            let _ = qt.queue(move |mut object| {
+                let (value, error) = match &outcome {
+                    Ok(apps) => {
+                        let list = apps
+                            .iter()
+                            .map(|a| {
+                                serde_json::json!({
+                                    "name": a.name,
+                                    "target": a.target,
+                                    "args": a.args,
+                                    "icon": a.icon,
+                                })
+                            })
+                            .collect::<Vec<_>>();
+                        (serde_json::Value::Array(list), String::new())
+                    }
+                    Err(e) => (serde_json::Value::Array(Vec::new()), pc_apps_error_code(e)),
+                };
+                let mut store = pc_apps_store().lock().unwrap_or_else(|e| e.into_inner());
+                store.insert(id, (value, error));
+                drop(store);
+                let revision = object.pc_apps_revision.wrapping_add(1);
+                object.as_mut().set_pc_apps_revision(revision);
+            });
+        });
+    }
+
+    /// The apps `device` listed, as JSON (`[]` before the answer).
+    pub fn pc_apps_for(&self, device: &QString) -> QString {
+        let Some(id) = super::parse_device(device) else { return QString::from("[]") };
+        let store = pc_apps_store().lock().unwrap_or_else(|e| e.into_inner());
+        match store.get(&id) {
+            Some((value, _)) => QString::from(&value.to_string()),
+            None => QString::from("[]"),
+        }
+    }
+
+    /// Why the last listing failed (`""` when it did not).
+    pub fn pc_apps_error(&self, device: &QString) -> QString {
+        let Some(id) = super::parse_device(device) else { return QString::default() };
+        let store = pc_apps_store().lock().unwrap_or_else(|e| e.into_inner());
+        match store.get(&id) {
+            Some((_, error)) => QString::from(error),
+            None => QString::default(),
+        }
+    }
+
+    /// Starts an app on another PC.
+    pub fn pc_app_open(&self, device: &QString, target: &QString) {
+        let Some(id) = super::parse_device(device) else { return };
+        let which = target.to_string();
+        crate::core_host::spawn(async move {
+            if let Some(node) = crate::core_host::node() {
+                let res = node.apps_open(id, which).await;
+                tracing::info!(opened = ?res, "asked the other PC to start an app");
+            }
+        });
     }
 
     pub fn trim_working_set(&self) {

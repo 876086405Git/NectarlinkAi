@@ -72,6 +72,7 @@ mod pc_mirror;
 mod pc_viewer;
 mod pc_mute;
 mod pc_notifications;
+mod pc_apps;
 mod pc_storage;
 mod phone_files;
 mod phone_install;
@@ -397,6 +398,13 @@ impl Platform for DesktopPlatform {
     }
     fn storage_delete(&self, path: &str, confirmed: bool) -> Result<(), StorageError> {
         pc_storage::storage_delete(path, confirmed)
+    }
+    fn apps_list(&self) -> Result<Vec<nectarlink_core::AppEntry>, nectarlink_core::Error> {
+        pc_apps::apps_list()
+    }
+
+    fn apps_open(&self, target: &str) -> Result<bool, nectarlink_core::Error> {
+        pc_apps::apps_open(target)
     }
 }
 

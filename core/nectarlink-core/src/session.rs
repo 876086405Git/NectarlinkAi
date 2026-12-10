@@ -1114,6 +1114,7 @@ async fn handle(
         t if (t.starts_with("deck.") || t == types::PC_AUDIO_SET || t == types::PC_RADIO_SET)
             && crate::deck::handle(shared, session, &env).await? => {}
         t if t.starts_with("storage.") && crate::storage::handle(shared, session, &env).await? => {}
+        t if t.starts_with("apps.") && crate::apps::handle(shared, session, &env).await? => {}
         t if t.starts_with("unlock.linux.v1.")
             && crate::linux_unlock::handle(shared, session, &env, unlock).await? => {}
         t if t.starts_with("unlock.") && crate::unlock::handle(shared, session, &env).await? => {}

@@ -12,6 +12,14 @@ Item {
     id: page
     property bool active: true
     property bool externalDeviceBar: false
+    /// The file browser sheet, for another PC's disks.
+    property bool filesOpen: false
+    property string filesDeviceId: ""
+    property string filesDeviceName: ""
+    /// The apps sheet, for another PC's installed apps.
+    property bool appsOpen: false
+    property string appsDeviceId: ""
+    property string appsDeviceName: ""
     property int current: AppController.currentDevice
     Connections {
         target: AppController
@@ -2715,6 +2723,74 @@ Item {
         id: appsSheet
     }
 
+    // Another PC's disks and folders, in a sheet of their own: the page
+    // stays where it was, so closing this leaves the device card in place.
+    Sheet {
+        id: filesSheet
+        readonly property string deviceId: page.filesDeviceId
+        readonly property string deviceName: page.filesDeviceName
+        property string at: ""
+        cardWidth: 760
+        opened: page.filesOpen
+        onDismissed: page.filesOpen = false
+
+        // A Sheet stacks its content in a plain Item, so both would start at
+        // y 0: the Column is what puts the title above the page.
+        Column {
+            width: parent.width
+            spacing: Theme.gutter
+
+            Txt {
+                width: parent.width
+                role: "title"
+                text: filesSheet.at.length === 0
+                      ? qsTr("%1's disks").arg(filesSheet.deviceName)
+                      : qsTr("Files on %1").arg(filesSheet.deviceName)
+                elide: Text.ElideRight
+            }
+
+            PcFilesPage {
+                width: parent.width
+                height: 480
+                deviceId: filesSheet.deviceId
+                deviceName: filesSheet.deviceName
+                path: filesSheet.at
+                onOpenPath: function (next) { filesSheet.at = next }
+            }
+        }
+    }
+
+    Sheet {
+        id: pcAppsSheet
+        readonly property string deviceId: page.appsDeviceId
+        readonly property string deviceName: page.appsDeviceName
+        cardWidth: 720
+        opened: page.appsOpen
+        onDismissed: page.appsOpen = false
+
+        Column {
+            width: parent.width
+            spacing: Theme.gutter
+
+            Txt {
+                width: parent.width
+                role: "title"
+                text: qsTr("%1’s apps").arg(pcAppsSheet.deviceName)
+                elide: Text.ElideRight
+            }
+
+            PcAppsPage {
+                width: parent.width
+                height: 460
+                deviceId: pcAppsSheet.deviceId
+                deviceName: pcAppsSheet.deviceName
+                onOpenApp: function (target) {
+                    AppController.pcAppOpen(pcAppsSheet.deviceId, target)
+                }
+            }
+        }
+    }
+
     Sheet {
         id: historySheet
         cardWidth: 560
@@ -3130,120 +3206,36 @@ Item {
         }
         readonly property bool ringing: AppController.ringingDevices.includes(pcHome.deviceId)
 
-        Card {
+        // The device, its connection and everything this PC can do to it, in
+        // one card: the row said who it was and the tiles said what could be
+        // done, in two places.
+        DeviceCard {
             width: parent.width
-            Row {
-                width: parent.width
-                spacing: 16
-
-                Rectangle {
-                    width: 56
-                    height: 56
-                    radius: 16
-                    color: Theme.primaryContainer
-                    Icon {
-                        anchors.centerIn: parent
-                        name: pcHome.kind === "laptop" ? Icons.laptop : Icons.desktop
-                        size: 32
-                        color: Theme.primaryContainerContent
-                    }
-                }
-
-                Column {
-                    width: parent.width - 72
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 4
-                    Txt {
-                        width: parent.width
-                        role: "title"
-                        text: pcHome.name
-                        elide: Text.ElideRight
-                    }
-                    Txt {
-                        width: parent.width
-                        role: "bodySmall"
-                        muted: true
-                        elide: Text.ElideRight
-                        text: {
-                            let link = pcHome.online
-                                ? (pcHome.path === "relay"
-                                   ? (pcHome.rttMs >= 1 ? qsTr("Away · %1 ms").arg(pcHome.rttMs) : qsTr("Away"))
-                                   : (pcHome.rttMs >= 1 ? qsTr("Connected · %1 ms").arg(pcHome.rttMs) : qsTr("Connected")))
-                                : !pcHome.reconnect ? qsTr("Not reconnecting")
-                                : (pcHome.lastSeen > 0 ? qsTr("Offline · %1").arg(page.relativeTime(pcHome.lastSeen))
-                                                       : qsTr("Offline"))
-                            if (pcHome.online && pcHome.battery >= 0 && pcHome.feature("pc.battery").state === "available")
-                                link += " · " + (pcHome.charging ? qsTr("%1% · charging").arg(pcHome.battery)
-                                                                  : qsTr("%1%").arg(pcHome.battery))
-                            return link
-                        }
-                    }
-                }
+            deviceId: pcHome.deviceId
+            name: pcHome.name
+            kind: pcHome.kind
+            online: pcHome.online
+            path: pcHome.path
+            rttMs: pcHome.rttMs
+            battery: pcHome.battery
+            charging: pcHome.charging
+            lastSeen: pcHome.lastSeen
+            reconnect: pcHome.reconnect
+            featureOf: function (id, featureId) { return pcHome.feature(featureId) }
+            onControlRequested: Viewer.start(pcHome.deviceId)
+            onRingRequested: function (on) { AppController.ring(pcHome.deviceId, on) }
+            onSendFilesRequested: pcFilePicker.open()
+            onSendClipboardRequested: AppController.sendClipboard(pcHome.deviceId)
+            onOpenLinkRequested: pcLinkSheet.openFor(pcHome.deviceId, pcHome.name)
+            onBrowseFilesRequested: {
+                page.filesDeviceId = pcHome.deviceId
+                page.filesDeviceName = pcHome.name
+                page.filesOpen = true
             }
-        }
-
-        Grid {
-            id: pcActions
-            width: parent.width
-            columns: width > 640 ? 3 : 2
-            spacing: 12
-            readonly property real tileWidth: (width - spacing * (columns - 1)) / columns
-
-            ActionTile {
-                width: pcActions.tileWidth
-                deviceOnline: pcHome.online
-                queueableWhenOffline: true
-                title: qsTr("Send files")
-                subtitle: ""
-                iconPath: Icons.send
-                feature: pcHome.feature("pc.files")
-                onClicked: pcFilePicker.open()
-                sideIcon: Icons.folder
-                sideLabel: qsTr("Send a folder")
-                onSideClicked: pcFolderPicker.open()
-            }
-            ActionTile {
-                width: pcActions.tileWidth
-                deviceOnline: pcHome.online
-                title: qsTr("Send clipboard")
-                subtitle: ""
-                iconPath: Icons.clipboard
-                feature: pcHome.feature("pc.clipboard")
-                onClicked: AppController.sendClipboard(pcHome.deviceId)
-            }
-            ActionTile {
-                width: pcActions.tileWidth
-                deviceOnline: pcHome.online
-                queueableWhenOffline: true
-                title: qsTr("Open a link")
-                subtitle: ""
-                iconPath: Icons.openExternal
-                feature: pcHome.feature("pc.links")
-                onClicked: pcLinkSheet.openFor(pcHome.deviceId, pcHome.name)
-            }
-            ActionTile {
-                width: pcActions.tileWidth
-                deviceOnline: pcHome.online
-                title: pcHome.ringing ? qsTr("Stop ringing") : qsTr("Ring PC")
-                subtitle: ""
-                iconPath: Icons.ring
-                feature: pcHome.feature("pc.ring")
-                active: pcHome.ringing
-                onClicked: AppController.ring(pcHome.deviceId, !pcHome.ringing)
-            }
-            // Remote assistance: see that PC's screen and drive its mouse and
-            // keyboard. It asks its own user first unless they allowed this PC,
-            // and its "Remote mouse, keyboard & Deck" setting decides whether
-            // the input is taken at all. The title says whose screen it is:
-            // this tile is on the page for the other PC.
-            ActionTile {
-                width: pcActions.tileWidth
-                deviceOnline: pcHome.online
-                title: qsTr("Control %1").arg(pcHome.name)
-                subtitle: ""
-                iconPath: Icons.mirror
-                feature: pcHome.feature("pc.screen")
-                onClicked: Viewer.start(pcHome.deviceId)
+            onBrowseAppsRequested: {
+                page.appsDeviceId = pcHome.deviceId
+                page.appsDeviceName = pcHome.name
+                page.appsOpen = true
             }
         }
 

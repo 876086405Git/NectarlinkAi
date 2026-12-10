@@ -677,6 +677,7 @@ static NECTAR_ISLAND_CALLS: std::sync::atomic::AtomicBool = std::sync::atomic::A
 static MENU_BAR_STATUS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 static STREAM_PC_AUDIO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 static SHARE_PC_STORAGE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+static SHARE_PC_APPS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 static FORWARD_PC_NOTIFICATIONS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 static AWAY_MODE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 static FLOW_FOLLOW_CLIPBOARD: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
@@ -917,6 +918,17 @@ pub fn share_pc_storage() -> bool {
 
 pub fn set_share_pc_storage(on: bool) {
     SHARE_PC_STORAGE.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether this PC tells paired devices which apps it has installed, and
+/// starts one when asked (`docs/protocol/apps.md`). Off until a person says
+/// so: the list says what is installed on this PC.
+pub fn share_pc_apps() -> bool {
+    SHARE_PC_APPS.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+pub fn set_share_pc_apps(on: bool) {
+    SHARE_PC_APPS.store(on, std::sync::atomic::Ordering::Relaxed);
 }
 
 pub fn forward_pc_notifications_to_phone() -> bool {
@@ -1860,6 +1872,8 @@ pub struct Settings {
     /// Expose PC user folders (`Downloads`, `Documents`, `Desktop`, `Pictures`) to paired phones.
     #[serde(default, alias = "share_pc_storage")]
     pub share_pc_storage: bool,
+    #[serde(default)]
+    pub share_pc_apps: bool,
     /// Forward PC notifications to connected phones (privacy-first: off by default).
     #[serde(default, alias = "forward_pc_notifications_to_phone")]
     pub forward_pc_notifications_to_phone: bool,
@@ -2136,6 +2150,7 @@ impl Default for Settings {
             stream_pc_audio_to_phone: false,
             pc_audio_phones: Vec::new(),
             share_pc_storage: false,
+        share_pc_apps: false,
             forward_pc_notifications_to_phone: false,
             away_mode: true,
             network_interface: String::new(),
@@ -2290,6 +2305,7 @@ impl Settings {
         set_pc_audio_phones(self.pc_audio_phones.clone());
         set_stream_pc_audio_to_phone(self.stream_pc_audio_to_phone);
         set_share_pc_storage(self.share_pc_storage);
+        set_share_pc_apps(self.share_pc_apps);
         set_forward_pc_notifications_to_phone(self.forward_pc_notifications_to_phone);
         set_away_mode(self.away_mode);
         set_battery_full_threshold(self.battery_full_threshold);
@@ -2751,6 +2767,7 @@ mod tests {
             settings_layout: SETTINGS_LAYOUT_ONE_PAGE.into(),
             settings_layout_offer: false,
             settings_layout_offer_done: true,
+            share_pc_apps: false,
         };
         settings.save(dir.path()).unwrap();
         assert_eq!(Settings::load(dir.path()), settings);

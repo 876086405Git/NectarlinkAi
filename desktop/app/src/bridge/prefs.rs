@@ -295,6 +295,7 @@ pub mod qobject {
         #[qproperty(bool, stream_pc_audio_to_phone)]
         /// Share PC user folders (Downloads, Documents, Desktop, Pictures) with phones.
         #[qproperty(bool, share_pc_storage)]
+        #[qproperty(bool, share_pc_apps)]
         /// Forward PC notifications to connected phones (opt-in privacy toggle).
         #[qproperty(bool, forward_pc_notifications_to_phone)]
         /// The phone beside this PC for the mouse to go over to (#107), by device ID; empty: none.
@@ -814,6 +815,7 @@ pub struct PreferencesRust {
     menu_bar_status: bool,
     stream_pc_audio_to_phone: bool,
     share_pc_storage: bool,
+    share_pc_apps: bool,
     forward_pc_notifications_to_phone: bool,
     phone_beside: QString,
     phone_beside_side: QString,
@@ -1024,6 +1026,7 @@ impl cxx_qt::Initialize for qobject::Preferences {
         self.as_mut().set_menu_bar_status(settings.menu_bar_status);
         self.as_mut().set_stream_pc_audio_to_phone(settings.stream_pc_audio_to_phone);
         self.as_mut().set_share_pc_storage(settings.share_pc_storage);
+        self.as_mut().set_share_pc_apps(settings.share_pc_apps);
         self.as_mut().set_forward_pc_notifications_to_phone(settings.forward_pc_notifications_to_phone);
         self.as_mut().set_phone_beside(QString::from(&settings.phone_beside));
         self.as_mut().set_phone_beside_side(QString::from(&settings.phone_beside_side));
@@ -1655,6 +1658,12 @@ impl cxx_qt::Initialize for qobject::Preferences {
         self.as_mut()
             .on_share_pc_storage_changed(|p| {
                 crate::settings::set_share_pc_storage(p.share_pc_storage);
+                p.save();
+            })
+            .release();
+        self.as_mut()
+            .on_share_pc_apps_changed(|p| {
+                crate::settings::set_share_pc_apps(p.share_pc_apps);
                 p.save();
             })
             .release();
@@ -2610,6 +2619,7 @@ impl qobject::Preferences {
             stream_pc_audio_to_phone: p.stream_pc_audio_to_phone,
             pc_audio_phones: crate::settings::pc_audio_phones(),
             share_pc_storage: p.share_pc_storage,
+            share_pc_apps: p.share_pc_apps,
             forward_pc_notifications_to_phone: p.forward_pc_notifications_to_phone,
             phone_beside: p.phone_beside.to_string(),
             phone_beside_side: p.phone_beside_side.to_string(),

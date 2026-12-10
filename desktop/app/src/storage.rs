@@ -2404,6 +2404,8 @@ mod imp {
                 size: 42_000,
                 modified: 1_700_000_000_000,
                 is_dir: false,
+                total: None,
+                free: None,
             };
             let wide_file = to_wide_null(&file_entry.name);
             let id_file = b"DCIM/photo.jpg";
@@ -2417,7 +2419,7 @@ mod imp {
             assert_eq!(info_file.FileIdentityLength, id_file.len() as u32);
 
             let dir_entry =
-                StorageEntry { name: "Camera".into(), size: 999, modified: 1_700_000_000_000, is_dir: true };
+                StorageEntry { name: "Camera".into(), size: 999, modified: 1_700_000_000_000, is_dir: true, total: None, free: None };
             let wide_dir = to_wide_null(&dir_entry.name);
             let id_dir = b"DCIM/Camera";
             let info_dir = build_placeholder_create_info(&dir_entry, &wide_dir, id_dir);

@@ -621,7 +621,7 @@ mod tests {
     use super::*;
 
     fn entry(name: &str, is_dir: bool) -> StorageEntry {
-        StorageEntry { name: name.into(), size: 2048, modified: 7, is_dir }
+        StorageEntry { name: name.into(), size: 2048, modified: 7, is_dir, total: None, free: None }
     }
 
     #[test]

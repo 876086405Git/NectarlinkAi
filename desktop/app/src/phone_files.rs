@@ -1863,11 +1863,11 @@ mod tests {
     use super::*;
 
     fn file(name: &str, size: u64, modified: i64) -> StorageEntry {
-        StorageEntry { name: name.into(), size, modified, is_dir: false }
+        StorageEntry { name: name.into(), size, modified, is_dir: false, total: None, free: None }
     }
 
     fn dir(name: &str) -> StorageEntry {
-        StorageEntry { name: name.into(), size: 0, modified: 1, is_dir: true }
+        StorageEntry { name: name.into(), size: 0, modified: 1, is_dir: true, total: None, free: None }
     }
 
     fn names(entries: Vec<&StorageEntry>) -> Vec<&str> {

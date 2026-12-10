@@ -1337,7 +1337,16 @@ impl FolderStorage {
                 continue;
             }
             let modified = system_time_ms(md.modified().ok());
-            entries.push(StorageEntry { name, size: if is_dir { 0 } else { md.len() }, modified, is_dir });
+            entries.push(StorageEntry {
+                name,
+                size: if is_dir { 0 } else { md.len() },
+                modified,
+                is_dir,
+                // Capacity is only known where the root is a drive; the
+                // platform fills it in for those.
+                total: None,
+                free: None,
+            });
         }
         Ok(entries)
     }

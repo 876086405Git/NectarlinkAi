@@ -1298,7 +1298,7 @@ mod tests {
     }
 
     fn entry(name: &str, modified: i64, is_dir: bool) -> StorageEntry {
-        StorageEntry { name: name.into(), size: 10, modified, is_dir }
+        StorageEntry { name: name.into(), size: 10, modified, is_dir, total: None, free: None }
     }
 
     #[test]

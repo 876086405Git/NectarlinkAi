@@ -23,23 +23,22 @@ pub struct PcStorage {
 }
 
 impl PcStorage {
-    /// Creates a [`PcStorage`] backed by the current Windows user's
-    /// `Downloads`, `Documents`, `Desktop`, and `Pictures` folders.
+    /// Creates a [`PcStorage`] backed by this PC's fixed drives, named the way
+    /// Windows names them: `"C"`, `"D"`, and so on. The four user folders
+    /// (`Downloads`, `Documents`, `Desktop`, `Pictures`) are folders inside
+    /// them, not roots of their own, so a viewer browses the whole disk and
+    /// finds those where they actually are.
+    ///
+    /// Removable and network drives are left out: a viewer is remote, and
+    /// ejecting a USB stick or stalling on an unreachable share is a worse
+    /// failure than not listing it.
     pub fn system() -> Self {
-        let mut roots = Vec::with_capacity(4);
-        if let Some(p) = dirs::download_dir() {
-            roots.push(("Downloads".to_owned(), p));
-        }
-        if let Some(p) = dirs::document_dir() {
-            roots.push(("Documents".to_owned(), p));
-        }
-        if let Some(p) = dirs::desktop_dir() {
-            roots.push(("Desktop".to_owned(), p));
-        }
-        if let Some(p) = dirs::picture_dir() {
-            roots.push(("Pictures".to_owned(), p));
-        }
-        Self { roots }
+        Self { roots: fixed_drives() }
+    }
+
+    /// The drives a viewer may browse, as `(name, path)`.
+    pub fn roots(&self) -> &[(String, PathBuf)] {
+        &self.roots
     }
 
     /// Creates a [`PcStorage`] with custom named root directories (used by unit tests).
@@ -93,7 +92,17 @@ impl PcStorage {
                         .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
                         .and_then(|d| i64::try_from(d.as_millis()).ok())
                         .unwrap_or_else(now_ms);
-                    out.push(StorageEntry { name: name.clone(), size: 0, modified, is_dir: true });
+                    // A drive says how full it is, so the viewer can draw
+                    // it without asking again.
+                    let (total, free) = drive_space(dir);
+                    out.push(StorageEntry {
+                        name: name.clone(),
+                        size: 0,
+                        modified,
+                        is_dir: true,
+                        total,
+                        free,
+                    });
                 }
             }
             return Ok(out);
@@ -158,6 +167,86 @@ impl PcStorage {
         }
         FolderStorage::new(root_path).delete(rest, confirmed)
     }
+}
+
+/// The fixed drives on this PC, as `("C", "C:\\")`.
+///
+/// Windows' `GetLogicalDrives` returns a bit per letter; `GetDriveTypeW` says
+/// which of them are fixed disks. Anything else (removable, network, optical,
+/// RAM disk) is skipped, so a viewer never waits on a drive that may vanish.
+// Win32 calls are the only way to ask which drives exist; the rest of this
+// module is plain `std::fs`.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn fixed_drives() -> Vec<(String, PathBuf)> {
+    use windows::core::PCWSTR;
+    use windows::Win32::Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives};
+
+    /// `DRIVE_FIXED` from winbase.h: a fixed disk, not removable or networked.
+    const DRIVE_FIXED: u32 = 3;
+
+    let mask = unsafe { GetLogicalDrives() };
+    if mask == 0 {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for bit in 0..26u32 {
+        if mask & (1 << bit) == 0 {
+            continue;
+        }
+        let letter = (b'A' + bit as u8) as char;
+        let mut wide = [0u16; 4];
+        wide[0] = letter as u16;
+        wide[1] = b':' as u16;
+        wide[2] = b'\\' as u16;
+        wide[3] = 0;
+        // SAFETY: `wide` is a NUL-terminated path of the form "X:\\".
+        let kind = unsafe { GetDriveTypeW(PCWSTR(wide.as_ptr())) };
+        if kind != DRIVE_FIXED {
+            continue;
+        }
+        out.push((letter.to_string(), PathBuf::from(format!("{letter}:\\"))));
+    }
+    out
+}
+/// Other platforms have one root, `"/"`, which is where everything is.
+#[cfg(not(windows))]
+fn fixed_drives() -> Vec<(String, PathBuf)> {
+    vec![("/".to_owned(), PathBuf::from("/"))]
+}
+
+/// How much space a drive has, as `(total, free)`. `None` for a path that is
+/// not a drive (a folder on one, or a platform without this call).
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn drive_space(path: &Path) -> (Option<u64>, Option<u64>) {
+    use windows::core::PCWSTR;
+    use windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+
+    let Some(text) = path.to_str() else { return (None, None) };
+    let wide: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
+    let mut free_to_caller = 0u64;
+    let mut total = 0u64;
+    let mut free = 0u64;
+    // SAFETY: `wide` is NUL-terminated and the three pointers are to u64s
+    // this call writes.
+    let ok = unsafe {
+        GetDiskFreeSpaceExW(
+            PCWSTR(wide.as_ptr()),
+            Some(&mut free_to_caller),
+            Some(&mut total),
+            Some(&mut free),
+        )
+    };
+    if ok.is_err() {
+        return (None, None);
+    }
+    (Some(total), Some(free))
+}
+
+#[cfg(not(windows))]
+fn drive_space(_path: &Path) -> (Option<u64>, Option<u64>) {
+    (None, None)
 }
 
 fn now_ms() -> i64 {

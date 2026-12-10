@@ -1105,6 +1105,21 @@ pub const FEATURES: &[FeatureDef] = &[
         ],
         partial: None,
     },
+    // A PC's installed apps, listed on a paired device (docs/protocol/apps.md).
+    // No phone permission is involved: the PC decides with its own "Share PC
+    // apps" setting, which is why `Platform::apps_list` refuses when it is off.
+    FeatureDef {
+        id: "apps.list",
+        group: FeatureGroup::Files,
+        requires: &[desktop("apps.list", UPDATE)],
+        partial: None,
+    },
+    FeatureDef {
+        id: "apps.open",
+        group: FeatureGroup::Files,
+        requires: &[desktop("apps.list", UPDATE), desktop("apps.open", UPDATE)],
+        partial: None,
+    },
     // Choosing a file from the phone's folders in a PC app (the Messages
     // attach picker), without mounting its storage.
     FeatureDef {

@@ -123,6 +123,7 @@ QtObject {
         "\uf500": "M12 3L2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5", // shelf
         "\uf64d": "M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", // popOut
         "\uf732": "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 7.5h6", // island
+        "\uf80e": "M4 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM5.5 11h2v2h-2zM17.5 14h.01", // hardDrive
         "\uf8c7": "M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04", // power
     })
 
@@ -173,6 +174,7 @@ QtObject {
     readonly property string glass: "\ue3a5" // blur_on
     readonly property string globe: "\uea07" // language
     readonly property string grip: "\ue945" // drag_indicator
+    readonly property string hardDrive: "\uf80e" // hard_drive
     readonly property string heart: "\ue87e" // favorite
     readonly property string history: "\ue8b3" // history
     readonly property string home: "\ue9b2" // home

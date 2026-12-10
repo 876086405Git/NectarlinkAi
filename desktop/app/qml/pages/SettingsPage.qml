@@ -2194,6 +2194,17 @@ Item {
                                 onToggled: (on) => Preferences.sharePcStorage = on
                             }
                         }
+                        ListRow {
+                            width: parent.width
+                            iconPath: StrokeIcons.folder
+                            title: qsTr("This PC's apps on your phones")
+                            description: qsTr("List this PC's apps, and start one from a phone.")
+                            Toggle {
+                                label: qsTr("This PC's apps on your phones")
+                                checked: Preferences.sharePcApps
+                                onToggled: (on) => Preferences.sharePcApps = on
+                            }
+                        }
                     }
                 }
             }
@@ -5664,6 +5675,7 @@ Item {
         Column {
             id: deviceCard
             readonly property string deviceId: parent ? parent.deviceId : ""
+            readonly property string deviceName: parent ? parent.deviceName : ""
             readonly property bool isPc: parent ? parent.role === "pc" : false
             visible: Qt.platform.os === "windows"
             width: parent ? parent.width : 0
@@ -5695,6 +5707,30 @@ Item {
                         Preferences.phoneBesideSide = side
                         Preferences.phoneBeside = deviceCard.deviceId
                     }
+                }
+            }
+
+            // What this device may do to this PC, one permission at a time.
+            // A single "Remote mouse, keyboard & Deck" switch let a look-only
+            // guest type; each line here is its own grant.
+            Divider {
+                width: parent.width
+                visible: deviceCard.deviceId.length > 0
+            }
+            Txt {
+                width: parent.width
+                visible: deviceCard.deviceId.length > 0
+                role: "label"
+                text: qsTr("Allow %1 to").arg(deviceCard.deviceName)
+            }
+            ControlPermissions {
+                width: parent.width
+                visible: deviceCard.deviceId.length > 0
+                deviceId: deviceCard.deviceId
+                deviceName: deviceCard.deviceName
+                toggles: AppController.deviceToggles(deviceCard.deviceId)
+                onToggleRequested: function (name, on) {
+                    AppController.setDeviceToggle(deviceCard.deviceId, name, on)
                 }
             }
         }

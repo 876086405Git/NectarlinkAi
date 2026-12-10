@@ -5720,6 +5720,21 @@ impl Node {
         self.storage_list(*peer, path).await
     }
 
+    // ---- A PC's apps ----
+
+    /// Lists the apps a connected PC has installed (`apps.list`).
+    pub async fn apps_list(&self, peer: DeviceId) -> Result<Vec<crate::AppEntry>> {
+        let session = self.connected(&peer)?;
+        crate::apps::list(&self.shared, &session).await
+    }
+
+    /// Starts an app on a connected PC (`apps.open`). `true` means the PC
+    /// asked its system to start it.
+    pub async fn apps_open(&self, peer: DeviceId, target: impl Into<String>) -> Result<bool> {
+        let session = self.connected(&peer)?;
+        crate::apps::open(&self.shared, &session, target.into()).await
+    }
+
     /// Reads a byte range `[offset, offset + length)` (or to end of file if
     /// `length` is `None`) from `path` on a connected phone (`storage.read`).
     pub async fn storage_read(
