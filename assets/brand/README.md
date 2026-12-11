@@ -6,10 +6,8 @@ other where to find nectar.
 
 | File | What it is |
 |---|---|
-| `icon.svg` | The full-color app icon: espresso tile, warm glow, honey rim |
-| `icon-flat.svg` | The same without the glow and highlights, for flat contexts |
+| `icon-master.png` | The single source the launcher PNGs are cut from (1024 × 1024) |
 | `icon-mono.svg` | The mark alone in white, for one-color uses (notifications, themed icons) |
-| `icon-512.png` | `icon.svg` at 512 × 512 |
 
 The apps draw the mark themselves from the same geometry:
 `desktop/app/src/mark.rs` (the Windows icon, tray and notifications at every

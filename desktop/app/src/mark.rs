@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! The Weavela mark, the Woven Link (`assets/brand/icon.svg`): a phone and a
+//! The Weavela mark, the Woven Link (`assets/brand/icon-master.png`): a phone and a
 //! monitor, the two things this app joins, linked by a woven infinity loop,
 //! on a deep navy tile. Every shape carries a turquoise-to-amber gradient, the
 //! same one top to bottom, so the three read as one woven thing. Drawn in code
