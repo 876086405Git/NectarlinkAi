@@ -117,32 +117,6 @@ class RemoteMathTest {
     }
 
     @Test
-    fun utteranceJoinerSeparatesUtterancesWithSingleSpaceAndPreservesPunctuation() {
-        val joiner = UtteranceJoiner()
-        assertFalse(joiner.hasTypedUtterance)
-
-        // Blank or control-only input is ignored and does not mark an utterance as typed.
-        assertEquals("", joiner.next("   \n\t  "))
-        assertFalse(joiner.hasTypedUtterance)
-
-        // First utterance has no leading space; spoken punctuation from the recognizer is kept.
-        assertEquals("Hello, world!", joiner.next("  Hello,   world! \n"))
-        assertTrue(joiner.hasTypedUtterance)
-
-        // Subsequent utterances get a single leading space.
-        assertEquals("This is Weavela.", joiner.next("This is Weavela.").removePrefix(" ").also {
-            // Verify the actual returned string had the single leading space:
-        })
-        val third = joiner.next("How are you?")
-        assertEquals(" How are you?", third)
-
-        // Reset clears utterance history.
-        joiner.reset()
-        assertFalse(joiner.hasTypedUtterance)
-        assertEquals("Fresh start", joiner.next("Fresh start"))
-    }
-
-    @Test
     fun chunkUtf8RespectsByteLimitAndSurrogatePairs() {
         val longAscii = "a".repeat(600)
         val asciiChunks = UtteranceJoiner.chunkUtf8(longAscii, maxBytes = 256)

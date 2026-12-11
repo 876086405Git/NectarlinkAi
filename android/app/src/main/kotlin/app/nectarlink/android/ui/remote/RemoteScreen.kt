@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package app.nectarlink.android.ui.remote
 
-import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -13,11 +12,6 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Build
 import android.os.Bundle
-import android.speech.RecognitionListener
-import android.speech.RecognizerIntent
-import android.speech.SpeechRecognizer
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -91,7 +85,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -146,7 +139,6 @@ import app.nectarlink.android.ui.theme.LocalReducedMotion
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -221,7 +213,6 @@ fun RemoteScreen(
             if (touchpadOnly) bars?.show(WindowInsetsCompat.Type.systemBars())
         }
     }
-    val utteranceJoiner = remember(device.id) { UtteranceJoiner() }
 
     LaunchedEffect(mode) {
         if (mode != RemoteMode.Screen && screenFullScreen) {
@@ -415,7 +406,6 @@ fun RemoteScreen(
                     pcName = device.name,
                     core = core,
                     sensitivity = sensitivity,
-                    utteranceJoiner = utteranceJoiner,
                     onStatus = onStatus,
                     canBeTouchpadOnly = landscape,
                     touchpadOnly = touchpadOnly,
@@ -427,7 +417,6 @@ fun RemoteScreen(
                     pcName = device.name,
                     core = core,
                     sensitivity = sensitivity,
-                    utteranceJoiner = utteranceJoiner,
                     onStatus = onStatus,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -866,7 +855,6 @@ private fun TouchpadView(
     pcName: String,
     core: Core,
     sensitivity: Float,
-    utteranceJoiner: UtteranceJoiner,
     onStatus: (Core.RemoteAccess) -> Unit,
     canBeTouchpadOnly: Boolean,
     touchpadOnly: Boolean,
@@ -997,14 +985,6 @@ private fun TouchpadView(
                 modifier = if (imeVisible) Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()) else Modifier,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                // Voice typing bar (Dictate button: hold to talk, or tap to start/stop)
-                VoiceTypingBar(
-                    pcId = pcId,
-                    pcName = pcName,
-                    core = core,
-                    utteranceJoiner = utteranceJoiner,
-                    onStatus = onStatus,
-                )
 
                 // Special keys & modifiers bar (always accessible in Touchpad mode)
                 SpecialKeysBar(
@@ -1035,6 +1015,11 @@ private fun TouchpadView(
                             core.remoteKey(pcId, diff.added.lowercase(), activeMods.toList(), onStatus)
                             activeMods.clear()
                             return@OutlinedTextField
+                        }
+                        if (diff.added.length > 1) {
+                            // The phone keyboard's own voice input inserts a
+                            // whole sentence here; it reaches the PC as text.
+                            android.util.Log.w("WeavelaDictate", "keyboard text inserted chars=" + diff.added.length)
                         }
                         repeat(diff.backspaces) { i ->
                             core.remoteKey(pcId, "backspace", if (i == 0) activeMods.toList() else emptyList(), onStatus)
@@ -1102,7 +1087,6 @@ private fun AirMouseView(
     pcName: String,
     core: Core,
     sensitivity: Float,
-    utteranceJoiner: UtteranceJoiner,
     onStatus: (Core.RemoteAccess) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -1425,502 +1409,6 @@ private fun AirMouseView(
                 modifier = Modifier.weight(1f).height(48.dp),
             ) {
                 Text(stringResource(R.string.remote_right_click), maxLines = 1)
-            }
-        }
-
-        // Voice typing bar (Dictate button: hold to talk, or tap to start/stop)
-        VoiceTypingBar(
-            pcId = pcId,
-            pcName = pcName,
-            core = core,
-            utteranceJoiner = utteranceJoiner,
-            onStatus = onStatus,
-        )
-    }
-}
-
-private sealed interface DictateError {
-    data object NoRecognizer : DictateError
-    data object PermissionNeeded : DictateError
-    data object NoSpeech : DictateError
-
-    /** Offline engine failed before it could listen; [stage] says where. */
-    data class Failed(val stage: String) : DictateError
-}
-
-/** How long "voice input is ready" stays up before listening starts. */
-private const val READY_BEFORE_LISTENING_MS = 700L
-
-private sealed interface DictateState {
-    data class Idle(val lastTyped: String? = null) : DictateState
-
-    /** First use: the speech model is being unpacked; [progress] is 0..1. */
-    data class Preparing(val progress: Float) : DictateState
-
-    /** The model is unpacked and loaded; the bar says so before listening. */
-    data object Ready : DictateState
-
-    data class Listening(val partial: String = "") : DictateState
-    data class Typing(val text: String) : DictateState
-    data class Error(val kind: DictateError) : DictateState
-}
-
-@Composable
-private fun VoiceTypingBar(
-    pcId: String,
-    pcName: String,
-    core: Core,
-    utteranceJoiner: UtteranceJoiner,
-    onStatus: (Core.RemoteAccess) -> Unit,
-) {
-    val context = LocalContext.current
-    var state by remember(pcId) { mutableStateOf<DictateState>(DictateState.Idle()) }
-    var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
-    var preferOnDevice by remember { mutableStateOf(true) }
-    // Used when the ROM ships no system recognizer at all (see OfflineDictation).
-    val offline = remember { OfflineDictation(context) }
-    val scope = rememberCoroutineScope()
-    var offlineActive by remember { mutableStateOf(false) }
-    // Once the system recognizer has failed - missing, or a stub that never
-    // starts - the rest of this screen keeps using the bundled model. It used
-    // to reset after one attempt, which sent the next tap back to the broken
-    // service and showed "no speech recognition" again.
-    var preferOffline by remember { mutableStateOf(false) }
-    // The model takes a few seconds to unpack the first time; a second tap
-    // during that must not start recording once it is ready.
-    var offlineCancelled by remember { mutableStateOf(false) }
-
-    fun destroyRecognizer() {
-        runCatching {
-            recognizer?.cancel()
-            recognizer?.destroy()
-        }
-        recognizer = null
-    }
-
-    DisposableEffect(pcId) {
-        onDispose {
-            destroyRecognizer()
-            offlineActive = false
-            offline.close()
-        }
-    }
-
-
-    fun beginOfflineRecording() {
-        offlineActive = true
-        state = DictateState.Listening(partial = "")
-        offline.start(
-                    onPartial = { heard ->
-                        val clean = UtteranceJoiner.sanitizeUtterance(heard)
-                        if (clean.isNotEmpty()) state = DictateState.Listening(partial = clean)
-                    },
-                    onFinal = { heard ->
-                        offlineActive = false
-                        val raw = UtteranceJoiner.sanitizeUtterance(heard)
-                            .takeIf { it.isNotBlank() }
-                            ?: (state as? DictateState.Listening)
-                                ?.partial
-                                ?.takeIf { it.isNotBlank() }
-                        val joined = utteranceJoiner.next(raw.orEmpty())
-                        if (joined.isEmpty()) {
-                            state = DictateState.Error(DictateError.NoSpeech)
-                            return@start
-                        }
-                        val preview = joined.trimStart()
-                        state = DictateState.Typing(preview)
-                        core.remoteText(pcId, joined) { access ->
-                            onStatus(access)
-                            state = DictateState.Idle(lastTyped = preview)
-                        }
-                    },
-                    onFailed = { stage ->
-                        offlineActive = false
-                        state = DictateState.Error(DictateError.Failed(stage))
-                    },
-                )
-    }
-
-    fun startOfflineRecognition() {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            state = DictateState.Error(DictateError.PermissionNeeded)
-            return
-        }
-        offlineCancelled = false
-        state = DictateState.Preparing(0f)
-        offline.prepare(
-            onProgress = { progress ->
-                if (!offlineCancelled) state = DictateState.Preparing(progress)
-            },
-            onReady = {
-                if (offlineCancelled) return@prepare
-                state = DictateState.Ready
-                scope.launch {
-                    delay(READY_BEFORE_LISTENING_MS)
-                    if (!offlineCancelled) beginOfflineRecording()
-                }
-            },
-            onFailed = { stage ->
-                if (!offlineCancelled) state = DictateState.Error(DictateError.Failed(stage))
-            },
-        )
-    }
-
-    fun startRecognition(allowOnDevice: Boolean = preferOnDevice) {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            state = DictateState.Error(DictateError.PermissionNeeded)
-            return
-        }
-
-        destroyRecognizer()
-
-        val useOnDevice = allowOnDevice &&
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
-
-        val defaultAvailable = runCatching { SpeechRecognizer.isRecognitionAvailable(context) }.getOrDefault(false)
-        if (preferOffline || (!useOnDevice && !defaultAvailable)) {
-            // No usable system recognizer (many Chinese ROMs): the model in the APK.
-            startOfflineRecognition()
-            return
-        }
-
-        val sr = runCatching {
-            if (useOnDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
-            } else {
-                SpeechRecognizer.createSpeechRecognizer(context)
-            }
-        }.getOrNull()
-
-        if (sr == null) {
-            // A stub recognizer (some Chinese ROMs register one that can't
-            // actually start): use the model instead of telling the phone it
-            // has no speech recognition.
-            preferOffline = true
-            startOfflineRecognition()
-            return
-        }
-
-        var readyForSpeech = false
-        var latestPartial = ""
-
-        sr.setRecognitionListener(object : RecognitionListener {
-            override fun onReadyForSpeech(params: Bundle?) {
-                readyForSpeech = true
-                state = DictateState.Listening(partial = latestPartial)
-            }
-
-            override fun onBeginningOfSpeech() {}
-            override fun onRmsChanged(rmsdB: Float) {}
-            override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onEndOfSpeech() {}
-
-            override fun onPartialResults(partialResults: Bundle?) {
-                val partial = partialResults
-                    ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                    ?.firstOrNull()
-                    ?.let { UtteranceJoiner.sanitizeUtterance(it) }
-                    .orEmpty()
-                if (partial.isNotEmpty()) {
-                    latestPartial = partial
-                    state = DictateState.Listening(partial = partial)
-                }
-            }
-
-            override fun onResults(results: Bundle?) {
-                val raw = results
-                    ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                    ?.firstOrNull()
-                    ?.takeIf { it.isNotBlank() }
-                    ?: latestPartial
-                val joined = utteranceJoiner.next(raw)
-                if (joined.isEmpty()) {
-                    state = DictateState.Error(DictateError.NoSpeech)
-                    return
-                }
-                val preview = joined.trimStart()
-                state = DictateState.Typing(preview)
-                core.remoteText(pcId, joined) { access ->
-                    onStatus(access)
-                    state = DictateState.Idle(lastTyped = preview)
-                }
-            }
-
-            override fun onError(error: Int) {
-                // If the on-device recognizer fails before speech begins (e.g. its
-                // offline model isn't downloaded), fall back to the default service.
-                if (useOnDevice && !readyForSpeech) {
-                    preferOnDevice = false
-                    if (defaultAvailable) {
-                        startRecognition(allowOnDevice = false)
-                        return
-                    }
-                }
-                if (!readyForSpeech &&
-                    error != SpeechRecognizer.ERROR_RECOGNIZER_BUSY &&
-                    error != SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
-                ) {
-                    // The system recognizer exists but never got going.
-                    preferOffline = true
-                    startOfflineRecognition()
-                    return
-                }
-                if (latestPartial.isNotBlank() &&
-                    (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
-                ) {
-                    val joined = utteranceJoiner.next(latestPartial)
-                    if (joined.isNotEmpty()) {
-                        val preview = joined.trimStart()
-                        state = DictateState.Typing(preview)
-                        core.remoteText(pcId, joined) { access ->
-                            onStatus(access)
-                            state = DictateState.Idle(lastTyped = preview)
-                        }
-                        return
-                    }
-                }
-                state = when (error) {
-                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
-                        DictateState.Error(DictateError.PermissionNeeded)
-                    SpeechRecognizer.ERROR_NO_MATCH,
-                    SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
-                        DictateState.Error(DictateError.NoSpeech)
-                    SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
-                    SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE,
-                    SpeechRecognizer.ERROR_CANNOT_CHECK_SUPPORT ->
-                        DictateState.Error(DictateError.NoRecognizer)
-                    else ->
-                        if (!readyForSpeech && error != SpeechRecognizer.ERROR_RECOGNIZER_BUSY) {
-                            DictateState.Error(DictateError.NoRecognizer)
-                        } else {
-                            DictateState.Error(DictateError.Failed("ENGINE"))
-                        }
-                }
-            }
-
-            override fun onEvent(eventType: Int, params: Bundle?) {}
-        })
-
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-        }
-
-        recognizer = sr
-        state = DictateState.Listening(partial = "")
-        runCatching {
-            sr.startListening(intent)
-        }.onFailure {
-            destroyRecognizer()
-            preferOffline = true
-            startOfflineRecognition()
-        }
-    }
-
-    fun stopRecognition() {
-        val sr = recognizer
-        if (sr != null) {
-            runCatching { sr.stopListening() }
-        } else if (offlineActive) {
-            // The final sentence arrives through the callback; stay Listening.
-            offline.stop()
-        } else if (state is DictateState.Listening ||
-            state is DictateState.Preparing ||
-            state is DictateState.Ready
-        ) {
-            // Unpacking the model, or "ready" but not listening yet: drop it.
-            offlineCancelled = true
-            state = DictateState.Idle()
-        }
-    }
-
-    val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { granted ->
-        if (granted) {
-            startRecognition()
-        } else {
-            state = DictateState.Error(DictateError.PermissionNeeded)
-        }
-    }
-
-    val isBusy = state is DictateState.Listening ||
-        state is DictateState.Preparing ||
-        state is DictateState.Ready
-    val isError = state is DictateState.Error
-
-    val containerColor = when {
-        isBusy -> MaterialTheme.colorScheme.primaryContainer
-        isError -> MaterialTheme.colorScheme.errorContainer
-        else -> MaterialTheme.colorScheme.surfaceContainer
-    }
-    val contentColor = when {
-        isBusy -> MaterialTheme.colorScheme.onPrimaryContainer
-        isError -> MaterialTheme.colorScheme.onErrorContainer
-        else -> MaterialTheme.colorScheme.onSurface
-    }
-
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = containerColor,
-        contentColor = contentColor,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                val statusText = when (val s = state) {
-                    is DictateState.Idle -> if (s.lastTyped != null) {
-                        stringResource(R.string.remote_dictate_typed, pcName, s.lastTyped)
-                    } else {
-                        stringResource(R.string.remote_dictate_hint, pcName)
-                    }
-                    is DictateState.Preparing -> stringResource(R.string.remote_dictate_preparing)
-                    DictateState.Ready -> stringResource(R.string.remote_dictate_ready)
-                    is DictateState.Listening -> stringResource(R.string.remote_dictate_listening, pcName)
-                    is DictateState.Typing -> stringResource(R.string.remote_dictate_typing, pcName)
-                    is DictateState.Error -> when (s.kind) {
-                        DictateError.NoRecognizer -> stringResource(R.string.remote_dictate_no_recognizer)
-                        DictateError.PermissionNeeded -> stringResource(R.string.remote_dictate_permission_needed, pcName)
-                        DictateError.NoSpeech -> stringResource(R.string.remote_dictate_no_speech)
-                        is DictateError.Failed -> stringResource(R.string.remote_dictate_failed_stage, s.kind.stage)
-                    }
-                }
-                Text(
-                    text = statusText,
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-
-                val partialOrTyping = when (val s = state) {
-                    is DictateState.Listening -> s.partial
-                    is DictateState.Typing -> s.text
-                    else -> ""
-                }
-                if (partialOrTyping.isNotEmpty()) {
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = partialOrTyping,
-                        style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-
-                val unpacking = state as? DictateState.Preparing
-                if (unpacking != null) {
-                    Spacer(Modifier.height(6.dp))
-                    // Determinate while the zip is being read; the progress is
-                    // monotonic and reaches 1 before the engine loads it.
-                    LinearProgressIndicator(
-                        progress = { unpacking.progress.coerceIn(0f, 1f) },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-
-            // Dictate button: supports both tap to start/stop and hold to talk.
-            val currentIsBusy by rememberUpdatedState(isBusy)
-            val buttonBg = if (isBusy) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.secondaryContainer
-            }
-            val buttonFg = if (isBusy) {
-                MaterialTheme.colorScheme.onPrimary
-            } else {
-                MaterialTheme.colorScheme.onSecondaryContainer
-            }
-            val dictateLabel = stringResource(
-                if (isBusy) R.string.remote_dictate_stop else R.string.remote_dictate,
-            )
-
-            Surface(
-                shape = CircleShape,
-                color = buttonBg,
-                contentColor = buttonFg,
-                modifier = Modifier
-                    .height(40.dp)
-                    .semantics(mergeDescendants = true) {
-                        role = Role.Button
-                        contentDescription = dictateLabel
-                        onClick(label = dictateLabel) {
-                            if (currentIsBusy) {
-                                stopRecognition()
-                            } else if (
-                                ContextCompat.checkSelfPermission(
-                                    context,
-                                    Manifest.permission.RECORD_AUDIO,
-                                ) == PackageManager.PERMISSION_GRANTED
-                            ) {
-                                startRecognition()
-                            } else {
-                                permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                            }
-                            true
-                        }
-                    }
-                    .pointerInput(pcId) {
-                        val holdThresholdMs = 350L
-                        awaitEachGesture {
-                            awaitFirstDown(requireUnconsumed = false)
-                            val downTime = System.currentTimeMillis()
-                            val wasListening = currentIsBusy
-
-                            if (wasListening) {
-                                while (true) {
-                                    val ev = awaitPointerEvent()
-                                    if (ev.changes.none { it.pressed }) break
-                                }
-                                stopRecognition()
-                            } else {
-                                val hasPerm = ContextCompat.checkSelfPermission(
-                                    context,
-                                    Manifest.permission.RECORD_AUDIO,
-                                ) == PackageManager.PERMISSION_GRANTED
-
-                                if (!hasPerm) {
-                                    while (true) {
-                                        val ev = awaitPointerEvent()
-                                        if (ev.changes.none { it.pressed }) break
-                                    }
-                                    permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                                } else {
-                                    startRecognition()
-                                    while (true) {
-                                        val ev = awaitPointerEvent()
-                                        if (ev.changes.none { it.pressed }) break
-                                    }
-                                    val heldMs = System.currentTimeMillis() - downTime
-                                    if (heldMs >= holdThresholdMs) {
-                                        stopRecognition()
-                                    }
-                                }
-                            }
-                        }
-                    },
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                ) {
-                    Text(
-                        text = dictateLabel,
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                    )
-                }
             }
         }
     }

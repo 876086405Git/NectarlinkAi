@@ -140,90 +140,41 @@ class AirMouseFilter(
 }
 
 /**
- * Formats consecutive dictated utterances for typing into a PC field:
- * strips control characters, trims surrounding whitespace, and prepends a
- * single space between consecutive non-empty utterances.
+ * Helpers for the remote text channel: splitting typed text into
+ * protocol-sized UTF-8 chunks.
  */
-class UtteranceJoiner {
-    var hasTypedUtterance: Boolean = false
-        private set
+object UtteranceJoiner {
+    const val MAX_REMOTE_TEXT_BYTES = 256
 
-    fun next(raw: String): String {
-        val cleaned = sanitizeUtterance(raw)
-        if (cleaned.isEmpty()) return ""
-        val out = if (hasTypedUtterance) " $cleaned" else cleaned
-        hasTypedUtterance = true
-        return out
-    }
-
-    fun reset() {
-        hasTypedUtterance = false
-    }
-
-    companion object {
-        const val MAX_REMOTE_TEXT_BYTES = 256
-
-        /**
-         * Replaces control characters (newlines, tabs, etc.) with spaces and
-         * collapses whitespace runs so the result is valid for `remote.input`
-         * (`type = "text"`).
-         */
-        fun sanitizeUtterance(raw: String): String {
-            if (raw.isEmpty()) return ""
-            val sb = StringBuilder(raw.length)
-            var lastWasSpace = true
-            for (ch in raw) {
-                if (ch.isISOControl() || ch == '\u0000' || ch.isWhitespace()) {
-                    if (!lastWasSpace) {
-                        sb.append(' ')
-                        lastWasSpace = true
-                    }
-                } else {
-                    sb.append(ch)
-                    lastWasSpace = false
-                }
+    fun chunkUtf8(text: String, maxBytes: Int = MAX_REMOTE_TEXT_BYTES): List<String> {
+        require(maxBytes >= 4) { "maxBytes must fit at least one UTF-8 code point" }
+        val filtered = text.filter { !it.isISOControl() && it != '\u0000' }
+        if (filtered.isEmpty()) return emptyList()
+        val chunks = mutableListOf<String>()
+        var start = 0
+        var currentBytes = 0
+        var i = 0
+        while (i < filtered.length) {
+            val codePoint = Character.codePointAt(filtered, i)
+            val charCount = Character.charCount(codePoint)
+            val utf8Bytes = when {
+                codePoint <= 0x7F -> 1
+                codePoint <= 0x7FF -> 2
+                codePoint <= 0xFFFF -> 3
+                else -> 4
             }
-            if (sb.isNotEmpty() && sb[sb.length - 1] == ' ') {
-                sb.setLength(sb.length - 1)
+            if (currentBytes + utf8Bytes > maxBytes && i > start) {
+                chunks.add(filtered.substring(start, i))
+                start = i
+                currentBytes = 0
             }
-            return sb.toString()
+            currentBytes += utf8Bytes
+            i += charCount
         }
-
-        /**
-         * Splits [text] on Unicode code-point boundaries into chunks of at most
-         * [maxBytes] UTF-8 bytes (`docs/protocol/remote.md` §3: 1–256 bytes),
-         * dropping control characters.
-         */
-        fun chunkUtf8(text: String, maxBytes: Int = MAX_REMOTE_TEXT_BYTES): List<String> {
-            require(maxBytes >= 4) { "maxBytes must fit at least one UTF-8 code point" }
-            val filtered = text.filter { !it.isISOControl() && it != '\u0000' }
-            if (filtered.isEmpty()) return emptyList()
-            val chunks = mutableListOf<String>()
-            var start = 0
-            var currentBytes = 0
-            var i = 0
-            while (i < filtered.length) {
-                val codePoint = Character.codePointAt(filtered, i)
-                val charCount = Character.charCount(codePoint)
-                val utf8Bytes = when {
-                    codePoint <= 0x7F -> 1
-                    codePoint <= 0x7FF -> 2
-                    codePoint <= 0xFFFF -> 3
-                    else -> 4
-                }
-                if (currentBytes + utf8Bytes > maxBytes && i > start) {
-                    chunks.add(filtered.substring(start, i))
-                    start = i
-                    currentBytes = 0
-                }
-                currentBytes += utf8Bytes
-                i += charCount
-            }
-            if (start < filtered.length) {
-                chunks.add(filtered.substring(start, filtered.length))
-            }
-            return chunks
+        if (start < filtered.length) {
+            chunks.add(filtered.substring(start, filtered.length))
         }
+        return chunks
     }
 }
 

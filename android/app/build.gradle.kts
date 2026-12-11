@@ -223,11 +223,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    androidResources {
-        // The offline speech model is already a zip; packaging it again only
-        // slows the first-run unpack.
-        noCompress += "zip"
-    }
 
     packaging {
         resources {
@@ -401,9 +396,6 @@ dependencies {
     implementation(libs.shizuku.provider)
     // UniFFI's Kotlin bindings call the core through JNA.
     implementation(libs.jna) { artifact { type = "aar" } }
-    // Offline speech recognition for the phone's Dictate key: the phone's
-    // system recognizer is missing on many Chinese ROMs (see REMOTE-DICTATE.md).
-    implementation(libs.vosk.android)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
     androidTestImplementation(libs.androidx.test.runner)
