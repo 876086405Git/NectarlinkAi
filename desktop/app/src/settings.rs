@@ -2360,6 +2360,18 @@ impl Settings {
         };
         match serde_json::from_str::<Settings>(&text) {
             Ok(mut settings) => {
+                // A file written before the first-close question existed has no
+                // closeChoiceMade key, so deserialization reads it as answered.
+                // Where such a file also says "quit on close" — the old default —
+                // nobody ever chose that, so ask once instead of quitting silently
+                // every time (#1201). Files that already record a choice, and old
+                // ones that keep running in the tray, are left alone.
+                if !text.contains("\"closeChoiceMade\"")
+                    && !text.contains("\"close_choice_made\"")
+                    && !settings.close_to_tray
+                {
+                    settings.close_choice_made = false;
+                }
                 settings.move_tray_icon_default();
                 settings.sanitized()
             }
@@ -3433,12 +3445,35 @@ mod tests {
         // No file: a new install, which asks on the first close.
         let fresh = tempfile::tempdir().unwrap();
         assert!(!Settings::load(fresh.path()).close_choice_made);
-        // A file from before the question: already living with the tray.
+        // A file from before the question that keeps running in the tray:
+        // already living with it, so nothing is asked.
         let old = tempfile::tempdir().unwrap();
         fs::write(old.path().join(FILE_NAME), r#"{"closeToTray": true, "theme": "bloom"}"#).unwrap();
         let s = Settings::load(old.path());
         assert!(s.close_choice_made);
         assert!(s.close_to_tray);
+        // A file from before the question that would quit on close: nobody
+        // chose that (the old default did), so it asks on the first close
+        // instead of quitting silently every time (#1201).
+        let old_quits = tempfile::tempdir().unwrap();
+        fs::write(
+            old_quits.path().join(FILE_NAME),
+            r#"{"closeToTray": false, "theme": "bloom"}"#,
+        )
+        .unwrap();
+        let q = Settings::load(old_quits.path());
+        assert!(!q.close_choice_made, "a legacy quit-on-close file was never answered");
+        assert!(!q.close_to_tray, "and it still says what it said");
+        // A file that does record the choice is believed, even when it quits.
+        let chose_quit = tempfile::tempdir().unwrap();
+        fs::write(
+            chose_quit.path().join(FILE_NAME),
+            r#"{"closeToTray": false, "closeChoiceMade": true}"#,
+        )
+        .unwrap();
+        let cq = Settings::load(chose_quit.path());
+        assert!(cq.close_choice_made, "a recorded choice is not asked again");
+        assert!(!cq.close_to_tray);
         // A new install's file, saved before the question was answered, still asks.
         let mut saved = Settings::load(fresh.path());
         saved.save(fresh.path()).unwrap();

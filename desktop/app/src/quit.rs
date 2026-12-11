@@ -98,19 +98,6 @@ pub fn live_mirrors(
         .collect()
 }
 
-/// Whether a closed main window can keep Weavela running in the tray (the
-/// menu bar on macOS). Windows and macOS always have one; on Linux it's up to
-/// the desktop, and without one closing the window quits.
-pub fn has_tray() -> bool {
-    #[cfg(target_os = "linux")]
-    {
-        crate::win::tray::is_tray_available()
-    }
-    #[cfg(not(target_os = "linux"))]
-    {
-        true
-    }
-}
 
 /// Everything live right now. `update_busy` comes from the controller, which
 /// tracks the update's download and install.

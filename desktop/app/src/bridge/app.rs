@@ -2188,7 +2188,11 @@ impl qobject::AppController {
     }
 
     pub fn has_tray(&self) -> bool {
-        crate::quit::has_tray()
+        // What keeps Weavela reachable once its window closes is the icon the
+        // shell actually shows. If creating it failed, hiding the window would
+        // leave an app with no way back (no window, no icon), so the answer is
+        // no and closing quits instead (#1201).
+        self.tray.is_some()
     }
 
     pub fn is_quitting(&self) -> bool {
