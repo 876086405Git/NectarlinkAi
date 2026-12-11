@@ -6254,7 +6254,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="405"/>
         <source>Timeline</source>
-        <translation>Timeline</translation>
+        <translation>时间轴</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="412"/>
@@ -6752,7 +6752,7 @@ Sensitive capabilities such as Share PC folders, Remote input, and Reverse PC sc
     <message>
         <location filename="rust_strings.h" line="528"/>
         <source>Timeline</source>
-        <translation>Timeline</translation>
+        <translation>时间轴</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="529"/>
@@ -7650,7 +7650,7 @@ What it needs
     <message>
         <location filename="../qml/components/HomeLayoutController.qml" line="181"/>
         <source>Timeline</source>
-        <translation>Timeline</translation>
+        <translation>时间轴</translation>
     </message>
     <message>
         <location filename="../qml/components/HomeLayoutController.qml" line="182"/>
@@ -8582,7 +8582,7 @@ What it needs
     <message>
         <location filename="../qml/pages/HomePage.qml" line="3304"/>
         <source>Timeline</source>
-        <translation>Timeline</translation>
+        <translation>时间轴</translation>
     </message>
     <message>
         <location filename="../qml/pages/HomePage.qml" line="2160"/>
@@ -9943,12 +9943,12 @@ What it needs
     <message>
         <location filename="../qml/components/LockChip.qml" line="15"/>
         <source>Elevated</source>
-        <translation>Elevated</translation>
+        <translation>提权</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="15"/>
         <source>Assist</source>
-        <translation>Assist</translation>
+        <translation>辅助</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="17"/>
@@ -10172,7 +10172,7 @@ What it needs
         <location filename="../qml/MainWindow.qml" line="1118"/>
         <location filename="../qml/MainWindow.qml" line="1260"/>
         <source>Timeline</source>
-        <translation>Timeline</translation>
+        <translation>时间轴</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1123"/>
@@ -16531,17 +16531,17 @@ What it needs
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="52"/>
         <source>Elevated</source>
-        <translation>Elevated</translation>
+        <translation>提权</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="53"/>
         <source>Assist</source>
-        <translation>Assist</translation>
+        <translation>辅助</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="54"/>
         <source>Basic</source>
-        <translation>Basic</translation>
+        <translation>基础</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="63"/>
@@ -20043,12 +20043,12 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5496"/>
         <source>Stable</source>
-        <translation>Stable</translation>
+        <translation>稳定版</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5497"/>
         <source>Nightly</source>
-        <translation>Nightly</translation>
+        <translation>每夜版</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="68"/>

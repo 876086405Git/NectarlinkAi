@@ -94,7 +94,7 @@
     <string name="local_network_title">在此网络上访问你的电脑</string>
     <string name="local_network_text">应用与网络中的设备通信前，Android会先询问。Weavela需要此权限才能访问你的电脑。</string>
     <string name="channel_elevated">无线调试设置</string>
-    <string name="elevated_title">Elevated</string>
+    <string name="elevated_title">提权</string>
     <string name="elevated_not_set_up">从电脑实现实时触控、全部按键，以及通话中的静音、保持和拨号盘。</string>
     <string name="elevated_turn_on_wireless">自动开启无线调试</string>
     <string name="elevated_turn_on_wireless_hint">Elevated 需要它，所以发现它关闭时会重新开启，但仅限于以前成功使用过的网络。关闭此项后，请自行在开发者选项中开启。</string>
@@ -648,7 +648,7 @@
     <string name="webcam_resolution_label">分辨率</string>
     <string name="webcam_denied_text">%1$s 上已关闭此手机的摄像头。</string>
     <string name="webcam_offline_hint">在同一网络连接 %1$s，即可开始传输你的摄像头画面。</string>
-    <string name="timeline_title">Timeline</string>
+    <string name="timeline_title">时间轴</string>
     <string name="timeline_subtitle">与你的电脑共享的文件、片段、链接、照片和会话。</string>
     <string name="timeline_search">搜索 Timeline</string>
     <string name="timeline_empty">Timeline 中还没有内容。</string>
@@ -683,7 +683,7 @@
         <item quantity="one">已存储 %1$d 条剪贴板内容</item>
         <item quantity="other">已存储 %1$d 条剪贴板内容</item>
     </plurals>
-    <string name="data_timeline_title">Timeline</string>
+    <string name="data_timeline_title">时间轴</string>
     <string name="data_timeline_subtitle">文件、片段、链接、照片、录制和会话 · 最多 5,000 条</string>
     <string name="data_messages_title">消息缓存</string>
     <string name="data_messages_subtitle">短信和聊天通知从 Android 实时读取；临时 MMS 暂存文件最多保留 5 分钟（电脑缓存聊天会话 90 天）</string>
@@ -697,7 +697,7 @@
     <string name="data_clear_everything_dialog_body">删除此手机上的剪贴板历史记录、Timeline、接收文件记录和缓存。已配对的电脑和设置会保留。</string>
     <string name="data_clear_everything_confirm">清除全部</string>
     <string name="data_cleared_everything_toast">已清除此手机上的所有本地数据。</string>
-    <string name="settings_localsend_title">LocalSend</string>
+    <string name="settings_localsend_title">局域网内的 LocalSend</string>
     <string name="settings_localsend_subtitle">与附近的 LocalSend 设备收发文件。默认关闭。接收文件前始终会先询问。</string>
     <string name="localsend_card_title">附近的 LocalSend</string>
     <string name="localsend_card_empty">此 Wi-Fi 网络上尚未发现 LocalSend 设备。</string>
@@ -943,7 +943,7 @@
     <string name="walkthrough_perm_storage_title">文件资源管理器中的存储</string>
     <string name="walkthrough_perm_storage_does">在电脑上通过文件资源管理器浏览手机文件夹。</string>
     <string name="walkthrough_perm_storage_requires">Android 需要所有文件访问权限或选定文件夹。</string>
-    <string name="walkthrough_perm_access_title">Assist</string>
+    <string name="walkthrough_perm_access_title">辅助</string>
     <string name="walkthrough_perm_access_does">用鼠标和键盘从电脑控制投屏的手机屏幕。</string>
     <string name="walkthrough_perm_access_requires">Android 需要 Weavela 无障碍服务或 Elevated。</string>
     <string name="walkthrough_pair_title">与电脑配对</string>
@@ -967,12 +967,12 @@
     <string name="walkthrough_power_standard_title">标准</string>
     <string name="walkthrough_power_standard_sub">默认安装</string>
     <string name="walkthrough_power_standard_desc">通知、通话、消息、照片、文件、“发送剪贴板”磁贴和仅查看投屏。</string>
-    <string name="walkthrough_power_assist_title">Assist</string>
+    <string name="walkthrough_power_assist_title">辅助</string>
     <string name="walkthrough_power_assist_sub">无障碍服务</string>
     <string name="walkthrough_power_assist_desc">在屏幕镜像期间增加从电脑进行鼠标和键盘控制。</string>
     <string name="walkthrough_power_assist_manage">管理</string>
     <string name="walkthrough_power_assist_open">开启</string>
-    <string name="walkthrough_power_elevated_title">Elevated</string>
+    <string name="walkthrough_power_elevated_title">提权</string>
     <string name="walkthrough_power_elevated_sub">无线调试</string>
     <string name="walkthrough_power_elevated_desc">后台剪贴板同步、应用在电脑上以独立窗口打开，以及低延迟输入。</string>
     <string name="walkthrough_power_elevated_reconnect">重新连接</string>
@@ -1039,7 +1039,7 @@
     <string name="guide_req_storage">所有文件访问权限</string>
     <string name="guide_req_dnd">勿扰模式访问权限</string>
     <string name="guide_req_write_settings">修改系统设置</string>
-    <string name="guide_req_elevated">Elevated</string>
+    <string name="guide_req_elevated">提权</string>
     <string name="guide_req_assist_or_elevated">Assist 或 Elevated</string>
     <string name="guide_fix_grant">授予</string>
     <string name="guide_fix_allow">允许</string>
@@ -1193,7 +1193,7 @@
     <string name="guide_photos_opt_1">全部允许：在 Android 14 及以上已启用部分照片访问时，授予完整相册访问权限。</string>
     <string name="guide_photos_privacy">缩略图按需在手机本地生成。</string>
     <string name="guide_photos_limits">在 Android 14 及以上，部分照片访问仅显示你选中的照片。</string>
-    <string name="guide_timeline_title">Timeline</string>
+    <string name="guide_timeline_title">时间轴</string>
     <string name="guide_timeline_summary">搜索与电脑共享的文件、剪贴内容、链接、照片、录音和会话的本地历史记录。</string>
     <string name="guide_timeline_where">首页 › Timeline（以及 设置 › 功能与数据 › 数据与存储）</string>
     <string name="guide_timeline_needs">无需额外权限</string>
@@ -1278,7 +1278,7 @@
     <string name="guide_remote_opt_1">触控板速度：在 设置 › 功能与数据 › 控制您的电脑 中调整灵敏度。</string>
     <string name="guide_remote_privacy">输入事件通过加密的 QUIC 流传输到已配对电脑。</string>
     <string name="guide_remote_limits">空中鼠标需要手机具备硬件陀螺仪。</string>
-    <string name="guide_assist_title">Assist</string>
+    <string name="guide_assist_title">辅助</string>
     <string name="guide_assist_summary">通过无障碍服务，让电脑的鼠标和键盘在此手机上点击、滑动和输入。</string>
     <string name="guide_assist_where">设置 › 权限 › 从电脑控制 › 使用电脑的鼠标和键盘</string>
     <string name="guide_assist_needs">已启用无障碍服务</string>
@@ -1288,7 +1288,7 @@
     <string name="guide_assist_opt_1">停止输入：从首页横幅结束电脑键盘远程输入。</string>
     <string name="guide_assist_privacy">仅从已配对电脑注入手势和文本；不读取任何屏幕内容或密码。</string>
     <string name="guide_assist_limits">Android 13 及以上通过侧载安装的 APK，必须先在应用信息中启用允许受限设置。</string>
-    <string name="guide_elevated_title">Elevated</string>
+    <string name="guide_elevated_title">提权</string>
     <string name="guide_elevated_summary">通过无线调试实现真实触控与按键、应用串流、后台剪贴板同步和通话中控制。</string>
     <string name="guide_elevated_where">设置 › 权限 › 从电脑控制 › Elevated</string>
     <string name="guide_elevated_needs">无线调试</string>
@@ -1378,11 +1378,11 @@
     <string name="update_done_text">点击打开。您的电脑会自动重新连接。</string>
     <string name="update_auto_title">自动安装更新</string>
     <string name="update_auto_text">来自 GitHub 的新版本会在后台安装。</string>
-    <string name="update_nightly">Nightly %1$d</string>
-    <string name="update_nightly_named">Nightly %1$d（%2$s）</string>
+    <string name="update_nightly">每夜版 %1$d</string>
+    <string name="update_nightly_named">每夜版 %1$d（%2$s）</string>
     <string name="update_channel_title">更新渠道</string>
-    <string name="update_channel_stable">Stable</string>
-    <string name="update_channel_nightly">Nightly</string>
+    <string name="update_channel_stable">稳定版</string>
+    <string name="update_channel_nightly">每夜版</string>
     <string name="update_channel_stable_text">正式发布的版本，经过测试，更新较少。</string>
     <string name="update_channel_nightly_text">每隔几小时发布的最新版本，包含最新的修复和功能，有时也会带来新问题。切回 Stable 后，这部手机会保留当前版本，直到下一个正式版更新。</string>
 
