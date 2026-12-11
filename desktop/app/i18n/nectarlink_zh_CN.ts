@@ -393,7 +393,7 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="22"/>
         <source>Files and Timeline</source>
-        <translation>文件和 Timeline</translation>
+        <translation>文件和 时间轴</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="23"/>
@@ -1153,7 +1153,7 @@
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="79"/>
         <source>Opening apps in windows needs Elevated running on the phone.</source>
-        <translation>在窗口中打开应用需要手机上正在运行 Elevated。</translation>
+        <translation>在窗口中打开应用需要手机上正在运行提权。</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
@@ -1791,7 +1791,7 @@
     <message>
         <location filename="../qml/components/CallCard.qml" line="226"/>
         <source>Mute, speaker and keypad need Elevated on the phone (Android 12 or later).</source>
-        <translation>静音、扬声器和拨号盘需要在手机上开启 Elevated（Android 12 或更高版本）。</translation>
+        <translation>静音、扬声器和拨号盘需要在手机上开启提权（Android 12 或更高版本）。</translation>
     </message>
     <message>
         <location filename="../qml/components/CallCard.qml" line="249"/>
@@ -3380,7 +3380,7 @@
     <message>
         <location filename="rust_strings.h" line="186"/>
         <source>Go to Timeline</source>
-        <translation>转到 Timeline</translation>
+        <translation>转到 时间轴</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="187"/>
@@ -5738,12 +5738,12 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="565"/>
         <source>Needs Elevated</source>
-        <translation>需要 Elevated</translation>
+        <translation>需要提权</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="567"/>
         <source>Needs Assist</source>
-        <translation>需要 Assist</translation>
+        <translation>需要辅助</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="575"/>
@@ -5914,7 +5914,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="171"/>
         <source>Clipboard toggle on Home; Elevated or quick tile for background phone copy</source>
-        <translation>主页上的剪贴板开关；后台复制需要 Elevated 或快捷设置图块</translation>
+        <translation>主页上的剪贴板开关；后台复制需要提权或快捷设置图块</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="177"/>
@@ -5998,7 +5998,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="225"/>
         <source>MediaProjection approval on phone; Assist or Elevated for touch input</source>
-        <translation>手机上批准屏幕共享；触控输入需要 Assist 或 Elevated</translation>
+        <translation>手机上批准屏幕共享；触控输入需要辅助或提权</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="231"/>
@@ -6018,7 +6018,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="238"/>
         <source>Elevated (Wireless debugging) enabled on phone</source>
-        <translation>手机上已启用 Elevated（无线调试）</translation>
+        <translation>手机上已启用提权（无线调试）</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="244"/>
@@ -6194,7 +6194,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="356"/>
         <source>Assist (Accessibility) or Elevated (Wireless debugging) on phone</source>
-        <translation>手机上的 Assist（无障碍）或 Elevated（无线调试）</translation>
+        <translation>手机上的辅助（无障碍）或提权（无线调试）</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="362"/>
@@ -6214,7 +6214,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="369"/>
         <source>Elevated (Wireless debugging) required only for Wi-Fi and Bluetooth toggles</source>
-        <translation>仅 Wi-Fi 和蓝牙开关需要 Elevated（无线调试）</translation>
+        <translation>仅 Wi-Fi 和蓝牙开关需要提权（无线调试）</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="375"/>
@@ -6264,7 +6264,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="413"/>
         <source>Top bar › Timeline</source>
-        <translation>顶栏 › Timeline</translation>
+        <translation>顶栏 › 时间轴</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="420"/>
@@ -6525,7 +6525,7 @@
     <message>
         <location filename="rust_strings.h" line="504"/>
         <source>Elevated and Assist modes</source>
-        <translation>Elevated 模式与 Assist 模式</translation>
+        <translation>提权模式与辅助模式</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="506"/>
@@ -6609,12 +6609,12 @@ Assist mode (Android Accessibility Service)
 - Weavela never reads screen text or logs keystrokes through the Accessibility service.</source>
         <translation>Weavela 的大多数功能在标准模式下使用常规 Android 权限即可运行。两个可选模式可解锁更深的系统集成：
 
-Elevated 模式（无线调试或 root）
+提权模式（无线调试或 root）
 - 捕获手机屏幕时无需每次显示 Android 的投屏确认提示。
 - 将单个手机应用分别显示在独立的桌面窗口中（虚拟显示器）。
 - 控制更多系统快捷开关。
 
-Assist 模式（Android 无障碍服务）
+辅助模式（Android 无障碍服务）
 - 在你用电脑控制手机时注入鼠标点击、滚动和触摸手势。
 - Weavela 绝不会通过无障碍服务读取屏幕文字或记录按键。</translation>
     </message>
@@ -6645,8 +6645,8 @@ Capability tiers on Android
 
 Android 上的功能层级
 - 标准模式：安装后即可使用标准 Android 权限运行。
-- Elevated 模式（可选）：使用无线调试（在手机应用中设置一次）或 root，让手机应用拥有自己的窗口、镜像时无需屏幕捕获提示，并提供更多手机控制。
-- Assist 模式（可选）：仅在你开启“远程输入”时使用 Android 无障碍服务，让电脑的鼠标和键盘能够控制手机。</translation>
+- 提权模式（可选）：使用无线调试（在手机应用中设置一次）或 root，让手机应用拥有自己的窗口、镜像时无需屏幕捕获提示，并提供更多手机控制。
+- 辅助模式（可选）：仅在你开启“远程输入”时使用 Android 无障碍服务，让电脑的鼠标和键盘能够控制手机。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="534"/>
@@ -6814,7 +6814,7 @@ What it needs
 - 命令面板。
 
 需要
-- 音量、手电筒和查找手机在标准模式下即可使用；勿扰模式需要“勿扰权限”；在较新的 Android 版本上，Wi‑Fi 和蓝牙开关需要 Elevated 模式。</translation>
+- 音量、手电筒和查找手机在标准模式下即可使用；勿扰模式需要“勿扰权限”；在较新的 Android 版本上，Wi‑Fi 和蓝牙开关需要提权模式。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="538"/>
@@ -6894,7 +6894,7 @@ What it needs
 - 命令面板 › 用电脑键盘在手机上输入。
 
 需要
-- 手机上的 Assist 模式（无障碍服务）、Weavela 输入法或 Elevated 模式。</translation>
+- 手机上的辅助模式（无障碍服务）、Weavela 输入法或提权模式。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="542"/>
@@ -7087,8 +7087,8 @@ What it needs
 提供一个统一、可搜索、按时间排列的动态，包含在手机和电脑之间共享的文件、照片、剪贴板内容、通话、消息和录音。
 
 位置
-- 顶栏 › Timeline。
-- 首页 › Timeline。
+- 顶栏 › 时间轴。
+- 首页 › 时间轴。
 
 需要
 - 对所有已配对设备自动生效；保留时长可在 设置 › 存储与隐私 中调整。</translation>
@@ -7194,7 +7194,7 @@ What it needs
 
 需要
 - 只要手机已连接，电脑到手机的剪贴板就会自动发送。
-- 在 Android 10 及以上版本上，手机到电脑的后台剪贴板同步通过通知、Weavela 快捷设置图块或 Elevated 模式实现。</translation>
+- 在 Android 10 及以上版本上，手机到电脑的后台剪贴板同步通过通知、Weavela 快捷设置图块或提权模式实现。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="556"/>
@@ -7217,7 +7217,7 @@ What it needs
 
 需要
 - Android 手机上的电话、通话记录和通讯录权限。
-- 通话音频仍在手机上（或与手机配对的耳机上）；在 Android 12 及以上版本，Elevated 模式可解锁静音、免提、保持和拨号键盘控制。</translation>
+- 通话音频仍在手机上（或与手机配对的耳机上）；在 Android 12 及以上版本，提权模式可解锁静音、免提、保持和拨号键盘控制。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="557"/>
@@ -7306,8 +7306,8 @@ What it needs
 
 需要
 - 标准模式下，在 Android 的屏幕捕获提示中点按“立即开始”后即可镜像整个手机屏幕。
-- Elevated 模式（无线调试或 root）可跳过该提示，并解锁单个应用窗口。
-- Assist 模式或 Elevated 模式让你可以在镜像窗口中点击、滚动和输入。</translation>
+- 提权模式（无线调试或 root）可跳过该提示，并解锁单个应用窗口。
+- 辅助模式或提权模式让你可以在镜像窗口中点击、滚动和输入。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="561"/>
@@ -9511,7 +9511,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="571"/>
         <source>Open Timeline</source>
-        <translation>打开 Timeline</translation>
+        <translation>打开 时间轴</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="572"/>
@@ -9526,7 +9526,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="574"/>
         <source>Open your cross-device Timeline</source>
-        <translation>打开跨设备的 Timeline</translation>
+        <translation>打开跨设备的 时间轴</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="575"/>
@@ -10013,7 +10013,7 @@ What it needs
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
         <source>Needs Elevated: set it up in Weavela › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>需要 Elevated：请在 Weavela › 设置 › 权限 › 从电脑控制 中设置，或用 USB 连接手机并允许 USB 调试。</translation>
+        <translation>需要提权：请在 Weavela › 设置 › 权限 › 从电脑控制 中设置，或用 USB 连接手机并允许 USB 调试。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
@@ -16652,12 +16652,12 @@ What it needs
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="168"/>
         <source>Copies on %1 come over when you share them. Automatic needs Elevated.</source>
-        <translation>在 %1 上复制的内容会在你分享时传过来。自动同步需要 Elevated。</translation>
+        <translation>在 %1 上复制的内容会在你分享时传过来。自动同步需要提权。</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="170"/>
         <source>Sound from some apps only. All of it needs Elevated on %1.</source>
-        <translation>仅部分应用的声音。全部声音需要 %1 上的 Elevated。</translation>
+        <translation>仅部分应用的声音。全部声音需要 %1 上的提权。</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="172"/>
@@ -17379,7 +17379,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2415"/>
         <source>In mirroring and app windows, Enter presses the app&apos;s Send and Ctrl+Enter makes a new line. Needs Assist on the phone.</source>
-        <translation>在镜像和应用窗口中，Enter 触发应用的发送，Ctrl+Enter 换行。需要在手机上开启 Assist。</translation>
+        <translation>在镜像和应用窗口中，Enter 触发应用的发送，Ctrl+Enter 换行。需要在手机上开启辅助。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2428"/>
@@ -17517,7 +17517,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5662"/>
         <source>Mirroring and app windows start with this phone&apos;s screen off. Needs Elevated.</source>
-        <translation>镜像和应用窗口启动时保持这部手机的屏幕关闭。需要 Elevated。</translation>
+        <translation>镜像和应用窗口启动时保持这部手机的屏幕关闭。需要提权。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1840"/>
@@ -17626,7 +17626,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5693"/>
         <source>Move the mouse past that edge of the screen to use it on this phone, and type there. Move it back, or press Ctrl+Alt+Esc, to return. Needs Elevated.</source>
-        <translation>将鼠标移过屏幕的那一侧边缘，即可在这部手机上使用并打字。移回来或按 Ctrl+Alt+Esc 即可返回。需要 Elevated。</translation>
+        <translation>将鼠标移过屏幕的那一侧边缘，即可在这部手机上使用并打字。移回来或按 Ctrl+Alt+Esc 即可返回。需要提权。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3701"/>
@@ -18588,7 +18588,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5006"/>
         <source>Cross-device timeline</source>
-        <translation>跨设备 Timeline</translation>
+        <translation>跨设备 时间轴</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5010"/>
@@ -18603,12 +18603,12 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5022"/>
         <source>Clear the Timeline?</source>
-        <translation>清除 Timeline？</translation>
+        <translation>清除 时间轴？</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5023"/>
         <source>Deletes the Timeline&apos;s entries on this PC. Files stay where they were saved.</source>
-        <translation>删除此电脑上的 Timeline 条目。文件仍保存在原位置。</translation>
+        <translation>删除此电脑上的 时间轴 条目。文件仍保存在原位置。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5039"/>
@@ -18678,7 +18678,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5142"/>
         <source>%1 records · kept with timeline</source>
-        <translation>%1 条记录 · 随 Timeline 保留</translation>
+        <translation>%1 条记录 · 随 时间轴 保留</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5150"/>
@@ -18744,7 +18744,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5240"/>
         <source>Connect, pair, install the app and start Elevated over a USB cable. Your phone asks once to allow USB debugging.</source>
-        <translation>通过 USB 数据线连接、配对、安装应用并启动 Elevated。手机会询问一次是否允许 USB 调试。</translation>
+        <translation>通过 USB 数据线连接、配对、安装应用并启动提权。手机会询问一次是否允许 USB 调试。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5241"/>
@@ -20142,7 +20142,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6677"/>
         <source>Deletes clipboard history, Timeline, notification history, cached messages, photo thumbnails and transfer history on this PC. Paired devices, settings and downloaded files are kept.</source>
-        <translation>删除本机的剪贴板历史记录、Timeline、通知历史记录、缓存的消息、照片缩略图和传输历史记录。已配对设备、设置和已下载的文件会保留。</translation>
+        <translation>删除本机的剪贴板历史记录、时间轴、通知历史记录、缓存的消息、照片缩略图和传输历史记录。已配对设备、设置和已下载的文件会保留。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6685"/>
@@ -21379,7 +21379,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="966"/>
         <source>The Timeline couldn&apos;t be cleared. Try again.</source>
-        <translation>无法清除 Timeline，请重试。</translation>
+        <translation>无法清除 时间轴，请重试。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="967"/>
@@ -21469,12 +21469,12 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="174"/>
         <source>Search timeline</source>
-        <translation>搜索 Timeline</translation>
+        <translation>搜索 时间轴</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="187"/>
         <source>Search timeline…</source>
-        <translation>搜索 Timeline…</translation>
+        <translation>搜索 时间轴…</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="197"/>
@@ -21494,7 +21494,7 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="348"/>
         <source>Clear timeline history? Saved files on disk are kept.</source>
-        <translation>清除 Timeline 历史记录？已保存到磁盘的文件会保留。</translation>
+        <translation>清除 时间轴 历史记录？已保存到磁盘的文件会保留。</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="358"/>
@@ -21504,7 +21504,7 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="365"/>
         <source>Clear timeline</source>
-        <translation>清除 Timeline</translation>
+        <translation>清除 时间轴</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="403"/>
@@ -21559,7 +21559,7 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="623"/>
         <source>Remove from timeline</source>
-        <translation>从 Timeline 移除</translation>
+        <translation>从 时间轴 移除</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="662"/>
