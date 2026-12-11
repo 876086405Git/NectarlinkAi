@@ -701,6 +701,9 @@
     <string name="remote_dictate_no_recognizer">Ponsel ini belum memasang pengenalan suara.</string>
     <string name="remote_dictate_no_speech">Tidak ada yang terdengar. Ketuk atau tahan Dikte untuk mencoba lagi.</string>
     <string name="remote_dictate_error">Pengenalan suara tidak dapat selesai. Ketuk atau tahan Dikte untuk mencoba lagi.</string>
+        <string name="remote_dictate_preparing">Mengekstrak model suara. Tunggu sebentar…</string>
+    <string name="remote_dictate_ready">Input suara siap.</string>
+<string name="remote_dictate_failed_stage">Pengenalan suara tidak dapat diselesaikan (%1$s). Ketuk atau tahan Diktekan untuk mencoba lagi.</string>
     <string name="remote_dictate_permission_needed">Weavela memerlukan akses mikrofon untuk mendikte ke %1$s.</string>
     <string name="remote_denied_title">Izinkan kendali di %1$s</string>
     <string name="remote_denied_text">Di %1$s, izinkan kendali dari ponsel ini lewat permintaan Weavela atau di Pengaturan › Perangkat.</string>

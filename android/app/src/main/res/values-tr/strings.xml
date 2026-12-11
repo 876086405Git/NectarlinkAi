@@ -474,6 +474,9 @@
     <string name="remote_dictate_no_recognizer">Bu telefonda konuşma tanıma yüklü değil.</string>
     <string name="remote_dictate_no_speech">Hiçbir şey algılanmadı. Tekrar denemek için Dikte et\'e dokunun veya basılı tutun.</string>
     <string name="remote_dictate_error">Konuşma tanıma tamamlanamadı. Tekrar denemek için Dikte et\'e dokunun veya basılı tutun.</string>
+        <string name="remote_dictate_preparing">Konuşma modeli açılıyor. Bir dakika…</string>
+    <string name="remote_dictate_ready">Sesli giriş hazır.</string>
+<string name="remote_dictate_failed_stage">Konuşma tanıma tamamlanamadı (%1$s). Tekrar denemek için Dikte\'ye dokunun veya basılı tutun.</string>
     <string name="remote_dictate_permission_needed">Weavela\'in %1$s cihazına dikte edebilmesi için mikrofon erişimine ihtiyacı var.</string>
     <string name="remote_denied_title">%1$s üzerinde kontrole izin verin</string>
     <string name="remote_denied_text">%1$s üzerinde, Weavela\'in sorduğu pencerede veya Ayarlar › Cihazlar bölümünde bu telefondan kontrole izin verin.</string>

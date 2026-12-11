@@ -469,6 +469,9 @@
     <string name="remote_dictate_no_recognizer">このスマートフォンには音声認識が搭載されていません。</string>
     <string name="remote_dictate_no_speech">何も検出されませんでした。「音声入力」をタップまたは長押しして、もう一度お試しください。</string>
     <string name="remote_dictate_error">音声認識を完了できませんでした。「音声入力」をタップまたは長押しして、もう一度お試しください。</string>
+        <string name="remote_dictate_preparing">音声モデルを展開しています。少々お待ちください。</string>
+    <string name="remote_dictate_ready">音声入力の準備ができました。</string>
+<string name="remote_dictate_failed_stage">音声認識を完了できませんでした（%1$s）。「音声入力」をタップまたは長押しして再試行してください。</string>
     <string name="remote_dictate_permission_needed">Weavelaが%1$sに音声入力を行うには、マイクへのアクセス権限が必要です。</string>
     <string name="remote_denied_title">%1$sの操作を許可する</string>
     <string name="remote_denied_text">%1$s では、Weavela のプロンプトまたは「設定」 › 「デバイス」で、このスマートフォンからの操作を許可してください。</string>

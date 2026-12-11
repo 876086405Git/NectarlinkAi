@@ -34,16 +34,24 @@ class OfflineDictation(context: Context) {
     private val running = AtomicBoolean(false)
 
     /** Loads (and on first use unpacks) the model. Safe to call repeatedly. */
-    fun prepare(onReady: () -> Unit, onFailed: () -> Unit) {
+    fun prepare(
+        onProgress: (Float) -> Unit,
+        onReady: () -> Unit,
+        onFailed: (String) -> Unit,
+    ) {
         synchronized(this) {
             model?.let { onReady(); return }
             if (preparing) return
             preparing = true
         }
         Thread({
+            var stage = "MODEL"
             val loaded = synchronized(this) {
-                runCatching { loadModel() }
-                    .onFailure { failed = true }
+                runCatching { loadModel(onProgress) }
+                    .onFailure {
+                        failed = true
+                        log("model failed: $it")
+                    }
                     .getOrNull()
             }
             synchronized(this) { preparing = false }
@@ -51,22 +59,27 @@ class OfflineDictation(context: Context) {
                 model = loaded
                 onReady()
             } else {
-                onFailed()
+                onFailed(stage)
             }
         }, "weavela-vosk-prepare").apply { isDaemon = true }.start()
     }
 
-    private fun loadModel(): Model {
+    private fun loadModel(onProgress: (Float) -> Unit): Model {
         val root = File(app.filesDir, "vosk")
         val dir = File(root, "model-cn")
         val marker = File(root, VERSION_FILE)
-        if (!marker.isFile || marker.readText().trim() != MODEL_VERSION) {
+        if (marker.isFile && marker.readText().trim() == MODEL_VERSION) {
+            onProgress(1f)
+        } else {
             dir.deleteRecursively()
             dir.mkdirs()
-            unpack(dir)
+            unpack(dir, onProgress)
             marker.writeText(MODEL_VERSION)
         }
-        return Model(dir.absolutePath)
+        // Loading the model into the engine is the last, brief step.
+        val model = Model(dir.absolutePath)
+        onProgress(1f)
+        return model
     }
 
     /**
@@ -75,9 +88,19 @@ class OfflineDictation(context: Context) {
      * which Vosk doesn't expect, so that prefix is stripped: the model has to
      * end up with `am/final.mdl` directly inside [target].
      */
-    private fun unpack(target: File) {
-        app.assets.open("vosk/model-cn.zip").use { raw ->
-            ZipInputStream(raw.buffered(1 shl 16)).use { zip ->
+    private fun unpack(target: File, onProgress: (Float) -> Unit = {}) {
+        val total = runCatching {
+            app.assets.openFd(MODEL_ASSET).use { it.length }
+        }.getOrDefault(0L)
+        var read = 0L
+        onProgress(0f)
+        app.assets.open(MODEL_ASSET).use { raw ->
+            val counting = object : java.io.FilterInputStream(raw) {
+                override fun read(): Int = super.read().also { if (it >= 0) read += 1 }
+                override fun read(b: ByteArray, off: Int, len: Int): Int =
+                    super.read(b, off, len).also { if (it > 0) read += it }
+            }
+            ZipInputStream(counting.buffered(1 shl 16)).use { zip ->
                 var prefix: String? = null
                 while (true) {
                     val entry = zip.nextEntry ?: break
@@ -98,40 +121,66 @@ class OfflineDictation(context: Context) {
                     out.parentFile?.mkdirs()
                     out.outputStream().buffered().use { zip.copyTo(it, 1 shl 16) }
                     zip.closeEntry()
+                    if (total > 0 && read > 0) {
+                        onProgress((read.toFloat() / total).coerceIn(0f, 1f))
+                    }
                 }
             }
         }
         check(File(target, "am/final.mdl").isFile) { "the speech model didn't unpack" }
+        onProgress(1f)
     }
 
     /**
      * Records until [stop]; partial text arrives as it is recognized, the last
      * full sentence through [onFinal] (blank when nothing was heard).
      */
-    fun start(onPartial: (String) -> Unit, onFinal: (String) -> Unit, onFailed: () -> Unit) {
-        val ready = synchronized(this) { model } ?: run { onFailed(); return }
+    fun start(onPartial: (String) -> Unit, onFinal: (String) -> Unit, onFailed: (String) -> Unit) {
+        val ready = synchronized(this) { model } ?: run { onFailed("MODEL"); return }
         if (!running.compareAndSet(false, true)) return
         val thread = Thread({
             val sampleRate = SAMPLE_RATE
             var recorder: AudioRecord? = null
             var recognizer: Recognizer? = null
             try {
-                recognizer = Recognizer(ready, sampleRate.toFloat())
+                recognizer = runCatching { Recognizer(ready, sampleRate.toFloat()) }
+                    .onFailure { log("recognizer failed: $it") }
+                    .getOrElse { onFailed("ENGINE"); return@Thread }
                 val min = AudioRecord.getMinBufferSize(
                     sampleRate,
                     AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT,
                 )
                 val bufSamples = maxOf(min / 2, SAMPLE_COUNT)
-                recorder = AudioRecord(
+                // MIC first: on several ROMs VOICE_RECOGNITION stays silent
+                // unless a system speech service holds the session.
+                val sources = intArrayOf(
+                    MediaRecorder.AudioSource.MIC,
                     MediaRecorder.AudioSource.VOICE_RECOGNITION,
-                    sampleRate,
-                    AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT,
-                    bufSamples * 2,
                 )
+                var source = sources[0]
+                for (candidate in sources) {
+                    val r = AudioRecord(
+                        candidate,
+                        sampleRate,
+                        AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT,
+                        bufSamples * 2,
+                    )
+                    if (r.state == AudioRecord.STATE_INITIALIZED) {
+                        source = candidate
+                        recorder = r
+                        break
+                    }
+                    runCatching { r.release() }
+                }
+                if (recorder == null) {
+                    onFailed("MIC")
+                    return@Thread
+                }
                 if (recorder.state != AudioRecord.STATE_INITIALIZED) {
-                    onFailed()
+                    log("AudioRecord not initialized (source=$source)")
+                    onFailed("MIC")
                     return@Thread
                 }
                 recorder.startRecording()
@@ -139,7 +188,12 @@ class OfflineDictation(context: Context) {
                 var lastShown = ""
                 while (running.get()) {
                     val read = recorder.read(pcm, 0, pcm.size)
-                    if (read <= 0) continue
+                    if (read < 0) {
+                        log("AudioRecord.read returned $read")
+                        onFailed("AUDIO")
+                        return@Thread
+                    }
+                    if (read == 0) continue
                     recognizer.acceptWaveForm(pcm, read)
                     val partial = textOf(recognizer.partialResult, "partial")
                     if (partial.isNotEmpty() && partial != lastShown) {
@@ -148,8 +202,9 @@ class OfflineDictation(context: Context) {
                     }
                 }
                 onFinal(textOf(recognizer.finalResult, "text"))
-            } catch (_: Throwable) {
-                onFailed()
+            } catch (t: Throwable) {
+                log("recognition failed: $t")
+                onFailed("ENGINE")
             } finally {
                 running.set(false)
                 runCatching { recorder?.stop() }
@@ -181,6 +236,10 @@ class OfflineDictation(context: Context) {
         }
     }
 
+    private fun log(message: String) {
+        runCatching { android.util.Log.w("WeavelaDictate", message) }
+    }
+
     private fun textOf(json: String?, key: String): String =
         runCatching { JSONObject(json.orEmpty()).optString(key, "").trim() }.getOrDefault("")
 
@@ -189,5 +248,6 @@ class OfflineDictation(context: Context) {
         const val SAMPLE_COUNT = 3200
         const val MODEL_VERSION = "vosk-model-small-cn-0.22-1"
         const val VERSION_FILE = "model.version"
+        const val MODEL_ASSET = "vosk/model-cn.zip"
     }
 }

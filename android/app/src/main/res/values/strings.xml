@@ -495,6 +495,9 @@
     <string name="remote_dictate_no_recognizer">This phone doesn\'t have speech recognition installed.</string>
     <string name="remote_dictate_no_speech">Didn\'t catch anything. Tap or hold Dictate to try again.</string>
     <string name="remote_dictate_error">Speech recognition couldn\'t finish. Tap or hold Dictate to try again.</string>
+        <string name="remote_dictate_preparing">Unpacking the speech model. One moment…</string>
+    <string name="remote_dictate_ready">Voice input is ready.</string>
+<string name="remote_dictate_failed_stage">Speech recognition couldn\'t finish (%1$s). Tap or hold Dictate to try again.</string>
     <string name="remote_dictate_permission_needed">Weavela needs microphone access to dictate into %1$s.</string>
     <string name="remote_denied_title">Allow control on %1$s</string>
     <string name="remote_denied_text">On %1$s, allow control from this phone in Weavela\'s prompt or in Settings › Devices.</string>

@@ -484,6 +484,9 @@
     <string name="remote_dictate_no_recognizer">Na tym telefonie nie zainstalowano funkcji rozpoznawania mowy.</string>
     <string name="remote_dictate_no_speech">Nie rozpoznano mowy. Dotknij lub przytrzymaj przycisk Dyktuj, aby spróbować ponownie.</string>
     <string name="remote_dictate_error">Nie udało się dokończyć rozpoznawania mowy. Dotknij lub przytrzymaj przycisk Dyktuj, aby spróbować ponownie.</string>
+        <string name="remote_dictate_preparing">Rozpakowywanie modelu mowy. Chwileczkę…</string>
+    <string name="remote_dictate_ready">Wprowadzanie głosowe jest gotowe.</string>
+<string name="remote_dictate_failed_stage">Nie udało się dokończyć rozpoznawania mowy (%1$s). Dotknij lub przytrzymaj Dykowanie.</string>
     <string name="remote_dictate_permission_needed">Weavela potrzebuje dostępu do mikrofonu telefonu, aby dyktować tekst na %1$s.</string>
     <string name="remote_denied_title">Zezwól na sterowanie na %1$s</string>
     <string name="remote_denied_text">Na %1$s zezwól na sterowanie z tego telefonu w oknie Weavela lub w Ustawienia › Urządzenia.</string>

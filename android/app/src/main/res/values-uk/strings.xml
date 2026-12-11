@@ -484,6 +484,9 @@
     <string name="remote_dictate_no_recognizer">На цьому телефоні не встановлено розпізнавання мовлення.</string>
     <string name="remote_dictate_no_speech">Нічого не почули. Натисніть або утримуйте «Диктувати», щоб спробувати ще раз.</string>
     <string name="remote_dictate_error">Розпізнавання мовлення не завершилося. Натисніть або утримуйте «Диктувати», щоб спробувати ще раз.</string>
+        <string name="remote_dictate_preparing">Розпаковування мовної моделі. Хвилинку…</string>
+    <string name="remote_dictate_ready">Голосове введення готове.</string>
+<string name="remote_dictate_failed_stage">Не вдалося завершити розпізнавання мовлення (%1$s). Торкніться або утримуйте «Диктування».</string>
     <string name="remote_dictate_permission_needed">Weavela потребує доступу до мікрофона, щоб диктувати в %1$s.</string>
     <string name="remote_denied_title">Дозвольте керування на %1$s</string>
     <string name="remote_denied_text">На %1$s дозвольте керування з цього телефона в запиті Weavela або в Налаштування › Пристрої.</string>

@@ -460,6 +460,9 @@
     <string name="remote_dictate_no_recognizer">本手機未安裝語音辨識功能。</string>
     <string name="remote_dictate_no_speech">沒有聽到內容。請輕觸或按住「語音輸入」重試。</string>
     <string name="remote_dictate_error">語音辨識未能完成。請輕觸或按住「語音輸入」重試。</string>
+        <string name="remote_dictate_preparing">正在解包語音模型，請稍候。</string>
+    <string name="remote_dictate_ready">語音輸入已就緒。</string>
+<string name="remote_dictate_failed_stage">語音辨識未能完成（%1$s）。請點按或按住「語音輸入」重試。</string>
     <string name="remote_dictate_permission_needed">Weavela 需要麥克風權限才能向 %1$s 語音輸入。</string>
     <string name="remote_denied_title">在 %1$s 上允許控制</string>
     <string name="remote_denied_text">請在 %1$s 上透過 Weavela 的提示或「設定 › 裝置」允許本手機進行控制。</string>

@@ -471,6 +471,9 @@
     <string name="remote_dictate_no_recognizer">На этом телефоне не установлено распознавание речи.</string>
     <string name="remote_dictate_no_speech">Ничего не расслышал. Нажмите или удерживайте «Диктовать», чтобы попробовать снова.</string>
     <string name="remote_dictate_error">Распознавание речи не завершилось. Нажмите или удерживайте «Диктовать», чтобы попробовать снова.</string>
+        <string name="remote_dictate_preparing">Распаковка речевой модели. Минуту…</string>
+    <string name="remote_dictate_ready">Голосовой ввод готов.</string>
+<string name="remote_dictate_failed_stage">Не удалось завершить распознавание речи (%1$s). Нажмите или удерживайте «Диктовка».</string>
     <string name="remote_dictate_permission_needed">Weavela нужен доступ к микрофону, чтобы диктовать в %1$s.</string>
     <string name="remote_denied_title">Разрешите управление на %1$s</string>
     <string name="remote_denied_text">На %1$s разрешите управление с этого телефона в запросе Weavela или в Настройки › Устройства.</string>

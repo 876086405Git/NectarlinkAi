@@ -91,6 +91,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -145,6 +146,7 @@ import app.nectarlink.android.ui.theme.LocalReducedMotion
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -1437,15 +1439,27 @@ private fun AirMouseView(
     }
 }
 
-private enum class DictateError {
-    NoRecognizer,
-    PermissionNeeded,
-    NoSpeech,
-    Failed,
+private sealed interface DictateError {
+    data object NoRecognizer : DictateError
+    data object PermissionNeeded : DictateError
+    data object NoSpeech : DictateError
+
+    /** Offline engine failed before it could listen; [stage] says where. */
+    data class Failed(val stage: String) : DictateError
 }
+
+/** How long "voice input is ready" stays up before listening starts. */
+private const val READY_BEFORE_LISTENING_MS = 700L
 
 private sealed interface DictateState {
     data class Idle(val lastTyped: String? = null) : DictateState
+
+    /** First use: the speech model is being unpacked; [progress] is 0..1. */
+    data class Preparing(val progress: Float) : DictateState
+
+    /** The model is unpacked and loaded; the bar says so before listening. */
+    data object Ready : DictateState
+
     data class Listening(val partial: String = "") : DictateState
     data class Typing(val text: String) : DictateState
     data class Error(val kind: DictateError) : DictateState
@@ -1465,10 +1479,16 @@ private fun VoiceTypingBar(
     var preferOnDevice by remember { mutableStateOf(true) }
     // Used when the ROM ships no system recognizer at all (see OfflineDictation).
     val offline = remember { OfflineDictation(context) }
+    val scope = rememberCoroutineScope()
     var offlineActive by remember { mutableStateOf(false) }
-    // Set once the broken system recognizer has been given up on, so a phone
-    // with a stub RecognitionService drops to the model instead of looping.
-    var offlineTried by remember { mutableStateOf(false) }
+    // Once the system recognizer has failed - missing, or a stub that never
+    // starts - the rest of this screen keeps using the bundled model. It used
+    // to reset after one attempt, which sent the next tap back to the broken
+    // service and showed "no speech recognition" again.
+    var preferOffline by remember { mutableStateOf(false) }
+    // The model takes a few seconds to unpack the first time; a second tap
+    // during that must not start recording once it is ready.
+    var offlineCancelled by remember { mutableStateOf(false) }
 
     fun destroyRecognizer() {
         runCatching {
@@ -1487,18 +1507,10 @@ private fun VoiceTypingBar(
     }
 
 
-    fun startOfflineRecognition() {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            state = DictateState.Error(DictateError.PermissionNeeded)
-            return
-        }
+    fun beginOfflineRecording() {
+        offlineActive = true
         state = DictateState.Listening(partial = "")
-        offline.prepare(
-            onReady = {
-                offlineActive = true
-                offline.start(
+        offline.start(
                     onPartial = { heard ->
                         val clean = UtteranceJoiner.sanitizeUtterance(heard)
                         if (clean.isNotEmpty()) state = DictateState.Listening(partial = clean)
@@ -1522,13 +1534,37 @@ private fun VoiceTypingBar(
                             state = DictateState.Idle(lastTyped = preview)
                         }
                     },
-                    onFailed = {
+                    onFailed = { stage ->
                         offlineActive = false
-                        state = DictateState.Error(DictateError.Failed)
+                        state = DictateState.Error(DictateError.Failed(stage))
                     },
                 )
+    }
+
+    fun startOfflineRecognition() {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            state = DictateState.Error(DictateError.PermissionNeeded)
+            return
+        }
+        offlineCancelled = false
+        state = DictateState.Preparing(0f)
+        offline.prepare(
+            onProgress = { progress ->
+                if (!offlineCancelled) state = DictateState.Preparing(progress)
             },
-            onFailed = { state = DictateState.Error(DictateError.Failed) },
+            onReady = {
+                if (offlineCancelled) return@prepare
+                state = DictateState.Ready
+                scope.launch {
+                    delay(READY_BEFORE_LISTENING_MS)
+                    if (!offlineCancelled) beginOfflineRecording()
+                }
+            },
+            onFailed = { stage ->
+                if (!offlineCancelled) state = DictateState.Error(DictateError.Failed(stage))
+            },
         )
     }
 
@@ -1547,8 +1583,8 @@ private fun VoiceTypingBar(
             runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
 
         val defaultAvailable = runCatching { SpeechRecognizer.isRecognitionAvailable(context) }.getOrDefault(false)
-        if (!useOnDevice && !defaultAvailable) {
-            // No system recognizer (many Chinese ROMs): the model in the APK.
+        if (preferOffline || (!useOnDevice && !defaultAvailable)) {
+            // No usable system recognizer (many Chinese ROMs): the model in the APK.
             startOfflineRecognition()
             return
         }
@@ -1565,12 +1601,8 @@ private fun VoiceTypingBar(
             // A stub recognizer (some Chinese ROMs register one that can't
             // actually start): use the model instead of telling the phone it
             // has no speech recognition.
-            if (!offlineTried) {
-                offlineTried = true
-                startOfflineRecognition()
-            } else {
-                state = DictateState.Error(DictateError.NoRecognizer)
-            }
+            preferOffline = true
+            startOfflineRecognition()
             return
         }
 
@@ -1629,12 +1661,12 @@ private fun VoiceTypingBar(
                         return
                     }
                 }
-                if (!readyForSpeech && !offlineTried &&
+                if (!readyForSpeech &&
                     error != SpeechRecognizer.ERROR_RECOGNIZER_BUSY &&
                     error != SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
                 ) {
                     // The system recognizer exists but never got going.
-                    offlineTried = true
+                    preferOffline = true
                     startOfflineRecognition()
                     return
                 }
@@ -1666,7 +1698,7 @@ private fun VoiceTypingBar(
                         if (!readyForSpeech && error != SpeechRecognizer.ERROR_RECOGNIZER_BUSY) {
                             DictateState.Error(DictateError.NoRecognizer)
                         } else {
-                            DictateState.Error(DictateError.Failed)
+                            DictateState.Error(DictateError.Failed("ENGINE"))
                         }
                 }
             }
@@ -1685,12 +1717,8 @@ private fun VoiceTypingBar(
             sr.startListening(intent)
         }.onFailure {
             destroyRecognizer()
-            if (!offlineTried) {
-                offlineTried = true
-                startOfflineRecognition()
-            } else {
-                state = DictateState.Error(DictateError.NoRecognizer)
-            }
+            preferOffline = true
+            startOfflineRecognition()
         }
     }
 
@@ -1701,8 +1729,12 @@ private fun VoiceTypingBar(
         } else if (offlineActive) {
             // The final sentence arrives through the callback; stay Listening.
             offline.stop()
-        } else if (state is DictateState.Listening) {
-            offlineTried = false
+        } else if (state is DictateState.Listening ||
+            state is DictateState.Preparing ||
+            state is DictateState.Ready
+        ) {
+            // Unpacking the model, or "ready" but not listening yet: drop it.
+            offlineCancelled = true
             state = DictateState.Idle()
         }
     }
@@ -1717,16 +1749,18 @@ private fun VoiceTypingBar(
         }
     }
 
-    val isListening = state is DictateState.Listening
+    val isBusy = state is DictateState.Listening ||
+        state is DictateState.Preparing ||
+        state is DictateState.Ready
     val isError = state is DictateState.Error
 
     val containerColor = when {
-        isListening -> MaterialTheme.colorScheme.primaryContainer
+        isBusy -> MaterialTheme.colorScheme.primaryContainer
         isError -> MaterialTheme.colorScheme.errorContainer
         else -> MaterialTheme.colorScheme.surfaceContainer
     }
     val contentColor = when {
-        isListening -> MaterialTheme.colorScheme.onPrimaryContainer
+        isBusy -> MaterialTheme.colorScheme.onPrimaryContainer
         isError -> MaterialTheme.colorScheme.onErrorContainer
         else -> MaterialTheme.colorScheme.onSurface
     }
@@ -1751,13 +1785,15 @@ private fun VoiceTypingBar(
                     } else {
                         stringResource(R.string.remote_dictate_hint, pcName)
                     }
+                    is DictateState.Preparing -> stringResource(R.string.remote_dictate_preparing)
+                    DictateState.Ready -> stringResource(R.string.remote_dictate_ready)
                     is DictateState.Listening -> stringResource(R.string.remote_dictate_listening, pcName)
                     is DictateState.Typing -> stringResource(R.string.remote_dictate_typing, pcName)
                     is DictateState.Error -> when (s.kind) {
                         DictateError.NoRecognizer -> stringResource(R.string.remote_dictate_no_recognizer)
                         DictateError.PermissionNeeded -> stringResource(R.string.remote_dictate_permission_needed, pcName)
                         DictateError.NoSpeech -> stringResource(R.string.remote_dictate_no_speech)
-                        DictateError.Failed -> stringResource(R.string.remote_dictate_error)
+                        is DictateError.Failed -> stringResource(R.string.remote_dictate_failed_stage, s.kind.stage)
                     }
                 }
                 Text(
@@ -1781,22 +1817,33 @@ private fun VoiceTypingBar(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+
+                val unpacking = state as? DictateState.Preparing
+                if (unpacking != null) {
+                    Spacer(Modifier.height(6.dp))
+                    // Determinate while the zip is being read; the progress is
+                    // monotonic and reaches 1 before the engine loads it.
+                    LinearProgressIndicator(
+                        progress = { unpacking.progress.coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
 
             // Dictate button: supports both tap to start/stop and hold to talk.
-            val currentIsListening by rememberUpdatedState(isListening)
-            val buttonBg = if (isListening) {
+            val currentIsBusy by rememberUpdatedState(isBusy)
+            val buttonBg = if (isBusy) {
                 MaterialTheme.colorScheme.primary
             } else {
                 MaterialTheme.colorScheme.secondaryContainer
             }
-            val buttonFg = if (isListening) {
+            val buttonFg = if (isBusy) {
                 MaterialTheme.colorScheme.onPrimary
             } else {
                 MaterialTheme.colorScheme.onSecondaryContainer
             }
             val dictateLabel = stringResource(
-                if (isListening) R.string.remote_dictate_stop else R.string.remote_dictate,
+                if (isBusy) R.string.remote_dictate_stop else R.string.remote_dictate,
             )
 
             Surface(
@@ -1809,7 +1856,7 @@ private fun VoiceTypingBar(
                         role = Role.Button
                         contentDescription = dictateLabel
                         onClick(label = dictateLabel) {
-                            if (currentIsListening) {
+                            if (currentIsBusy) {
                                 stopRecognition()
                             } else if (
                                 ContextCompat.checkSelfPermission(
@@ -1829,7 +1876,7 @@ private fun VoiceTypingBar(
                         awaitEachGesture {
                             awaitFirstDown(requireUnconsumed = false)
                             val downTime = System.currentTimeMillis()
-                            val wasListening = currentIsListening
+                            val wasListening = currentIsBusy
 
                             if (wasListening) {
                                 while (true) {

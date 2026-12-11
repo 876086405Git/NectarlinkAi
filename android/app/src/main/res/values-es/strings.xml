@@ -481,6 +481,9 @@
     <string name="remote_dictate_no_recognizer">Este teléfono no tiene instalado el reconocimiento de voz.</string>
     <string name="remote_dictate_no_speech">No se ha detectado voz. Toca o mantén pulsado Dictar para intentarlo de nuevo.</string>
     <string name="remote_dictate_error">No se pudo completar el reconocimiento de voz. Toca o mantén pulsado Dictar para intentarlo de nuevo.</string>
+        <string name="remote_dictate_preparing">Descomprimiendo el modelo de voz. Un momento…</string>
+    <string name="remote_dictate_ready">La entrada de voz está lista.</string>
+<string name="remote_dictate_failed_stage">El reconocimiento de voz no pudo terminar (%1$s). Toca o mantén Dictar para reintentar.</string>
     <string name="remote_dictate_permission_needed">Weavela necesita acceso al micrófono para dictar en %1$s.</string>
     <string name="remote_denied_title">Permitir control en %1$s</string>
     <string name="remote_denied_text">En %1$s, permite el control desde este teléfono en el aviso de Weavela o en Ajustes › Dispositivos.</string>

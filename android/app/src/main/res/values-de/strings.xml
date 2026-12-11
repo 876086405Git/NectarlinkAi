@@ -474,6 +474,9 @@
     <string name="remote_dictate_no_recognizer">Auf diesem Gerät ist keine Spracherkennung installiert.</string>
     <string name="remote_dictate_no_speech">Nichts verstanden. Tippe oder halte „Diktieren“, um es erneut zu versuchen.</string>
     <string name="remote_dictate_error">Die Spracherkennung konnte nicht abgeschlossen werden. Tippe oder halte „Diktieren“, um es erneut zu versuchen.</string>
+        <string name="remote_dictate_preparing">Das Sprachmodell wird entpackt. Einen Moment …</string>
+    <string name="remote_dictate_ready">Spracheingabe ist bereit.</string>
+<string name="remote_dictate_failed_stage">Die Spracherkennung konnte nicht abgeschlossen werden (%1$s). Tippe oder halte Diktieren.</string>
     <string name="remote_dictate_permission_needed">Weavela benötigt Mikrofonzugriff, um auf %1$s zu diktieren.</string>
     <string name="remote_denied_title">Steuerung auf %1$s erlauben</string>
     <string name="remote_denied_text">Erlaube auf %1$s die Steuerung durch dieses Gerät im Weavela-Hinweis oder unter „Einstellungen › Geräte“.</string>
