@@ -1466,6 +1466,9 @@ private fun VoiceTypingBar(
     // Used when the ROM ships no system recognizer at all (see OfflineDictation).
     val offline = remember { OfflineDictation(context) }
     var offlineActive by remember { mutableStateOf(false) }
+    // Set once the broken system recognizer has been given up on, so a phone
+    // with a stub RecognitionService drops to the model instead of looping.
+    var offlineTried by remember { mutableStateOf(false) }
 
     fun destroyRecognizer() {
         runCatching {
@@ -1559,7 +1562,15 @@ private fun VoiceTypingBar(
         }.getOrNull()
 
         if (sr == null) {
-            state = DictateState.Error(DictateError.NoRecognizer)
+            // A stub recognizer (some Chinese ROMs register one that can't
+            // actually start): use the model instead of telling the phone it
+            // has no speech recognition.
+            if (!offlineTried) {
+                offlineTried = true
+                startOfflineRecognition()
+            } else {
+                state = DictateState.Error(DictateError.NoRecognizer)
+            }
             return
         }
 
@@ -1618,6 +1629,15 @@ private fun VoiceTypingBar(
                         return
                     }
                 }
+                if (!readyForSpeech && !offlineTried &&
+                    error != SpeechRecognizer.ERROR_RECOGNIZER_BUSY &&
+                    error != SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
+                ) {
+                    // The system recognizer exists but never got going.
+                    offlineTried = true
+                    startOfflineRecognition()
+                    return
+                }
                 if (latestPartial.isNotBlank() &&
                     (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
                 ) {
@@ -1665,7 +1685,12 @@ private fun VoiceTypingBar(
             sr.startListening(intent)
         }.onFailure {
             destroyRecognizer()
-            state = DictateState.Error(DictateError.NoRecognizer)
+            if (!offlineTried) {
+                offlineTried = true
+                startOfflineRecognition()
+            } else {
+                state = DictateState.Error(DictateError.NoRecognizer)
+            }
         }
     }
 
@@ -1677,6 +1702,7 @@ private fun VoiceTypingBar(
             // The final sentence arrives through the callback; stay Listening.
             offline.stop()
         } else if (state is DictateState.Listening) {
+            offlineTried = false
             state = DictateState.Idle()
         }
     }
