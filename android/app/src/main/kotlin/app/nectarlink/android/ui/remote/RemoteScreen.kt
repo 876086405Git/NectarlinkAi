@@ -1463,6 +1463,9 @@ private fun VoiceTypingBar(
     var state by remember(pcId) { mutableStateOf<DictateState>(DictateState.Idle()) }
     var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
     var preferOnDevice by remember { mutableStateOf(true) }
+    // Used when the ROM ships no system recognizer at all (see OfflineDictation).
+    val offline = remember { OfflineDictation(context) }
+    var offlineActive by remember { mutableStateOf(false) }
 
     fun destroyRecognizer() {
         runCatching {
@@ -1475,7 +1478,55 @@ private fun VoiceTypingBar(
     DisposableEffect(pcId) {
         onDispose {
             destroyRecognizer()
+            offlineActive = false
+            offline.close()
         }
+    }
+
+
+    fun startOfflineRecognition() {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            state = DictateState.Error(DictateError.PermissionNeeded)
+            return
+        }
+        state = DictateState.Listening(partial = "")
+        offline.prepare(
+            onReady = {
+                offlineActive = true
+                offline.start(
+                    onPartial = { heard ->
+                        val clean = UtteranceJoiner.sanitizeUtterance(heard)
+                        if (clean.isNotEmpty()) state = DictateState.Listening(partial = clean)
+                    },
+                    onFinal = { heard ->
+                        offlineActive = false
+                        val raw = UtteranceJoiner.sanitizeUtterance(heard)
+                            .takeIf { it.isNotBlank() }
+                            ?: (state as? DictateState.Listening)
+                                ?.partial
+                                ?.takeIf { it.isNotBlank() }
+                        val joined = utteranceJoiner.next(raw.orEmpty())
+                        if (joined.isEmpty()) {
+                            state = DictateState.Error(DictateError.NoSpeech)
+                            return@start
+                        }
+                        val preview = joined.trimStart()
+                        state = DictateState.Typing(preview)
+                        core.remoteText(pcId, joined) { access ->
+                            onStatus(access)
+                            state = DictateState.Idle(lastTyped = preview)
+                        }
+                    },
+                    onFailed = {
+                        offlineActive = false
+                        state = DictateState.Error(DictateError.Failed)
+                    },
+                )
+            },
+            onFailed = { state = DictateState.Error(DictateError.Failed) },
+        )
     }
 
     fun startRecognition(allowOnDevice: Boolean = preferOnDevice) {
@@ -1494,7 +1545,8 @@ private fun VoiceTypingBar(
 
         val defaultAvailable = runCatching { SpeechRecognizer.isRecognitionAvailable(context) }.getOrDefault(false)
         if (!useOnDevice && !defaultAvailable) {
-            state = DictateState.Error(DictateError.NoRecognizer)
+            // No system recognizer (many Chinese ROMs): the model in the APK.
+            startOfflineRecognition()
             return
         }
 
@@ -1621,6 +1673,9 @@ private fun VoiceTypingBar(
         val sr = recognizer
         if (sr != null) {
             runCatching { sr.stopListening() }
+        } else if (offlineActive) {
+            // The final sentence arrives through the callback; stay Listening.
+            offline.stop()
         } else if (state is DictateState.Listening) {
             state = DictateState.Idle()
         }

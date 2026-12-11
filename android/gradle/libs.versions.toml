@@ -10,6 +10,7 @@ coroutines = "1.11.0"
 camerax = "1.7.0"
 zxing = "3.5.4"
 jna = "5.19.1"
+vosk = "0.3.47"
 shizuku = "13.1.5"
 junit = "4.13.2"
 # Unit tests only: Android's own org.json is a stub off the device.
@@ -39,6 +40,7 @@ camerax-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref =
 camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
+vosk-android = { module = "com.alphacephei:vosk-android", version.ref = "vosk" }
 junit = { module = "junit:junit", version.ref = "junit" }
 org-json = { module = "org.json:json", version.ref = "orgJson" }
 

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import java.net.URI
 import java.util.Properties
 import javax.inject.Inject
 
@@ -222,6 +223,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    androidResources {
+        // The offline speech model is already a zip; packaging it again only
+        // slows the first-run unpack.
+        noCompress += "zip"
+    }
+
     packaging {
         resources {
             // Data files of BouncyCastle (from libadb-android) for its post-quantum
@@ -365,6 +372,7 @@ androidComponents {
         variant.sources.jniLibs?.addGeneratedSourceDirectory(cargo, CargoNdkBuild::outputDir)
         variant.sources.java?.addGeneratedSourceDirectory(bindgen, UniffiBindgen::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(fonts, BundleFonts::outputDir)
+
     }
 }
 
@@ -393,6 +401,9 @@ dependencies {
     implementation(libs.shizuku.provider)
     // UniFFI's Kotlin bindings call the core through JNA.
     implementation(libs.jna) { artifact { type = "aar" } }
+    // Offline speech recognition for the phone's Dictate key: the phone's
+    // system recognizer is missing on many Chinese ROMs (see REMOTE-DICTATE.md).
+    implementation(libs.vosk.android)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
     androidTestImplementation(libs.androidx.test.runner)
