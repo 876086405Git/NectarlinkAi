@@ -69,13 +69,28 @@ class OfflineDictation(context: Context) {
         return Model(dir.absolutePath)
     }
 
-    /** Streams the model zip out of the APK; about 42 MB of small files. */
+    /**
+     * Streams the model zip out of the APK; about 42 MB of small files. The zip
+     * wraps everything in one top-level folder (`vosk-model-small-cn-0.22/`),
+     * which Vosk doesn't expect, so that prefix is stripped: the model has to
+     * end up with `am/final.mdl` directly inside [target].
+     */
     private fun unpack(target: File) {
         app.assets.open("vosk/model-cn.zip").use { raw ->
             ZipInputStream(raw.buffered(1 shl 16)).use { zip ->
+                var prefix: String? = null
                 while (true) {
                     val entry = zip.nextEntry ?: break
-                    val out = File(target, entry.name)
+                    if (prefix == null) {
+                        prefix = if (entry.name.contains('/')) {
+                            entry.name.substringBefore('/') + "/"
+                        } else {
+                            ""
+                        }
+                    }
+                    val name = entry.name.removePrefix(prefix.orEmpty())
+                    if (name.isEmpty()) continue
+                    val out = File(target, name)
                     if (entry.isDirectory) {
                         out.mkdirs()
                         continue
@@ -86,6 +101,7 @@ class OfflineDictation(context: Context) {
                 }
             }
         }
+        check(File(target, "am/final.mdl").isFile) { "the speech model didn't unpack" }
     }
 
     /**
