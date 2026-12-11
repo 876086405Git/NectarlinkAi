@@ -20028,7 +20028,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5489"/>
         <source>The newest build from every couple of hours, with the latest fixes and features, and sometimes new bugs. Back on Stable, this PC keeps its build until the next release is newer.</source>
-        <translation>每隔幾小時推出的最新版本，包含最新的修復和功能，有時也會帶來新問題。切回 Stable 後，這台電腦會保留目前版本，直到下一個正式版更新。</translation>
+        <translation>每隔幾小時推出的最新版本，包含最新的修復和功能，有時也會帶來新問題。切回穩定版後，這台電腦會保留目前版本，直到下一個正式版更新。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5490"/>
@@ -20048,7 +20048,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5497"/>
         <source>Nightly</source>
-        <translation>每夜版</translation>
+        <translation>預覽版</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="68"/>
@@ -22040,12 +22040,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="989"/>
         <source>Nightly %1</source>
-        <translation>Nightly %1</translation>
+        <translation>預覽版 %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="990"/>
         <source>Nightly %1 (%2)</source>
-        <translation>Nightly %1（%2）</translation>
+        <translation>預覽版 %1（%2）</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="991"/>

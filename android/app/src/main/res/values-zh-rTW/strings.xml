@@ -1378,13 +1378,13 @@
     <string name="update_done_text">輕觸開啟。你的電腦會自動重新連線。</string>
     <string name="update_auto_title">自動安裝更新</string>
     <string name="update_auto_text">來自 GitHub 的新版本會在背景安裝。</string>
-    <string name="update_nightly">每夜版 %1$d</string>
-    <string name="update_nightly_named">每夜版 %1$d（%2$s）</string>
+    <string name="update_nightly">預覽版 %1$d</string>
+    <string name="update_nightly_named">預覽版 %1$d（%2$s）</string>
     <string name="update_channel_title">更新頻道</string>
     <string name="update_channel_stable">穩定版</string>
-    <string name="update_channel_nightly">每夜版</string>
+    <string name="update_channel_nightly">預覽版</string>
     <string name="update_channel_stable_text">正式發布的版本，經過測試，更新較少。</string>
-    <string name="update_channel_nightly_text">每隔幾小時發布的最新版本，包含最新的修復和功能，有時也會帶來新問題。切回 Stable 後，這部手機會保留目前版本，直到下一個正式版更新。</string>
+    <string name="update_channel_nightly_text">每隔幾小時發布的最新版本，包含最新的修復和功能，有時也會帶來新問題。切回穩定版後，這部手機會保留目前版本，直到下一個正式版更新。</string>
 
     <string name="home_guide_title">指南</string>
     <string name="home_whats_new_guide">新增：功能指南</string>
