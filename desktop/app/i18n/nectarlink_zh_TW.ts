@@ -393,7 +393,7 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="22"/>
         <source>Files and Timeline</source>
-        <translation>檔案和 時間軸</translation>
+        <translation>檔案和時間軸</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="23"/>
@@ -3380,7 +3380,7 @@
     <message>
         <location filename="rust_strings.h" line="186"/>
         <source>Go to Timeline</source>
-        <translation>轉到 時間軸</translation>
+        <translation>轉到時間軸</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="187"/>
@@ -9511,7 +9511,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="571"/>
         <source>Open Timeline</source>
-        <translation>開啟 時間軸</translation>
+        <translation>開啟時間軸</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="572"/>
@@ -9526,7 +9526,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="574"/>
         <source>Open your cross-device Timeline</source>
-        <translation>開啟跨裝置的 時間軸</translation>
+        <translation>開啟跨裝置的時間軸</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="575"/>
@@ -18588,7 +18588,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5006"/>
         <source>Cross-device timeline</source>
-        <translation>跨裝置 時間軸</translation>
+        <translation>跨裝置時間軸</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5010"/>
@@ -18603,12 +18603,12 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5022"/>
         <source>Clear the Timeline?</source>
-        <translation>清除 時間軸？</translation>
+        <translation>清除時間軸？</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5023"/>
         <source>Deletes the Timeline&apos;s entries on this PC. Files stay where they were saved.</source>
-        <translation>刪除此電腦上的 時間軸 項目。檔案仍儲存在原位置。</translation>
+        <translation>刪除此電腦上的時間軸項目。檔案仍儲存在原位置。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5039"/>
@@ -18678,7 +18678,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5142"/>
         <source>%1 records · kept with timeline</source>
-        <translation>%1 筆紀錄 · 隨 時間軸 保留</translation>
+        <translation>%1 筆紀錄 · 隨時間軸保留</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5150"/>
@@ -21379,7 +21379,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="966"/>
         <source>The Timeline couldn&apos;t be cleared. Try again.</source>
-        <translation>無法清除 時間軸，請重試。</translation>
+        <translation>無法清除時間軸，請重試。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="967"/>
@@ -21469,12 +21469,12 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="174"/>
         <source>Search timeline</source>
-        <translation>搜尋 時間軸</translation>
+        <translation>搜尋時間軸</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="187"/>
         <source>Search timeline…</source>
-        <translation>搜尋 時間軸…</translation>
+        <translation>搜尋時間軸…</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="197"/>
@@ -21494,7 +21494,7 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="348"/>
         <source>Clear timeline history? Saved files on disk are kept.</source>
-        <translation>清除 時間軸 歷史紀錄？已儲存到磁碟的檔案會保留。</translation>
+        <translation>清除時間軸歷史紀錄？已儲存到磁碟的檔案會保留。</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="358"/>
@@ -21504,7 +21504,7 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="365"/>
         <source>Clear timeline</source>
-        <translation>清除 時間軸</translation>
+        <translation>清除時間軸</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="403"/>
@@ -21559,7 +21559,7 @@ What it needs
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="623"/>
         <source>Remove from timeline</source>
-        <translation>從 時間軸 移除</translation>
+        <translation>從時間軸移除</translation>
     </message>
     <message>
         <location filename="../qml/pages/TimelinePage.qml" line="662"/>

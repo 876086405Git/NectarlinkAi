@@ -650,8 +650,8 @@
     <string name="webcam_offline_hint">在同一网络连接 %1$s，即可开始传输你的摄像头画面。</string>
     <string name="timeline_title">时间轴</string>
     <string name="timeline_subtitle">与你的电脑共享的文件、片段、链接、照片和会话。</string>
-    <string name="timeline_search">搜索 时间轴</string>
-    <string name="timeline_empty">时间轴 中还没有内容。</string>
+    <string name="timeline_search">搜索时间轴</string>
+    <string name="timeline_empty">时间轴中还没有内容。</string>
     <string name="timeline_no_match">没有与“%1$s”匹配的内容。</string>
     <string name="timeline_filter_all">全部</string>
     <string name="timeline_filter_files">文件</string>
@@ -690,7 +690,7 @@
     <string name="data_photos_title">照片缩略图和相机缓存</string>
     <string name="data_photos_subtitle">照片按需直接从 MediaStore 读取；接续相机的临时拍摄内容最多保留 24 小时</string>
     <string name="data_received_files_title">接收文件历史记录</string>
-    <string name="data_received_files_subtitle">传输记录与 时间轴 一同保留（下载中已保存的文件绝不会被删除）</string>
+    <string name="data_received_files_subtitle">传输记录与时间轴一同保留（下载中已保存的文件绝不会被删除）</string>
     <string name="data_clear_everything_hint">删除剪贴板历史记录、时间轴、传输记录和缓存。已配对的电脑和设置会保留。</string>
     <string name="data_clear_everything_button">清除全部…</string>
     <string name="data_clear_everything_dialog_title">清除所有本地数据？</string>
@@ -1197,10 +1197,10 @@
     <string name="guide_timeline_summary">搜索与电脑共享的文件、剪贴内容、链接、照片、录音和会话的本地历史记录。</string>
     <string name="guide_timeline_where">首页 › 时间轴（以及 设置 › 功能与数据 › 数据与存储）</string>
     <string name="guide_timeline_needs">无需额外权限</string>
-    <string name="guide_timeline_need_1">至少共享过一项内容，首页才会显示 时间轴 卡片。</string>
-    <string name="guide_timeline_phone_1">在首页点击 时间轴 即可搜索、按类型筛选，或在历史项目上点击再次发送。</string>
-    <string name="guide_timeline_pc_1">在电脑上打开 时间轴，即可从桌面搜索活动历史记录。</string>
-    <string name="guide_timeline_opt_1">时间轴 保留时长（30 天、90 天、1 年、全部）：在 设置 › 功能与数据 › 数据与存储 中设置保留期限。</string>
+    <string name="guide_timeline_need_1">至少共享过一项内容，首页才会显示时间轴卡片。</string>
+    <string name="guide_timeline_phone_1">在首页点击时间轴即可搜索、按类型筛选，或在历史项目上点击再次发送。</string>
+    <string name="guide_timeline_pc_1">在电脑上打开时间轴，即可从桌面搜索活动历史记录。</string>
+    <string name="guide_timeline_opt_1">时间轴保留时长（30 天、90 天、1 年、全部）：在 设置 › 功能与数据 › 数据与存储 中设置保留期限。</string>
     <string name="guide_timeline_privacy">仅存储在您设备上的本地 SQLite 数据库中。</string>
     <string name="guide_timeline_limits">本地最多保留 5,000 条记录。</string>
     <string name="guide_localsend_title">LocalSend</string>
@@ -1263,7 +1263,7 @@
     <string name="guide_recorder_need_1">Android 上的麦克风权限，以及已配对电脑。</string>
     <string name="guide_recorder_phone_1">在首页的已配对电脑卡片上点击录音，然后点击开始录音。</string>
     <string name="guide_recorder_phone_2">点击添加标记以标记关键时刻；录音结束后会发送或排队。</string>
-    <string name="guide_recorder_pc_1">录制完成的文件会出现在电脑的下载文件夹和 时间轴 中。</string>
+    <string name="guide_recorder_pc_1">录制完成的文件会出现在电脑的下载文件夹和时间轴中。</string>
     <string name="guide_recorder_opt_1">添加标记 / 再次发送 / 删除：管理标记和已保存的录音。</string>
     <string name="guide_recorder_privacy">仅在录音时使用麦克风；送达前保存在私有存储中。</string>
     <string name="guide_recorder_limits">离线录音会自动排队，并在电脑重新连接后发送。</string>

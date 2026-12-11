@@ -650,8 +650,8 @@
     <string name="webcam_offline_hint">在同一網路連線 %1$s，即可開始傳輸你的攝影機畫面。</string>
     <string name="timeline_title">時間軸</string>
     <string name="timeline_subtitle">與你的電腦分享的檔案、片段、連結、照片和對話。</string>
-    <string name="timeline_search">搜尋 時間軸</string>
-    <string name="timeline_empty">時間軸 中還沒有內容。</string>
+    <string name="timeline_search">搜尋時間軸</string>
+    <string name="timeline_empty">時間軸中還沒有內容。</string>
     <string name="timeline_no_match">沒有與「%1$s」符合的內容。</string>
     <string name="timeline_filter_all">全部</string>
     <string name="timeline_filter_files">檔案</string>
@@ -690,7 +690,7 @@
     <string name="data_photos_title">照片縮圖和相機快取</string>
     <string name="data_photos_subtitle">照片視需要直接從 MediaStore 讀取；接續相機的暫存拍攝內容最多保留 24 小時</string>
     <string name="data_received_files_title">接收檔案歷史紀錄</string>
-    <string name="data_received_files_subtitle">傳輸紀錄與 時間軸 一同保留（下載中已儲存的檔案絕不會被刪除）</string>
+    <string name="data_received_files_subtitle">傳輸紀錄與時間軸一同保留（下載中已儲存的檔案絕不會被刪除）</string>
     <string name="data_clear_everything_hint">刪除剪貼簿歷史紀錄、時間軸、傳輸紀錄和快取。已配對的電腦和設定會保留。</string>
     <string name="data_clear_everything_button">清除全部…</string>
     <string name="data_clear_everything_dialog_title">清除所有本機資料？</string>
@@ -1197,10 +1197,10 @@
     <string name="guide_timeline_summary">搜尋與電腦分享的檔案、剪貼內容、連結、照片、錄音和對話的本機歷史紀錄。</string>
     <string name="guide_timeline_where">首頁 › 時間軸（以及設定 › 功能與資料 › 資料與儲存）</string>
     <string name="guide_timeline_needs">無需額外權限</string>
-    <string name="guide_timeline_need_1">至少分享過一項內容，首頁才會顯示 時間軸 卡片。</string>
-    <string name="guide_timeline_phone_1">在首頁輕觸 時間軸 即可搜尋、按類型篩選，或在歷史項目上輕觸再次傳送。</string>
-    <string name="guide_timeline_pc_1">在電腦上開啟 時間軸，即可從桌面搜尋活動歷史紀錄。</string>
-    <string name="guide_timeline_opt_1">時間軸 保留時長（30 天、90 天、1 年、全部）：在設定 › 功能與資料 › 資料與儲存中設定保留期限。</string>
+    <string name="guide_timeline_need_1">至少分享過一項內容，首頁才會顯示時間軸卡片。</string>
+    <string name="guide_timeline_phone_1">在首頁輕觸時間軸即可搜尋、按類型篩選，或在歷史項目上輕觸再次傳送。</string>
+    <string name="guide_timeline_pc_1">在電腦上開啟時間軸，即可從桌面搜尋活動歷史紀錄。</string>
+    <string name="guide_timeline_opt_1">時間軸保留時長（30 天、90 天、1 年、全部）：在設定 › 功能與資料 › 資料與儲存中設定保留期限。</string>
     <string name="guide_timeline_privacy">僅儲存在你裝置上的本機 SQLite 資料庫中。</string>
     <string name="guide_timeline_limits">本機最多保留 5,000 筆紀錄。</string>
     <string name="guide_localsend_title">LocalSend</string>
@@ -1263,7 +1263,7 @@
     <string name="guide_recorder_need_1">Android 上的麥克風權限，以及已配對電腦。</string>
     <string name="guide_recorder_phone_1">在首頁的已配對電腦卡片上輕觸錄音，然後輕觸開始錄音。</string>
     <string name="guide_recorder_phone_2">輕觸新增標記以標記關鍵時刻；錄音結束後會傳送或排隊。</string>
-    <string name="guide_recorder_pc_1">錄製完成的檔案會出現在電腦的下載資料夾和 時間軸 中。</string>
+    <string name="guide_recorder_pc_1">錄製完成的檔案會出現在電腦的下載資料夾和時間軸中。</string>
     <string name="guide_recorder_opt_1">新增標記 / 再次傳送 / 刪除：管理標記和已儲存的錄音。</string>
     <string name="guide_recorder_privacy">僅在錄音時使用麥克風；送達前儲存在私有儲存中。</string>
     <string name="guide_recorder_limits">離線錄音會自動排隊，並在電腦重新連線後傳送。</string>
