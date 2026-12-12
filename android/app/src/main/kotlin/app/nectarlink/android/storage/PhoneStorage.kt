@@ -65,7 +65,7 @@ class PhoneStorage(
             if (!dir.isDirectory) throw StorageFailure.NotFound()
             watchDirectory(path, dir)
             val children = dir.listFiles() ?: throw StorageFailure.Denied()
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
             val out = ArrayList<StorageEntry>(children.size + volumes.size)
             if (path.isEmpty()) {
                 for (volume in volumes) {
@@ -86,7 +86,7 @@ class PhoneStorage(
             for (child in children) {
                 val name = child.name
                 if (!isValidName(name) || name.startsWith(".nectarlink")) continue
-                val canon = runCatching { child.canonicalFile }.getOrNull() ?: continue
+                val canon = realPath(child) ?: continue
                 if (!isInsideRoot(canonRoot, blocked, canon)) continue
                 val isDir = canon.isDirectory
                 if (!isDir && !canon.isFile) continue
@@ -149,8 +149,8 @@ class PhoneStorage(
             if (!parent.exists() && !parent.mkdirs() && !parent.isDirectory) {
                 throw StorageFailure.Failed("cannot create parent folder")
             }
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
-            val canonParent = runCatching { parent.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
+            val canonParent = realPath(parent) ?: throw StorageFailure.Denied()
             if (!isInsideRoot(canonRoot, blocked, canonParent)) {
                 throw StorageFailure.Denied()
             }
@@ -183,8 +183,8 @@ class PhoneStorage(
             if (!dest.exists() && !dest.mkdirs() && !dest.isDirectory) {
                 throw StorageFailure.Failed("cannot create folder")
             }
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
-            val canon = runCatching { dest.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
+            val canon = realPath(dest) ?: throw StorageFailure.Denied()
             if (!isInsideRoot(canonRoot, blocked, canon)) {
                 throw StorageFailure.Denied()
             }
@@ -213,7 +213,7 @@ class PhoneStorage(
             if (toRoot != root) throw StorageFailure.Failed("can't move between the phone's storage and an SD card")
             val blocked = blockedDirs(context, root)
             val src = resolveEntryInRoot(root, blocked, fromRel)
-            val srcCanon = runCatching { src.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+            val srcCanon = realPath(src) ?: throw StorageFailure.Denied()
             if (containsBlockedDir(srcCanon, blocked)) {
                 throw StorageFailure.Denied()
             }
@@ -222,8 +222,8 @@ class PhoneStorage(
             if (!parent.exists() && !parent.mkdirs() && !parent.isDirectory) {
                 throw StorageFailure.Failed("cannot create destination parent")
             }
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
-            val canonParent = runCatching { parent.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
+            val canonParent = realPath(parent) ?: throw StorageFailure.Denied()
             if (!isInsideRoot(canonRoot, blocked, canonParent)) {
                 throw StorageFailure.Denied()
             }
@@ -265,9 +265,9 @@ class PhoneStorage(
         if (hasAllFilesAccess(context)) {
             val (root, rel) = locate(removableVolumes(), path)
             val blocked = blockedDirs(context, root)
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
             val target = resolveEntryInRoot(root, blocked, rel)
-            val targetCanon = runCatching { target.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+            val targetCanon = realPath(target) ?: throw StorageFailure.Denied()
             if (containsBlockedDir(targetCanon, blocked)) {
                 throw StorageFailure.Denied()
             }
@@ -887,6 +887,23 @@ class PhoneStorage(
         internal fun isSymlink(file: File): Boolean =
             runCatching { Files.isSymbolicLink(file.toPath()) }.getOrDefault(false)
 
+        /**
+         * The real path of [file], with a symbolic link followed to its target.
+         *
+         * `File.canonicalFile` only tidies the path on Windows: it reports a
+         * symbolic link at its own location instead of where it points, so a
+         * link could pass the "inside the root" check while leading outside it.
+         * A link is therefore asked for its real path; an ordinary path keeps
+         * the canonical form the rest of this file (and Android's FUSE mounts)
+         * already agree on.
+         */
+        internal fun realPath(file: File): File? {
+            if (isSymlink(file)) {
+                runCatching { file.toPath().toRealPath() }.getOrNull()?.let { return it.toFile() }
+            }
+            return runCatching { file.canonicalFile }.getOrNull()
+        }
+
         /** True when `candidate` is or contains any directory in `blocked` (e.g. `Android` contains `Android/data`). */
         internal fun containsBlockedDir(candidate: File, blocked: List<File>): Boolean {
             val candPath = runCatching { candidate.canonicalPath }.getOrDefault(candidate.absolutePath)
@@ -911,7 +928,7 @@ class PhoneStorage(
             rel: String,
         ): File {
             if (!isValidPath(rel)) throw StorageFailure.Invalid("invalid storage path")
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
             if (!isInsideRoot(canonRoot, blocked, canonRoot)) throw StorageFailure.Denied()
 
             val segments = rel.split('/')
@@ -921,7 +938,7 @@ class PhoneStorage(
                 if (!cur.exists() && !isSymlink(cur)) {
                     throw StorageFailure.NotFound()
                 }
-                val target = runCatching { cur.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+                val target = realPath(cur) ?: throw StorageFailure.Denied()
                 if (!isInsideRoot(canonRoot, blocked, target)) {
                     throw StorageFailure.Denied()
                 }
@@ -931,7 +948,7 @@ class PhoneStorage(
             if (!leaf.exists() && !isSymlink(leaf)) {
                 throw StorageFailure.NotFound()
             }
-            val leafTarget = runCatching { leaf.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+            val leafTarget = realPath(leaf) ?: throw StorageFailure.Denied()
             if (!isInsideRoot(canonRoot, blocked, leafTarget)) {
                 throw StorageFailure.Denied()
             }
@@ -958,7 +975,7 @@ class PhoneStorage(
             if (isSymlink(file)) {
                 return runCatching { Files.deleteIfExists(file.toPath()) }.getOrDefault(false) || file.delete()
             }
-            val canon = runCatching { file.canonicalFile }.getOrNull() ?: return false
+            val canon = realPath(file) ?: return false
             if (!isInsideRoot(canonRoot, blocked, canon) || containsBlockedDir(canon, blocked)) {
                 return false
             }
@@ -985,7 +1002,7 @@ class PhoneStorage(
         ): File {
             val valid = if (allowRoot) isValidDirPath(rel) else isValidPath(rel)
             if (!valid) throw StorageFailure.Invalid("invalid storage path")
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
             if (!isInsideRoot(canonRoot, blocked, canonRoot)) throw StorageFailure.Denied()
             if (rel.isEmpty()) return canonRoot
 
@@ -995,13 +1012,13 @@ class PhoneStorage(
                 if (!cur.exists() && !isSymlink(cur)) {
                     throw StorageFailure.NotFound()
                 }
-                val target = runCatching { cur.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+                val target = realPath(cur) ?: throw StorageFailure.Denied()
                 if (!isInsideRoot(canonRoot, blocked, target)) {
                     throw StorageFailure.Denied()
                 }
                 cur = target
             }
-            val finalCanon = runCatching { cur.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
+            val finalCanon = realPath(cur) ?: throw StorageFailure.NotFound()
             if (!finalCanon.exists()) throw StorageFailure.NotFound()
             if (!isInsideRoot(canonRoot, blocked, finalCanon)) throw StorageFailure.Denied()
             return finalCanon
@@ -1018,14 +1035,14 @@ class PhoneStorage(
             rel: String,
         ): File {
             if (!isValidPath(rel)) throw StorageFailure.Invalid("invalid storage path")
-            val canonRoot = runCatching { root.canonicalFile }.getOrElse { throw StorageFailure.NotFound() }
+            val canonRoot = realPath(root) ?: throw StorageFailure.NotFound()
             if (!isInsideRoot(canonRoot, blocked, canonRoot)) throw StorageFailure.Denied()
 
             var cur = canonRoot
             for (seg in rel.split('/')) {
                 cur = File(cur, seg)
                 if (cur.exists() || isSymlink(cur)) {
-                    val target = runCatching { cur.canonicalFile }.getOrElse { throw StorageFailure.Denied() }
+                    val target = realPath(cur) ?: throw StorageFailure.Denied()
                     if (!isInsideRoot(canonRoot, blocked, target)) {
                         throw StorageFailure.Denied()
                     }

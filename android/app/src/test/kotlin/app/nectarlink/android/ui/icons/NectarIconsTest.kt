@@ -256,27 +256,35 @@ class NectarIconsTest {
     fun `launcher monochrome and notification icons use knockout c filled paths and approved scales`() {
         val mono = parseXml("res/drawable/ic_launcher_monochrome.xml")
         val monoGroup = mono.getElementsByTagName("group").item(0) as Element
-        assertEquals("0.68", monoGroup.getAttribute("android:scaleX"))
-        assertEquals("0.68", monoGroup.getAttribute("android:scaleY"))
+        // The monochrome mark is the woven loop alone: no phone or monitor
+        // to carry visual weight, so it sits a little larger than the
+        // foreground (0.68) and still stays inside the adaptive safe zone.
+        assertEquals("0.78", monoGroup.getAttribute("android:scaleX"))
+        assertEquals("0.78", monoGroup.getAttribute("android:scaleY"))
         val monoPaths = mono.getElementsByTagName("path")
-        assertEquals(3, monoPaths.length)
+        // The woven loop is two rings, each one path with its hole punched by
+        // evenOdd; the old Waggle Dance mark needed three.
+        assertEquals(2, monoPaths.length)
         for (i in 0 until monoPaths.length) {
             val p = monoPaths.item(i) as Element
             assertEquals("#FFFFFFFF", p.getAttribute("android:fillColor"))
             assertEquals("", p.getAttribute("android:strokeColor"))
         }
 
+        // The notification icon has no scaling group: the two rings are drawn
+        // straight into the 24dp canvas, centred in its 20dp live area (the
+        // rings sit at x=7 and x=17, so nothing comes within 2dp of the edge).
         val notif = parseXml("res/drawable/ic_notification.xml")
-        val notifGroup = notif.getElementsByTagName("group").item(0) as Element
-        assertEquals("0.96", notifGroup.getAttribute("android:scaleX"))
-        assertEquals("0.96", notifGroup.getAttribute("android:scaleY"))
+        assertEquals("24", notif.getAttribute("android:viewportWidth"))
         val notifPaths = notif.getElementsByTagName("path")
-        assertEquals(3, notifPaths.length)
-        for (i in 0 until notifPaths.length) {
+        assertEquals(2, notifPaths.length)
+        val centres = (0 until notifPaths.length).map { i ->
             val p = notifPaths.item(i) as Element
             assertEquals("#FFFFFFFF", p.getAttribute("android:fillColor"))
             assertEquals("", p.getAttribute("android:strokeColor"))
+            Regex("M([0-9.]+),12").find(p.getAttribute("android:pathData"))!!.groupValues[1]
         }
+        assertEquals(listOf("7", "17"), centres)
     }
 
     @Test

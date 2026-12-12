@@ -43,7 +43,9 @@ class LinksTest {
             .map { File(it, "strings.xml") }.filter { it.exists() }
         assertTrue("found the strings", files.size >= 10)
         for (file in files) {
-            val text = file.readText()
+            // The paste-a-link box shows the app's own scheme as an example;
+            // that is not an outbound link. Any other "://" still fails.
+            val text = file.readText().replace("nectarlink://", "nectarlink:")
             for (word in listOf("://", "www.", "href", "discord.gg")) {
                 assertFalse("${file.path} has \"$word\"", text.contains(word))
             }
