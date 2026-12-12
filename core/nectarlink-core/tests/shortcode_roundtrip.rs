@@ -6,17 +6,12 @@
 //! nectarlink-core --test shortcode_roundtrip -- --ignored`.
 
 use nectarlink_core::shortcode::{publish, resolve};
+use nectarlink_protocol::DeviceId;
 use nectarlink_protocol::pairing::PairingUri;
 use nectarlink_protocol::shortcode::ShortCode;
-use nectarlink_protocol::DeviceId;
 
 fn a_uri() -> PairingUri {
-    PairingUri {
-        id: DeviceId([0x5a; 32]),
-        secret: [0x11; 16],
-        name: "roundtrip".into(),
-        addrs: Vec::new(),
-    }
+    PairingUri { id: DeviceId([0x5a; 32]), secret: [0x11; 16], name: "roundtrip".into(), addrs: Vec::new() }
 }
 
 /// A code no other run is likely to use, so a stale record cannot answer this.

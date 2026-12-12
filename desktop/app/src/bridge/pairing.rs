@@ -202,10 +202,10 @@ impl qobject::Pairing {
         }
 
         // A code made by start_short_code reaches the screen here.
-        if matches!(&view, PairingView::Hosting { .. }) {
-            if let Some(code) = PENDING_CODE.lock().expect("code slot").take() {
-                self.as_mut().set_short_code(QString::from(&code));
-            }
+        if matches!(&view, PairingView::Hosting { .. })
+            && let Some(code) = PENDING_CODE.lock().expect("code slot").take()
+        {
+            self.as_mut().set_short_code(QString::from(&code));
         }
         if !matches!(&view, PairingView::Hosting { .. }) {
             if !self.link.is_empty() {
@@ -329,9 +329,8 @@ impl qobject::Pairing {
                 }
                 Err(e) => {
                     tracing::warn!(error = %e, "can't publish a pairing code");
-                    hub().update(|s| {
-                        s.set_pairing(PairingView::Failed(PairingFailure::Other(e.to_string())))
-                    });
+                    hub()
+                        .update(|s| s.set_pairing(PairingView::Failed(PairingFailure::Other(e.to_string()))));
                 }
             }
         });
@@ -340,9 +339,7 @@ impl qobject::Pairing {
     pub fn join_short_code(self: Pin<&mut Self>, code: &QString) {
         let Ok(code) = nectarlink_protocol::shortcode::ShortCode::parse(&String::from(code)) else {
             hub().update(|s| {
-                s.set_pairing(PairingView::Failed(PairingFailure::Other(
-                    "that isn't a pairing code".into(),
-                )))
+                s.set_pairing(PairingView::Failed(PairingFailure::Other("that isn't a pairing code".into())))
             });
             return;
         };

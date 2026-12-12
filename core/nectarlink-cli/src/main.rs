@@ -1866,10 +1866,7 @@ fn sample_storage_tree(root: &std::path::Path) {
             "Documents/project-plan.md",
             b"# Weavela Storage\n\nBrowse phone files directly in File Explorer.\n",
         ),
-        (
-            "Download/guide.txt",
-            b"Welcome to Weavela Phone Storage.\nOpen any file to stream it on demand.\n",
-        ),
+        ("Download/guide.txt", b"Welcome to Weavela Phone Storage.\nOpen any file to stream it on demand.\n"),
         (
             "DCIM/Camera/IMG_20260406_184210.jpg",
             &sample_jpeg(640, 480, (58, 124, 165), (22, 48, 72), (242, 193, 78)),

@@ -102,11 +102,9 @@ pub fn register_hklm() -> Result<(), String> {
         return Ok(());
     }
     let Some(_bundle) = extension_bundle_path() else {
-        return Err(
-            "WeavelaCamera.systemextension is not installed in Contents/Library/SystemExtensions/. \
+        return Err("WeavelaCamera.systemextension is not installed in Contents/Library/SystemExtensions/. \
              macOS Camera Extensions require an Apple Developer-signed .app bundle."
-                .into(),
-        );
+            .into());
     };
     let Some(helper) = activation_helper_path() else {
         return Err(
@@ -267,8 +265,7 @@ enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
         let root = std::env::temp_dir().join(format!("nl_vcam_bundle_test_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let macos_dir = root.join("Weavela.app/Contents/MacOS");
-        let sysx_dir =
-            root.join("Weavela.app/Contents/Library/SystemExtensions").join(EXTENSION_BUNDLE_NAME);
+        let sysx_dir = root.join("Weavela.app/Contents/Library/SystemExtensions").join(EXTENSION_BUNDLE_NAME);
         std::fs::create_dir_all(&macos_dir).unwrap();
         std::fs::create_dir_all(&sysx_dir).unwrap();
 

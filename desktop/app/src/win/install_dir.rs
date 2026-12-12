@@ -259,10 +259,7 @@ mod tests {
         // A folder already named for the app is used as it is; any other gets
         // the app's own folder inside it, whatever it is called.
         assert_eq!(target_dir(Path::new(r"D:\Apps\Weavela")), Path::new(r"D:\Apps\Weavela"));
-        assert_eq!(
-            target_dir(Path::new(r"D:\Apps\nectarlink")),
-            Path::new(r"D:\Apps\nectarlink\Weavela")
-        );
+        assert_eq!(target_dir(Path::new(r"D:\Apps\nectarlink")), Path::new(r"D:\Apps\nectarlink\Weavela"));
         assert!(default_dir().ends_with(FOLDER_NAME));
     }
 

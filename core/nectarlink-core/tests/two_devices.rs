@@ -3532,10 +3532,19 @@ async fn the_phone_screen_streams_to_the_pc() {
         )
         .await
         .unwrap();
-    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "back".into(), mods: Vec::new() }).await.unwrap();
-    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "lock".into(), mods: Vec::new() }).await.unwrap();
+    pc.node
+        .mirror_input(phone_id, 0, MirrorInput::Key { key: "back".into(), mods: Vec::new() })
+        .await
+        .unwrap();
+    pc.node
+        .mirror_input(phone_id, 0, MirrorInput::Key { key: "lock".into(), mods: Vec::new() })
+        .await
+        .unwrap();
     // A key name outside the list is a key of the PC's own keyboard, so it goes.
-    pc.node.mirror_input(phone_id, 0, MirrorInput::Key { key: "power".into(), mods: Vec::new() }).await.unwrap();
+    pc.node
+        .mirror_input(phone_id, 0, MirrorInput::Key { key: "power".into(), mods: Vec::new() })
+        .await
+        .unwrap();
     // A second finger goes only to a phone that holds several at once (#739);
     // this one doesn't say it does, so it never hears of one.
     let second = MirrorInput::Touch { action: TouchAction::Down, x: 0.5, y: 0.5, pointer: 1 };
@@ -3965,7 +3974,10 @@ async fn phone_apps_open_in_windows_of_their_own() {
     assert!(matches!(pc.node.mirror_resize(phone_id, 7, 10, 600, 100).await, Err(Error::Protocol(_))));
     assert!(matches!(pc.node.mirror_resize(phone_id, 7, 1024, 768, 400).await, Err(Error::Protocol(_))));
     pc.node.mirror_resize(phone_id, 7, 1024, 768, 100).await.unwrap();
-    pc.node.mirror_input(phone_id, 7, MirrorInput::Key { key: "back".into(), mods: Vec::new() }).await.unwrap();
+    pc.node
+        .mirror_input(phone_id, 7, MirrorInput::Key { key: "back".into(), mods: Vec::new() })
+        .await
+        .unwrap();
     pc.node.mirror_keyframe(phone_id, 7).await;
     pc.node.mirror_stop(phone_id, 7).await;
     let ended = wait_for(&mut pc, "stopped", |e| match e {
@@ -6677,27 +6689,19 @@ async fn a_phone_sees_a_pcs_apps_and_moves_files_both_ways() {
 
     // Opening one is recorded; opening something it never listed is refused.
     assert!(
-        with_timeout("open an app", phone.node.apps_open(pc_id, "C:\\Windows\\notepad.exe"))
-            .await
-            .unwrap()
+        with_timeout("open an app", phone.node.apps_open(pc_id, "C:\\Windows\\notepad.exe")).await.unwrap()
     );
     assert_eq!(*pc.platform.apps_opened.lock().unwrap(), ["C:\\Windows\\notepad.exe"]);
     assert!(
-        phone
-            .node
-            .apps_open(pc_id, "C:\\Windows\\System32\\calc.exe")
-            .await
-            .is_err(),
+        phone.node.apps_open(pc_id, "C:\\Windows\\System32\\calc.exe").await.is_err(),
         "a target the PC never listed must be refused"
     );
 
     // A file from the PC, read whole.
-    let (meta, mut stream) = with_timeout(
-        "read a file",
-        phone.node.storage_read_stream(pc_id, "Docs/report.txt", 0, None),
-    )
-    .await
-    .unwrap();
+    let (meta, mut stream) =
+        with_timeout("read a file", phone.node.storage_read_stream(pc_id, "Docs/report.txt", 0, None))
+            .await
+            .unwrap();
     assert_eq!(meta.length, 11);
     let mut got = Vec::new();
     while let Some(chunk) = stream.read_chunk(usize::MAX).await.unwrap() {
@@ -6708,16 +6712,10 @@ async fn a_phone_sees_a_pcs_apps_and_moves_files_both_ways() {
     // A file to the PC, in a folder of its own.
     let staged = tempfile::NamedTempFile::new().unwrap();
     std::fs::write(staged.path(), b"from the phone").unwrap();
-    with_timeout(
-        "write a file",
-        phone.node.storage_write(pc_id, "Docs/note.txt", staged.path()),
-    )
-    .await
-    .unwrap();
-    assert_eq!(
-        std::fs::read(shared.path().join("Docs/note.txt")).unwrap(),
-        b"from the phone"
-    );
+    with_timeout("write a file", phone.node.storage_write(pc_id, "Docs/note.txt", staged.path()))
+        .await
+        .unwrap();
+    assert_eq!(std::fs::read(shared.path().join("Docs/note.txt")).unwrap(), b"from the phone");
 }
 
 /// A folder whose entries don't fit one answer comes back whole, page by

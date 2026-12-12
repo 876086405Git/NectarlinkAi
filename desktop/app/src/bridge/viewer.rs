@@ -97,11 +97,11 @@ impl qobject::Viewer {
         qobject::Viewer::refresh(self);
     }
 
-    pub fn pointer_moved(self: &Self, dx: f32, dy: f32) {
+    pub fn pointer_moved(&self, dx: f32, dy: f32) {
         crate::pc_viewer::pointer_moved(dx, dy);
     }
 
-    pub fn button(self: &Self, button: &QString, action: &QString, x: f32, y: f32) {
+    pub fn button(&self, button: &QString, action: &QString, x: f32, y: f32) {
         use nectarlink_core::{ButtonAction, MouseButton};
         let button = match String::from(button).as_str() {
             "right" => MouseButton::Right,
@@ -116,11 +116,11 @@ impl qobject::Viewer {
         crate::pc_viewer::button(button, action, x, y);
     }
 
-    pub fn scrolled(self: &Self, dx: f32, dy: f32, x: f32, y: f32) {
+    pub fn scrolled(&self, dx: f32, dy: f32, x: f32, y: f32) {
         crate::pc_viewer::scrolled(dx, dy, x, y);
     }
 
-    pub fn key(self: &Self, name: &QString, mods: &QString) {
+    pub fn key(&self, name: &QString, mods: &QString) {
         use nectarlink_core::KeyMod;
         let mut held = Vec::new();
         for part in String::from(mods).split(',') {
@@ -135,11 +135,11 @@ impl qobject::Viewer {
         crate::pc_viewer::key(&String::from(name), &held);
     }
 
-    pub fn text(self: &Self, text: &QString) {
+    pub fn text(&self, text: &QString) {
         crate::pc_viewer::text(&String::from(text));
     }
 
-    pub fn displays(self: &Self) -> QString {
+    pub fn displays(&self) -> QString {
         let screens: Vec<serde_json::Value> = crate::pc_viewer::displays()
             .into_iter()
             .map(|d| {
@@ -154,11 +154,11 @@ impl qobject::Viewer {
         QString::from(&serde_json::Value::Array(screens).to_string())
     }
 
-    pub fn ask_displays(self: &Self) {
+    pub fn ask_displays(&self) {
         crate::pc_viewer::ask_displays();
     }
 
-    pub fn show_display(self: &Self, id: i32) {
+    pub fn show_display(&self, id: i32) {
         crate::pc_viewer::show_display(if id < 0 { None } else { Some(id as u32) });
     }
 

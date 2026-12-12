@@ -78,12 +78,7 @@ pub async fn publish(code: ShortCode, uri: &PairingUri) -> Result<(), ShortCodeE
     // code is for two devices on different networks, where the relay and the
     // published DNS record are how they find each other anyway. On one
     // network the nearby flow already pairs without any of this.
-    let trimmed = PairingUri {
-        id: uri.id,
-        secret: uri.secret,
-        name: uri.name.clone(),
-        addrs: Vec::new(),
-    };
+    let trimmed = PairingUri { id: uri.id, secret: uri.secret, name: uri.name.clone(), addrs: Vec::new() };
     let payload = seal(&seed, trimmed.to_uri().as_bytes())?;
     let payload = encode_text(&payload);
     let packet = SignedPacket::from_txt_strings(&key, RECORD_NAME, [payload], RECORD_TTL)
@@ -126,21 +121,14 @@ pub async fn resolve(code: ShortCode) -> Result<PairingUri, ShortCodeError> {
     if !response.status().is_success() {
         return Err(ShortCodeError::Refused(response.status().as_u16()));
     }
-    let body = response
-        .bytes()
-        .await
-        .map_err(|e| ShortCodeError::Network(e.to_string()))?;
+    let body = response.bytes().await.map_err(|e| ShortCodeError::Network(e.to_string()))?;
     if body.is_empty() {
         return Err(ShortCodeError::NotFound);
     }
 
-    let packet = SignedPacket::from_relay_payload(&key.public(), &body)
-        .map_err(|_| ShortCodeError::Damaged)?;
-    let sealed = packet
-        .txt_records(RECORD_NAME)
-        .into_iter()
-        .next()
-        .ok_or(ShortCodeError::NotFound)?;
+    let packet =
+        SignedPacket::from_relay_payload(&key.public(), &body).map_err(|_| ShortCodeError::Damaged)?;
+    let sealed = packet.txt_records(RECORD_NAME).into_iter().next().ok_or(ShortCodeError::NotFound)?;
     let sealed = decode_text(&sealed).ok_or(ShortCodeError::Damaged)?;
     let plain = open(&seed, &sealed)?;
     let text = String::from_utf8(plain).map_err(|_| ShortCodeError::Damaged)?;
@@ -172,16 +160,10 @@ fn http_client() -> Result<reqwest::Client, ShortCodeError> {
 fn seal(seed: &[u8; 32], plain: &[u8]) -> Result<Vec<u8>, ShortCodeError> {
     let key = aead_key(seed)?;
     let mut nonce_bytes = [0u8; NONCE_LEN];
-    SystemRandom::new()
-        .fill(&mut nonce_bytes)
-        .map_err(|_| ShortCodeError::Damaged)?;
+    SystemRandom::new().fill(&mut nonce_bytes).map_err(|_| ShortCodeError::Damaged)?;
     let mut body = plain.to_vec();
-    key.seal_in_place_append_tag(
-        Nonce::assume_unique_for_key(nonce_bytes),
-        Aad::empty(),
-        &mut body,
-    )
-    .map_err(|_| ShortCodeError::Damaged)?;
+    key.seal_in_place_append_tag(Nonce::assume_unique_for_key(nonce_bytes), Aad::empty(), &mut body)
+        .map_err(|_| ShortCodeError::Damaged)?;
     let mut out = Vec::with_capacity(NONCE_LEN + body.len());
     out.extend_from_slice(&nonce_bytes);
     out.extend_from_slice(&body);
@@ -210,8 +192,7 @@ fn open(seed: &[u8; 32], sealed: &[u8]) -> Result<Vec<u8>, ShortCodeError> {
 fn aead_key(seed: &[u8; 32]) -> Result<LessSafeKey, ShortCodeError> {
     use hmac::{Hmac, KeyInit, Mac};
     use sha2::Sha256;
-    let mut mac =
-        <Hmac<Sha256> as KeyInit>::new_from_slice(seed).map_err(|_| ShortCodeError::Damaged)?;
+    let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(seed).map_err(|_| ShortCodeError::Damaged)?;
     mac.update(b"nectarlink-short-code-seal-v0");
     let derived = mac.finalize().into_bytes();
     let key = UnboundKey::new(&AES_256_GCM, &derived).map_err(|_| ShortCodeError::Damaged)?;
@@ -224,12 +205,7 @@ mod tests {
     use nectarlink_protocol::DeviceId;
 
     fn a_uri() -> PairingUri {
-        PairingUri {
-            id: DeviceId([7u8; 32]),
-            secret: [9u8; 16],
-            name: "desk".into(),
-            addrs: Vec::new(),
-        }
+        PairingUri { id: DeviceId([7u8; 32]), secret: [9u8; 16], name: "desk".into(), addrs: Vec::new() }
     }
 
     #[test]

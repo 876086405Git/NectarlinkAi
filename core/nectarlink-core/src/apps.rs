@@ -9,7 +9,11 @@ use nectarlink_protocol::{Envelope, ErrorCode, messages::types};
 
 use nectarlink_protocol::messages::apps as limits;
 
-use crate::{Error, Result, node::Shared, session::{REQUEST_TIMEOUT, Session}};
+use crate::{
+    Error, Result,
+    node::Shared,
+    session::{REQUEST_TIMEOUT, Session},
+};
 
 /// Offered by PCs that share their installed apps.
 pub const CAP_LIST: &str = "apps.list";
@@ -18,11 +22,7 @@ pub const CAP_OPEN: &str = "apps.open";
 
 /// Handles incoming `apps.*` messages on the control stream. Returns whether
 /// the message was one of ours.
-pub(crate) async fn handle(
-    shared: &Arc<Shared>,
-    session: &Arc<Session>,
-    env: &Envelope,
-) -> Result<bool> {
+pub(crate) async fn handle(shared: &Arc<Shared>, session: &Arc<Session>, env: &Envelope) -> Result<bool> {
     match env.t.as_str() {
         types::APPS_LIST => {
             if let Err((code, msg)) = check_served(shared, CAP_LIST) {
@@ -38,9 +38,8 @@ pub(crate) async fn handle(
                     let mut entries: Vec<AppEntry> =
                         raw.into_iter().filter_map(AppEntry::sanitized).collect();
                     entries.truncate(limits::MAX_ENTRIES);
-                    entries.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
-                    Envelope::new(types::APPS_ENTRIES, &AppsEntries { entries })
-                        .map(|e| e.reply_to(env.id))
+                    entries.sort_by_key(|a| a.name.to_lowercase());
+                    Envelope::new(types::APPS_ENTRIES, &AppsEntries { entries }).map(|e| e.reply_to(env.id))
                 }
                 Err(e) => Ok(Envelope::error(ErrorCode::Internal, e.to_string()).reply_to(env.id)),
             };
@@ -55,8 +54,7 @@ pub(crate) async fn handle(
             let req = match env.body::<AppsOpen>() {
                 Ok(r) if r.is_valid() => r,
                 _ => {
-                    let reply = Envelope::error(ErrorCode::BadMessage, "invalid apps.open")
-                        .reply_to(env.id);
+                    let reply = Envelope::error(ErrorCode::BadMessage, "invalid apps.open").reply_to(env.id);
                     session.send(reply).await?;
                     return Ok(true);
                 }
@@ -110,11 +108,7 @@ pub(crate) async fn list(shared: &Arc<Shared>, session: &Arc<Session>) -> Result
 }
 
 /// Starts an app on a connected PC (`apps.open`).
-pub(crate) async fn open(
-    shared: &Arc<Shared>,
-    session: &Arc<Session>,
-    target: String,
-) -> Result<bool> {
+pub(crate) async fn open(shared: &Arc<Shared>, session: &Arc<Session>, target: String) -> Result<bool> {
     if !peer_offers(shared, session, CAP_OPEN)? {
         return Err(Error::Unsupported);
     }

@@ -640,9 +640,9 @@ impl Flow {
                     })
                 } else {
                     Out::Input(MirrorInput::Key {
-                key: nectarlink_core::mirror_keys::BACK.into(),
-                mods: Vec::new(),
-            })
+                        key: nectarlink_core::mirror_keys::BACK.into(),
+                        mods: Vec::new(),
+                    })
                 };
                 let _ = out.send(back);
             }

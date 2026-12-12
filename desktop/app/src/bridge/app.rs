@@ -146,12 +146,12 @@ pub mod qobject {
         #[qproperty(QString, clipboard_history)]
         /// Latest 4 timeline entries for the Home page card, as JSON.
         #[qproperty(QString, timeline_preview)]
-        
-/// Bumped whenever the Home card's summary (unread messages, missed calls,
+
+        /// Bumped whenever the Home card's summary (unread messages, missed calls,
         /// latest photo) changes for the watched phone.
         /// Bumped when the listing for one of another PC's folders arrives.
         #[qproperty(i32, pc_files_revision)]
-    #[qproperty(i32, pc_apps_revision)]
+        #[qproperty(i32, pc_apps_revision)]
         #[qproperty(i32, home_summary_revision)]
         /// What the rail's badges show: texts not read here and missed calls
         /// not looked at (for the phone shown), plus active notifications across
@@ -755,8 +755,6 @@ pub mod qobject {
         fn media_flyout_hover_left(self: Pin<&mut AppController>);
     }
 
-
-
     impl cxx_qt::Threading for AppController {}
     impl cxx_qt::Initialize for AppController {}
 }
@@ -875,25 +873,27 @@ pub struct AppControllerRust {
     media_flyout_from_media_tray: bool,
 }
 
-/// What another PC answered for one folder: its entries, or why it failed.
-/// Keyed by device and path so going back to a folder shows it at once.
-static PC_FILES: OnceLock<
-    Mutex<std::collections::HashMap<(nectarlink_core::DeviceId, String), (Vec<serde_json::Value>, String)>>,
-> = OnceLock::new();
+/// One folder's answer: its entries, and why it failed (empty when it did not).
+type PcFilesEntry = (Vec<serde_json::Value>, String);
+
+/// What another PC answered for one folder, keyed by device and path so going
+/// back to a folder shows it at once.
+type PcFiles = Mutex<std::collections::HashMap<(nectarlink_core::DeviceId, String), PcFilesEntry>>;
+
+static PC_FILES: OnceLock<PcFiles> = OnceLock::new();
 
 /// The map above, made on first use.
-fn pc_files_store() -> &'static Mutex<
-    std::collections::HashMap<(nectarlink_core::DeviceId, String), (Vec<serde_json::Value>, String)>,
-> {
+fn pc_files_store() -> &'static PcFiles {
     PC_FILES.get_or_init(|| Mutex::new(std::collections::HashMap::new()))
 }
 
 /// What each PC answered with, and why it failed, by device.
-static PC_APPS: OnceLock<Mutex<std::collections::HashMap<nectarlink_core::DeviceId, (serde_json::Value, String)>>> =
-    OnceLock::new();
+type PcAppsEntry = (serde_json::Value, String);
+type PcApps = Mutex<std::collections::HashMap<nectarlink_core::DeviceId, PcAppsEntry>>;
 
-fn pc_apps_store()
--> &'static Mutex<std::collections::HashMap<nectarlink_core::DeviceId, (serde_json::Value, String)>> {
+static PC_APPS: OnceLock<PcApps> = OnceLock::new();
+
+fn pc_apps_store() -> &'static PcApps {
     PC_APPS.get_or_init(|| Mutex::new(std::collections::HashMap::new()))
 }
 
@@ -913,10 +913,8 @@ async fn download_one(peer: nectarlink_core::DeviceId, path: &str) -> Result<std
     use tokio::io::AsyncWriteExt;
 
     let node = crate::core_host::node().ok_or_else(|| "offline".to_owned())?;
-    let (meta, mut stream) = node
-        .storage_read_stream(peer, path, 0, None)
-        .await
-        .map_err(|e| e.to_string())?;
+    let (meta, mut stream) =
+        node.storage_read_stream(peer, path, 0, None).await.map_err(|e| e.to_string())?;
 
     let name = path.rsplit('/').next().unwrap_or("file");
     let dir = crate::core_host::downloads_dir();
@@ -924,10 +922,8 @@ async fn download_one(peer: nectarlink_core::DeviceId, path: &str) -> Result<std
     let target = free_name(&dir, name);
     // Beside the name it will have, so a cut-short transfer leaves nothing
     // that looks like a whole file.
-    let staging = target.with_extension(format!(
-        "{}.part",
-        target.extension().and_then(|e| e.to_str()).unwrap_or("")
-    ));
+    let staging =
+        target.with_extension(format!("{}.part", target.extension().and_then(|e| e.to_str()).unwrap_or("")));
     let mut file = tokio::fs::File::create(&staging).await.map_err(|e| e.to_string())?;
     let mut written = 0u64;
     let mut buf = vec![0u8; 64 * 1024];
@@ -959,16 +955,11 @@ async fn upload_one(
     folder: &str,
     local: &std::path::Path,
 ) -> Result<(), String> {
-    let name = local
-        .file_name()
-        .and_then(|n| n.to_str())
-        .ok_or_else(|| "that file has no name".to_owned())?;
+    let name =
+        local.file_name().and_then(|n| n.to_str()).ok_or_else(|| "that file has no name".to_owned())?;
     let path = if folder.is_empty() { name.to_owned() } else { format!("{folder}/{name}") };
     let node = crate::core_host::node().ok_or_else(|| "offline".to_owned())?;
-    node.storage_write(peer, path, local)
-        .await
-        .map(|_| ())
-        .map_err(|e| e.to_string())
+    node.storage_write(peer, path, local).await.map(|_| ()).map_err(|e| e.to_string())
 }
 
 /// `dir/name`, or `dir/name (2)` and so on when that name is taken.

@@ -34,10 +34,9 @@ impl std::fmt::Display for ClientError {
                 f,
                 "Weavela isn't running on this PC, or AI agent access is off (Settings > AI agents)."
             ),
-            ClientError::UnknownAgent(a) => write!(
-                f,
-                "There's no agent named {a:?} in Weavela. Add it in Weavela: Settings > AI agents."
-            ),
+            ClientError::UnknownAgent(a) => {
+                write!(f, "There's no agent named {a:?} in Weavela. Add it in Weavela: Settings > AI agents.")
+            }
             ClientError::Io(e) => write!(f, "Couldn't reach Weavela: {e}"),
         }
     }

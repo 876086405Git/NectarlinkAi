@@ -1032,10 +1032,7 @@ mod imp {
         let body = if no_all_files_access {
             tr!("Storage", "On the phone, allow All files access for Weavela.")
         } else {
-            tr!(
-                "Storage",
-                "On the phone, turn on Browse this phone's storage in File Explorer in Weavela."
-            )
+            tr!("Storage", "On the phone, turn on Browse this phone's storage in File Explorer in Weavela.")
         };
         crate::win::toast::show(crate::win::toast::Toast {
             device: crate::transfers::TOAST_GROUP.into(),
@@ -2418,8 +2415,14 @@ mod imp {
             );
             assert_eq!(info_file.FileIdentityLength, id_file.len() as u32);
 
-            let dir_entry =
-                StorageEntry { name: "Camera".into(), size: 999, modified: 1_700_000_000_000, is_dir: true, total: None, free: None };
+            let dir_entry = StorageEntry {
+                name: "Camera".into(),
+                size: 999,
+                modified: 1_700_000_000_000,
+                is_dir: true,
+                total: None,
+                free: None,
+            };
             let wide_dir = to_wide_null(&dir_entry.name);
             let id_dir = b"DCIM/Camera";
             let info_dir = build_placeholder_create_info(&dir_entry, &wide_dir, id_dir);

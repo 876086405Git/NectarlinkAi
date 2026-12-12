@@ -28,8 +28,6 @@ pub mod messages;
 #[allow(unsafe_code)]
 pub mod mirror;
 #[allow(unsafe_code)]
-pub mod viewer;
-#[allow(unsafe_code)]
 pub mod mirror_drag;
 #[allow(unsafe_code)]
 pub mod native;
@@ -61,6 +59,8 @@ pub mod setup;
 pub mod timeline;
 #[allow(unsafe_code)]
 pub mod transfers;
+#[allow(unsafe_code)]
+pub mod viewer;
 #[allow(unsafe_code)]
 pub mod webcam;
 

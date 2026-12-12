@@ -36,11 +36,6 @@ impl PcStorage {
         Self { roots: fixed_drives() }
     }
 
-    /// The drives a viewer may browse, as `(name, path)`.
-    pub fn roots(&self) -> &[(String, PathBuf)] {
-        &self.roots
-    }
-
     /// Creates a [`PcStorage`] with custom named root directories (used by unit tests).
     #[cfg(test)]
     pub fn with_roots(roots: Vec<(String, PathBuf)>) -> Self {
@@ -179,8 +174,8 @@ impl PcStorage {
 #[cfg(windows)]
 #[allow(unsafe_code)]
 fn fixed_drives() -> Vec<(String, PathBuf)> {
-    use windows::core::PCWSTR;
     use windows::Win32::Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives};
+    use windows::core::PCWSTR;
 
     /// `DRIVE_FIXED` from winbase.h: a fixed disk, not removable or networked.
     const DRIVE_FIXED: u32 = 3;
@@ -220,8 +215,8 @@ fn fixed_drives() -> Vec<(String, PathBuf)> {
 #[cfg(windows)]
 #[allow(unsafe_code)]
 fn drive_space(path: &Path) -> (Option<u64>, Option<u64>) {
-    use windows::core::PCWSTR;
     use windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+    use windows::core::PCWSTR;
 
     let Some(text) = path.to_str() else { return (None, None) };
     let wide: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();

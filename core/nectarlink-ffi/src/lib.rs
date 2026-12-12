@@ -1511,20 +1511,16 @@ impl From<core::MirrorInput> for MirrorInputEvent {
                 pointer,
             },
             core::MirrorInput::Scroll { x, y, dx, dy } => MirrorInputEvent::Scroll { x, y, dx, dy },
-            core::MirrorInput::Key { key, mods } => MirrorInputEvent::Key {
-                key,
-                mods: mods.into_iter().map(KeyMod::from).collect(),
-            },
+            core::MirrorInput::Key { key, mods } => {
+                MirrorInputEvent::Key { key, mods: mods.into_iter().map(KeyMod::from).collect() }
+            }
             core::MirrorInput::Text { text } => MirrorInputEvent::Text { text },
             core::MirrorInput::Gamepad { buttons, lx, ly, rx, ry, lt, rt } => {
                 MirrorInputEvent::Gamepad { buttons, lx, ly, rx, ry, lt, rt }
             }
-            core::MirrorInput::Button { button, action, x, y } => MirrorInputEvent::Button {
-                button: button.into(),
-                action: action.into(),
-                x,
-                y,
-            },
+            core::MirrorInput::Button { button, action, x, y } => {
+                MirrorInputEvent::Button { button: button.into(), action: action.into(), x, y }
+            }
             core::MirrorInput::Move { dx, dy } => MirrorInputEvent::Move { dx, dy },
         }
     }
@@ -1544,20 +1540,16 @@ impl From<MirrorInputEvent> for core::MirrorInput {
                 pointer,
             },
             MirrorInputEvent::Scroll { x, y, dx, dy } => core::MirrorInput::Scroll { x, y, dx, dy },
-            MirrorInputEvent::Key { key, mods } => core::MirrorInput::Key {
-                key,
-                mods: mods.into_iter().map(core::KeyMod::from).collect(),
-            },
+            MirrorInputEvent::Key { key, mods } => {
+                core::MirrorInput::Key { key, mods: mods.into_iter().map(core::KeyMod::from).collect() }
+            }
             MirrorInputEvent::Text { text } => core::MirrorInput::Text { text },
             MirrorInputEvent::Gamepad { buttons, lx, ly, rx, ry, lt, rt } => {
                 core::MirrorInput::Gamepad { buttons, lx, ly, rx, ry, lt, rt }
             }
-            MirrorInputEvent::Button { button, action, x, y } => core::MirrorInput::Button {
-                button: button.into(),
-                action: action.into(),
-                x,
-                y,
-            },
+            MirrorInputEvent::Button { button, action, x, y } => {
+                core::MirrorInput::Button { button: button.into(), action: action.into(), x, y }
+            }
             MirrorInputEvent::Move { dx, dy } => core::MirrorInput::Move { dx, dy },
         }
     }
@@ -2514,9 +2506,7 @@ impl From<core::Error> for WeavelaError {
             core::Error::Protocol(reason) | core::Error::Internal(reason) => {
                 WeavelaError::Internal { reason }
             }
-            core::Error::PcUnlockRefused(reason) => {
-                WeavelaError::PcUnlockRefused { reason: reason.into() }
-            }
+            core::Error::PcUnlockRefused(reason) => WeavelaError::PcUnlockRefused { reason: reason.into() },
         }
     }
 }
@@ -3004,9 +2994,7 @@ fn file_to_send(file: FileToSend) -> Result<core::OutgoingFile> {
         }
         #[cfg(not(unix))]
         FileToSend::Fd { .. } => {
-            return Err(WeavelaError::Internal {
-                reason: "file descriptors exist only on Android".into(),
-            });
+            return Err(WeavelaError::Internal { reason: "file descriptors exist only on Android".into() });
         }
     })
 }
@@ -4574,9 +4562,8 @@ impl WeavelaNode {
         let mut events = node.events();
         let node_for_events = node.clone();
         // The thread runs on its own and ends when `delivery` goes.
-        let (delivery, _thread) = spawn_event_delivery(listener).map_err(|e| WeavelaError::Internal {
-            reason: format!("can't start the event thread: {e}"),
-        })?;
+        let (delivery, _thread) = spawn_event_delivery(listener)
+            .map_err(|e| WeavelaError::Internal { reason: format!("can't start the event thread: {e}") })?;
         runtime.spawn(async move {
             // What the app was given, so after a lag it gets only what it missed.
             let mut given = core::Resync::new();
@@ -4659,8 +4646,7 @@ impl WeavelaNode {
     /// Pairs with the device offering `code`, looked up through the public
     /// pkarr relay.
     pub async fn pairing_join_short(&self, code: String) -> Result<()> {
-        let parsed = core::ShortCode::parse(&code)
-            .map_err(|_| WeavelaError::InvalidPairingLink)?;
+        let parsed = core::ShortCode::parse(&code).map_err(|_| WeavelaError::InvalidPairingLink)?;
         let node = self.node.clone();
         self.run(async move { Ok(node.pairing_join_short(parsed).await?) }).await
     }
@@ -6245,12 +6231,13 @@ impl WeavelaNode {
         let peer_id = parse_id(&relay_peer)?;
         let mac_bytes = core::parse_mac(&mac)
             .ok_or_else(|| WeavelaError::Internal { reason: "invalid MAC address".into() })?;
-        let bcast = match broadcast.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-            Some(s) => Some(s.parse::<std::net::Ipv4Addr>().map_err(|_| WeavelaError::Internal {
-                reason: "invalid broadcast IPv4 address".into(),
-            })?),
-            None => None,
-        };
+        let bcast =
+            match broadcast.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+                Some(s) => Some(s.parse::<std::net::Ipv4Addr>().map_err(|_| WeavelaError::Internal {
+                    reason: "invalid broadcast IPv4 address".into(),
+                })?),
+                None => None,
+            };
         let node = self.node.clone();
         self.block_on_rt(async move { Ok(node.wake_via_relay(&peer_id, mac_bytes, bcast).await?) })
     }

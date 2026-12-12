@@ -98,7 +98,6 @@ pub fn live_mirrors(
         .collect()
 }
 
-
 /// Everything live right now. `update_busy` comes from the controller, which
 /// tracks the update's download and install.
 pub fn gather(update_busy: bool) -> Vec<Live> {

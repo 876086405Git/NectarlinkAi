@@ -6,11 +6,7 @@
 use clap::{Parser, Subcommand};
 
 #[derive(Parser, Debug)]
-#[command(
-    name = "nectarlink-agent",
-    version,
-    about = "Lets AI agents use Weavela, through the running app"
-)]
+#[command(name = "nectarlink-agent", version, about = "Lets AI agents use Weavela, through the running app")]
 struct Cli {
     #[command(subcommand)]
     command: Command,

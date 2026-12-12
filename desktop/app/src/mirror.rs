@@ -1313,10 +1313,16 @@ pub fn set_remote_keyboard(device: Option<DeviceId>) {
         return;
     }
     if let Some(old) = prev {
-        input(Window::screen(old), nectarlink_core::MirrorInput::Key { key: "keyboard_off".into(), mods: Vec::new() });
+        input(
+            Window::screen(old),
+            nectarlink_core::MirrorInput::Key { key: "keyboard_off".into(), mods: Vec::new() },
+        );
     }
     if let Some(new) = device {
-        input(Window::screen(new), nectarlink_core::MirrorInput::Key { key: "keyboard_on".into(), mods: Vec::new() });
+        input(
+            Window::screen(new),
+            nectarlink_core::MirrorInput::Key { key: "keyboard_on".into(), mods: Vec::new() },
+        );
     }
     core_host::host().hub.changed(Changes::MIRROR);
 }
@@ -1538,10 +1544,9 @@ fn request(window: Window, mut options: MirrorStart) {
                     "%1 is away from this PC. Bring it closer to mirror its screen.",
                     phone_name(window.device)
                 ),
-                Error::Unsupported if app => tr!(
-                    "Mirror",
-                    "Set up Wireless debugging in Weavela on the phone to open its apps here."
-                ),
+                Error::Unsupported if app => {
+                    tr!("Mirror", "Set up Wireless debugging in Weavela on the phone to open its apps here.")
+                }
                 Error::Unsupported => {
                     tr!(
                         "Mirror",
@@ -1652,7 +1657,10 @@ mod quality_tests {
         );
         // Whatever the quality, a relay gets the relay ask, not the LAN one.
         assert_eq!(
-            (screen_options(Quality::Adaptive(2), true).max_size, screen_options(Quality::Adaptive(2), true).bitrate),
+            (
+                screen_options(Quality::Adaptive(2), true).max_size,
+                screen_options(Quality::Adaptive(2), true).bitrate
+            ),
             (RELAY_MAX_SIZE, RELAY_MAX_BITRATE)
         );
     }
@@ -1671,7 +1679,13 @@ mod quality_tests {
     /// there is what made a remote session stutter.
     #[test]
     fn every_quality_asks_a_relay_for_the_relay_options() {
-        for quality in [Quality::Sharper, Quality::Smoother, Quality::Balanced, Quality::Adaptive(0), Quality::Adaptive(2)] {
+        for quality in [
+            Quality::Sharper,
+            Quality::Smoother,
+            Quality::Balanced,
+            Quality::Adaptive(0),
+            Quality::Adaptive(2),
+        ] {
             let relayed = screen_options(quality, true);
             assert_eq!((relayed.max_size, relayed.bitrate), (RELAY_MAX_SIZE, RELAY_MAX_BITRATE));
             assert!(relayed.bitrate < OPTIONS.bitrate, "less than the LAN asks for");
@@ -2244,10 +2258,7 @@ pub fn request_control(key: &str) {
     if window.session == MIRROR_SCREEN && phone_input_blocked(&window.device) {
         return;
     }
-    set_notice(
-        window,
-        tr!("Mirror", "On your phone, tap Allow / turn on Control from your PC in Weavela"),
-    );
+    set_notice(window, tr!("Mirror", "On your phone, tap Allow / turn on Control from your PC in Weavela"));
     input(
         window,
         nectarlink_core::MirrorInput::Touch {

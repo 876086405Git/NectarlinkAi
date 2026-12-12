@@ -125,9 +125,7 @@ fn is_private(path: &Path) -> bool {
     }
     // This app's own data folder holds its keys and tokens, under either the
     // current name or the one it was renamed from, so an agent can't read it.
-    if names
-        .iter()
-        .any(|n| matches!(n.as_str(), "weavela" | ".weavela" | "nectarlink" | ".nectarlink"))
+    if names.iter().any(|n| matches!(n.as_str(), "weavela" | ".weavela" | "nectarlink" | ".nectarlink"))
         && names
             .iter()
             .any(|n| matches!(n.as_str(), "appdata" | ".local" | ".config" | "application support"))

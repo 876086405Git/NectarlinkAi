@@ -16,9 +16,7 @@ mod imp {
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicBool, Ordering};
 
-    use nectarlink_core::{
-        ButtonAction, DeviceId, KeyMod, MirrorInput, MirrorStart, MouseButton,
-    };
+    use nectarlink_core::{ButtonAction, DeviceId, KeyMod, MirrorInput, MirrorStart, MouseButton};
 
     /// The pointer moves a viewer sends at most this often, in milliseconds:
     /// a mouse reports at up to 1000 Hz, and each report would be a message.
@@ -121,11 +119,8 @@ mod imp {
             .as_ref()
             .filter(|v| v.device == device)
             .and_then(|v| v.display);
-        let options = MirrorStart {
-            audio: false,
-            display,
-            ..crate::mirror::viewer_options(quality, relayed)
-        };
+        let options =
+            MirrorStart { audio: false, display, ..crate::mirror::viewer_options(quality, relayed) };
         crate::core_host::spawn(async move {
             let Some(node) = crate::core_host::node() else { return };
             if let Err(e) = node.mirror_start(device, options).await {
@@ -173,12 +168,7 @@ mod imp {
             (viewing.middle, MouseButton::Middle),
         ] {
             if held {
-                send(device, MirrorInput::Button {
-                    button,
-                    action: ButtonAction::Up,
-                    x: 0.5,
-                    y: 0.5,
-                });
+                send(device, MirrorInput::Button { button, action: ButtonAction::Up, x: 0.5, y: 0.5 });
             }
         }
         crate::core_host::spawn(async move {
@@ -212,10 +202,8 @@ mod imp {
             viewing.rest_y += dy * POINTER_SPEED / 100.0;
             return;
         }
-        let (dx, dy) = (
-            viewing.rest_x + dx * POINTER_SPEED / 100.0,
-            viewing.rest_y + dy * POINTER_SPEED / 100.0,
-        );
+        let (dx, dy) =
+            (viewing.rest_x + dx * POINTER_SPEED / 100.0, viewing.rest_y + dy * POINTER_SPEED / 100.0);
         let (ix, iy) = (dx.round(), dy.round());
         viewing.rest_x = dx - ix;
         viewing.rest_y = dy - iy;

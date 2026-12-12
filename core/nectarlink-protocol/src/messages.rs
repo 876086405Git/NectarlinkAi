@@ -2323,9 +2323,7 @@ impl MirrorInput {
             // A phone sends one of `mirror_keys`; a PC controlling another PC
             // names any key its own keyboard has, so the name is only checked
             // for being a name at all.
-            MirrorInput::Key { key, mods } => {
-                !key.is_empty() && key.len() <= 32 && mods.len() <= 4
-            }
+            MirrorInput::Key { key, mods } => !key.is_empty() && key.len() <= 32 && mods.len() <= 4,
             MirrorInput::Text { text } => !text.is_empty() && text.len() <= mirror::MAX_TEXT_BYTES,
             MirrorInput::Gamepad { .. } => true,
             // On screen, like a touch, so a click lands where the viewer saw it.
@@ -7685,22 +7683,12 @@ name"
         assert!(!MirrorInput::Key { key: String::new(), mods: Vec::new() }.is_valid());
         // A PC controlling another PC: a click lands where it was aimed.
         assert!(
-            MirrorInput::Button {
-                button: MouseButton::Right,
-                action: ButtonAction::Down,
-                x: 0.25,
-                y: 0.75,
-            }
-            .is_valid()
+            MirrorInput::Button { button: MouseButton::Right, action: ButtonAction::Down, x: 0.25, y: 0.75 }
+                .is_valid()
         );
         assert!(
-            !MirrorInput::Button {
-                button: MouseButton::Left,
-                action: ButtonAction::Up,
-                x: 1.5,
-                y: 0.5,
-            }
-            .is_valid()
+            !MirrorInput::Button { button: MouseButton::Left, action: ButtonAction::Up, x: 1.5, y: 0.5 }
+                .is_valid()
         );
         assert!(MirrorInput::Move { dx: 3.0, dy: -2.0 }.is_valid());
         assert!(!MirrorInput::Move { dx: f32::NAN, dy: 0.0 }.is_valid());
@@ -8652,10 +8640,16 @@ name"
         };
         assert!(entry.is_valid());
         assert!(!format!("{entry:?}").contains("photo.jpg"));
-        let dir_entry =
-            StorageEntry { name: "DCIM".into(), size: 999, modified: -5, is_dir: true, total: None, free: None }
-                .sanitized()
-                .unwrap();
+        let dir_entry = StorageEntry {
+            name: "DCIM".into(),
+            size: 999,
+            modified: -5,
+            is_dir: true,
+            total: None,
+            free: None,
+        }
+        .sanitized()
+        .unwrap();
         assert_eq!(dir_entry.size, 0);
         assert_eq!(dir_entry.modified, 0);
 

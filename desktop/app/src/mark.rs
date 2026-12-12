@@ -2,55 +2,20 @@
 //! The Weavela mark, the Woven Link (`assets/brand/icon-master.png`): a phone and a
 //! monitor, the two things this app joins, linked by a woven infinity loop,
 //! on a deep navy tile. Every shape carries a turquoise-to-amber gradient, the
-//! same one top to bottom, so the three read as one woven thing. Drawn in code
-//! at any pixel size: the tray, window and toast icons at runtime, and the
-//! executable's icon at build time (`build.rs` includes this file), so every
-//! size is sharp without bitmap assets. At 32 px and below the strokes are
-//! heavier and the tile fills more of the square, as in the hand-tuned small
-//! sizes.
+//! same one top to bottom, so the three read as one woven thing.
 //!
-//! The one-colour glyph (tray, menu bar, symbolic icon, the app's own mark)
-//! keeps just the woven loop, heavier, so a panel that recolours it still
-//! shows the same shape ([`KNOCKOUT_FROM`]).
-
-/// The tile: deep navy, from the mark's own artwork.
-const TILE: [f32; 3] = rgb(0x01, 0x19, 0x55);
-/// The gradient's top: turquoise.
-const GRAD_TOP: [f32; 3] = rgb(0x14, 0xF6, 0xEB);
-/// The gradient's middle: pale green, where the two blend.
-const GRAD_MID: [f32; 3] = rgb(0xB0, 0xE1, 0xAA);
-/// The gradient's bottom: amber.
-const GRAD_BOTTOM: [f32; 3] = rgb(0xF9, 0xAC, 0x44);
-
-/// The phone: a filled rounded rectangle, left of centre.
-const PHONE_LEFT: f32 = 15.0;
-const PHONE_RIGHT: f32 = 36.0;
-const PHONE_TOP: f32 = 31.0;
-const PHONE_BOTTOM: f32 = 68.5;
-const PHONE_CORNER: f32 = 4.2;
-
-/// The monitor: a hollow rounded frame with a stand, right of centre.
-const SCREEN_LEFT: f32 = 50.0;
-const SCREEN_RIGHT: f32 = 85.0;
-const SCREEN_TOP: f32 = 32.0;
-const SCREEN_BOTTOM: f32 = 62.0;
-const SCREEN_CORNER: f32 = 3.0;
-/// The stand: a stem and a foot.
-const STAND_TOP: f32 = 62.0;
-const STAND_BOTTOM: f32 = 70.0;
-const STAND_HALF: f32 = 2.2;
-const FOOT_LEFT: f32 = 58.0;
-const FOOT_RIGHT: f32 = 76.0;
-const FOOT_BOTTOM: f32 = 72.5;
-/// How thick the monitor frame and the stand are drawn.
-const FRAME: f32 = 2.4;
+//! The artwork itself is the designed PNG set in `assets/brand`, at ten sizes;
+//! [`render`] hands back the nearest one, scaled when the size asked for is
+//! between them. Drawing it in code was tried and dropped: the pixels here are
+//! the designer's, not an approximation of them. The one-colour glyph (tray,
+//! menu bar, symbolic icon, the app's own mark) keeps just the woven loop, and
+//! is drawn in code at any size, heavier below [`KNOCKOUT_FROM`] device pixels
+//! so it survives a 16 px tray.
 
 /// The woven loop: two rings that touch in the middle, an infinity sign,
 /// sitting between the phone and the monitor.
 const LOOP_CX: f32 = 44.0;
 const LOOP_CY: f32 = 50.0;
-/// Each ring's radius; the two centres are one radius either side of
-/// [`LOOP_CX`], so they touch exactly in the middle.
 /// Each ring's radius. The two overlap rather than just touching, so the mark
 /// reads as one woven thing at small sizes instead of two dots.
 const RING_R: f32 = 7.5;
@@ -72,48 +37,6 @@ pub const KNOCKOUT_FROM: usize = 32;
 /// Supersampling grid per pixel (SS×SS samples) for smooth edges.
 const SS: usize = 4;
 
-const fn rgb(r: u8, g: u8, b: u8) -> [f32; 3] {
-    [r as f32, g as f32, b as f32]
-}
-
-/// Sizes in the design grid: the small sizes are drawn bolder.
-struct Geometry {
-    inset: f32,
-    corner: f32,
-    /// Extra thickness for the frame, stand and loop at small sizes.
-    bold: f32,
-}
-
-impl Geometry {
-    fn for_size(size: usize) -> Self {
-        if size <= 32 {
-            // Bolder, so the frame and the loop survive 16 px.
-            Geometry { inset: 2.0, corner: 20.0, bold: 1.5 }
-        } else {
-            Geometry { inset: 4.0, corner: 22.0, bold: 0.0 }
-        }
-    }
-}
-
-/// The gradient at a point: turquoise at the top, amber at the bottom, with
-/// the pale green of the artwork in between.
-fn gradient(y: f32) -> [f32; 3] {
-    // The gradient runs from the top of the phone to its bottom.
-    let t = ((y - PHONE_TOP) / (PHONE_BOTTOM - PHONE_TOP)).clamp(0.0, 1.0);
-    if t < 0.5 { mix(GRAD_TOP, GRAD_MID, t * 2.0) } else { mix(GRAD_MID, GRAD_BOTTOM, (t - 0.5) * 2.0) }
-}
-
-/// How far (x, y) is outside the rounded rectangle from `l`..`r`, `t`..`b`
-/// with corner radius `c` (negative inside).
-fn rounded_rect_distance(x: f32, y: f32, l: f32, r: f32, t: f32, b: f32, c: f32) -> f32 {
-    let (cx, cy) = ((l + r) / 2.0, (t + b) / 2.0);
-    let (hx, hy) = ((r - l) / 2.0 - c, (b - t) / 2.0 - c);
-    let qx = (x - cx).abs() - hx;
-    let qy = (y - cy).abs() - hy;
-    let outside = (qx.max(0.0).powi(2) + qy.max(0.0).powi(2)).sqrt();
-    outside + qx.max(qy).min(0.0) - c
-}
-
 /// The artwork, at every size the app asks for. Each size is its own PNG so
 /// the small ones stay sharp; `cargo xtask icons` does not touch these.
 mod art {
@@ -131,8 +54,16 @@ mod art {
     /// The artwork nearest `size`, and that artwork's own side.
     pub fn nearest(size: usize) -> (&'static [u8], usize) {
         const ALL: [(usize, &[u8]); 10] = [
-            (16, S16), (20, S20), (24, S24), (32, S32), (40, S40),
-            (48, S48), (64, S64), (128, S128), (256, S256), (512, S512),
+            (16, S16),
+            (20, S20),
+            (24, S24),
+            (32, S32),
+            (40, S40),
+            (48, S48),
+            (64, S64),
+            (128, S128),
+            (256, S256),
+            (512, S512),
         ];
         let mut best = ALL[0];
         let mut best_gap = usize::MAX;
@@ -199,7 +130,13 @@ fn decode_png(png: &[u8], side: usize) -> Vec<u8> {
                     let pa = (p - a as i16).abs();
                     let pb = (p - b as i16).abs();
                     let pc = (p - c as i16).abs();
-                    let pred = if pa <= pb && pa <= pc { a } else if pb <= pc { b } else { c };
+                    let pred = if pa <= pb && pa <= pc {
+                        a
+                    } else if pb <= pc {
+                        b
+                    } else {
+                        c
+                    };
                     x.wrapping_add(pred)
                 }
                 _ => x,
@@ -238,89 +175,6 @@ fn scale_rgba(src: &[u8], from: usize, to: usize) -> Vec<u8> {
         }
     }
     out
-}
-
-/// Renders the mark as straight-alpha RGBA, row by row, `size`×`size`.
-pub fn render_old(size: usize) -> Vec<u8> {
-    let g = Geometry::for_size(size);
-    let unit = 100.0 / size as f32;
-    // The rim is at least about a pixel wide, so the tile keeps an edge on dark taskbars.
-    let rim = (1.5f32).max(unit * 0.6);
-    let frame = FRAME + g.bold * 0.5;
-    let stroke = LOOP_STROKE + g.bold;
-
-    let mut out = vec![0u8; size * size * 4];
-    for py in 0..size {
-        for px in 0..size {
-            let mut color = [0f32; 3];
-            let mut covered = 0usize;
-            for sy in 0..SS {
-                for sx in 0..SS {
-                    let x = (px as f32 + (sx as f32 + 0.5) / SS as f32) * unit;
-                    let y = (py as f32 + (sy as f32 + 0.5) / SS as f32) * unit;
-                    let edge = rounded_square_distance(x, y, g.inset, g.corner);
-                    if edge > 0.0 {
-                        continue;
-                    }
-                    covered += 1;
-
-                    let ink = gradient(y);
-                    let paint = if -edge <= rim {
-                        // The tile's edge, a touch lighter so it reads on dark taskbars.
-                        mix(TILE, GRAD_TOP, 0.18)
-                    } else if rounded_rect_distance(x, y, PHONE_LEFT, PHONE_RIGHT, PHONE_TOP, PHONE_BOTTOM, PHONE_CORNER) <= 0.0 {
-                        // The phone, filled.
-                        ink
-                    } else if monitor_frame(x, y, frame) {
-                        // The monitor: a hollow frame, its stand and its foot.
-                        ink
-                    } else if loop_band(x, y, stroke) {
-                        // The woven loop, laid over both devices.
-                        ink
-                    } else {
-                        TILE
-                    };
-                    for c in 0..3 {
-                        color[c] += paint[c];
-                    }
-                }
-            }
-            if covered == 0 {
-                continue;
-            }
-            let i = (py * size + px) * 4;
-            for c in 0..3 {
-                out[i + c] = (color[c] / covered as f32).round() as u8;
-            }
-            out[i + 3] = ((covered as f32 / (SS * SS) as f32) * 255.0).round() as u8;
-        }
-    }
-    out
-}
-
-/// Whether (x, y) is on the monitor: its hollow frame, its stand or its foot.
-fn monitor_frame(x: f32, y: f32, frame: f32) -> bool {
-    let outer = rounded_rect_distance(x, y, SCREEN_LEFT, SCREEN_RIGHT, SCREEN_TOP, SCREEN_BOTTOM, SCREEN_CORNER);
-    let inner = rounded_rect_distance(
-        x,
-        y,
-        SCREEN_LEFT + frame,
-        SCREEN_RIGHT - frame,
-        SCREEN_TOP + frame,
-        SCREEN_BOTTOM - frame,
-        (SCREEN_CORNER - frame).max(0.5),
-    );
-    // The frame: inside the outer edge, outside the inner one.
-    if outer <= 0.0 && inner > 0.0 {
-        return true;
-    }
-    // The stem.
-    let cx = (SCREEN_LEFT + SCREEN_RIGHT) / 2.0;
-    if y >= STAND_TOP && y <= STAND_BOTTOM && (x - cx).abs() <= STAND_HALF + frame * 0.5 {
-        return true;
-    }
-    // The foot.
-    rounded_rect_distance(x, y, FOOT_LEFT, FOOT_RIGHT, STAND_BOTTOM - frame, FOOT_BOTTOM, frame) <= 0.0
 }
 
 /// Whether (x, y) is on the woven loop: two rings that touch in the middle,
@@ -378,7 +232,8 @@ pub fn render_glyph(size: usize, color: [u8; 3]) -> Vec<u8> {
                     let x = (px as f32 + (sx as f32 + 0.5) / SS as f32) * unit;
                     let y = (py as f32 + (sy as f32 + 0.5) / SS as f32) * unit;
                     // Back into the design grid, scaled up to fill the square.
-                    let (gx, gy) = (LOOP_CX + (x - 50.0) / GLYPH_SCALE, LOOP_CY + (y - LOOP_CY) / GLYPH_SCALE);
+                    let (gx, gy) =
+                        (LOOP_CX + (x - 50.0) / GLYPH_SCALE, LOOP_CY + (y - LOOP_CY) / GLYPH_SCALE);
                     if loop_band(gx, gy, g.stroke) {
                         inside += 1;
                     }
@@ -422,9 +277,10 @@ pub fn glyph_outlines(large: bool) -> Vec<Vec<(f32, f32)>> {
         }
         // Even indexes are outer edges, odd ones the holes inside them.
         let want_positive = i % 2 == 0;
-        if want_positive && signed_area(outline) < 0.0 {
-            outline.reverse();
-        } else if !want_positive && signed_area(outline) > 0.0 {
+        // Outer edges wind clockwise (positive area), holes the other way, so
+        // a nonzero fill leaves the band between them.
+        let is_positive = signed_area(outline) > 0.0;
+        if want_positive != is_positive {
             outline.reverse();
         }
     }
@@ -452,15 +308,6 @@ fn loop_outline(cx: f32, cy: f32, ring_r: f32, half: f32) -> Vec<Vec<(f32, f32)>
         }
     }
     outlines
-}
-
-/// The unit normal at `i` on the curve, from its neighbours.
-fn normal_at(points: &[(f32, f32)], i: usize) -> (f32, f32) {
-    let a = points[i.saturating_sub(1)];
-    let b = points[(i + 1).min(points.len() - 1)];
-    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-    let len = (dx * dx + dy * dy).sqrt();
-    if len < 1e-6 { (0.0, 1.0) } else { (-dy / len, dx / len) }
 }
 
 /// The outlines as SVG path data, scaled from the 100-unit grid to `grid`
@@ -500,120 +347,6 @@ pub fn symbolic_svg() -> String {
          </svg>\n",
         svg_path(&glyph_outlines(false), 100.0)
     )
-}
-
-/// A stroke of half-width `half` along an open polyline, with round caps,
-/// as one closed outline: out along one side, around the end, back along
-/// the other side, around the start.
-fn stroke_outline(points: &[(f32, f32)], half: f32) -> Vec<(f32, f32)> {
-    const CAP_STEPS: usize = 12;
-    let n = points.len();
-    let normal = |a: (f32, f32), b: (f32, f32)| {
-        let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-        let len = (dx * dx + dy * dy).sqrt();
-        (-dy / len, dx / len)
-    };
-    // Each point's normal: the average of its segments' (they turn slowly,
-    // so the width stays within a fraction of a percent).
-    let normals: Vec<(f32, f32)> = (0..n)
-        .map(|i| {
-            let a = normal(points[i.saturating_sub(1)], points[(i + 1).min(n - 1)]);
-            if i == 0 || i == n - 1 {
-                return a;
-            }
-            let (b, c) = (normal(points[i - 1], points[i]), normal(points[i], points[i + 1]));
-            let (x, y) = (b.0 + c.0, b.1 + c.1);
-            let len = (x * x + y * y).sqrt();
-            (x / len, y / len)
-        })
-        .collect();
-    let mut outline = Vec::with_capacity(n * 2 + CAP_STEPS * 2);
-    outline.extend(points.iter().zip(&normals).map(|(p, m)| (p.0 + m.0 * half, p.1 + m.1 * half)));
-    let cap = |outline: &mut Vec<(f32, f32)>, centre: (f32, f32), from: (f32, f32)| {
-        let start = from.1.atan2(from.0);
-        for step in 1..CAP_STEPS {
-            // Half a turn, clockwise in a y-down grid from `from` to its opposite.
-            let angle = start - std::f32::consts::PI * step as f32 / CAP_STEPS as f32;
-            outline.push((centre.0 + angle.cos() * half, centre.1 + angle.sin() * half));
-        }
-    };
-    cap(&mut outline, points[n - 1], normals[n - 1]);
-    outline.extend(points.iter().zip(&normals).rev().map(|(p, m)| (p.0 - m.0 * half, p.1 - m.1 * half)));
-    cap(&mut outline, points[0], (-normals[0].0, -normals[0].1));
-    outline
-}
-
-/// `outline` with the disc of `radius` around `centre` taken out: each run
-/// of points inside the disc becomes an arc along its edge. Holds for
-/// outlines that cross the edge cleanly, as the loop ends do.
-fn cut_circle(outline: &[(f32, f32)], centre: (f32, f32), radius: f32) -> Vec<(f32, f32)> {
-    let inside = |p: (f32, f32)| ((p.0 - centre.0).powi(2) + (p.1 - centre.1).powi(2)).sqrt() < radius;
-    let n = outline.len();
-    let Some(start) = (0..n).find(|&i| !inside(outline[i])) else {
-        return Vec::new();
-    };
-    // Where segment a→b crosses the circle.
-    let crossing = |a: (f32, f32), b: (f32, f32)| {
-        let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-        let (fx, fy) = (a.0 - centre.0, a.1 - centre.1);
-        let (qa, qb, qc) =
-            (dx * dx + dy * dy, 2.0 * (fx * dx + fy * dy), fx * fx + fy * fy - radius * radius);
-        let root = (qb * qb - 4.0 * qa * qc).max(0.0).sqrt();
-        let t1 = (-qb - root) / (2.0 * qa);
-        let t = if (0.0..=1.0).contains(&t1) { t1 } else { (-qb + root) / (2.0 * qa) };
-        (a.0 + dx * t, a.1 + dy * t)
-    };
-    let mut out = Vec::with_capacity(n);
-    let mut entered: Option<(f32, f32)> = None;
-    for k in 0..n {
-        let (a, b) = (outline[(start + k) % n], outline[(start + k + 1) % n]);
-        match (inside(a), inside(b)) {
-            (false, false) => out.push(a),
-            (false, true) => {
-                out.push(a);
-                entered = Some(crossing(a, b));
-            }
-            (true, false) => {
-                let exit = crossing(a, b);
-                if let Some(entry) = entered.take() {
-                    out.push(entry);
-                    out.extend(arc_between(centre, radius, entry, exit));
-                }
-                out.push(exit);
-            }
-            (true, true) => {}
-        }
-    }
-    out
-}
-
-/// Points along the shorter arc of the circle from `from` to `to`, both ends
-/// left out, about every 6 degrees.
-fn arc_between(centre: (f32, f32), radius: f32, from: (f32, f32), to: (f32, f32)) -> Vec<(f32, f32)> {
-    use std::f32::consts::{PI, TAU};
-    let a0 = (from.1 - centre.1).atan2(from.0 - centre.0);
-    let mut sweep = (to.1 - centre.1).atan2(to.0 - centre.0) - a0;
-    if sweep > PI {
-        sweep -= TAU;
-    } else if sweep < -PI {
-        sweep += TAU;
-    }
-    let steps = (sweep.abs() / 6f32.to_radians()).ceil() as usize;
-    (1..steps)
-        .map(|i| {
-            let a = a0 + sweep * i as f32 / steps as f32;
-            (centre.0 + a.cos() * radius, centre.1 + a.sin() * radius)
-        })
-        .collect()
-}
-
-fn circle(centre: (f32, f32), radius: f32, steps: usize) -> Vec<(f32, f32)> {
-    (0..steps)
-        .map(|i| {
-            let a = std::f32::consts::TAU * i as f32 / steps as f32;
-            (centre.0 + a.cos() * radius, centre.1 + a.sin() * radius)
-        })
-        .collect()
 }
 
 /// Twice the signed area (positive: clockwise on a y-down screen).
@@ -682,105 +415,6 @@ fn crc32(bytes: &[u8]) -> u32 {
     !crc
 }
 
-fn mix(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {
-    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
-}
-
-/// How far (x, y) is outside the rounded square from `inset` to
-/// `100 - inset` with corner radius `r` (negative inside).
-fn rounded_square_distance(x: f32, y: f32, inset: f32, r: f32) -> f32 {
-    let (lo, hi) = (inset + r, 100.0 - inset - r);
-    let qx = (x.clamp(lo, hi) - x).abs();
-    let qy = (y.clamp(lo, hi) - y).abs();
-    if x > lo && x < hi || y > lo && y < hi {
-        // Along a straight side.
-        let to_x = (x - inset).min(100.0 - inset - x);
-        let to_y = (y - inset).min(100.0 - inset - y);
-        return -to_x.min(to_y);
-    }
-    (qx * qx + qy * qy).sqrt() - r
-}
-
-/// A loop's two Béziers as points close enough together to measure against.
-fn polyline(loop_points: &[(f32, f32); 7]) -> Vec<(f32, f32)> {
-    const STEPS: usize = 32;
-    let mut points = Vec::with_capacity(STEPS * 2 + 1);
-    for segment in [&loop_points[0..4], &loop_points[3..7]] {
-        for step in 0..=STEPS {
-            if step == 0 && !points.is_empty() {
-                continue;
-            }
-            let t = step as f32 / STEPS as f32;
-            let u = 1.0 - t;
-            let (a, b, c, d) = (segment[0], segment[1], segment[2], segment[3]);
-            let w = [u * u * u, 3.0 * u * u * t, 3.0 * u * t * t, t * t * t];
-            points.push((
-                w[0] * a.0 + w[1] * b.0 + w[2] * c.0 + w[3] * d.0,
-                w[0] * a.1 + w[1] * b.1 + w[2] * c.1 + w[3] * d.1,
-            ));
-        }
-    }
-    points
-}
-
-/// A loop as a polyline, with the box around its points. Most samples are
-/// far from a loop, and the box rules them out without measuring every
-/// segment. Drawing the icon at every size, as the app does at startup, took
-/// about 375 ms that way and takes about 90 ms now.
-struct Stroke {
-    points: Vec<(f32, f32)>,
-    min: (f32, f32),
-    max: (f32, f32),
-}
-
-impl Stroke {
-    fn new(loop_points: &[(f32, f32); 7]) -> Self {
-        let points = polyline(loop_points);
-        let mut min = (f32::INFINITY, f32::INFINITY);
-        let mut max = (f32::NEG_INFINITY, f32::NEG_INFINITY);
-        for &(x, y) in &points {
-            min = (min.0.min(x), min.1.min(y));
-            max = (max.0.max(x), max.1.max(y));
-        }
-        Stroke { points, min, max }
-    }
-
-    /// Whether `p` is at most `half` from the loop. Every segment lies in the
-    /// box, so a point more than `half` outside it is too far. The extra unit
-    /// is far more than any rounding, so the answer is always the one
-    /// measuring every segment gives.
-    fn within(&self, p: (f32, f32), half: f32) -> bool {
-        let margin = half + 1.0;
-        if p.0 < self.min.0 - margin
-            || p.0 > self.max.0 + margin
-            || p.1 < self.min.1 - margin
-            || p.1 > self.max.1 + margin
-        {
-            return false;
-        }
-        self.points.windows(2).any(|w| {
-            // The same test for each segment's own box.
-            let (a, b) = (w[0], w[1]);
-            if p.0 < a.0.min(b.0) - margin
-                || p.0 > a.0.max(b.0) + margin
-                || p.1 < a.1.min(b.1) - margin
-                || p.1 > a.1.max(b.1) + margin
-            {
-                return false;
-            }
-            dist_to_segment(p, a, b) <= half
-        })
-    }
-}
-
-fn dist_to_segment(p: (f32, f32), a: (f32, f32), b: (f32, f32)) -> f32 {
-    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-    let len2 = dx * dx + dy * dy;
-    let t = if len2 == 0.0 { 0.0 } else { (((p.0 - a.0) * dx + (p.1 - a.1) * dy) / len2).clamp(0.0, 1.0) };
-    let (qx, qy) = (a.0 + t * dx, a.1 + t * dy);
-    ((p.0 - qx).powi(2) + (p.1 - qy).powi(2)).sqrt()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -806,7 +440,7 @@ mod tests {
         // amber (red high, blue low).
         let mut turquoise = false;
         let mut amber = false;
-        for p in img.chunks_exact(4) {
+        for p in img.as_chunks::<4>().0 {
             if p[3] < 200 {
                 continue;
             }
@@ -845,7 +479,7 @@ mod tests {
         for size in [17, 21, 36, 56, 100, 300] {
             let img = render(size);
             assert_eq!(img.len(), size * size * 4, "{size}");
-            assert!(img.chunks_exact(4).any(|p| p[3] == 255), "{size} has opaque pixels");
+            assert!(img.as_chunks::<4>().0.iter().any(|p| p[3] == 255), "{size} has opaque pixels");
         }
     }
 
@@ -882,7 +516,8 @@ mod tests {
                 .flat_map(|py| (0..size).map(move |px| (px, py)))
                 .filter(|&(px, py)| {
                     let (x, y) = ((px as f32 + 0.5) * unit, (py as f32 + 0.5) * unit);
-                    let (gx, gy) = (LOOP_CX + (x - 50.0) / GLYPH_SCALE, LOOP_CY + (y - LOOP_CY) / GLYPH_SCALE);
+                    let (gx, gy) =
+                        (LOOP_CX + (x - 50.0) / GLYPH_SCALE, LOOP_CY + (y - LOOP_CY) / GLYPH_SCALE);
                     (gx - cx).hypot(gy - LOOP_CY) < RING_R - half
                 })
                 .map(|(px, py)| pixel(&img, size, px, py)[3])
@@ -920,24 +555,6 @@ mod tests {
             let covered = outlines.iter().filter(|o| contains(o, centre)).count();
             assert_eq!(covered % 2, 0, "the loop's middle is empty");
         }
-    }
-
-    #[test]
-    fn diag_glyph_bounds() {
-        for large in [false, true] {
-            let outs = glyph_outlines(large);
-            let mut x0 = f32::MAX; let mut x1 = f32::MIN;
-            let mut y0 = f32::MAX; let mut y1 = f32::MIN;
-            for o in &outs {
-                for &(x, y) in o {
-                    if x < x0 { x0 = x } if x > x1 { x1 = x }
-                    if y < y0 { y0 = y } if y > y1 { y1 = y }
-                }
-            }
-            eprintln!("large={large} 子路径={} x={x0:.2}..{x1:.2} y={y0:.2}..{y1:.2} 跨度={:.2}x{:.2}",
-                outs.len(), x1-x0, y1-y0);
-        }
-        eprintln!("RING_R={RING_R} LOOP_STROKE={LOOP_STROKE} GLYPH_SCALE={GLYPH_SCALE} LOOP_CX={LOOP_CX} RING_OVERLAP={RING_OVERLAP}");
     }
 
     #[test]

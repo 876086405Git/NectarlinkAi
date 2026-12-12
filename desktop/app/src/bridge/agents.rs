@@ -351,9 +351,11 @@ mod tests {
     fn the_prompt_names_the_command_and_agent_and_never_a_token() {
         let text = prompt_for(&place(), "my-agent").unwrap();
         assert!(text.contains(r#"command: C:\Program Files\Weavela\nectarlink-agent.exe"#));
-        assert!(text.contains(
-            r#""C:\Program Files\Weavela\nectarlink-agent.exe" do devices.list --agent my-agent"#
-        ));
+        assert!(
+            text.contains(
+                r#""C:\Program Files\Weavela\nectarlink-agent.exe" do devices.list --agent my-agent"#
+            )
+        );
         assert!(text.contains(r#"["mcp", "--agent", "my-agent"]"#));
         assert!(!text.contains(".token"), "not even where the token is");
         assert!(!text.contains("NECTARLINK_APP_DIR"));

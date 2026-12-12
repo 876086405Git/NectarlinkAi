@@ -8,7 +8,6 @@
 
 mod actions;
 pub mod apps;
-pub mod shortcode;
 pub mod beacon;
 pub mod bluetooth;
 mod call_audio;
@@ -50,6 +49,7 @@ pub mod remote;
 mod resync;
 mod ring;
 mod session;
+pub mod shortcode;
 mod sms;
 pub mod storage;
 mod store;
@@ -71,6 +71,7 @@ pub const PC_HIBERNATE: &str = nectarlink_protocol::messages::pc_power::HIBERNAT
 pub const PC_SHUTDOWN: &str = nectarlink_protocol::messages::pc_power::SHUTDOWN;
 /// A PC can restart on a paired phone's request.
 pub const PC_RESTART: &str = nectarlink_protocol::messages::pc_power::RESTART;
+pub use apps::{AppEntry, AppsEntries, AppsOpen, AppsOpened};
 pub use calls::CallCommand;
 pub use clip_kind::{
     ClipKind, ClipSuggestion, classify_clip, maps_web_url, percent_encode, tracking_search_url,
@@ -114,6 +115,8 @@ pub use nectarlink_adb::{
 pub use nectarlink_protocol::messages::clip::{
     IMAGE_TYPES as CLIP_IMAGE_TYPES, MAX_IMAGE_BYTES as CLIP_MAX_IMAGE_BYTES,
 };
+/// Short pairing codes, re-exported so the FFI layer needs one dependency.
+pub use nectarlink_protocol::shortcode::ShortCode;
 pub use nectarlink_protocol::{
     DeviceId, PacketKind,
     messages::{
@@ -190,8 +193,6 @@ pub use nectarlink_protocol::{
     },
     pairing::PairingUri,
 };
-/// Short pairing codes, re-exported so the FFI layer needs one dependency.
-pub use nectarlink_protocol::shortcode::ShortCode;
 pub use node::{DataRetentionCounts, Node, PeerDiagnostics, PeerPermissions};
 pub use notifications::{NotificationError, SHOW as NOTIFY_SHOW};
 pub use palette::{
@@ -211,7 +212,6 @@ pub use remote::{
 };
 pub use resync::Resync;
 pub use session::is_lan_ip;
-pub use apps::{AppEntry, AppsEntries, AppsOpen, AppsOpened};
 pub use storage::{
     FolderStorage, MAX_LISTED as MAX_STORAGE_LISTED, StorageError, StorageReadFile, TOGGLE as STORAGE_TOGGLE,
 };

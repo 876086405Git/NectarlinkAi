@@ -2150,7 +2150,7 @@ impl Default for Settings {
             stream_pc_audio_to_phone: false,
             pc_audio_phones: Vec::new(),
             share_pc_storage: false,
-        share_pc_apps: false,
+            share_pc_apps: false,
             forward_pc_notifications_to_phone: false,
             away_mode: true,
             network_interface: String::new(),
@@ -3456,21 +3456,14 @@ mod tests {
         // chose that (the old default did), so it asks on the first close
         // instead of quitting silently every time (#1201).
         let old_quits = tempfile::tempdir().unwrap();
-        fs::write(
-            old_quits.path().join(FILE_NAME),
-            r#"{"closeToTray": false, "theme": "bloom"}"#,
-        )
-        .unwrap();
+        fs::write(old_quits.path().join(FILE_NAME), r#"{"closeToTray": false, "theme": "bloom"}"#).unwrap();
         let q = Settings::load(old_quits.path());
         assert!(!q.close_choice_made, "a legacy quit-on-close file was never answered");
         assert!(!q.close_to_tray, "and it still says what it said");
         // A file that does record the choice is believed, even when it quits.
         let chose_quit = tempfile::tempdir().unwrap();
-        fs::write(
-            chose_quit.path().join(FILE_NAME),
-            r#"{"closeToTray": false, "closeChoiceMade": true}"#,
-        )
-        .unwrap();
+        fs::write(chose_quit.path().join(FILE_NAME), r#"{"closeToTray": false, "closeChoiceMade": true}"#)
+            .unwrap();
         let cq = Settings::load(chose_quit.path());
         assert!(cq.close_choice_made, "a recorded choice is not asked again");
         assert!(!cq.close_to_tray);

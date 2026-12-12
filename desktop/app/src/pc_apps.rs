@@ -52,9 +52,9 @@ fn collect_apps(icon_px: i32) -> Vec<AppEntry> {
         walk(&root, icon_px, &mut out);
     }
     // A per-user and a machine-wide shortcut often point at the same program.
-    out.sort_by(|a, b| a.target.to_lowercase().cmp(&b.target.to_lowercase()));
+    out.sort_by_key(|a| a.target.to_lowercase());
     out.dedup_by(|a, b| a.target.eq_ignore_ascii_case(&b.target));
-    out.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    out.sort_by_key(|a| a.name.to_lowercase());
     out.truncate(MAX_APPS);
     out
 }
@@ -107,17 +107,20 @@ fn walk(dir: &Path, icon_px: i32, sink: &mut Vec<AppEntry>) {
 mod imp {
     use std::path::Path;
 
-    use windows::core::{Interface, PCWSTR};
     use windows::Win32::Foundation::MAX_PATH;
-    use windows::Win32::Graphics::Gdi::{DeleteObject, GetDC, GetDIBits, GetObjectW, ReleaseDC, BITMAP, BITMAPINFO, BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HBITMAP};
+    use windows::Win32::Graphics::Gdi::{
+        BI_RGB, BITMAP, BITMAPINFO, BITMAPINFOHEADER, DIB_RGB_COLORS, DeleteObject, GetDC, GetDIBits,
+        GetObjectW, HBITMAP, ReleaseDC,
+    };
     use windows::Win32::System::Com::{
-        CoCreateInstance, CoInitializeEx, CoUninitialize, IPersistFile, CLSCTX_INPROC_SERVER,
-        COINIT_APARTMENTTHREADED, STGM,
+        CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize,
+        IPersistFile, STGM,
     };
     use windows::Win32::UI::Shell::{
         IShellItemImageFactory, IShellLinkW, SHCreateItemFromParsingName, SIIGBF, SLGP_RAWPATH, ShellLink,
     };
     use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+    use windows::core::{Interface, PCWSTR};
 
     /// A COM apartment for the duration of a call: these APIs are apartment
     /// threaded, and a worker thread has none of its own.
@@ -187,10 +190,9 @@ mod imp {
         let wide = to_wide(lnk.to_string_lossy().as_ref());
         let factory: IShellItemImageFactory =
             unsafe { SHCreateItemFromParsingName(PCWSTR(wide.as_ptr()), None) }.ok()?;
-        let hbm: HBITMAP = unsafe {
-            factory.GetImage(windows::Win32::Foundation::SIZE { cx: px, cy: px }, SIIGBF(0))
-        }
-        .ok()?;
+        let hbm: HBITMAP =
+            unsafe { factory.GetImage(windows::Win32::Foundation::SIZE { cx: px, cy: px }, SIIGBF(0)) }
+                .ok()?;
         let out = unsafe { bitmap_rgba(hbm) };
         let _ = unsafe { DeleteObject(hbm.into()) };
         out
@@ -198,43 +200,40 @@ mod imp {
 
     unsafe fn bitmap_rgba(hbm: HBITMAP) -> Option<(u32, u32, Vec<u8>)> {
         let mut bm = BITMAP::default();
-        if unsafe { GetObjectW(hbm.into(), std::mem::size_of::<BITMAP>() as i32, Some(&mut bm as *mut _ as *mut _)) } == 0 {
+        if unsafe {
+            GetObjectW(hbm.into(), std::mem::size_of::<BITMAP>() as i32, Some(&mut bm as *mut _ as *mut _))
+        } == 0
+        {
             return None;
         }
         let (w, h) = (bm.bmWidth, bm.bmHeight.abs());
         if w <= 0 || h <= 0 {
             return None;
         }
-        let mut info = BITMAPINFO::default();
-        info.bmiHeader = BITMAPINFOHEADER {
-            biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
-            biWidth: w,
-            // Negative: top-down, so no flip is needed afterwards.
-            biHeight: -h,
-            biPlanes: 1,
-            biBitCount: 32,
-            biCompression: BI_RGB.0,
+        let mut info = BITMAPINFO {
+            bmiHeader: BITMAPINFOHEADER {
+                biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
+                biWidth: w,
+                // Negative: top-down, so no flip is needed afterwards.
+                biHeight: -h,
+                biPlanes: 1,
+                biBitCount: 32,
+                biCompression: BI_RGB.0,
+                ..Default::default()
+            },
             ..Default::default()
         };
         let mut buf = vec![0u8; (w * h * 4) as usize];
         let dc = unsafe { GetDC(None) };
         let got = unsafe {
-            GetDIBits(
-                dc,
-                hbm,
-                0,
-                h as u32,
-                Some(buf.as_mut_ptr() as *mut _),
-                &mut info,
-                DIB_RGB_COLORS,
-            )
+            GetDIBits(dc, hbm, 0, h as u32, Some(buf.as_mut_ptr() as *mut _), &mut info, DIB_RGB_COLORS)
         };
         unsafe { ReleaseDC(None, dc) };
         if got == 0 {
             return None;
         }
         // The shell hands back BGRA; PNG wants RGBA.
-        for px in buf.chunks_exact_mut(4) {
+        for px in buf.as_chunks_mut::<4>().0 {
             px.swap(0, 2);
         }
         Some((w as u32, h as u32, buf))
@@ -296,7 +295,6 @@ fn icon_png(_lnk: &Path, _px: i32) -> Option<String> {
 fn start(_target: &str, _args: Option<&str>) -> Result<bool, nectarlink_core::Error> {
     Err(nectarlink_core::Error::Unsupported)
 }
-
 
 #[cfg(test)]
 mod tests {
