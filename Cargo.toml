@@ -25,7 +25,7 @@ version = "0.5.0"
 edition = "2024"
 rust-version = "1.97"
 authors = ["The Weavela contributors"]
-repository = "https://github.com/thtbee/nectarlink"
+repository = "https://github.com/876086405Git/Weavela"
 
 # Each release's name, from a bee's life (0.1 Pollen, 鈥?; the release
 # workflow puts it in the release's title.

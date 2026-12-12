@@ -4,6 +4,99 @@ All notable changes to Weavela. Versions follow
 [semantic versioning](https://semver.org); before 1.0, a minor version may
 change things that need a step from you, and its notes say so.
 
+## 0.5.0 (2026-12-12)
+
+The phone's voice dictation is gone, and the app is half the size for it.
+
+### Changed
+
+- **The phone no longer dictates into the PC.** Dictation never worked on
+  HyperOS: the ROM either ships no system recognizer or registers a stub that
+  cannot start, and the bundled offline model produced no text there either.
+  The Dictate bar on the touchpad and air-mouse screens, its Preparing and
+  Ready states, the stage codes and the speech permission in the manifest are
+  all gone. The keyboard tab already has a real text field, so the phone's own
+  keyboard, including its microphone key, types into the PC.
+- **The Android app drops from 129 MB to 69.5 MB**, mostly the 42 MB speech
+  model that went with it.
+- The remote text channel still joins split UTF-8, so a sentence from the
+  keyboard arrives whole.
+
+### Fixed
+
+- **A symbolic link to a folder was not seen through on Windows.** The phone
+  storage listing reported the link at its own location instead of what it
+  points at, because `canonicalFile` only tidies a path there. It now resolves
+  the target, and the three unit tests that failed on this machine pass.
+
+## 0.4.5 (2026-12-11)
+
+A patch on 0.4.4, and the release that carries the new mark to every surface.
+
+### Fixed
+
+- **The transfer notification still drew the old mark.** The launcher icons had
+  been redrawn from the new master, but `ic_notification.xml`, which every
+  notification uses, kept the old shape, so the shade showed it tinted by the
+  system accent colour.
+
+## 0.4.4 (2026-12-11)
+
+A patch on 0.4.3: the settings screens in Chinese, and a tray that cannot
+strand you.
+
+### Fixed
+
+- **The settings screens showed leftover English in Chinese.** Android showed
+  "Timeline" and "LocalSend" as section headers, and the desktop file kept
+  Timeline, Elevated, Assist, Basic, Stable and Nightly in English because each
+  had been copied from the source text instead of translated. Timeline now
+  reads 时间轴 in every Chinese string, without the spaces the English source
+  had between words.
+- **Nightly is now 预览版**, which fits a channel that ships every couple of
+  hours and does not suggest a build is broken. The updater's "Nightly %1"
+  labels were translated too.
+- **A closed window could leave Weavela running with no window and no tray
+  icon.** `hasTray()` answered from the platform rather than from the icon that
+  was actually created, so a failed tray icon plus a hidden window stranded the
+  app. It answers from the icon now, so a broken tray quits instead.
+- **An old install was never asked what closing the window should do.** A
+  settings file written before that question existed read as already answered,
+  so such an install quit silently every time. It is asked once now, and a
+  recorded choice is still believed.
+
+## 0.4.3 (2026-12-11)
+
+Another PC's disks and apps, and files you can finally bring over.
+
+### New
+
+- **Another PC's disks and apps.** A paired device can now reach a PC's fixed
+  drives and its installed apps, each behind the PC's own switch. A drive card
+  says how full it is without a second request, and the app list is the
+  allow-list: a target the PC never listed is denied.
+- **Bring a file over, and put one there.** Download copies a file from the
+  other PC into this one's Downloads folder, streaming it so a large file does
+  not sit in memory, and upload writes into a folder of its own.
+
+### Fixed
+
+- **A phone could not see another PC's apps.** `apps.list` and `apps.open` were
+  missing from `BASE_CAPABILITIES`, so the phone never offered them.
+- **A refused target looked like an app that would not start.** `apps.open`
+  folded every error into `opened: false`, including a target the PC never
+  listed. That case is denied now.
+- **An Android build lost a volume's capacity.** `StorageEntry` grew `total`
+  and `free`, and the ffi record, its conversion and PhoneStorage were left
+  behind. The desktop built fine, so nothing noticed until an Android build.
+
+## 0.4.2 (2026-12-10)
+
+A patch on 0.4.1.
+
+### Fixed
+
+- **The pairing code lasts as long as the page says, and can be replaced.**
 ## 0.4.1 (2026-12-10)
 
 A patch on 0.4.0: the code on the PC page was said to last five minutes and did

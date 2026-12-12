@@ -9,16 +9,15 @@ Categories:
   - Connectivity
   - System
 License: GPL-3.0-or-later
-AuthorName: Bee
-SourceCode: https://github.com/thtbee/nectarlink
-IssueTracker: https://github.com/thtbee/nectarlink/issues
-Changelog: https://github.com/thtbee/nectarlink/blob/main/CHANGELOG.md
-Donate: https://buymeacoffee.com/thtbee_
+AuthorName: 876086405Git
+SourceCode: https://github.com/876086405Git/Weavela
+IssueTracker: https://github.com/876086405Git/Weavela/issues
+Changelog: https://github.com/876086405Git/Weavela/blob/main/CHANGELOG.md
 
 AutoName: Weavela
 
 RepoType: git
-Repo: https://github.com/thtbee/nectarlink.git
+Repo: https://github.com/876086405Git/Weavela.git
 
 Builds:
   # The first release with the `fdroid` flavor.
@@ -51,5 +50,5 @@ Builds:
 AutoUpdateMode: Version v%v
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
 UpdateCheckData: android/app/version.properties|versionCode=(\d+)|android/app/version.properties|versionName=(\S+)
-CurrentVersion: 0.1.7
-CurrentVersionCode: 107999
+CurrentVersion: 0.5.0
+CurrentVersionCode: 500999
