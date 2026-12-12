@@ -20,11 +20,11 @@ if (-not $Setup) {
     if ($match) { $Setup = $match.FullName }
 }
 if (-not $Setup -or -not (Test-Path $Setup)) { throw "no setup installer found to test under target\package" }
-$dir = Join-Path $env:ProgramFiles 'Nectarlink'
+$dir = Join-Path $env:ProgramFiles 'Weavela'
 $exe = Join-Path $dir 'nectarlink-desktop.exe'
-$uninstallKey = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Nectarlink'
-$shortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\NectarlinkAi.lnk'
-$desktopShortcut = Join-Path $env:PUBLIC 'Desktop\NectarlinkAi.lnk'
+$uninstallKey = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Weavela'
+$shortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Weavela.lnk'
+$desktopShortcut = Join-Path $env:PUBLIC 'Desktop\Weavela.lnk'
 $data = if ($env:RUNNER_TEMP) { Join-Path $env:RUNNER_TEMP 'nectarlink-smoke' } else { Join-Path $env:TEMP 'nectarlink-smoke' }
 
 function Check($what, [bool]$ok) {
@@ -35,7 +35,7 @@ function Check($what, [bool]$ok) {
 function FirewallRules([string]$name) {
     @(Get-NetFirewallRule -Direction Inbound -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -ceq $name })
 }
-function FirewallRule { (FirewallRules 'NectarlinkAi phone connections').Count -eq 1 }
+function FirewallRule { (FirewallRules 'Weavela phone connections').Count -eq 1 }
 # Whether an allow entry for `$sid` grants every bit of `$rights`.
 function Test-TaskRights($sd, [string]$sid, [int]$rights) {
     [bool]($sd.DiscretionaryAcl | Where-Object {
@@ -69,7 +69,7 @@ function Test-OthersMayReplace($path) {
 function UpdateTask {
     $scheduler = New-Object -ComObject Schedule.Service
     $scheduler.Connect()
-    try { $scheduler.GetFolder('\').GetTask('Nectarlink Update') } catch { $null }
+    try { $scheduler.GetFolder('\').GetTask('Weavela Update') } catch { $null }
 }
 
 Write-Host "Installing $Setup"
@@ -104,15 +104,15 @@ Check "SYSTEM and administrators may change the update task" (
 Check "signed-in users may start the update task" (
     (Test-TaskRights $sd 'S-1-5-11' 0x20) -or (Test-TaskRights $sd 'S-1-5-11' 0x20000000))
 Check "nobody else may change or delete the update task" (-not (Test-OthersMayWrite $sd))
-$shared = Join-Path $env:ProgramData 'Nectarlink'
+$shared = Join-Path $env:ProgramData 'Weavela'
 Check "users can't replace the shared update folder" (-not (Test-OthersMayReplace $shared))
 Check "users can't replace the downloads folder in it" (-not (Test-OthersMayReplace (Join-Path $shared 'updates')))
 
 # What Windows makes from its "allow access" prompt, named after the app (#782):
 # an update leaves it, and uninstalling removes it with the app.
-netsh advfirewall firewall add rule name=NectarlinkAi dir=in action=allow program="$exe" enable=yes profile=private protocol=UDP | Out-Null
+netsh advfirewall firewall add rule name=Weavela dir=in action=allow program="$exe" enable=yes profile=private protocol=UDP | Out-Null
 Start-Process $Setup -ArgumentList '/S' -Wait
-Check "an update keeps the rules Windows made from its prompt" ((FirewallRules 'NectarlinkAi').Count -eq 1)
+Check "an update keeps the rules Windows made from its prompt" ((FirewallRules 'Weavela').Count -eq 1)
 Check "an update keeps a single firewall rule of its own" ([bool](FirewallRule))
 
 # The desktop shortcut: an update (no /DESKTOP, as the updater runs it) leaves
@@ -145,17 +145,17 @@ Check "the app folder is gone" (-not (Test-Path $dir))
 Check "the uninstall entry is gone" (-not (Test-Path $uninstallKey))
 Check "the Start menu shortcut is gone" (-not (Test-Path $shortcut))
 Check "the desktop shortcut is gone" (-not (Test-Path $desktopShortcut))
-Check "the firewall rule is gone" ((FirewallRules 'NectarlinkAi phone connections').Count -eq 0)
-Check "the prompt's firewall rules are gone" ((FirewallRules 'NectarlinkAi').Count -eq 0)
+Check "the firewall rule is gone" ((FirewallRules 'Weavela phone connections').Count -eq 0)
+Check "the prompt's firewall rules are gone" ((FirewallRules 'Weavela').Count -eq 0)
 Check "the update task is gone" ($null -eq (UpdateTask))
 
 # A folder the user picked (#102), with a space in it, as the setup window
 # passes it: /D last and unquoted. Its parent doesn't exist, so setup
 # creates both and locks them like Program Files.
 $top = 'C:\nl smoke'
-$custom = Join-Path $top 'Apps\Nectarlink'
+$custom = Join-Path $top 'Apps\Weavela'
 $customExe = Join-Path $custom 'nectarlink-desktop.exe'
-$reg = 'HKLM:\Software\Nectarlink'
+$reg = 'HKLM:\Software\Weavela'
 function Test-Locked($path) {
     $acl = Get-Acl $path
     $sd = New-Object System.Security.AccessControl.RawSecurityDescriptor $acl.Sddl
@@ -192,7 +192,7 @@ while ((Test-Path $custom) -and (Get-Date) -lt $deadline) { Start-Sleep 1 }
 Check "it uninstalls from there" (-not (Test-Path $custom))
 
 # A folder that already has files in it is refused.
-$busy = Join-Path $top 'Busy\Nectarlink'
+$busy = Join-Path $top 'Busy\Weavela'
 New-Item -ItemType Directory -Force $busy | Out-Null
 Set-Content (Join-Path $busy 'someone-elses.txt') 'x'
 $run = Start-Process $Setup -ArgumentList "/S /ADMINONLY=1 /D=$busy" -Wait -PassThru
