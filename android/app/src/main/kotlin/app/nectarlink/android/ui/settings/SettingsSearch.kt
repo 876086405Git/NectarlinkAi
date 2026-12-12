@@ -10,13 +10,12 @@ internal data class SettingsSearchEntry(val section: String, @StringRes val titl
 
 /**
  * What the Google Play build leaves out of Settings, so search doesn't find it either:
- * All files access, the GitHub and donation rows, starting the camera and microphone
- * without a tap, and looking after apps from a PC.
+ * All files access, the GitHub row, starting the camera and microphone without a
+ * tap, and looking after apps from a PC.
  */
 private val PLAY_HIDDEN = setOf(
     R.string.storage_all_files_title,
     R.string.community_github_title,
-    R.string.support_title,
     R.string.start_without_asking_toggle,
     R.string.manage_apps_toggle,
 )
@@ -126,10 +125,7 @@ internal val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry("about", R.string.guide_title),
     SettingsSearchEntry("about", R.string.disclosure_privacy_policy),
     SettingsSearchEntry("support", R.string.community_title),
-    SettingsSearchEntry("support", R.string.community_discord_title),
-    SettingsSearchEntry("support", R.string.community_x_title),
     SettingsSearchEntry("support", R.string.community_github_title),
-    SettingsSearchEntry("support", R.string.support_title),
     SettingsSearchEntry("support", R.string.report_title),
 ).filter { entry ->
     // Per build: the Google Play build has no All files access, GitHub or donation rows,

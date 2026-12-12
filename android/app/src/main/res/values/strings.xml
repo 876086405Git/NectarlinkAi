@@ -286,9 +286,6 @@
     <string name="star_channel">Weavela project</string>
     <string name="star_title">Enjoying Weavela?</string>
     <string name="star_text">Tap to star it on GitHub. It helps other people find it.</string>
-    <string name="support_title">Support Weavela</string>
-    <string name="support_body">Weavela is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</string>
-    <string name="support_action">Support</string>
     <string name="settings_comb_motion">Animated comb</string>
     <string name="settings_comb_motion_hint">The honeycomb breathes and pulses. It holds still with Remove animations or battery saver on.</string>
     <string name="theme_bloom">Bloom</string>
@@ -1744,15 +1741,11 @@
     <string name="pc_mirror_resolution" translatable="false">%1$d × %2$d</string>
     <!-- Community: Discord, X, GitHub and support -->
     <string name="community_title">Community</string>
-    <string name="community_discord_title">Discord</string>
-    <string name="community_discord_body">Our server. Ask questions, share ideas and try new builds with others.</string>
-    <string name="community_x_title">𝕏</string>
-    <string name="community_x_body">Follow me. I post what\'s coming to Weavela and other things I make.</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Source code, issues and releases.</string>
-    <string name="community_invite_title">Come chat on Discord</string>
-    <string name="community_invite_text">Questions, ideas and early builds, with the people who make and use Weavela.</string>
-    <string name="community_invite_join">Join Discord</string>
+    <string name="community_invite_title">See the code on GitHub</string>
+    <string name="community_invite_text">Source code, issues and new builds, in one place.</string>
+    <string name="community_invite_join">Open GitHub</string>
     <string name="community_invite_later">Not now</string>
     <string name="settings_daily_count_title">Send an anonymous daily count</string>
     <string name="settings_daily_count_body">Once a day: the app\'s version, the platform and model, and how often each feature worked or failed. No ID and nothing personal.</string>
@@ -2022,8 +2015,7 @@
     <string name="confirm_uninstall_text">%1$s asked. Tap to confirm on this phone.</string>
     <string name="confirm_trash_title">Move photos and videos to the trash?</string>
     <string name="confirm_trash_text">%1$s asked. Tap to confirm. You can still restore them from the trash.</string>
-    <string name="community_invite_text_play">Questions and ideas, with the people who make and use Weavela.</string>
-    <string name="community_discord_body_play">Our server. Ask questions and share ideas with others.</string>
+    <string name="community_invite_text_play">Source code, issues and new builds, in one place.</string>
     <string name="walkthrough_perm_storage_requires_play">Android shares only the folders you pick.</string>
     <string name="guide_req_storage_play">Selected folders</string>
     <string name="guide_storage_needs_play">Selected folders and per-PC storage toggle</string>

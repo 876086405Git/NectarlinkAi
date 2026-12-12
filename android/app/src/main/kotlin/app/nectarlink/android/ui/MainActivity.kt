@@ -1230,7 +1230,7 @@ private fun App(
                                     showCommunityInvite = communityInviteShown && !starAskedNow,
                                     onJoinDiscord = {
                                         preferences.answerCommunityInvite(joined = true)
-                                        Link.open(context, Link.DISCORD)
+                                        Link.open(context, Link.REPO)
                                     },
                                     onDismissCommunityInvite = { preferences.answerCommunityInvite(joined = false) },
                                     backgroundServiceEnabled = backgroundServiceEnabled,

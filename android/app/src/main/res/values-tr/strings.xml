@@ -264,9 +264,6 @@
     <string name="star_channel">Weavela projesi</string>
     <string name="star_title">Weavela\'i beğendin mi?</string>
     <string name="star_text">GitHub\'da yıldızlamak için dokun. Başkalarının bulmasına yardımcı olur.</string>
-    <string name="support_title">Weavela\'i destekle</string>
-    <string name="support_body">Weavela ücretsiz ve açık kaynaklıdır. Günlerini biraz kolaylaştırıyorsa devam etmesine yardım edebilirsin. Teşekkürler!</string>
-    <string name="support_action">Destekle</string>
     <string name="settings_comb_motion">Hareketli petek</string>
     <string name="settings_comb_motion_hint">Petek nefes alır ve atar. Animasyonları kaldır veya pil tasarrufu açıkken durağan kalır.</string>
     <string name="theme_bloom">Bloom</string>
@@ -1722,15 +1719,11 @@
     <string name="pc_mirror_swipe_screens_hint">Ekran değiştirmek için üç parmakla kaydır</string>
     <!-- Community: Discord, X, GitHub and support -->
     <string name="community_title">Topluluk</string>
-    <string name="community_discord_title">Discord</string>
-    <string name="community_discord_body">Sunucumuz. Soru sor, fikirlerini paylaş ve yeni sürümleri başkalarıyla dene.</string>
-    <string name="community_x_title">𝕏</string>
-    <string name="community_x_body">Beni takip et. Weavela\'e gelecekleri ve yaptığım diğer şeyleri orada paylaşıyorum.</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Kaynak kodu, sorunlar ve sürümler.</string>
-    <string name="community_invite_title">Discord’da sohbete gel</string>
-    <string name="community_invite_text">Weavela’i yapan ve kullananlarla sorular, fikirler ve erken sürümler.</string>
-    <string name="community_invite_join">Discord’a katıl</string>
+    <string name="community_invite_title">Kod GitHub’da</string>
+    <string name="community_invite_text">Kaynak kodu, sorunlar ve yeni sürümler tek yerde.</string>
+    <string name="community_invite_join">GitHub’ı aç</string>
     <string name="community_invite_later">Şimdi değil</string>
     <string name="settings_daily_count_title">Anonim günlük sayım gönder</string>
     <string name="settings_daily_count_body">Günde bir kez: uygulama sürümü, platform ve model ile her özelliğin kaç kez çalıştığı ya da başarısız olduğu. Kimlik yok, kişisel bir şey yok.</string>
@@ -2004,8 +1997,7 @@
     <string name="confirm_uninstall_text">%1$s istedi. Bu telefonda onaylamak için dokunun.</string>
     <string name="confirm_trash_title">Fotoğraflar ve videolar çöp kutusuna taşınsın mı?</string>
     <string name="confirm_trash_text">%1$s istedi. Onaylamak için dokunun. Onları çöp kutusundan geri yükleyebilirsiniz.</string>
-    <string name="community_invite_text_play">Weavela’i yapan ve kullananlarla sorular ve fikirler.</string>
-    <string name="community_discord_body_play">Sunucumuz. Soru sor ve fikirlerini başkalarıyla paylaş.</string>
+    <string name="community_invite_text_play">Kaynak kodu, sorunlar ve yeni sürümler tek yerde.</string>
     <string name="walkthrough_perm_storage_requires_play">Android yalnızca seçtiğiniz klasörleri paylaşır.</string>
     <string name="guide_req_storage_play">Seçili klasörler</string>
     <string name="guide_storage_needs_play">Seçili klasörler ve bilgisayar başına depolama anahtarı</string>

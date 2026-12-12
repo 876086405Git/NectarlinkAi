@@ -921,7 +921,7 @@ internal fun WhatsNewFeaturesGuideCard(
 }
 
 /** "Try Hive, the new theme", with a small window onto the comb in Hive's own colors. */
-/** Asks, now and then after an update, to come chat on the Discord server. */
+/** Asks, now and then after an update, to look at the project and its issues. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CommunityInviteCard(onJoin: () -> Unit, onDismiss: () -> Unit) {

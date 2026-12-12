@@ -258,9 +258,6 @@
     <string name="star_channel">Weavela 專案</string>
     <string name="star_title">喜歡 Weavela 嗎？</string>
     <string name="star_text">輕觸前往 GitHub 加上星號，幫助更多人發現它。</string>
-    <string name="support_title">支援 Weavela</string>
-    <string name="support_body">Weavela 免費且開源。如果它讓你的日子輕鬆了一點，可以支援它繼續走下去。謝謝！</string>
-    <string name="support_action">支援</string>
     <string name="settings_comb_motion">動態蜂巢</string>
     <string name="settings_comb_motion_hint">蜂巢會呼吸與脈動。開啟「移除動畫」或省電模式後保持靜止。</string>
     <string name="theme_bloom">綻放</string>
@@ -1581,15 +1578,11 @@
     <string name="pc_mirror_swipe_screens_hint">三指滑動可切換螢幕</string>
     <!-- Community: Discord, X, GitHub and support -->
     <string name="community_title">社群</string>
-    <string name="community_discord_title">Discord</string>
-    <string name="community_discord_body">我們的伺服器。提問、分享想法，和大家一起試用新版本。</string>
-    <string name="community_x_title">𝕏</string>
-    <string name="community_x_body">關注我。我會在那裡發布 Weavela 接下來的內容和我做的其他東西。</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">原始碼、問題和版本發布。</string>
-    <string name="community_invite_title">來 Discord 聊聊</string>
-    <string name="community_invite_text">提問、想法和搶先版本，和製作及使用 Weavela 的人一起。</string>
-    <string name="community_invite_join">加入 Discord</string>
+    <string name="community_invite_title">到 GitHub 看程式碼</string>
+    <string name="community_invite_text">原始碼、問題回報和新版本，都在這裡。</string>
+    <string name="community_invite_join">開啟 GitHub</string>
     <string name="community_invite_later">以後再說</string>
     <string name="settings_daily_count_title">傳送匿名每日計數</string>
     <string name="settings_daily_count_body">每天一次：應用程式版本、平台和機型，以及各項功能成功或失敗的次數。不含 ID，也不含任何個人資訊。</string>
@@ -1863,8 +1856,7 @@
     <string name="confirm_uninstall_text">%1$s 發出了請求。輕觸即可在此手機上確認。</string>
     <string name="confirm_trash_title">要將照片和影片移到垃圾桶嗎？</string>
     <string name="confirm_trash_text">%1$s 發出了請求。輕觸即可確認。你仍可以從垃圾桶還原它們。</string>
-    <string name="community_invite_text_play">提問和想法，和製作及使用 Weavela 的人一起。</string>
-    <string name="community_discord_body_play">我們的伺服器。和大家一起提問、分享想法。</string>
+    <string name="community_invite_text_play">原始碼、問題回報和新版本，都在這裡。</string>
     <string name="walkthrough_perm_storage_requires_play">Android 只分享你選擇的資料夾。</string>
     <string name="guide_req_storage_play">已選擇的資料夾</string>
     <string name="guide_storage_needs_play">已選擇的資料夾和每台電腦的儲存開關</string>

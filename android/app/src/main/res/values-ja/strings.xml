@@ -263,9 +263,6 @@
     <string name="star_channel">Weavelaプロジェクト</string>
     <string name="star_title">Weavelaはいかがですか？</string>
     <string name="star_text">タップしてGitHubでスターを付けてください。他の人が見つけやすくなります。</string>
-    <string name="support_title">Weavelaを支援</string>
-    <string name="support_body">Weavelaは無料かつオープンソースです。もし日々の生活が少しでも便利になったなら、ぜひ活動の継続にご協力ください。ありがとうございます！</string>
-    <string name="support_action">サポート</string>
     <string name="settings_comb_motion">蜂の巣のアニメーション</string>
     <string name="settings_comb_motion_hint">ハニカムは呼吸し、脈動します。「アニメーションの無効化」または「バッテリー セーバー」がオンの状態では、静止したままになります。</string>
     <string name="theme_bloom">Bloom</string>
@@ -1713,15 +1710,11 @@
     <string name="pc_mirror_swipe_screens_hint">3 本指でスワイプして画面を切り替え</string>
     <!-- Community: Discord, X, GitHub and support -->
     <string name="community_title">コミュニティ</string>
-    <string name="community_discord_title">Discord</string>
-    <string name="community_discord_body">私たちのサーバーです。質問やアイデアの共有、新しいビルドのお試しをみんなで。</string>
-    <string name="community_x_title">𝕏</string>
-    <string name="community_x_body">フォローしてください。Weavela の次の機能や、ほかに作っているものを投稿しています。</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">ソースコード、Issue、リリース。</string>
-    <string name="community_invite_title">Discord で話しましょう</string>
-    <string name="community_invite_text">質問、アイデア、先行ビルド。Weavela を作る人、使う人と一緒に。</string>
-    <string name="community_invite_join">Discord に参加</string>
+    <string name="community_invite_title">GitHub でコードを見る</string>
+    <string name="community_invite_text">ソースコード、issue、新しいビルドがひとつに。</string>
+    <string name="community_invite_join">GitHub を開く</string>
     <string name="community_invite_later">今はしない</string>
     <string name="settings_daily_count_title">匿名の1日1回のカウントを送信</string>
     <string name="settings_daily_count_body">1日1回、アプリのバージョン、プラットフォームと機種、各機能が成功・失敗した回数を送ります。IDや個人的な情報は含みません。</string>
@@ -1995,8 +1988,7 @@
     <string name="confirm_uninstall_text">%1$sからのリクエストです。タップしてこのスマートフォンで確認してください。</string>
     <string name="confirm_trash_title">写真と動画をゴミ箱に移動しますか？</string>
     <string name="confirm_trash_text">%1$sからのリクエストです。タップして確認してください。ゴミ箱から元に戻すこともできます。</string>
-    <string name="community_invite_text_play">質問やアイデアを、Weavela を作る人、使う人と一緒に。</string>
-    <string name="community_discord_body_play">私たちのサーバーです。質問やアイデアの共有をみんなで。</string>
+    <string name="community_invite_text_play">ソースコード、issue、新しいビルドがひとつに。</string>
     <string name="walkthrough_perm_storage_requires_play">Androidが共有するのは、あなたが選んだフォルダだけです。</string>
     <string name="guide_req_storage_play">選択したフォルダ</string>
     <string name="guide_storage_needs_play">選択したフォルダおよびPCごとのストレージ切り替え</string>

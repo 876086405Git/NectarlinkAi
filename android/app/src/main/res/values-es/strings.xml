@@ -267,9 +267,6 @@
     <string name="star_channel">Proyecto Weavela</string>
     <string name="star_title">¿Estás disfrutando de Weavela?</string>
     <string name="star_text">Toca para darle una estrella en GitHub. Ayudará a que otras personas lo encuentren.</string>
-    <string name="support_title">Apoyar Weavela</string>
-    <string name="support_body">Weavela es gratuito y de código abierto. Si te hace los días un poco más fáciles, puedes ayudar a que siga adelante. ¡Gracias!</string>
-    <string name="support_action">Apoyar</string>
     <string name="settings_comb_motion">Panal animado</string>
     <string name="settings_comb_motion_hint">El panal respira y pulsa. Se queda inmóvil cuando están activados Quitar animaciones o el ahorro de batería.</string>
     <string name="theme_bloom">Bloom</string>
@@ -1733,15 +1730,11 @@
     <string name="pc_mirror_swipe_screens_hint">Desliza con tres dedos para cambiar de pantalla</string>
     <!-- Community: Discord, X, GitHub and support -->
     <string name="community_title">Comunidad</string>
-    <string name="community_discord_title">Discord</string>
-    <string name="community_discord_body">Nuestro servidor. Haz preguntas, comparte ideas y prueba compilaciones nuevas con otros.</string>
-    <string name="community_x_title">𝕏</string>
-    <string name="community_x_body">Sígueme. Publico lo que llegará a Weavela y otras cosas que hago.</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Código fuente, incidencias y versiones.</string>
-    <string name="community_invite_title">Ven a charlar en Discord</string>
-    <string name="community_invite_text">Preguntas, ideas y compilaciones tempranas, con quienes hacen y usan Weavela.</string>
-    <string name="community_invite_join">Unirme a Discord</string>
+    <string name="community_invite_title">El código en GitHub</string>
+    <string name="community_invite_text">Código fuente, problemas y nuevas versiones en un solo lugar.</string>
+    <string name="community_invite_join">Abrir GitHub</string>
     <string name="community_invite_later">Ahora no</string>
     <string name="settings_daily_count_title">Enviar un recuento diario anónimo</string>
     <string name="settings_daily_count_body">Una vez al día: la versión de la aplicación, la plataforma y el modelo, y cuántas veces funcionó o falló cada función. Sin ID ni nada personal.</string>
@@ -2015,8 +2008,7 @@
     <string name="confirm_uninstall_text">Lo pidió %1$s. Toca para confirmarlo en este teléfono.</string>
     <string name="confirm_trash_title">¿Mover fotos y vídeos a la papelera?</string>
     <string name="confirm_trash_text">Lo pidió %1$s. Toca para confirmar. Aún podrás restaurarlos desde la papelera.</string>
-    <string name="community_invite_text_play">Preguntas e ideas, con quienes hacen y usan Weavela.</string>
-    <string name="community_discord_body_play">Nuestro servidor. Haz preguntas y comparte ideas con otros.</string>
+    <string name="community_invite_text_play">Código fuente, problemas y nuevas versiones en un solo lugar.</string>
     <string name="walkthrough_perm_storage_requires_play">Android solo comparte las carpetas que elijas.</string>
     <string name="guide_req_storage_play">Carpetas seleccionadas</string>
     <string name="guide_storage_needs_play">Carpetas seleccionadas y el interruptor de almacenamiento de cada PC</string>

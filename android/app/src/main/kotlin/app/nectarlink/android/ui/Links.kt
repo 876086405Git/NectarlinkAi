@@ -11,10 +11,13 @@ import android.net.Uri
  * string resource (translations come in as pull requests), a setting or
  * anything from the network, so nothing can repoint one. Opened by [open],
  * which checks each is https on a known host; `LinksTest` pins them.
+ *
+ * Weavela points at its own fork. The upstream project's community links
+ * (Discord, X, donations) are deliberately not here: this build is not the
+ * upstream author's, so sending people to their pages would be wrong. A fork
+ * that has its own community adds them back here.
  */
 internal enum class Link(val url: String) {
-    DISCORD("https://discord.gg/AA2Dp8PYqf"),
-    X("https://x.com/thtbee_"),
     // Per build (StoreLinks in src/github, src/play, src/fdroid): the Google Play
     // build links neither donations (Play's payments policy) nor the code and its
     // APKs, and only it links the website's privacy page. Nothing opens an empty link.
@@ -26,7 +29,7 @@ internal enum class Link(val url: String) {
 
     companion object {
         /** The hosts these may point at; anything else isn't opened. */
-        val HOSTS = setOf("discord.gg", "x.com") + StoreLinks.HOSTS
+        val HOSTS = StoreLinks.HOSTS
 
         /** Whether [address] is https on one of [HOSTS]. */
         fun allowed(address: String): Boolean {

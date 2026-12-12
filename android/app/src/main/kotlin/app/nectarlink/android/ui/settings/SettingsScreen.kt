@@ -1570,23 +1570,10 @@ fun SettingsScreen(
                     }
                 }
             }
-            // Community: Discord, news, the code and support, side by side.
+            // Community: the code, its issues and reporting a problem.
             item(key = "support", contentType = "section") {
                 val context = LocalContext.current
                 Section(stringResource(R.string.community_title)) {
-                    CommunityRow(
-                        title = stringResource(R.string.community_discord_title),
-                        // The Play build's doesn't promise early builds (they're GitHub's).
-                        body = stringResource(if (BuildConfig.PLAY) R.string.community_discord_body_play else R.string.community_discord_body),
-                        action = stringResource(R.string.clip_action_open),
-                    ) { app.nectarlink.android.ui.Link.open(context, app.nectarlink.android.ui.Link.DISCORD) }
-                    SettingRowDivider()
-                    CommunityRow(
-                        title = stringResource(R.string.community_x_title),
-                        body = stringResource(R.string.community_x_body),
-                        action = stringResource(R.string.clip_action_open),
-                    ) { app.nectarlink.android.ui.Link.open(context, app.nectarlink.android.ui.Link.X) }
-                    // The code (with its APKs) and donations aren't linked from the Play build.
                     if (!BuildConfig.PLAY) {
                         SettingRowDivider()
                         CommunityRow(
@@ -1594,12 +1581,6 @@ fun SettingsScreen(
                             body = stringResource(R.string.community_github_body),
                             action = stringResource(R.string.clip_action_open),
                         ) { app.nectarlink.android.ui.Link.open(context, app.nectarlink.android.ui.Link.REPO) }
-                        SettingRowDivider()
-                        CommunityRow(
-                            title = stringResource(R.string.support_title),
-                            body = stringResource(R.string.support_body),
-                            action = stringResource(R.string.support_action),
-                        ) { app.nectarlink.android.ui.Link.open(context, app.nectarlink.android.ui.Link.DONATE) }
                     }
                     SettingRowDivider()
                     CommunityRow(
