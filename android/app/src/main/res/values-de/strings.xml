@@ -1718,7 +1718,7 @@
     <string name="pc_mirror_screen_desc">Bildschirm %1$d von %2$d. Tippen für den nächsten.</string>
     <string name="pc_mirror_screen_of">Bildschirm %1$d von %2$d</string>
     <string name="pc_mirror_swipe_screens_hint">Mit drei Fingern wischen, um den Bildschirm zu wechseln</string>
-    <!-- Community: Discord, X, GitHub and support -->
+<!-- Community: this fork's GitHub repository, and where to report a problem -->
     <string name="community_title">Community</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Quellcode, Issues und Releases.</string>

@@ -1718,7 +1718,7 @@
     <string name="pc_mirror_screen_desc">Mostrando a tela %1$d de %2$d. Toque para ver a próxima.</string>
     <string name="pc_mirror_screen_of">Tela %1$d de %2$d</string>
     <string name="pc_mirror_swipe_screens_hint">Deslize com três dedos para trocar de tela</string>
-    <!-- Community: Discord, X, GitHub and support -->
+<!-- Community: this fork's GitHub repository, and where to report a problem -->
     <string name="community_title">Comunidade</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Código-fonte, issues e versões.</string>

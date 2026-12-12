@@ -1576,7 +1576,7 @@
     <string name="pc_mirror_screen_desc">正在显示第 %1$d 个屏幕，共 %2$d 个。点按切换到下一个。</string>
     <string name="pc_mirror_screen_of">第 %1$d 个屏幕，共 %2$d 个</string>
     <string name="pc_mirror_swipe_screens_hint">三指滑动可切换屏幕</string>
-    <!-- Community: Discord, X, GitHub and support -->
+<!-- Community: this fork's GitHub repository, and where to report a problem -->
     <string name="community_title">社区</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">源代码、问题和版本发布。</string>

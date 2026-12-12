@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package app.nectarlink.android.ui
 
-/** When to ask, on Home, to come chat on Discord (kept in [Preferences]). */
+/** When to ask, on Home, to look at the project on GitHub (kept in [Preferences]). */
 internal object CommunityInvite {
     /** At most once in this long. */
     const val EVERY_MS = 30L * 24 * 60 * 60 * 1000

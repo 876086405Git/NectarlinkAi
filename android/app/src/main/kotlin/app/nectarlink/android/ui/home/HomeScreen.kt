@@ -259,7 +259,7 @@ fun HomeScreen(
     onTryHive: () -> Unit = {},
     onDismissHiveInvite: () -> Unit = {},
     showCommunityInvite: Boolean = false,
-    onJoinDiscord: () -> Unit = {},
+    onOpenRepository: () -> Unit = {},
     onDismissCommunityInvite: () -> Unit = {},
     backgroundServiceEnabled: Boolean = true,
     onTurnOnBackgroundService: () -> Unit = {},
@@ -280,7 +280,7 @@ fun HomeScreen(
     var showTimeline by remember { mutableStateOf(false) }
     var browseFilesPcId by remember { mutableStateOf<String?>(null) }
     var pulsingTarget by remember { mutableStateOf<GuideHighlightTarget?>(null) }
-    // One card at a time: What's new, then trying Hive, then Discord.
+    // One card at a time: What's new, then trying Hive, then the repository.
     val communityInviteVisible = showCommunityInvite && !showWhatsNewGuideBanner && !showHiveInvite
     // Keep a screen of cards composed on each side, so scrolling back does not rebuild them.
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
@@ -621,7 +621,7 @@ fun HomeScreen(
                     onOpenFeaturesGuide = onOpenFeaturesGuide,
                     onTryHive = onTryHive,
                     onDismissHiveInvite = onDismissHiveInvite,
-                    onJoinDiscord = onJoinDiscord,
+                    onOpenRepository = onOpenRepository,
                     onDismissCommunityInvite = onDismissCommunityInvite,
                     onTurnOnBackgroundService = onTurnOnBackgroundService,
                     onAccessChanged = onAccessChanged,
@@ -920,7 +920,6 @@ internal fun WhatsNewFeaturesGuideCard(
     }
 }
 
-/** "Try Hive, the new theme", with a small window onto the comb in Hive's own colors. */
 /** Asks, now and then after an update, to look at the project and its issues. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -960,7 +959,7 @@ internal fun CommunityInviteCard(onJoin: () -> Unit, onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                // The Play build's Discord ask doesn't promise early builds (they're GitHub's).
+                // The Play build's card doesn't promise early builds (they're GitHub's).
                 text = stringResource(if (BuildConfig.PLAY) R.string.community_invite_text_play else R.string.community_invite_text),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -975,7 +974,7 @@ internal fun CommunityInviteCard(onJoin: () -> Unit, onDismiss: () -> Unit) {
         }
     }
 }
-
+/** "Try Hive, the new theme", with a small window onto the comb in Hive's own colors. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun HiveInviteCard(onTry: () -> Unit, onDismiss: () -> Unit) {
@@ -3264,4 +3263,3 @@ private fun queueKindLabel(kind: FfiQueueKind): Int = when (kind) {
     FfiQueueKind.TASK_NOTIFY -> R.string.queue_kind_task_alert
     FfiQueueKind.CAMERA_REQUEST -> R.string.queue_kind_camera_request
 }
-

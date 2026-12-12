@@ -1739,7 +1739,7 @@
     <string name="pc_mirror_screen_of">Screen %1$d of %2$d</string>
     <string name="pc_mirror_swipe_screens_hint">Swipe with three fingers to switch screens</string>
     <string name="pc_mirror_resolution" translatable="false">%1$d × %2$d</string>
-    <!-- Community: Discord, X, GitHub and support -->
+<!-- Community: this fork's GitHub repository, and where to report a problem -->
     <string name="community_title">Community</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Source code, issues and releases.</string>

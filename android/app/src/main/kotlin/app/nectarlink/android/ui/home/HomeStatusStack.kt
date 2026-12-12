@@ -351,7 +351,7 @@ internal fun LazyListScope.homeSetupStack(
     onOpenFeaturesGuide: () -> Unit,
     onTryHive: () -> Unit,
     onDismissHiveInvite: () -> Unit,
-    onJoinDiscord: () -> Unit,
+    onOpenRepository: () -> Unit,
     onDismissCommunityInvite: () -> Unit,
     onTurnOnBackgroundService: () -> Unit,
     onAccessChanged: () -> Unit,
@@ -384,7 +384,7 @@ internal fun LazyListScope.homeSetupStack(
     }
     if (communityInviteVisible) {
         item(key = "community_invite", contentType = "banner") {
-            CommunityInviteCard(onJoin = onJoinDiscord, onDismiss = onDismissCommunityInvite)
+            CommunityInviteCard(onJoin = onOpenRepository, onDismiss = onDismissCommunityInvite)
         }
     }
     if (crashCard != null) {

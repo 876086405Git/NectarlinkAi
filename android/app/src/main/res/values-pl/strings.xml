@@ -1732,7 +1732,7 @@
     <string name="pc_mirror_screen_desc">Ekran %1$d z %2$d. Dotknij, aby przejść do następnego.</string>
     <string name="pc_mirror_screen_of">Ekran %1$d z %2$d</string>
     <string name="pc_mirror_swipe_screens_hint">Przesuń trzema palcami, aby zmienić ekran</string>
-    <!-- Community: Discord, X, GitHub and support -->
+<!-- Community: this fork's GitHub repository, and where to report a problem -->
     <string name="community_title">Społeczność</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Kod źródłowy, zgłoszenia i wydania.</string>

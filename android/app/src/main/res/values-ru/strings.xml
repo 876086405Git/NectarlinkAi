@@ -1590,7 +1590,7 @@
     <string name="pc_mirror_screen_desc">Экран %1$d из %2$d. Нажмите, чтобы перейти к следующему.</string>
     <string name="pc_mirror_screen_of">Экран %1$d из %2$d</string>
     <string name="pc_mirror_swipe_screens_hint">Проведите тремя пальцами, чтобы сменить экран</string>
-    <!-- Community: Discord, X, GitHub and support -->
+<!-- Community: this fork's GitHub repository, and where to report a problem -->
     <string name="community_title">Сообщество</string>
     <string name="community_github_title">GitHub</string>
     <string name="community_github_body">Исходный код, задачи и выпуски.</string>

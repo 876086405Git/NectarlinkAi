@@ -90,8 +90,8 @@ class Preferences(context: Context) {
     }
 
     /**
-     * The card asking to come chat on Discord: armed by an update, at most
-     * once a month, ending after joining or after three answers
+     * The card pointing at the project on GitHub: armed by an update, at most
+     * once a month, ending after opening it or after three answers
      * ([CommunityInvite]). Never on a fresh install.
      */
     private val _communityInviteShown = MutableStateFlow(
@@ -451,4 +451,3 @@ class Preferences(context: Context) {
         }
     }
 }
-
