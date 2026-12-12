@@ -353,7 +353,7 @@ impl GlyphGeometry {
         if size < KNOCKOUT_FROM {
             // A little heavier, so the loop holds together at 16 px, but not so
             // much that the band closes the holes it is drawn around.
-            GlyphGeometry { stroke: LOOP_STROKE + 0.4 }
+            GlyphGeometry { stroke: LOOP_STROKE + 1.0 }
         } else {
             GlyphGeometry { stroke: LOOP_STROKE + 0.8 }
         }
@@ -865,6 +865,31 @@ mod tests {
     #[test]
     fn the_glyph_gets_heavier_below_32_px() {
         assert!(GlyphGeometry::for_size(16).stroke > GlyphGeometry::for_size(64).stroke);
+    }
+
+    #[test]
+    fn the_small_glyph_keeps_both_holes_open() {
+        // The extra weight the small form adds must not close the band's own
+        // holes: at 16 px each lobe needs a pixel inside it that is mostly
+        // clear, or the woven loop reads as two filled dots (#6cf1fed).
+        let size = 16;
+        let img = render_glyph(size, [255, 255, 255]);
+        let unit = 100.0 / size as f32;
+        let half = GlyphGeometry::for_size(size).stroke / 2.0;
+        for side in [-1.0f32, 1.0] {
+            let cx = LOOP_CX + side * (RING_R * 2.0 - RING_OVERLAP) / 2.0;
+            let lightest = (0..size)
+                .flat_map(|py| (0..size).map(move |px| (px, py)))
+                .filter(|&(px, py)| {
+                    let (x, y) = ((px as f32 + 0.5) * unit, (py as f32 + 0.5) * unit);
+                    let (gx, gy) = (LOOP_CX + (x - 50.0) / GLYPH_SCALE, LOOP_CY + (y - LOOP_CY) / GLYPH_SCALE);
+                    (gx - cx).hypot(gy - LOOP_CY) < RING_R - half
+                })
+                .map(|(px, py)| pixel(&img, size, px, py)[3])
+                .min()
+                .expect("the hole has a pixel at its centre");
+            assert!(lightest < 100, "hole at {side:?} is {lightest} ink");
+        }
     }
 
     /// Whether `p` is inside `outline` (even-odd).

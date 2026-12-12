@@ -102,7 +102,7 @@ mod tests {
     #[test]
     fn a_copy_in_the_folder_setup_chose_is_installed() {
         let exe = Path::new(r"D:\Apps\Weavela\nectarlink-desktop.exe");
-        assert!(is_installed_in(exe, Some(r"d:\apps\nectarlink")));
+        assert!(is_installed_in(exe, Some(r"d:\apps\weavela")));
         assert!(is_installed_in(exe, Some(r"D:\Apps\Weavela\")));
         assert!(!is_installed_in(exe, Some(r"D:\Apps\Nectar")));
         assert!(!is_installed_in(exe, Some("")));

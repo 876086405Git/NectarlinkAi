@@ -295,7 +295,7 @@ mod tests {
             + &event("2026-11-20T10:00:03.0000000Z", "nectarlink-desktop.exe", "Qt6Gui.dll")
             + &event("2026-11-19T09:00:00.0000000Z", "nectarlink-desktop.exe", "old.dll");
         let started = parse_time("2026-11-20T09:59:00Z").unwrap();
-        let record = newest_crash(&xml, "Weavela-Desktop.exe", started, "0.1.6").unwrap();
+        let record = newest_crash(&xml, "nectarlink-desktop.exe", started, "0.1.6").unwrap();
         assert_eq!(record.kind, "native");
         assert_eq!(record.location, "Qt6Gui.dll+0xa1b2c");
         assert_eq!(record.message, "exception c0000005");

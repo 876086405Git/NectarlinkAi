@@ -2452,7 +2452,7 @@ mod imp {
                 Some("DCIM/a.jpg".into())
             );
             assert_eq!(
-                relative_path_under_root(root, Path::new(r"c:\users\ALICE\nectarlink\pixel 9\Download")),
+                relative_path_under_root(root, Path::new(r"c:\users\ALICE\weavela\pixel 9\Download")),
                 Some("Download".into())
             );
 

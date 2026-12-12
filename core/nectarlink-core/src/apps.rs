@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MPL-2.0
 //! The apps service (`docs/protocol/apps.md`): a PC lists the apps it has
 //! installed, and starts one when a paired device asks.
 

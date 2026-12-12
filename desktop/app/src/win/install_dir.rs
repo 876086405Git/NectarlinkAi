@@ -256,7 +256,13 @@ mod tests {
     fn the_app_goes_in_its_own_folder() {
         assert_eq!(target_dir(Path::new(r"D:\")), Path::new(r"D:\Weavela"));
         assert_eq!(target_dir(Path::new(r"D:\Apps")), Path::new(r"D:\Apps\Weavela"));
-        assert_eq!(target_dir(Path::new(r"D:\Apps\nectarlink")), Path::new(r"D:\Apps\nectarlink"));
+        // A folder already named for the app is used as it is; any other gets
+        // the app's own folder inside it, whatever it is called.
+        assert_eq!(target_dir(Path::new(r"D:\Apps\Weavela")), Path::new(r"D:\Apps\Weavela"));
+        assert_eq!(
+            target_dir(Path::new(r"D:\Apps\nectarlink")),
+            Path::new(r"D:\Apps\nectarlink\Weavela")
+        );
         assert!(default_dir().ends_with(FOLDER_NAME));
     }
 

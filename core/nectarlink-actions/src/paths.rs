@@ -123,7 +123,11 @@ fn is_private(path: &Path) -> bool {
             return true;
         }
     }
-    if names.iter().any(|n| n == "nectarlink" || n == ".nectarlink")
+    // This app's own data folder holds its keys and tokens, under either the
+    // current name or the one it was renamed from, so an agent can't read it.
+    if names
+        .iter()
+        .any(|n| matches!(n.as_str(), "weavela" | ".weavela" | "nectarlink" | ".nectarlink"))
         && names
             .iter()
             .any(|n| matches!(n.as_str(), "appdata" | ".local" | ".config" | "application support"))
@@ -197,6 +201,8 @@ mod tests {
             "/home/bee/Documents/report.pdf",
             r"C:\Users\bee\Pictures\cat.png",
             "/home/bee/nectarlink-src/README.md",
+            // A source checkout beside the data folder isn't the data folder.
+            "/home/bee/src/weavela/README.md",
         ] {
             assert!(!is_private(Path::new(p)), "{p}");
         }

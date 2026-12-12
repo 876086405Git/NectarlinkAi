@@ -1974,7 +1974,7 @@ impl Platform for TerminalPlatform {
     }
     fn mirror_input(&self, _peer: &DeviceId, session: u32, input: nectarlink_core::MirrorInput) {
         println!("Input on session {session}: {input:?}");
-        if session != 0 && matches!(&input, nectarlink_core::MirrorInput::Key { key } if key == "home") {
+        if session != 0 && matches!(&input, nectarlink_core::MirrorInput::Key { key, .. } if key == "home") {
             let mut sessions = SCREEN_SESSIONS.lock().unwrap();
             sessions.retain(|(s, _, stream)| {
                 if *s == session {
@@ -3142,7 +3142,7 @@ async fn run(cli: &Cli, node: &Node) -> Result<()> {
                 InputArg::Scroll { x, y, notches } => {
                     vec![MirrorInput::Scroll { x: *x, y: *y, dx: 0.0, dy: *notches }]
                 }
-                InputArg::Key { key } => vec![MirrorInput::Key { key: key.clone() }],
+                InputArg::Key { key } => vec![MirrorInput::Key { key: key.clone(), mods: Vec::new() }],
                 InputArg::Type { text } => vec![MirrorInput::Text { text: text.clone() }],
             };
             for input in inputs {
